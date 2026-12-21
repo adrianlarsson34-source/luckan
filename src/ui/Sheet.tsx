@@ -1,27 +1,10 @@
-import { Fragment, useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FIRST_QUESTION } from "../core/exam.ts";
-import { GAP, LETTERS, type MekItem } from "../core/types.ts";
+import { LETTERS } from "../core/types.ts";
+import { calm } from "./motion.ts";
+import { Question } from "./Question.tsx";
+import { Score } from "./Score.tsx";
 import { clock, isComplete, isRevealed, isRight, score, secondsLeft, secondsUsed, type Session } from "./session.ts";
-
-function Passage({ item, pick, revealed }: { item: MekItem; pick: number | null; revealed: boolean }) {
-  const shown = revealed ? item.answer : pick;
-  const parts = item.text.split(GAP);
-  return (
-    <p className="passage">
-      {parts.map((part, i) => (
-        <Fragment key={i}>
-          {part}
-          {i < parts.length - 1 &&
-            (shown === null ? (
-              <span className="gap" role="img" aria-label="lucka" />
-            ) : (
-              <span className={revealed ? "gap filled right" : "gap filled"}>{item.options[shown]!.words[i]}</span>
-            ))}
-        </Fragment>
-      ))}
-    </p>
-  );
-}
 
 function AnswerForm({ session, go, pick }: { session: Session; go(i: number): void; pick(i: number, option: number): void }) {
   return (
@@ -114,6 +97,9 @@ export function Sheet(props: {
   const answered = session.picks.filter((value) => value !== null).length;
   const firstOpen = session.picks.indexOf(null);
 
+  const result = useRef<HTMLDivElement>(null);
+  const showResult = () => result.current?.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "center" });
+
   const next = () => {
     if (!last) go(i + 1);
     else if (session.mode === "practice" && firstOpen >= 0) go(firstOpen);
@@ -135,52 +121,22 @@ export function Sheet(props: {
   const practice = session.mode === "practice";
   return (
     <div className={practice ? "desk solo" : "desk"}>
-      {practice && complete && (
-        <div className="score" role="status">
-          <strong>
-            {score(session)} av {session.items.length} rätt
-          </strong>
-          <p>{score(session) === session.items.length ? "Full pott!" : "Klicka på ett streck för att läsa förklaringen igen."}</p>
-          <button type="button" className="main" onClick={again}>
-            {againLabel}
-          </button>
-        </div>
+      {!practice && complete && (
+        <Score
+          right={score(session)}
+          items={session.items}
+          detail={`Du använde ${clock(secondsUsed(session))} av 8:00. Välj en uppgift nedan för att läsa förklaringen.`}
+          again={again}
+          againLabel={againLabel}
+        />
       )}
       {practice && <Steps session={session} go={go} />}
-      <article className="paper">
+      <article className="paper" key={item.id}>
         <header>
           <h2>{practice ? `${i + 1} av ${session.items.length}` : `Uppgift ${FIRST_QUESTION + i}`}</h2>
           <span>{item.topic}</span>
         </header>
-        <Passage item={item} pick={chosen} revealed={revealed} />
-        <ol className="options" key={item.id}>
-          {session.orders[i]!.map((option, slot) => {
-            const right = option === item.answer;
-            const state = revealed ? (right ? " right" : option === chosen ? " wrong" : "") : option === chosen ? " chosen" : "";
-            return (
-              <li key={option}>
-                <button type="button" className={`option${state}`} disabled={revealed} aria-pressed={option === chosen} onClick={() => pick(i, option)}>
-                  <b>{LETTERS[slot]}</b>
-                  <span>{item.options[option]!.words.join(" – ")}</span>
-                </button>
-                {revealed && <p className="why">{item.options[option]!.why}</p>}
-              </li>
-            );
-          })}
-        </ol>
-        {revealed && item.glossary.length > 0 && (
-          <dl className="glossary">
-            {item.glossary.map((entry) => (
-              <div key={entry.word}>
-                <dt>{entry.word}</dt>
-                <dd>{entry.meaning}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
-        <p className="verdict" role="status">
-          {revealed && (chosen === null ? "Obesvarad." : isRight(session, i) ? "Rätt svar." : "Fel svar.")}
-        </p>
+        <Question item={item} order={session.orders[i]!} chosen={chosen} revealed={revealed} pick={(option) => pick(i, option)} />
         <footer>
           <button type="button" className="quiet" disabled={i === 0} onClick={() => go(i - 1)}>
             Föregående
@@ -190,8 +146,8 @@ export function Sheet(props: {
               Lämna in
             </button>
           ) : complete && last ? (
-            <button type="button" className="main" onClick={again}>
-              {againLabel}
+            <button type="button" className="main" onClick={practice ? showResult : again}>
+              {practice ? "Se resultatet" : againLabel}
             </button>
           ) : (
             <button type="button" className="main" disabled={last && !(firstOpen >= 0 && firstOpen !== i)} onClick={next}>
@@ -207,31 +163,29 @@ export function Sheet(props: {
           {session.mode === "exam" && !complete && <Countdown session={session} onEnd={finish} />}
         </header>
         <AnswerForm session={session} go={go} pick={pick} />
-        {complete ? (
-          <div className="result">
-            <strong>
-              {score(session)} av {session.items.length}
-            </strong>
-            <p>
-              rätt{session.mode === "exam" && ` på ${clock(secondsUsed(session))}`}. Välj ett nummer för att läsa förklaringen.
-            </p>
-            <button type="button" className="quiet" onClick={again}>
-              {againLabel}
-            </button>
-          </div>
-        ) : (
+        {!complete && (
           <div className="result">
             <p>
               {answered} av {session.items.length} besvarade
             </p>
-            {session.mode === "exam" && (
-              <button type="button" className="quiet" onClick={finish}>
-                Lämna in nu
-              </button>
-            )}
+            <button type="button" className="quiet" onClick={finish}>
+              Lämna in nu
+            </button>
           </div>
         )}
       </aside>}
+
+      {practice && complete && (
+        <div ref={result}>
+          <Score
+            right={score(session)}
+            items={session.items}
+            detail={score(session) === session.items.length ? "Full pott!" : "Välj ett streck ovanför uppgiften för att läsa förklaringen igen."}
+            again={again}
+            againLabel={againLabel}
+          />
+        </div>
+      )}
     </div>
   );
 }

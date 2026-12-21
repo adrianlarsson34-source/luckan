@@ -1,6 +1,11 @@
 import { gapCount } from "../core/exam.ts";
 import type { MekItem } from "../core/types.ts";
-import type { Progress } from "./store.ts";
+import { decimal, estimate, VERBAL } from "../core/scale.ts";
+import { range, Scale } from "./Scale.tsx";
+import { firstTries, type Progress } from "./store.ts";
+
+/** Fewer answers than this say too little to be turned into a score. */
+export const ENOUGH = 10;
 
 const percent = (part: number, whole: number) => (whole ? Math.round((100 * part) / whole) : 0);
 
@@ -12,6 +17,8 @@ export function Stats({ progress, items, practise, reset }: {
 }) {
   const seen = items.filter((item) => progress.answers[item.id]);
   const missed = seen.filter((item) => !progress.answers[item.id]!.last);
+  const tries = firstTries(progress);
+  const guess = estimate(tries.right, tries.total || 1);
   const words = missed.flatMap((item) => item.glossary);
   const groups = [
     ...[1, 2, 3].map((n) => ({ name: ["En lucka", "Två luckor", "Tre luckor"][n - 1]!, list: seen.filter((item) => gapCount(item) === n) })),
@@ -25,15 +32,28 @@ export function Stats({ progress, items, practise, reset }: {
   if (!seen.length) {
     return (
       <section className="page">
-        <h1>Dina framsteg</h1>
+        <h1>Din statistik</h1>
         <p className="lead">Här ser du hur det går, vilka ord du behöver öva på och resultaten från dina provpass. Svara på en första uppgift så börjar det fyllas på.</p>
         <a className="main" href="#trana">Börja träna</a>
+        <Scale />
       </section>
     );
   }
   return (
     <section className="page">
-      <h1>Dina framsteg</h1>
+      <h1>Din statistik</h1>
+      <div className="level">
+        {tries.total >= ENOUGH ? (
+          <>
+            <strong><small>ca </small>{decimal(guess.score)}</strong>
+            <p>
+              <b>Din nivå i normerad poäng.</b> Du hade rätt på {tries.right} av {tries.total} uppgifter första gången du såg dem. Lika bra på hela verbala delen {VERBAL.name} hade gett ungefär {decimal(guess.score)}. Spannet är {range(guess)} och krymper ju fler uppgifter du gör.
+            </p>
+          </>
+        ) : (
+          <p><b>Svara på {ENOUGH - tries.total} uppgifter till</b> så visas din nivå i normerad poäng här.</p>
+        )}
+      </div>
       <div className="split">
         <div className="paper">
           <h2>Andel rätt</h2>
@@ -61,6 +81,7 @@ export function Stats({ progress, items, practise, reset }: {
           )}
         </div>
       </div>
+      <Scale />
       {missed.length > 0 && (
         <>
           <div className="heading">

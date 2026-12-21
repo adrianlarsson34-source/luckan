@@ -1,6 +1,6 @@
 # Luckan
 
-En fri övningssida för MEK (meningskomplettering) på högskoleprovet. Besökaren fyller luckor i korta texter, får en förklaring till varje svarsförslag, gör provpass på tid och kan låta AI skapa nya uppgifter.
+En fri övningssida för MEK (meningskomplettering) på högskoleprovet. Besökaren fyller luckor i korta texter, får en förklaring till varje svarsförslag, gör provpass på tid, löser Dagens lucka, övar på ordkort och kan låta AI skapa nya uppgifter.
 
 Byggd med TypeScript, React och Claude. Inget konto, ingen databas: resultaten sparas i besökarens webbläsare.
 
@@ -11,6 +11,18 @@ En språkmodell skriver gärna uppgifter där två svar går att försvara. Där
 1. **Skriv.** Claude skriver text, fyra svarsförslag, facit och förklaringar.
 2. **Kontrollera formen.** Vanlig kod stoppar fel antal ord, dubbletter och svar som redan står i texten (`validate.ts`).
 3. **Lös blint.** Ett nytt anrop får uppgiften med blandade svar och utan facit. Uppgiften kastas om svaret blir ett annat, om fler än ett förslag passar eller om språket brister.
+
+## Idén bakom designen
+
+Allt utgår från luckan. Orden är fysiska brickor: rätt ord sitter, fel ord faller. När man skrollar öppnar sig luckan och blir nästa del av sidan, och varje sidbyte öppnas på samma sätt.
+
+- Brickorna faller och går att kasta med fysikmotorn Matter.js (`src/ui/pile.ts`), men de är vanliga knappar som fungerar med tangentbord och skärmläsare.
+- Den som har bett sin enhet om mindre rörelse får en stillsam version.
+- Typsnitten ligger på den egna adressen, så inga anrop går till andra tjänster.
+
+## Normerad poäng
+
+`src/core/scale.ts` räknar om andelen rätt med UHR:s tabell för verbala delen hösten 2026. MEK har ingen egen tabell, så poängen visas som en uppskattning med ett spann. Byt tabellen när ett nytt prov har normerats.
 
 ## Texter och upphovsrätt
 
@@ -34,4 +46,4 @@ Utan nyckel fungerar allt annat. Sidan kan då ligga gratis på GitHub Pages med
 
 ## Begränsningar
 
-Uppgifterna är inte utprövade på provdeltagare. Svårighetsgraden är en bedömning, och resultatet går inte att räkna om till poäng på högskoleprovet. Projektet har ingen koppling till UHR.
+Uppgifterna är inte utprövade på provdeltagare. Svårighetsgraden är en bedömning, så den normerade poängen är ungefärlig. Projektet har ingen koppling till UHR.

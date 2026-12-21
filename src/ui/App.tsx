@@ -1,28 +1,37 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { flushSync } from "react-dom";
+import { allCards } from "../core/cards.ts";
+import { decimal, estimate } from "../core/scale.ts";
 import { buildExams, gapCount } from "../core/exam.ts";
 import { shuffle } from "../core/random.ts";
 import type { MekItem } from "../core/types.ts";
 import rawBank from "../data/bank.json";
-import { Home } from "./Home.tsx";
+import { Cards } from "./Cards.tsx";
 import { Create } from "./Create.tsx";
+import { Daily } from "./Daily.tsx";
+import { Home } from "./Home.tsx";
+import { calm } from "./motion.ts";
 import { newSession, score, secondsUsed, type Session } from "./session.ts";
 import { Sheet } from "./Sheet.tsx";
-import { Stats } from "./Stats.tsx";
-import { emptyProgress, recordAnswer, useStored, type Progress } from "./store.ts";
+import { useSound } from "./sound.ts";
+import { ENOUGH, Stats } from "./Stats.tsx";
+import { emptyProgress, firstTries, recordAnswer, useStored, type Progress } from "./store.ts";
 
 const BANK = rawBank as MekItem[];
 const EXAMS = buildExams(BANK);
+const CARDS = allCards(BANK);
 const ROUND = 10;
-const VIEWS = { start: "Start", trana: "Träna", prov: "Provpass", skapa: "Skapa", framsteg: "Framsteg", om: "Om" } as const;
+const VIEWS = { start: "Start", trana: "Träna", prov: "Provpass", ord: "Ordkort", skapa: "Skapa", framsteg: "Statistik", dagens: "Dagens lucka", om: "Om" } as const;
 type View = keyof typeof VIEWS;
 
 /** The generator needs either our server or a host page that provides a model. */
 const CAN_CREATE = Boolean(import.meta.env.VITE_GENERATOR_API || window.claude?.use);
-const MENU = Object.entries(VIEWS).filter(([id]) => id !== "skapa" || CAN_CREATE);
+const OPEN_VIEWS = Object.entries(VIEWS).filter(([id]) => id !== "skapa" || CAN_CREATE);
+const MENU = OPEN_VIEWS.filter(([id]) => !["start", "dagens", "om"].includes(id));
 
 const viewFromHash = (): View => {
   const name = location.hash.slice(1);
-  return MENU.some(([id]) => id === name) ? (name as View) : "start";
+  return OPEN_VIEWS.some(([id]) => id === name) ? (name as View) : "start";
 };
 
 interface Filter {
@@ -52,9 +61,14 @@ export function App() {
   const [exam, setExam] = useStored<Session | null>("luckan.exam", null);
 
   useEffect(() => {
+    const show = () => {
+      flushSync(() => setView(viewFromHash()));
+      window.scrollTo({ top: 0, behavior: "instant" });
+    };
+    // The new page opens like a gap in the old one, where the browser can animate it.
     const onHash = () => {
-      setView(viewFromHash());
-      window.scrollTo(0, 0);
+      if (document.startViewTransition && !calm()) document.startViewTransition(show);
+      else show();
     };
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);
@@ -68,6 +82,8 @@ export function App() {
     if (!practice) newRound(filter);
   }, [practice, filter, newRound]);
 
+  const answered = (item: MekItem, right: boolean) => setProgress((before) => recordAnswer(before, item.id, right));
+
   const practise = (items: MekItem[]) => {
     setPractice(practiceRound(shuffle(items).slice(0, ROUND), "Övning"));
     location.hash = "trana";
@@ -77,41 +93,52 @@ export function App() {
     if (!practice || practice.picks[i] !== null) return;
     const item = practice.items[i]!;
     setPractice({ ...practice, picks: practice.picks.with(i, option) });
-    setProgress((before) => recordAnswer(before, item.id, option === item.answer));
+    answered(item, option === item.answer);
   };
 
   const finishExam = useCallback(() => {
     if (!exam || exam.finishedAt) return;
     const done = { ...exam, finishedAt: Date.now(), current: 0 };
     setExam(done);
+    window.scrollTo({ top: 0, behavior: "instant" });
     setProgress((before) => {
-      const answered = done.items.reduce((all, item, i) => recordAnswer(all, item.id, done.picks[i] === item.answer), before);
+      const results = done.items.reduce((all, item, i) => recordAnswer(all, item.id, done.picks[i] === item.answer), before);
       const entry = { exam: done.exam ?? 0, score: score(done), seconds: secondsUsed(done), at: done.finishedAt };
-      return { ...answered, exams: [...answered.exams, entry] };
+      return { ...results, exams: [...results.exams, entry] };
     });
   }, [exam, setExam, setProgress]);
 
+  const tries = firstTries(progress);
+  const [sound, toggleSound] = useSound();
   const allItems = useMemo(() => [...BANK, ...progress.mine], [progress.mine]);
   const best = (n: number) => Math.max(-1, ...progress.exams.filter((entry) => entry.exam === n).map((entry) => entry.score));
 
   return (
     <>
       <header className={view === "start" ? "top over" : "top"}>
-        <a className="brand" href="#start">
+        <a className="brand" href="#start" aria-label="Luckan, till startsidan">
           Luck<i>an</i>
         </a>
-        <nav aria-label="Huvudmeny">
-          {MENU.map(([id, name]) => (
-            <a key={id} href={`#${id}`} aria-current={view === id ? "page" : undefined}>{name}</a>
-          ))}
-        </nav>
+        <button type="button" className="sound" aria-pressed={sound} onClick={toggleSound}>
+          Ljud {sound ? "på" : "av"}
+        </button>
       </header>
+      <nav className="dock" aria-label="Huvudmeny">
+        {MENU.map(([id, name]) => (
+          <a key={id} href={`#${id}`} aria-current={view === id ? "page" : undefined}>{name}</a>
+        ))}
+      </nav>
       <main key={view}>
-        {view === "start" && <Home bankSize={BANK.length} exams={EXAMS.length} />}
+        {view === "start" && <Home bank={BANK} cards={CARDS} exams={EXAMS.length} onAnswer={answered} />}
+        {view === "dagens" && <section className="page"><Daily bank={BANK} onAnswer={answered} /></section>}
+        {view === "ord" && <Cards cards={CARDS} />}
         {view === "trana" && practice && (
           <section className="page">
             <div className="heading">
               <h1>Träna</h1>
+              {tries.total >= ENOUGH && (
+                <a className="streak" href="#framsteg">Din nivå <b>ca {decimal(estimate(tries.right, tries.total).score)}</b></a>
+              )}
               <div className="filters">
                 <label>
                   Luckor
@@ -203,7 +230,9 @@ export function App() {
               </>
             )}
             <h2>Det här vet vi inte</h2>
-            <p>Uppgifterna är inte utprövade på provdeltagare. Nivåerna lätt, medel och svår är en bedömning, och ditt resultat här går inte att räkna om till poäng på högskoleprovet. Hittar du ett fel har du troligen rätt.</p>
+            <p>Uppgifterna är inte utprövade på provdeltagare. Nivåerna lätt, medel och svår är en bedömning, så de kan vara lättare eller svårare än de riktiga. Hittar du ett fel har du troligen rätt.</p>
+            <h2>Så räknas den normerade poängen</h2>
+            <p>Vi tar din andel rätt, räknar om den till antal rätt av 80 och läser av UHR:s tabell för verbala delen från senaste provet. Det finns ingen officiell tabell för bara MEK, så poängen är en uppskattning. Bara första gången du ser en uppgift räknas i din nivå.</p>
             <h2>Dina svar stannar hos dig</h2>
             <p>Resultaten sparas bara i din webbläsare.{CAN_CREATE && " När du skapar uppgifter skickas ämnet du skriver till en AI-tjänst."}</p>
             <p>Luckan är ett fristående projekt utan koppling till UHR. Riktiga prov finns på <a href="https://www.studera.nu/hogskoleprov/om/forbereda/tidigare/">studera.nu</a>.</p>
@@ -211,11 +240,15 @@ export function App() {
         )}
       </main>
       <footer className="foot">
-        <p>Luckan är ett fristående projekt utan koppling till UHR. Texterna är nyskrivna av AI.</p>
-        <nav aria-label="Sidfot">
-          <a href="#om">Om Luckan</a>
-          <a href="https://www.studera.nu/hogskoleprov/">Högskoleprovet på studera.nu</a>
-        </nav>
+        <a className="sign" href="#trana" aria-label="Börja träna">Luck<i>an</i></a>
+        <div>
+          <p>Ett projekt av Adrian Larsson, utan koppling till UHR. Texterna är nyskrivna av AI.</p>
+          <nav aria-label="Sidfot">
+            <a href="#dagens">Dagens lucka</a>
+            <a href="#om">Om Luckan</a>
+            <a href="https://www.studera.nu/hogskoleprov/">Högskoleprovet på studera.nu</a>
+          </nav>
+        </div>
       </footer>
     </>
   );
