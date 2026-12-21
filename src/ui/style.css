@@ -315,6 +315,7 @@ summary { min-height: 32px; cursor: pointer; }
   .lines { padding-top: 84px; }
   .pile { bottom: 74px; padding-bottom: 8px; }
   .score .pile { bottom: 0; }
+  .score .worth { flex-direction: column; align-items: start; gap: 8px; }
   .pile button { min-height: 48px; padding: 0 16px 2px; }
   .go { gap: 8px; }
   .go .main, .go .quiet { padding: 0 15px; font-size: 15px; }
