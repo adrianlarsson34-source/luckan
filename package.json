@@ -1,0 +1,36 @@
+{
+  "name": "luckan",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Träna meningskomplettering (MEK) inför högskoleprovet, med AI-genererade och kvalitetskontrollerade uppgifter.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:single": "tsc --noEmit && vite build --mode single",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "generate": "tsx scripts/generate.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.24.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^5.1.2"
+  }
+}
