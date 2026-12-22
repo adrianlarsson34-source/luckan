@@ -139,6 +139,7 @@ export function Sheet(props: {
           total={session.items.length}
           cards={words}
           detail={`Du använde ${clock(secondsUsed(session))} av 8:00. Välj en uppgift nedan för att läsa förklaringen.`}
+          missed={session.items.some((_, at) => session.picks[at] !== null && !isRight(session, at))}
           again={again}
           againLabel={againLabel}
         />
@@ -193,6 +194,7 @@ export function Sheet(props: {
             total={session.items.length}
             cards={words}
             detail={score(session) === session.items.length ? "Full pott!" : "Välj ett streck ovanför uppgiften för att läsa förklaringen igen."}
+            missed={session.items.some((_, at) => !isRight(session, at))}
             again={again}
             againLabel={againLabel}
           />

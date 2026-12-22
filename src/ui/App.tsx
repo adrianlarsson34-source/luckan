@@ -64,10 +64,12 @@ function pickRound(progress: Progress, filter: Filter): MekItem[] {
     const answer = progress.answers[item.id];
     return !answer ? 0 : answer.last ? 2 : 1;
   };
-  return shuffle([...BANK, ...progress.mine])
+  const picked = shuffle([...BANK, ...progress.mine])
     .filter((item) => (!filter.gaps || gapCount(item) === filter.gaps) && (!filter.level || item.level === filter.level))
     .sort((a, b) => rank(a) - rank(b))
     .slice(0, ROUND);
+  // The very first round starts with the easiest questions.
+  return Object.keys(progress.answers).length ? picked : picked.sort((a, b) => a.level - b.level || gapCount(a) - gapCount(b));
 }
 
 const practiceRound = (items: MekItem[], title: string) => newSession({ mode: "practice", title, items });

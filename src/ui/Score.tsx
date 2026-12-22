@@ -5,11 +5,13 @@ import { range } from "./Scale.tsx";
 import { WordPile } from "./WordPile.tsx";
 
 /** The result of a round, with the words from it in a pile. */
-export function Score({ right, total, cards: all, detail, again, againLabel }: {
+export function Score({ right, total, cards: all, detail, missed, again, againLabel }: {
   right: number;
   total: number;
   cards: Card[];
   detail: string;
+  /** Whether words from missed questions now wait among the repetitions. */
+  missed?: boolean;
   again(): void;
   againLabel: string;
 }) {
@@ -29,7 +31,11 @@ export function Score({ right, total, cards: all, detail, again, againLabel }: {
         </p>
       )}
       <p>{detail}</p>
-      <button type="button" className="main sun" onClick={again}>{againLabel}</button>
+      {missed && <p>Ord från uppgifterna du missade ligger nu bland dina repetitioner. De kommer tillbaka tills de sitter.</p>}
+      <div className="go">
+        <button type="button" className="main sun" onClick={again}>{againLabel}</button>
+        {missed && <a className="quiet" href="#ordkort">Repetera orden</a>}
+      </div>
       <p className="meaning" aria-live="polite">
         {card ? <><b>{card.word}</b> {card.meaning}</> : "Orden från omgången. Tryck på ett för att se vad det betyder."}
       </p>

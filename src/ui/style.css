@@ -511,6 +511,10 @@ details p + p { margin-top: 10px; }
   .folded { display: none; }
 }
 @media (max-width: 640px) {
+  /* One row, so that the first question and its options come higher up. */
+  .heading { gap: 10px 14px; align-items: center; }
+  .heading:has(.narrow) h1 { font-size: 25px; }
+  .heading .narrow { min-height: 42px; padding: 0 14px; font-size: 15px; }
   .options { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .option { min-height: 56px; padding: 8px 14px; }
   .filters, .switch { width: 100%; }
