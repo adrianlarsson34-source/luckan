@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { dailyItem, dayNumber, streak } from "../src/core/daily.ts";
-import { comesBack, comesBackSoon, countStatuses, dueWords, finishedToday, forecast, newToday, Rating, review, session, statusOf, strength, type Deck, type Grade } from "../src/core/memory.ts";
+import { withoutRetired, comesBack, comesBackSoon, countStatuses, dueWords, finishedToday, forecast, newToday, Rating, review, session, statusOf, strength, type Deck, type Grade } from "../src/core/memory.ts";
 import { seeded } from "../src/core/random.ts";
 import type { MekItem } from "../src/core/types.ts";
 import { glossaryOf, newWordRound, pickWords, type Word } from "../src/core/words.ts";
@@ -66,6 +66,12 @@ describe("word test", () => {
 });
 
 describe("spaced repetition", () => {
+  it("forgets words that were taken out of practice, and nothing else", () => {
+    const deck = review(review({}, "ett", Rating.Good, 0), "två", Rating.Good, 0);
+    expect(Object.keys(withoutRetired(deck, new Set(["ett"])))).toEqual(["två"]);
+    expect(withoutRetired(deck, new Set(["tre"]))).toBe(deck);
+  });
+
   const start = new Date(2027, 0, 10, 12).getTime();
 
   /** Reviews a word each time it is due and returns the waits in days. */

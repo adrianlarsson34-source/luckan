@@ -1,23 +1,31 @@
 import { use, useEffect, useRef, useState, type ReactNode } from "react";
-import { bringBack, type Deck } from "../core/memory.ts";
+import { bringBack, withoutRetired, type Deck } from "../core/memory.ts";
 import type { MekItem } from "../core/types.ts";
 import type { Word } from "../core/words.ts";
 import { isDeck, load, MEMORY_KEY, save } from "./store.ts";
 
 let words: Word[] | null | undefined;
+let everyWord: Word[] = [];
 let loading: Promise<Word[] | null> | undefined;
 
 /** The word list is a file of its own, since it is larger than the rest of the site. Null if it could not be fetched. */
 export const loadWords = () =>
   (loading ??= import("../data/words.json").then(
-    (file) => (words = file.default as Word[]),
+    (file) => {
+      everyWord = file.default as Word[];
+      words = everyWord.filter(({ retired }) => !retired);
+      const deck = load<Deck>(MEMORY_KEY, {}, isDeck);
+      const kept = withoutRetired(deck, new Set(everyWord.filter(({ retired }) => retired).map(({ word }) => word)));
+      if (kept !== deck) save(MEMORY_KEY, kept);
+      return words;
+    },
     () => (words = null),
   ));
 
-/** Renders once the word list is here. Needs a Suspense around it. */
-export function WithWords({ children }: { children: (words: Word[]) => ReactNode }) {
+/** Renders once the word list is here. Needs a Suspense around it. Challenges also need the words no longer in practice. */
+export function WithWords({ all = false, children }: { all?: boolean; children: (words: Word[]) => ReactNode }) {
   const list = words === undefined ? use(loadWords()) : words;
-  return list ? children(list) : <p className="page">Orden kunde inte hämtas. Kontrollera din uppkoppling och ladda om sidan.</p>;
+  return list ? children(all ? everyWord : list) : <p className="page">Orden kunde inte hämtas. Kontrollera din uppkoppling och ladda om sidan.</p>;
 }
 
 /** The hard words in a question that are in the word list too. */

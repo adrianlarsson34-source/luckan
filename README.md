@@ -73,3 +73,7 @@ Uppgifterna är inte utprövade på provdeltagare. Svårighetsgraden är en bed�
 ## Lämna tips på sidan
 
 Öppna sidan med `#tips` sist i adressen. Då visas en bubbla på den enheten (`src/ui/Tips.tsx`): peka på något, skriv, och kopiera alla tips på en gång. Inget skickas, och andra besökare laddar aldrig koden.
+
+## Ta bort ett ord
+
+Ge ordet `"retired": true` i `src/data/words.json` i stället för att stryka raden. Då övas det inte längre och försvinner ur besökarnas repetitioner, men gamla tävlingslänkar fungerar fortfarande.

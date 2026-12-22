@@ -321,7 +321,7 @@ export function App() {
           />
         )}
         <Suspense>
-        {view === "tavla" && <WithWords>{(words) => (
+        {view === "tavla" && <WithWords all>{(words) => (
           <Duel
             code={challenge}
             words={words}

@@ -172,6 +172,12 @@ export function countStatuses(words: readonly Card[], deck: Deck): Record<Status
   return count;
 }
 
+/** The deck without the words that have been taken out of practice. The same deck if there are none. */
+export function withoutRetired(deck: Deck, retired: ReadonlySet<string>): Deck {
+  const kept = Object.entries(deck).filter(([word]) => !retired.has(word));
+  return kept.length === Object.keys(deck).length ? deck : Object.fromEntries(kept);
+}
+
 /** How many words are due on each of the coming days. The first number is today, with anything overdue. */
 export function forecast(deck: Deck, now: number, days = 7): number[] {
   const counts = Array.from({ length: days }, () => 0);

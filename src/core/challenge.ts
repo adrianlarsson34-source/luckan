@@ -117,7 +117,7 @@ export function questionsOf(key: string, words: readonly Word[], bank: readonly 
 export function newKey(words: readonly Word[], bank: readonly MekItem[], seen: (id: string) => boolean, random: Random = Math.random): string {
   const freshFirst = <T>(list: readonly T[], id: (one: T) => string) =>
     shuffle(list, random).sort((a, b) => Number(seen(id(a))) - Number(seen(id(b))));
-  const asked = freshFirst([...codesOf(words).values()], ({ word }) => word).slice(0, WORDS);
+  const asked = freshFirst([...codesOf(words).values()].filter(({ retired }) => !retired), ({ word }) => word).slice(0, WORDS);
   const left = freshFirst(bank, ({ id }) => id);
   const items = EXAM_PATTERN.map((gaps) => left.splice(left.findIndex((item) => gapCount(item) === gaps), 1)[0]!);
   return asked.map(({ word }) => wordCode(word)).join("") + items.map(itemCode).join("");

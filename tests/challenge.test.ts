@@ -13,6 +13,13 @@ const player = (name: string, right: number, seconds: number): Player => ({ name
 const key = newKey(words, bank, () => false, seeded(1));
 
 describe("challenge", () => {
+  it("still opens with words that were taken out of practice, but never asks for them anew", () => {
+    const gone = new Set(questionsOf(key, words, bank)!.words.map(({ word }) => word));
+    const less = words.map((word) => (gone.has(word.word) ? { ...word, retired: true } : word));
+    expect(questionsOf(key, less, bank)!.words.map(({ word }) => word)).toEqual([...gone]);
+    const next = questionsOf(newKey(less, bank, () => false, seeded(1)), less, bank)!;
+    expect(next.words.some(({ word }) => gone.has(word))).toBe(false);
+  });
   it("still finds the right words when two in the list share a code", () => {
     const long = [...words, ...Array.from({ length: 9000 }, (_, i) => ({ ...words[i % words.length]!, word: `påhitt ${i}`, meaning: `betydelse ${i}` }))];
     for (let i = 0; i < 200; i++) {

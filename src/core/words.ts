@@ -15,6 +15,8 @@ export interface Card {
 /** A word with four wrong meanings, so that it can be asked as in the word test of the exam. */
 export interface Word extends Card {
   wrong: string[];
+  /** Taken out of practice. Kept in the file, since links to old challenges may ask for it. */
+  retired?: boolean;
 }
 
 export const WORD_LETTERS = ["A", "B", "C", "D", "E"] as const;

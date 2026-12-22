@@ -28,7 +28,7 @@ const front: Plugin = {
     if (id !== "\0front") return null;
     const path = new URL("src/data/words.json", import.meta.url).pathname;
     this.addWatchFile(path);
-    const words: { word: string; meaning: string; exam?: string }[] = JSON.parse(readFileSync(path, "utf8"));
+    const words: { word: string; meaning: string; exam?: string; retired?: boolean }[] = JSON.parse(readFileSync(path, "utf8")).filter(({ retired }: { retired?: boolean }) => !retired);
     const cards = FRONT.map((name) => {
       const found = words.find(({ word }) => word === name);
       if (!found) throw new Error(`The start page needs the word "${name}".`);
