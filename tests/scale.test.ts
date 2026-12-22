@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { decimal, estimate, scaled, VERBAL } from "../src/core/scale.ts";
+import { decimal, estimate, estimateTogether, scaled, VERBAL } from "../src/core/scale.ts";
 import { emptyProgress, firstTries, recordAnswer } from "../src/ui/store.ts";
 
 describe("scaled score", () => {
@@ -19,6 +19,11 @@ describe("scaled score", () => {
   it("gives a narrower range with more answers", () => {
     const width = (right: number, total: number) => estimate(right, total).high - estimate(right, total).low;
     expect(width(7, 10)).toBeGreaterThan(width(70, 100));
+  });
+
+  it("lets two subtests count equally", () => {
+    const together = estimateTogether([{ right: 10, total: 10 }, { right: 20, total: 40 }]);
+    expect(together.score).toBe(1.3); // 75 percent is 60 of 80
   });
 
   it("is written with a decimal comma", () => expect(decimal(1)).toBe("1,0"));

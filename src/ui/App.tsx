@@ -1,29 +1,32 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { flushSync } from "react-dom";
-import { allCards } from "../core/cards.ts";
 import { decimal, estimate } from "../core/scale.ts";
 import { buildExams, gapCount } from "../core/exam.ts";
+import { dueWords, type Deck } from "../core/memory.ts";
 import { shuffle } from "../core/random.ts";
 import type { MekItem } from "../core/types.ts";
+import type { Word, WordResults } from "../core/words.ts";
 import rawBank from "../data/bank.json";
+import rawWords from "../data/words.json";
 import { Cards } from "./Cards.tsx";
 import { Create } from "./Create.tsx";
 import { Daily, dailyDone } from "./Daily.tsx";
 import { Home } from "./Home.tsx";
 import { calm } from "./motion.ts";
-import { Mek } from "./Mek.tsx";
+import { Hub } from "./Hub.tsx";
+import { OrdTest } from "./OrdTest.tsx";
 import { newSession, score, secondsUsed, type Session } from "./session.ts";
 import { Sheet } from "./Sheet.tsx";
 import { useSound } from "./sound.ts";
-import { ENOUGH, Stats } from "./Stats.tsx";
+import { Stats } from "./Stats.tsx";
 import { WordList } from "./WordList.tsx";
-import { emptyProgress, firstTries, recordAnswer, useStored, type Progress } from "./store.ts";
+import { load, emptyProgress, ENOUGH, firstTries, firstWordTries, MEMORY_KEY, recordAnswer, useStored, WORD_RESULTS_KEY, type Progress, type Tries } from "./store.ts";
 
 const BANK = rawBank as MekItem[];
 const EXAMS = buildExams(BANK);
-const CARDS = allCards(BANK);
+const WORDS: Word[] = rawWords;
 const ROUND = 10;
-const VIEWS = { start: "Start", mek: "MEK", trana: "Öva", prov: "Provpass", dagens: "Dagens lucka", skapa: "Skapa", ord: "Ordkort", ordlista: "Ordlista", framsteg: "Statistik", om: "Om" } as const;
+const VIEWS = { start: "Start", mek: "MEK", trana: "Öva", prov: "Provpass", dagens: "Dagens lucka", skapa: "Skapa", ord: "Ord", ordkort: "Repetera", ordtest: "Ordtest", ordlista: "Ordlista", framsteg: "Statistik", om: "Om" } as const;
 type View = keyof typeof VIEWS;
 
 /** The generator needs either our server or a host page that provides a model. */
@@ -33,8 +36,8 @@ const isOpen = (view: View) => OPEN_VIEWS.some(([id]) => id === view);
 
 /** The menu has one entry per section. Pages in the same section share a row of tabs. */
 const SECTIONS: { name: string; first: View; pages: View[] }[] = [
-  { name: "MEK", first: "mek", pages: ["trana", "prov", "dagens", "skapa"] },
-  { name: "Ord", first: "ord", pages: ["ord", "ordlista"] },
+  { name: "Öva MEK", first: "mek", pages: ["trana", "prov", "dagens", "skapa"] },
+  { name: "Öva ord", first: "ord", pages: ["ordkort", "ordtest", "ordlista"] },
   { name: "Statistik", first: "framsteg", pages: [] },
 ];
 
@@ -61,6 +64,50 @@ function pickRound(progress: Progress, filter: Filter): MekItem[] {
 }
 
 const practiceRound = (items: MekItem[], title: string) => newSession({ mode: "practice", title, items });
+
+const levelOf = (tries: Tries) => (tries.total >= ENOUGH ? decimal(estimate(tries.right, tries.total).score) : null);
+
+/** A shortcut on the start page for someone who has been here before. */
+function resume(exam: Session | null, practice: Session | null) {
+  if (exam && !exam.finishedAt) return { href: "#prov", text: `Fortsätt provpass ${exam.exam}` };
+  const due = dueWords(load<Deck>(MEMORY_KEY, {}), Date.now()).length;
+  if (due) return { href: "#ordkort", text: `Du har ${due} ord att repetera i dag` };
+  const answered = practice?.picks.filter((pick) => pick !== null).length ?? 0;
+  if (practice && answered && answered < practice.items.length) {
+    return { href: "#trana", text: `Fortsätt din omgång, ${answered} av ${practice.items.length} klara` };
+  }
+  return null;
+}
+
+function WordHub() {
+  const [deck] = useStored<Deck>(MEMORY_KEY, {});
+  const [results] = useStored<WordResults>(WORD_RESULTS_KEY, {});
+  const due = dueWords(deck, Date.now()).length;
+  return (
+    <Hub
+      title="Ord"
+      lead={`${WORDS.length} svåra ord. Hur vill du öva?`}
+      level={levelOf(firstWordTries(results))}
+      main={[
+        {
+          href: "#ordkort",
+          title: "Repetera ord",
+          text: "Vänd kort i din egen takt. Varje ord kommer tillbaka precis innan du är på väg att glömma det. Börja här om du vill lära dig.",
+          action: due ? `Repetera ${due} ord` : "Börja repetera",
+          art: <><i /><i className="fill">nitisk</i><i /></>,
+        },
+        {
+          href: "#ordtest",
+          title: "Gör ett ordtest",
+          text: "Tio ord med fem svarsförslag, som på riktiga provet. Efteråt ser du vad det motsvarar i normerad poäng.",
+          action: "Starta testet",
+          art: "A–E",
+        },
+      ]}
+      more={[{ href: "#ordlista", title: "Ordlista", text: "Slå upp och läs igenom alla ord." }]}
+    />
+  );
+}
 
 export function App() {
   const [view, setView] = useState(viewFromHash);
@@ -118,7 +165,7 @@ export function App() {
   }, [exam, setExam, setProgress]);
 
   const tries = firstTries(progress);
-  const level = tries.total >= ENOUGH ? decimal(estimate(tries.right, tries.total).score) : null;
+  const level = levelOf(tries);
   const section = SECTIONS.find(({ first, pages }) => first === view || pages.includes(view));
   const [sound, toggleSound] = useSound();
   const allItems = useMemo(() => [...BANK, ...progress.mine], [progress.mine]);
@@ -147,19 +194,39 @@ export function App() {
         </nav>
       )}
       <main key={view}>
-        {view === "start" && <Home bank={BANK} cards={CARDS} exams={EXAMS.length} onAnswer={answered} />}
+        {view === "start" && <Home bank={BANK} words={WORDS} resume={resume(exam, practice)} />}
         {view === "dagens" && <section className="page"><Daily bank={BANK} onAnswer={answered} /></section>}
         {view === "mek" && (
-          <Mek
+          <Hub
+            title="MEK"
+            lead="Fyll luckorna i korta texter. Hur vill du öva?"
             level={level}
-            dailyDone={dailyDone()}
-            ongoing={exam && !exam.finishedAt ? (exam.exam ?? null) : null}
-            canCreate={CAN_CREATE}
-            exams={EXAMS.length}
+            main={[
+              {
+                href: "#trana",
+                title: "Öva i lugn och ro",
+                text: "En uppgift i taget. Du får svaret och förklaringen direkt. Börja här om du vill lära dig.",
+                action: "Börja öva",
+                art: <><i /><i className="fill">ord</i><i /></>,
+              },
+              {
+                href: "#prov",
+                title: "Gör ett provpass",
+                text: `Tio uppgifter på åtta minuter, som på riktiga provet. Du får svaren när du har lämnat in. ${EXAMS.length} pass att välja på.`,
+                action: exam && !exam.finishedAt ? `Fortsätt provpass ${exam.exam}` : "Välj provpass",
+                art: "8:00",
+              },
+            ]}
+            more={[
+              { href: "#dagens", title: "Dagens lucka", text: dailyDone() ? "Klar för i dag. En ny kommer vid midnatt." : "En uppgift om dagen, samma för alla." },
+              ...(CAN_CREATE ? [{ href: "#skapa", title: "Skapa egna uppgifter", text: "Välj ett ämne, så skriver AI nya uppgifter åt dig." }] : []),
+            ]}
           />
         )}
-        {view === "ordlista" && <WordList cards={CARDS} />}
-        {view === "ord" && <Cards cards={CARDS} />}
+        {view === "ordlista" && <WordList cards={WORDS} />}
+        {view === "ord" && <WordHub />}
+        {view === "ordkort" && <Cards cards={WORDS} />}
+        {view === "ordtest" && <OrdTest words={WORDS} />}
         {view === "trana" && practice && (
           <section className="page">
             <div className="heading">
@@ -240,7 +307,7 @@ export function App() {
           <Stats
             progress={progress}
             items={allItems}
-            wordCount={CARDS.length}
+            words={WORDS}
             practise={practise}
             reset={() => setProgress((before) => ({ ...emptyProgress, mine: before.mine }))}
           />
@@ -249,9 +316,9 @@ export function App() {
         {view === "om" && (
           <section className="page about">
             <h1>Om Luckan</h1>
-            <p className="lead">Luckan är en fri övningssida för högskoleprovet. Du övar på MEK, där man fyller luckor i korta texter, och på svåra ord. Den har {BANK.length} uppgifter och {EXAMS.length} provpass och {CARDS.length} ord{CAN_CREATE && ", och kan skapa fler uppgifter"}.</p>
+            <p className="lead">Luckan är en fri övningssida för högskoleprovet. Du övar på MEK, där man fyller luckor i korta texter, och på svåra ord. Den har {BANK.length} uppgifter och {EXAMS.length} provpass och {WORDS.length} ord{CAN_CREATE && ", och kan skapa fler uppgifter"}.</p>
             <h2>Texterna är nyskrivna</h2>
-            <p>Uppgifterna är skrivna av AI i provets stil. Inga meningar kommer från tidningsartiklar eller gamla högskoleprov, eftersom de texterna kan vara skyddade av upphovsrätt.</p>
+            <p>Uppgifterna och ordfrågorna är skrivna av AI i provets stil. Inga meningar kommer från tidningsartiklar eller gamla högskoleprov, eftersom de texterna kan vara skyddade av upphovsrätt.</p>
             {CAN_CREATE && (
               <>
                 <h2>Så kontrolleras nya uppgifter</h2>
@@ -260,8 +327,11 @@ export function App() {
             )}
             <h2>Det här vet vi inte</h2>
             <p>Uppgifterna är inte utprövade på provdeltagare. Nivåerna lätt, medel och svår är en bedömning, så de kan vara lättare eller svårare än de riktiga. Hittar du ett fel har du troligen rätt.</p>
+            <h2>Så fungerar repetitionen</h2>
+            <p>Två saker har starkt stöd i forskningen om inlärning: att försöka minnas svaret innan man ser det, och att sprida ut repetitionen över tid. En genomgång finns <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10950551">här</a>. Därför ska du först säga vad ordet betyder och sedan vända kortet.</p>
+            <p>När ordet kommer tillbaka avgörs av FSRS, en öppen modell för hur vi glömmer. Den uppskattar hur väl du minns varje ord och visar det igen när chansen att du minns har sjunkit till 90 procent. I en <a href="https://expertium.github.io/Benchmark.html">jämförelse på 350 miljoner repetitioner</a> gissade den bättre än den äldre metoden SM-2 för nästan alla användare. Jämförelsen är delvis gjord av den som skapade FSRS.</p>
             <h2>Så räknas den normerade poängen</h2>
-            <p>Vi tar din andel rätt, räknar om den till antal rätt av 80 och läser av UHR:s tabell för verbala delen från senaste provet. Det finns ingen officiell tabell för bara MEK, så poängen är en uppskattning. Bara första gången du ser en uppgift räknas i din nivå.</p>
+            <p>Vi tar din andel rätt, räknar om den till antal rätt av 80 och läser av UHR:s tabell för verbala delen från senaste provet. Det finns ingen officiell tabell för bara ord eller bara MEK, så poängen är en uppskattning. Bara första gången du ser en uppgift eller ett ord i ordtestet räknas i din nivå.</p>
             <h2>Dina svar stannar hos dig</h2>
             <p>Resultaten sparas bara i din webbläsare.{CAN_CREATE && " När du skapar uppgifter skickas ämnet du skriver till en AI-tjänst."}</p>
             <p>Luckan är ett fristående projekt utan koppling till UHR. Riktiga prov finns på <a href="https://www.studera.nu/hogskoleprov/om/forbereda/tidigare/">studera.nu</a>.</p>
@@ -269,9 +339,8 @@ export function App() {
         )}
       </main>
       <footer className="foot">
-        <a className="sign" href="#start" aria-label="Till startsidan">Luck<i>an</i></a>
+        {view === "start" && <a className="sign" href="#mek" aria-label="Börja öva">Luck<i>an</i></a>}
         <div>
-          <p>Ett projekt av Adrian Larsson, utan koppling till UHR.</p>
           <nav aria-label="Sidfot">
             <a href="#mek">Öva MEK</a>
             <a href="#ord">Öva ord</a>

@@ -1,5 +1,16 @@
 import { useEffect, useState } from "react";
 import type { MekItem } from "../core/types.ts";
+import type { WordResults } from "../core/words.ts";
+
+export const MEMORY_KEY = "luckan.memory";
+export const WORD_RESULTS_KEY = "luckan.ordresults";
+/** Fewer answers than this say too little to be turned into a score. */
+export const ENOUGH = 10;
+
+export interface Tries {
+  right: number;
+  total: number;
+}
 
 export interface Progress {
   /** Latest result and totals per question. */
@@ -11,17 +22,18 @@ export interface Progress {
 
 export const emptyProgress: Progress = { answers: {}, exams: [], mine: [] };
 
-function load<T>(key: string, fallback: T): T {
+export function load<T>(key: string, fallback: T | (() => T)): T {
+  const start = () => (fallback instanceof Function ? fallback() : fallback);
   try {
     const saved = localStorage.getItem(key);
-    return saved ? (JSON.parse(saved) as T) : fallback;
+    return saved ? (JSON.parse(saved) as T) : start();
   } catch {
-    return fallback;
+    return start();
   }
 }
 
 /** State that survives a reload. Works as ordinary state where storage is blocked. */
-export function useStored<T>(key: string, fallback: T) {
+export function useStored<T>(key: string, fallback: T | (() => T)) {
   const [value, setValue] = useState(() => load(key, fallback));
   useEffect(() => {
     try {
@@ -40,7 +52,12 @@ export function recordAnswer(progress: Progress, id: string, right: boolean): Pr
 }
 
 /** Results the first time each question was seen. Repeats would make the visitor look better than they are. */
-export function firstTries(progress: Progress) {
+export function firstTries(progress: Progress): Tries {
   const answers = Object.values(progress.answers);
   return { right: answers.filter(({ first, wrong }) => first ?? wrong === 0).length, total: answers.length };
+}
+
+export function firstWordTries(results: WordResults): Tries {
+  const all = Object.values(results);
+  return { right: all.filter(({ first }) => first).length, total: all.length };
 }

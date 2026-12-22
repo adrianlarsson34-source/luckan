@@ -342,7 +342,7 @@
   "glossary": [
    {
     "word": "motstridig",
-    "meaning": "som säger emot sig själv"
+    "meaning": "oförenlig, som inte går ihop"
    },
    {
     "word": "samstämmig",
@@ -434,7 +434,7 @@
    },
    {
     "word": "allmängiltig",
-    "meaning": "som gäller i alla fall"
+    "meaning": "som gäller i samtliga fall"
    }
   ],
   "source": "bank"
@@ -746,7 +746,7 @@
    },
    {
     "word": "förlita sig på",
-    "meaning": "lita till"
+    "meaning": "ha förtroende för"
    }
   ],
   "source": "bank"
@@ -1242,7 +1242,7 @@
   "glossary": [
    {
     "word": "bakomliggande",
-    "meaning": "som ligger bakom, egentlig"
+    "meaning": "egentlig, inte genast synlig"
    },
    {
     "word": "hejda",
@@ -1338,7 +1338,7 @@
   "glossary": [
    {
     "word": "förvarning",
-    "meaning": "varning i förväg"
+    "meaning": "tidigt tecken på något som väntar"
    },
    {
     "word": "försaka",
@@ -1490,7 +1490,7 @@
    },
    {
     "word": "skygg",
-    "meaning": "folkskygg, rädd"
+    "meaning": "rädd, tillbakadragen"
    }
   ],
   "source": "bank"
@@ -1934,7 +1934,7 @@
    },
    {
     "word": "krackelera",
-    "meaning": "spricka sönder"
+    "meaning": "få fina sprickor i ytan"
    }
   ],
   "source": "bank"
@@ -2278,7 +2278,7 @@
    },
    {
     "word": "husbehov",
-    "meaning": "det egna hushållets behov"
+    "meaning": "vad den egna familjen förbrukar"
    }
   ],
   "source": "bank"
@@ -2706,7 +2706,7 @@
    },
    {
     "word": "marginal",
-    "meaning": "det man har till godo"
+    "meaning": "extra utrymme"
    }
   ],
   "source": "bank"
@@ -2715,21 +2715,21 @@
   "id": "b058",
   "topic": "Natur",
   "level": 3,
-  "text": "Skogsbranden var en katastrof för många arter men en ____ för andra. Vissa skalbaggar ____ till nybränd mark, där de lägger sina ägg i den ____ veden.",
+  "text": "Skogsbranden var en katastrof för många arter men en ____ för andra. Vissa skalbaggar ____ till brända områden, eftersom deras larver lever i ____ ved.",
   "options": [
    {
     "words": [
      "möjlighet",
      "söker sig",
-     "förkolnade"
+     "förkolnad"
     ],
-    "why": "Ordet ”men” kräver en motsats till katastrof, och på nybränd mark är veden bränd."
+    "why": "Ordet ”men” kräver en motsats till katastrof, och efter en brand är veden bränd."
    },
    {
     "words": [
      "prövning",
      "håller sig",
-     "fuktiga"
+     "fuktig"
     ],
     "why": "En prövning är också något svårt, så motsatsen saknas."
    },
@@ -2739,13 +2739,13 @@
      "anpassar sig",
      "levande"
     ],
-    "why": "Nybränd mark erbjuder knappast levande ved."
+    "why": "Ett bränt område erbjuder knappast levande ved."
    },
    {
     "words": [
      "fara",
      "tar sig",
-     "döda"
+     "död"
     ],
     "why": "Fara ligger nära katastrof och ger ingen kontrast."
    }

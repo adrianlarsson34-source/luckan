@@ -1,28 +1,28 @@
 import { useMemo, useState } from "react";
-import { allCards } from "../core/cards.ts";
 import { decimal, estimate, VERBAL } from "../core/scale.ts";
-import type { MekItem } from "../core/types.ts";
+import type { Card } from "../core/words.ts";
 import { range } from "./Scale.tsx";
 import { WordPile } from "./WordPile.tsx";
 
 /** The result of a round, with the words from it in a pile. */
-export function Score({ right, items, detail, again, againLabel }: {
+export function Score({ right, total, cards: all, detail, again, againLabel }: {
   right: number;
-  items: MekItem[];
+  total: number;
+  cards: Card[];
   detail: string;
   again(): void;
   againLabel: string;
 }) {
-  const cards = useMemo(() => allCards(items).slice(0, innerWidth < 640 ? 7 : 12), [items]);
+  const cards = useMemo(() => all.slice(0, innerWidth < 640 ? 7 : 12), [all]);
   const [open, setOpen] = useState<number | null>(null);
-  const guess = estimate(right, items.length);
+  const guess = estimate(right, total);
   const card = open === null ? null : cards[open]!;
   return (
     <section className="score" aria-label="Resultat">
       <strong role="status">
-        {right} av {items.length} rätt
+        {right} av {total} rätt
       </strong>
-      {items.length >= 10 && (
+      {total >= 10 && (
         <p className="worth">
           <b>ca {decimal(guess.score)}</b>
           <span>i normerad poäng om hela verbala delen gick lika bra (spann {range(guess)}, tabellen från {VERBAL.name}).</span>

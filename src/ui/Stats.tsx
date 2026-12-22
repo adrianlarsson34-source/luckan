@@ -1,77 +1,187 @@
+import { useState } from "react";
 import { gapCount } from "../core/exam.ts";
+import { dueWords, forecast, statusOf, type Deck } from "../core/memory.ts";
+import { decimal, estimate, estimateTogether, VERBAL } from "../core/scale.ts";
 import type { MekItem } from "../core/types.ts";
-import { knownCount, type Deck } from "../core/cards.ts";
-import { decimal, estimate, VERBAL } from "../core/scale.ts";
-import { range, Scale } from "./Scale.tsx";
-import { firstTries, useStored, type Progress } from "./store.ts";
+import { glossaryOf, type Word, type WordResults } from "../core/words.ts";
+import { range, Scale, type Part } from "./Scale.tsx";
+import { ENOUGH, firstTries, firstWordTries, MEMORY_KEY, useStored, WORD_RESULTS_KEY, type Progress, type Tries } from "./store.ts";
 
-/** Fewer answers than this say too little to be turned into a score. */
-export const ENOUGH = 10;
-
+const PARTS: { id: Part; name: string }[] = [
+  { id: "hela", name: "Hela verbala delen" },
+  { id: "ord", name: "Ord" },
+  { id: "mek", name: "MEK" },
+];
 const percent = (part: number, whole: number) => (whole ? Math.round((100 * part) / whole) : 0);
+const enough = ({ total }: Tries) => total >= ENOUGH;
 
-export function Stats({ progress, items, wordCount, practise, reset }: {
+function Bars({ rows }: { rows: { name: string; right: number; total: number }[] }) {
+  return rows.map(({ name, right, total }) => (
+    <div className="bar" key={name}>
+      <span>{name}</span>
+      <i><b style={{ width: `${percent(right, total)}%` }} /></i>
+      <span>{total ? `${right} av ${total}` : "Ej provat"}</span>
+    </div>
+  ));
+}
+
+/** The estimated scaled score for one subtest, or what is missing before it can be shown. */
+function Level({ name, tries, unit, href }: { name: string; tries: Tries; unit: string; href: string }) {
+  const guess = enough(tries) ? estimate(tries.right, tries.total) : null;
+  return (
+    <div className="level">
+      {guess ? (
+        <>
+          <strong><small>ca </small>{decimal(guess.score)}</strong>
+          <p><b>Din nivå på {name}, i normerad poäng.</b> Du hade rätt på {tries.right} av {tries.total} {unit} första gången du såg dem. Spannet är {range(guess)} och krymper ju fler du gör.</p>
+        </>
+      ) : (
+        <>
+          <p><b>Svara på {ENOUGH - tries.total} {unit} till</b> så visas din nivå på {name} i normerad poäng.</p>
+          <a className="main" href={href}>Fortsätt</a>
+        </>
+      )}
+    </div>
+  );
+}
+
+/** Asks once more before anything is deleted. */
+function Reset({ what, onReset }: { what: string; onReset(): void }) {
+  const [sure, setSure] = useState(false);
+  return (
+    <div className="go">
+      <button type="button" className="quiet" onClick={() => { if (sure) onReset(); setSure(!sure); }}>
+        {sure ? `Ja, radera ${what}` : `Nollställ ${what}`}
+      </button>
+      {sure && <button type="button" className="main" onClick={() => setSure(false)}>Behåll</button>}
+    </div>
+  );
+}
+
+export function Stats({ progress, items, words, practise, reset }: {
   progress: Progress;
   items: MekItem[];
-  wordCount: number;
+  words: Word[];
   practise(items: MekItem[]): void;
   reset(): void;
 }) {
-  const seen = items.filter((item) => progress.answers[item.id]);
-  const missed = seen.filter((item) => !progress.answers[item.id]!.last);
-  const [deck] = useStored<Deck>("luckan.words", {});
-  const tries = firstTries(progress);
-  const guess = estimate(tries.right, tries.total || 1);
-  const words = missed.flatMap((item) => item.glossary);
-  const groups = [
-    ...[1, 2, 3].map((n) => ({ name: ["En lucka", "Två luckor", "Tre luckor"][n - 1]!, list: seen.filter((item) => gapCount(item) === n) })),
-    ...[1, 2, 3].map((n) => ({ name: ["Lätta", "Medelsvåra", "Svåra"][n - 1]!, list: seen.filter((item) => item.level === n) })),
-  ].map(({ name, list }) => ({
-    name,
-    right: list.reduce((sum, item) => sum + progress.answers[item.id]!.right, 0),
-    total: list.reduce((sum, item) => sum + progress.answers[item.id]!.right + progress.answers[item.id]!.wrong, 0),
-  }));
-
-  if (!seen.length) {
-    return (
-      <section className="page">
-        <h1>Din statistik</h1>
-        <p className="lead">Här ser du hur det går, vilka ord du behöver öva på och resultaten från dina provpass. Svara på en första uppgift så börjar det fyllas på.</p>
-        <a className="main" href="#mek">Öva MEK</a>
-        <Scale />
-      </section>
-    );
-  }
+  const [part, setPart] = useStored<Part>("luckan.part", "hela");
+  const [deck, setDeck] = useStored<Deck>(MEMORY_KEY, {});
+  const [results, setResults] = useStored<WordResults>(WORD_RESULTS_KEY, {});
+  const mek = firstTries(progress);
+  const ord = firstWordTries(results);
   return (
     <section className="page">
       <h1>Din statistik</h1>
+      <div className="switch" role="group" aria-label="Vad vill du se?">
+        {PARTS.map(({ id, name }) => (
+          <button key={id} type="button" aria-pressed={part === id} onClick={() => setPart(id)}>{name}</button>
+        ))}
+      </div>
+      {part === "hela" && <Whole ord={ord} mek={mek} show={setPart} />}
+      {part === "ord" && (
+        <>
+          <Level name="ord" tries={ord} unit="ord i ordtestet" href="#ordtest" />
+          <WordStats deck={deck} words={words} tries={ord} />
+        </>
+      )}
+      {part === "mek" && (
+        <>
+          <Level name="MEK" tries={mek} unit="MEK-uppgifter" href="#mek" />
+          <MekStats progress={progress} items={items} practise={practise} />
+        </>
+      )}
+      <Scale part={part} />
+      {part === "ord" && ord.total + Object.keys(deck).length > 0 && (
+        <Reset key="ord" what="ordstatistiken" onReset={() => { setDeck({}); setResults({}); }} />
+      )}
+      {part === "mek" && mek.total > 0 && <Reset key="mek" what="MEK-statistiken" onReset={reset} />}
+    </section>
+  );
+}
+
+function Whole({ ord, mek, show }: { ord: Tries; mek: Tries; show(part: Part): void }) {
+  const both = enough(ord) && enough(mek);
+  const guess = both ? estimateTogether([ord, mek]) : null;
+  const card = (id: Part, name: string, tries: Tries, unit: string) => (
+    <button type="button" className="paper part" onClick={() => show(id)}>
+      <span>{name}</span>
+      <strong>{enough(tries) ? <><small>ca </small>{decimal(estimate(tries.right, tries.total).score)}</> : "–"}</strong>
+      <span>{enough(tries) ? `${tries.right} av ${tries.total} rätt` : `${ENOUGH - tries.total} ${unit} till behövs`}</span>
+    </button>
+  );
+  return (
+    <>
       <div className="level">
-        {tries.total >= ENOUGH ? (
+        {guess ? (
           <>
             <strong><small>ca </small>{decimal(guess.score)}</strong>
-            <p>
-              <b>Din nivå i normerad poäng.</b> Du hade rätt på {tries.right} av {tries.total} uppgifter första gången du såg dem. Lika bra på hela verbala delen {VERBAL.name} hade gett ungefär {decimal(guess.score)}. Spannet är {range(guess)} och krymper ju fler uppgifter du gör.
-            </p>
+            <p><b>Din nivå på verbala delen, i normerad poäng.</b> Räknat på ord och MEK tillsammans, som om läs och ELF gick lika bra. Spannet är {range(guess)}. Tabellen är från {VERBAL.name}.</p>
           </>
         ) : (
-          <p><b>Svara på {ENOUGH - tries.total} uppgifter till</b> så visas din nivå i normerad poäng här.</p>
+          <p><b>Här visas din nivå på hela verbala delen</b> när du har svarat på minst {ENOUGH} ord och {ENOUGH} MEK-uppgifter.</p>
         )}
       </div>
       <div className="split">
-        <div className="paper">
-          <h2>Andel rätt</h2>
-          {groups.map((group) => (
-            <div className="bar" key={group.name}>
-              <span>{group.name}</span>
-              <i><b style={{ width: `${percent(group.right, group.total)}%` }} /></i>
-              <span>{group.total ? `${group.right} av ${group.total}` : "Ej provat"}</span>
-            </div>
+        {card("ord", "Ord", ord, "ord")}
+        {card("mek", "MEK", mek, "uppgifter")}
+      </div>
+    </>
+  );
+}
+
+function WordStats({ deck, words, tries }: { deck: Deck; words: Word[]; tries: Tries }) {
+  const now = Date.now();
+  const count = { new: 0, learning: 0, learned: 0 };
+  for (const { word } of words) count[statusOf(deck[word])]++;
+  const coming = forecast(deck, now);
+  const most = Math.max(1, ...coming);
+  const day = (i: number) => (i === 0 ? "I dag" : new Date(now + i * 86400000).toLocaleDateString("sv-SE", { weekday: "short" }));
+  const due = dueWords(deck, now).length;
+  return (
+    <div className="split">
+      <div className="paper">
+        <h2>Ord: så långt har du kommit</h2>
+        <Bars rows={[
+          { name: "Sitter", right: count.learned, total: words.length },
+          { name: "Lär dig", right: count.learning, total: words.length },
+          { name: "Nya", right: count.new, total: words.length },
+          { name: "Rätt i test", right: tries.right, total: tries.total },
+        ]} />
+        <p>Ett ord sitter när du väntas minnas det i minst tre veckor.</p>
+      </div>
+      <div className="paper">
+        <h2>Ord att repetera</h2>
+        <ol className="week">
+          {coming.map((number, i) => (
+            <li key={i}><b>{number}</b><i style={{ height: `${(number / most) * 84}px` }} /><span>{day(i)}</span></li>
           ))}
+        </ol>
+        <a className="main" href="#ordkort">{due ? `Repetera ${due} ord` : "Lär dig nya ord"}</a>
+      </div>
+    </div>
+  );
+}
+
+function MekStats({ progress, items, practise }: { progress: Progress; items: MekItem[]; practise(items: MekItem[]): void }) {
+  const seen = items.filter((item) => progress.answers[item.id]);
+  const missed = seen.filter((item) => !progress.answers[item.id]!.last);
+  const row = (name: string, list: MekItem[]) => {
+    const right = list.reduce((sum, item) => sum + progress.answers[item.id]!.right, 0);
+    return { name, right, total: right + list.reduce((sum, item) => sum + progress.answers[item.id]!.wrong, 0) };
+  };
+  return (
+    <>
+      <div className="split">
+        <div className="paper">
+          <h2>MEK: andel rätt</h2>
+          <h3>Efter antal luckor</h3>
+          <Bars rows={["En lucka", "Två luckor", "Tre luckor"].map((name, i) => row(name, seen.filter((item) => gapCount(item) === i + 1)))} />
+          <h3>Efter svårighet</h3>
+          <Bars rows={["Lätt", "Medel", "Svår"].map((name, i) => row(name, seen.filter((item) => item.level === i + 1)))} />
         </div>
         <div className="paper">
-          <h2>Ord</h2>
-          <p><b>{knownCount(deck)} av {wordCount} ord sitter.</b> {Object.keys(deck).length ? "Ett ord sitter när du har kunnat det tre gånger, med några dagars mellanrum." : "Du har inte övat med ordkorten än."} <a href="#ord">Öva ord</a></p>
-          <h2>Provpass</h2>
+          <h2>MEK: dina provpass</h2>
           {progress.exams.length ? (
             <ul className="exams">
               {progress.exams.slice(-8).reverse().map((exam) => (
@@ -86,21 +196,19 @@ export function Stats({ progress, items, wordCount, practise, reset }: {
           )}
         </div>
       </div>
-      <Scale />
       {missed.length > 0 && (
         <>
           <div className="heading">
-            <h2>Ord från uppgifter du missade</h2>
+            <h2>Ord från MEK-uppgifter du missade</h2>
             <button type="button" className="main" onClick={() => practise(missed)}>Gör om {missed.length} missade</button>
           </div>
           <dl className="glossary wide">
-            {words.map((entry, i) => (
-              <div key={i}><dt>{entry.word}</dt><dd>{entry.meaning}</dd></div>
+            {glossaryOf(missed).map((entry) => (
+              <div key={entry.word}><dt>{entry.word}</dt><dd>{entry.meaning}</dd></div>
             ))}
           </dl>
         </>
       )}
-      <p><button type="button" className="quiet" onClick={reset}>Nollställ statistiken</button></p>
-    </section>
+    </>
   );
 }

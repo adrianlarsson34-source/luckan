@@ -1,11 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { allCards, knownCount, pickCards, review, type Deck } from "../src/core/cards.ts";
 import { dailyItem, dayNumber, streak } from "../src/core/daily.ts";
+import { comesBackSoon, forecast, learnedCount, newToday, Rating, review, session, statusOf, type Deck, type Grade } from "../src/core/memory.ts";
 import { seeded } from "../src/core/random.ts";
 import type { MekItem } from "../src/core/types.ts";
+import { glossaryOf, newWordRound, pickWords, type Word } from "../src/core/words.ts";
 import rawBank from "../src/data/bank.json";
+import rawWords from "../src/data/words.json";
 
 const bank = rawBank as MekItem[];
+const words: Word[] = rawWords;
 const DAY = 24 * 60 * 60 * 1000;
 
 describe("daily question", () => {
@@ -35,32 +38,80 @@ describe("daily question", () => {
   });
 });
 
-describe("word cards", () => {
-  const cards = allCards(bank);
-
-  it("has one card per word", () => {
-    expect(cards.length).toBeGreaterThan(100);
-    expect(new Set(cards.map((card) => card.word)).size).toBe(cards.length);
+describe("word test", () => {
+  it("has five different meanings for every word", () => {
+    expect(words).toHaveLength(200);
+    expect(new Set(words.map(({ word }) => word)).size).toBe(200);
+    for (const { meaning, wrong } of words) expect(new Set([meaning, ...wrong]).size).toBe(5);
   });
 
-  it("waits longer each time a word is known and starts over when it is missed", () => {
+  it("covers every word explained in the MEK questions, with the same meaning", () => {
+    const meanings = new Map(words.map(({ word, meaning }) => [word, meaning]));
+    for (const { word, meaning } of glossaryOf(bank)) expect(meanings.get(word)).toBe(meaning);
+  });
+
+  it("asks unseen words first and spreads the right answers over the letters", () => {
+    const results = Object.fromEntries(words.slice(0, 195).map(({ word }, i) => [word, { first: true, last: i > 2 }]));
+    const picked = pickWords(words, results, 10, seeded(3));
+    expect(picked.slice(0, 5).every(({ word }) => !results[word])).toBe(true);
+    expect(picked.slice(5, 8).every(({ word }) => results[word]!.last === false)).toBe(true);
+    const round = newWordRound(picked, seeded(4));
+    const slots = round.options.map((options, i) => options.indexOf(picked[i]!.meaning)).sort();
+    expect(slots).toEqual([0, 0, 1, 1, 2, 2, 3, 3, 4, 4]);
+  });
+});
+
+describe("spaced repetition", () => {
+  const start = new Date(2027, 0, 10, 12).getTime();
+
+  /** Reviews a word each time it is due and returns the waits in days. */
+  function waits(grades: Grade[]) {
     let deck: Deck = {};
-    const waits = [1, 2, 3, 4, 5].map(() => {
-      deck = review(deck, "koncis", true, 0);
-      return deck.koncis!.due / DAY;
+    let now = start;
+    const days = grades.map((grade) => {
+      deck = review(deck, "koncis", grade, now);
+      const wait = (deck.koncis!.due - now) / DAY;
+      now = deck.koncis!.due;
+      return wait;
     });
-    expect(waits).toEqual([1, 3, 7, 21, 21]);
-    expect(knownCount(deck)).toBe(1);
-    deck = review(deck, "koncis", false, 0);
-    expect(deck.koncis).toEqual({ box: 0, due: 0 });
+    return { days, deck, now };
+  }
+
+  it("waits longer and longer while the word is remembered", () => {
+    const { days, deck } = waits([Rating.Good, Rating.Good, Rating.Good, Rating.Good, Rating.Good]);
+    expect(days[0]).toBeLessThan(0.02);
+    for (let i = 1; i < days.length; i++) expect(days[i]!).toBeGreaterThan(days[i - 1]!);
+    expect(statusOf(deck.koncis)).toBe("learned");
+    expect(learnedCount(deck)).toBe(1);
   });
 
-  it("shows due words first and leaves out words that are waiting", () => {
-    const [a, b] = [cards[0]!.word, cards[1]!.word];
-    const deck: Deck = { [a]: { box: 1, due: 5 }, [b]: { box: 2, due: 50 } };
-    const picked = pickCards(cards, deck, 10, 10, seeded(1)).map((card) => card.word);
-    expect(picked[0]).toBe(a);
-    expect(picked).toHaveLength(10);
-    expect(pickCards(cards, deck, 10, 999).map((card) => card.word)).not.toContain(b);
+  it("brings a forgotten word back in the same sitting and then waits less than before", () => {
+    const { deck, now } = waits([Rating.Good, Rating.Good, Rating.Good, Rating.Good]);
+    const forgotten = review(deck, "koncis", Rating.Again, now);
+    expect(comesBackSoon(forgotten.koncis!, now)).toBe(true);
+    expect(forgotten.koncis!.stability).toBeLessThan(deck.koncis!.stability);
+    expect(statusOf(forgotten.koncis)).toBe("learning");
+  });
+
+  it("survives being saved as text", () => {
+    const { deck, now } = waits([Rating.Good, Rating.Good, Rating.Good]);
+    const loaded = JSON.parse(JSON.stringify(deck)) as Deck;
+    expect(review(loaded, "koncis", Rating.Good, now)).toEqual(review(deck, "koncis", Rating.Good, now));
+  });
+
+  it("takes due words first and limits new ones", () => {
+    let deck = review({}, "koncis", Rating.Easy, start - 30 * DAY);
+    deck = review(deck, "sirlig", Rating.Easy, start);
+    const list = session(words, deck, start, 10, seeded(1));
+    expect(list[0]).toBe("koncis");
+    expect(list).toHaveLength(11);
+    expect(list).not.toContain("sirlig");
+    expect(newToday(deck, start)).toBe(1);
+    expect(session(words, deck, start, -3)).toEqual(["koncis"]);
+  });
+
+  it("counts what is due on the coming days", () => {
+    const deck = review(review({}, "koncis", Rating.Again, start), "sirlig", Rating.Easy, start - 40 * DAY);
+    expect(forecast(deck, start)).toEqual([2, 0, 0, 0, 0, 0, 0]);
   });
 });

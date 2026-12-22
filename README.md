@@ -20,9 +20,13 @@ Allt utgår från luckan. Orden är fysiska brickor: rätt ord sitter, fel ord f
 - Den som har bett sin enhet om mindre rörelse får en stillsam version.
 - Typsnitten ligger på den egna adressen, så inga anrop går till andra tjänster.
 
+## Ord och repetition
+
+`src/data/words.json` har 200 ord med en rätt och fyra felaktiga betydelser, som i delprovet ORD. Repetitionen (`src/core/memory.ts`) bygger på FSRS genom paketet `ts-fsrs`: varje ord visas igen när chansen att minnas det har sjunkit till 90 procent.
+
 ## Normerad poäng
 
-`src/core/scale.ts` räknar om andelen rätt med UHR:s tabell för verbala delen hösten 2026. MEK har ingen egen tabell, så poängen visas som en uppskattning med ett spann. Byt tabellen när ett nytt prov har normerats.
+`src/core/scale.ts` räknar om andelen rätt med UHR:s tabell för verbala delen hösten 2026. Enskilda delprov har ingen egen tabell, så poängen visas som en uppskattning med ett spann. Byt tabellen när ett nytt prov har normerats.
 
 ## Texter och upphovsrätt
 

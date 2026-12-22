@@ -1,0 +1,48 @@
+import { shuffle, type Random } from "./random.ts";
+import type { MekItem } from "./types.ts";
+
+export interface Card {
+  word: string;
+  meaning: string;
+}
+
+/** A word with four wrong meanings, so that it can be asked as in the word test of the exam. */
+export interface Word extends Card {
+  wrong: string[];
+}
+
+export const WORD_LETTERS = ["A", "B", "C", "D", "E"] as const;
+
+/** Words explained in some MEK questions, each word once. */
+export function glossaryOf(items: readonly MekItem[]): Card[] {
+  const cards = new Map<string, Card>();
+  for (const { glossary } of items) {
+    for (const { word, meaning } of glossary) if (!cards.has(word)) cards.set(word, { word, meaning });
+  }
+  return [...cards.values()];
+}
+
+export type WordResults = Record<string, { first: boolean; last: boolean }>;
+
+/** Unseen words first, then the ones that went wrong, then the rest. */
+export function pickWords(words: readonly Word[], results: WordResults, count: number, random: Random = Math.random): Word[] {
+  const rank = ({ word }: Word) => (!results[word] ? 0 : results[word].last ? 2 : 1);
+  return shuffle(words, random).sort((a, b) => rank(a) - rank(b)).slice(0, count);
+}
+
+export interface WordRound {
+  words: string[];
+  /** Meanings in the order they are shown. */
+  options: string[][];
+  picks: (string | null)[];
+}
+
+/** The right answer is spread evenly over the five letters. */
+export function newWordRound(words: readonly Word[], random: Random = Math.random): WordRound {
+  const slots = shuffle(words.map((_, i) => i % 5), random);
+  return {
+    words: words.map(({ word }) => word),
+    options: words.map(({ meaning, wrong }, i) => shuffle(wrong, random).toSpliced(slots[i]!, 0, meaning)),
+    picks: words.map(() => null),
+  };
+}

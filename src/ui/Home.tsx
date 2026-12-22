@@ -1,7 +1,6 @@
-import { useMemo, useRef, useState } from "react";
-import type { Card } from "../core/cards.ts";
+import { useEffect, useMemo, useRef, useState } from "react";
+import type { Card } from "../core/words.ts";
 import { GAP, type MekItem } from "../core/types.ts";
-import { Daily } from "./Daily.tsx";
 import { calm, clamp, useScroll } from "./motion.ts";
 import type { Pile } from "./pile.ts";
 import { play } from "./sound.ts";
@@ -18,7 +17,7 @@ const RIGHT = 0;
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 const smooth = (t: number) => t * t * (3 - 2 * t);
 
-function Hero({ cards }: { cards: Card[] }) {
+function Hero({ cards, resume }: { cards: Card[]; resume: { href: string; text: string } | null }) {
   const track = useRef<HTMLElement>(null);
   const gap = useRef<HTMLSpanElement>(null);
   const flood = useRef<HTMLDivElement>(null);
@@ -105,12 +104,13 @@ function Hero({ cards }: { cards: Card[] }) {
             </span>
           </h1>
           <p className="answer" role="status">
-            {message ? <><b>{message.lead}</b> {message.text}</> : "Dra rätt ord till luckan, eller tryck på det."}
+            {message ? <><b>{message.lead}</b> {message.text}</> : "Öva gratis till högskoleprovet. Dra rätt ord till luckan eller börja här:"}
           </p>
           <div className="go">
-            <a className="main sun" href="#mek">Öva MEK</a>
-            <a className="quiet" href="#ord">Öva ord</a>
+            <a className="start sun" href="#mek"><b>Öva MEK</b><small>Fyll luckor i texter</small></a>
+            <a className="start" href="#ord"><b>Öva ord</b><small>Lär dig svåra ord</small></a>
           </div>
+          {resume && <a className="resume" href={resume.href}>{resume.text}</a>}
         </div>
         <WordPile tiles={tiles} label="Ord att lägga i luckan" hidden={pile.current ? placed : null} pressed={placed} pile={pile} onPick={pick} onRelease={release} />
         <div className="flood" ref={flood}>
@@ -121,24 +121,34 @@ function Hero({ cards }: { cards: Card[] }) {
   );
 }
 
+const LAST_STEP = 4;
 const CLUE = "båda parter kunde hävda att det gav just dem rätt";
 
-/** One real question, solved a step at a time while the visitor scrolls. */
+/** One real question, solved a step at a time while it is in view. */
 function Solve({ item }: { item: MekItem }) {
-  const track = useRef<HTMLElement>(null);
-  const [step, setStep] = useState(0);
-  useScroll(track, "pin", (progress) => setStep(Math.min(4, Math.floor(progress * 5))));
+  const section = useRef<HTMLElement>(null);
+  const [step, setStep] = useState(() => (calm() ? LAST_STEP : 0));
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => setSeen(entry!.isIntersecting), { threshold: 0.6 });
+    observer.observe(section.current!);
+    return () => observer.disconnect();
+  }, []);
+  useEffect(() => {
+    if (!seen || step === LAST_STEP) return;
+    const timer = setTimeout(() => setStep(step + 1), 2600);
+    return () => clearTimeout(timer);
+  }, [seen, step]);
   const order = [1, 2, 0, 3];
   const wrong = [1, 3, 2];
   const [start, end] = item.text.split(GAP) as [string, string];
   const [before, after] = end.split(CLUE) as [string, string];
-  const done = step === 4;
+  const done = step === LAST_STEP;
   const said = step === 0
     ? "Leta först efter ledtråden i texten."
     : item.options[done ? item.answer : wrong[step - 1]!]!.why;
   return (
-    <section className="solve" ref={track}>
-      <div className="stage">
+    <section className="solve" ref={section}>
         <h2>Så löser du en uppgift</h2>
         <p className="passage">
           {start}
@@ -154,72 +164,19 @@ function Solve({ item }: { item: MekItem }) {
           })}
         </ul>
         <p className="said" key={step}>{said}</p>
-      </div>
-    </section>
-  );
-}
-
-function Clock({ exams }: { exams: number }) {
-  const section = useRef<HTMLElement>(null);
-  const digits = useRef<HTMLSpanElement>(null);
-  useScroll(section, "pass", (progress) => {
-    const share = clamp((progress - 0.22) / 0.5);
-    const left = Math.round(480 * (1 - share));
-    digits.current!.textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`;
-    section.current!.style.setProperty("--done", String(share * 10));
-  });
-  return (
-    <section className="race" ref={section}>
-      <span className="digits" ref={digits} aria-hidden="true">8:00</span>
-      <div className="ticks" aria-hidden="true">
-        {Array.from({ length: 10 }, (_, i) => <i key={i} style={{ "--i": i } as React.CSSProperties} />)}
-      </div>
-      <div className="row-text">
-        <h2 className="big">Tio uppgifter på åtta minuter</h2>
-        <div>
-          <p>{exams} provpass med samma tempo och upplägg som det riktiga provet. Du får resultatet direkt, med en förklaring till varje svar.</p>
-          <a className="main sun" href="#prov">Välj ett provpass</a>
+        <div className="go">
+          <a className="main" href="#trana">Prova själv</a>
+          {done && !calm() && <button type="button" className="quiet" onClick={() => setStep(0)}>Visa igen</button>}
         </div>
-      </div>
     </section>
   );
 }
 
-function Words({ cards }: { cards: Card[] }) {
-  const section = useRef<HTMLElement>(null);
-  useScroll(section, "pass", (progress) => section.current!.style.setProperty("--p", String(progress)));
-  const rows = [cards.slice(4, 15), cards.slice(40, 51), cards.slice(70, 81)];
-  return (
-    <section className="words" ref={section}>
-      <div className="bands" aria-hidden="true">
-        {rows.map((row, i) => (
-          <p key={i}>{row.map(({ word }, n) => <span key={word} className={(n + i) % 4 === 1 ? "lit" : ""}>{word}</span>)}</p>
-        ))}
-      </div>
-      <div className="row-text">
-        <h2 className="big">{cards.length} ord som är värda att kunna</h2>
-        <div>
-          <p>Ordkorten kommer ihåg vad du kan. Ord du missar kommer tillbaka snart, de andra med längre och längre mellanrum.</p>
-          <a className="main" href="#ord">Vänd första kortet</a>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function Home({ bank, cards, exams, onAnswer }: {
-  bank: MekItem[];
-  cards: Card[];
-  exams: number;
-  onAnswer(item: MekItem, right: boolean): void;
-}) {
+export function Home({ bank, words, resume }: { bank: MekItem[]; words: Card[]; resume: { href: string; text: string } | null }) {
   return (
     <>
-      <Hero cards={cards} />
+      <Hero cards={words} resume={resume} />
       <Solve item={bank.find((item) => item.text.includes(CLUE))!} />
-      <section className="page"><Daily as="h2" bank={bank} onAnswer={onAnswer} /></section>
-      <Clock exams={exams} />
-      <Words cards={cards} />
     </>
   );
 }

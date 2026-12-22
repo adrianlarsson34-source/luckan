@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { FIRST_QUESTION } from "../core/exam.ts";
 import { LETTERS } from "../core/types.ts";
+import { glossaryOf } from "../core/words.ts";
 import { calm } from "./motion.ts";
 import { Question } from "./Question.tsx";
 import { Score } from "./Score.tsx";
@@ -97,6 +98,7 @@ export function Sheet(props: {
   const answered = session.picks.filter((value) => value !== null).length;
   const firstOpen = session.picks.indexOf(null);
 
+  const words = useMemo(() => glossaryOf(session.items), [session.items]);
   const result = useRef<HTMLDivElement>(null);
   const showResult = () => result.current?.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "center" });
 
@@ -124,7 +126,8 @@ export function Sheet(props: {
       {!practice && complete && (
         <Score
           right={score(session)}
-          items={session.items}
+          total={session.items.length}
+          cards={words}
           detail={`Du använde ${clock(secondsUsed(session))} av 8:00. Välj en uppgift nedan för att läsa förklaringen.`}
           again={again}
           againLabel={againLabel}
@@ -179,7 +182,8 @@ export function Sheet(props: {
         <div ref={result}>
           <Score
             right={score(session)}
-            items={session.items}
+            total={session.items.length}
+            cards={words}
             detail={score(session) === session.items.length ? "Full pott!" : "Välj ett streck ovanför uppgiften för att läsa förklaringen igen."}
             again={again}
             againLabel={againLabel}

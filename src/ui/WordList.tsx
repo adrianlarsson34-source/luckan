@@ -1,20 +1,20 @@
 import { useMemo, useState } from "react";
-import { KNOWN_BOX, type Card, type Deck } from "../core/cards.ts";
-import { useStored } from "./store.ts";
+import { statusOf, type Deck } from "../core/memory.ts";
+import type { Card } from "../core/words.ts";
+import { MEMORY_KEY, useStored } from "./store.ts";
 
-const FILTERS = { alla: "Alla", ova: "Övar på", sitter: "Sitter", nya: "Nya" } as const;
+const FILTERS = { all: "Alla", new: "Nya", learning: "Lär dig", learned: "Sitter" } as const;
 type Filter = keyof typeof FILTERS;
 
 /** Every word with its meaning, to look up or read through. */
 export function WordList({ cards }: { cards: Card[] }) {
-  const [deck] = useStored<Deck>("luckan.words", {});
+  const [deck] = useStored<Deck>(MEMORY_KEY, {});
   const [query, setQuery] = useState("");
-  const [filter, setFilter] = useState<Filter>("alla");
+  const [filter, setFilter] = useState<Filter>("all");
   const sorted = useMemo(() => [...cards].sort((a, b) => a.word.localeCompare(b.word, "sv")), [cards]);
-  const status = (word: string): Filter => (!deck[word] ? "nya" : deck[word].box >= KNOWN_BOX ? "sitter" : "ova");
   const wanted = query.trim().toLocaleLowerCase("sv");
   const shown = sorted.filter(({ word, meaning }) =>
-    (filter === "alla" || status(word) === filter) && `${word} ${meaning}`.toLocaleLowerCase("sv").includes(wanted));
+    (filter === "all" || statusOf(deck[word]) === filter) && `${word} ${meaning}`.toLocaleLowerCase("sv").includes(wanted));
   return (
     <section className="page">
       <h1>Ordlista</h1>
