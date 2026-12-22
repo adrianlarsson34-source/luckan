@@ -342,7 +342,7 @@ select, input { min-height: 48px; font-size: 16px; font-weight: 400; width: 100%
 .track .wrong[aria-current]::before { background: var(--wrong); }
 .paper { background: var(--card); border-radius: 24px; box-shadow: var(--lift); padding: clamp(20px, 4vw, 48px); display: grid; gap: 24px; align-content: start; }
 .paper > header, .card > header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.paper > header span { background: var(--tint); border-radius: 14px; padding: 3px 13px; font-size: 14px; font-weight: 500; }
+.paper > header > span:not(.timer) { background: var(--tint); border-radius: 14px; padding: 3px 13px; font-size: 14px; font-weight: 500; }
 .question { display: grid; gap: clamp(24px, 3.4vw, 40px); }
 .desk.solo > .paper { background: none; box-shadow: none; padding: clamp(6px, 1.5vw, 20px) 0; }
 .paper { animation: rise 0.4s ease both; }
@@ -395,6 +395,10 @@ select, input { min-height: 48px; font-size: 16px; font-weight: 400; width: 100%
 .card { background: var(--card); border-radius: 24px; box-shadow: var(--lift); padding: 22px; display: grid; gap: 14px; position: sticky; top: 84px; }
 .clock { font: 700 28px/1 var(--head); font-variant-numeric: tabular-nums; }
 .clock.low { color: var(--wrong); }
+.timer { display: inline-flex; align-items: center; gap: 12px; white-space: nowrap; }
+.timer .plain { font-size: 14px; }
+.paper > header h2 { white-space: nowrap; }
+.solo:not(.duel-play) .paper .clock, .pass-bar:not(.timed) .clock { font-size: 17px; }
 .row { display: grid; grid-template-columns: 40px repeat(4, minmax(0, 1fr)); align-items: center; gap: 6px; border-radius: 10px; }
 .row.current { background: var(--tint); }
 .number { background: none; border: 0; min-height: 38px; font-weight: 600; font-variant-numeric: tabular-nums; }

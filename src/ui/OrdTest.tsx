@@ -6,6 +6,7 @@ import { Example } from "./Example.tsx";
 import { Score } from "./Score.tsx";
 import { play } from "./sound.ts";
 import { Synonyms } from "./Synonyms.tsx";
+import { Stopwatch } from "./Timer.tsx";
 import { isDeck, isWordResults, isWordRound, MEMORY_KEY, useStored, WORD_RESULTS_KEY, WORD_ROUND_KEY } from "./store.ts";
 
 const ROUND = 10;
@@ -88,7 +89,7 @@ export function OrdTest({ words }: { words: Word[] }) {
           })}
         </div>
         <article className="paper" key={item.word} ref={page} tabIndex={-1} aria-label={`Ord ${at + 1}`}>
-          <header><h2>{at + 1} av {asked.length}</h2></header>
+          <header><h2>{at + 1} av {asked.length}</h2><Stopwatch round={round.words.join()} minutes={3} done={complete} /></header>
           <p className={item.word.length > 14 ? "asked long" : "asked"}>{item.word}</p>
           <ol className="options five">
             {round.options[at]!.map((meaning, slot) => {

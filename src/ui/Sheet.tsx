@@ -1,12 +1,13 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { FIRST_QUESTION } from "../core/exam.ts";
+import { useEffect, useMemo, useRef } from "react";
+import { EXAM_SECONDS, FIRST_QUESTION } from "../core/exam.ts";
 import { LETTERS } from "../core/types.ts";
 import { glossaryOf } from "../core/words.ts";
 import { Confirm } from "./Confirm.tsx";
 import { calm, isOnward, slotOf, useStep } from "./motion.ts";
 import { Question } from "./Question.tsx";
 import { Score } from "./Score.tsx";
-import { clock, isComplete, isRevealed, isRight, score, secondsLeft, secondsUsed, type Session } from "./session.ts";
+import { clock, isComplete, isRevealed, isRight, score, secondsUsed, type Session } from "./session.ts";
+import { Countdown, Stopwatch } from "./Timer.tsx";
 
 function AnswerForm({ session, go, pick }: { session: Session; go(i: number): void; pick(i: number, option: number): void }) {
   return (
@@ -61,23 +62,6 @@ function Steps({ session, go }: { session: Session; go(i: number): void }) {
         );
       })}
     </div>
-  );
-}
-
-function Countdown({ session, onEnd }: { session: Session; onEnd(): void }) {
-  const [now, setNow] = useState(Date.now);
-  const left = secondsLeft(session, now);
-  useEffect(() => {
-    const timer = setInterval(() => setNow(Date.now()), 500);
-    return () => clearInterval(timer);
-  }, []);
-  useEffect(() => {
-    if (left === 0) onEnd();
-  }, [left, onEnd]);
-  return (
-    <strong className={left < 60 ? "clock low" : "clock"} role="timer">
-      {clock(left)}
-    </strong>
   );
 }
 
@@ -164,6 +148,7 @@ export function Sheet(props: {
         <header>
           <h2>{practice ? `${i + 1} av ${session.items.length}` : `Uppgift ${FIRST_QUESTION + i}`}</h2>
           <span>{item.topic}</span>
+          {practice && <Stopwatch round={`mek ${session.startedAt}`} minutes={Math.ceil((session.items.length * EXAM_SECONDS) / 600)} done={complete} />}
         </header>
         <Question item={item} order={session.orders[i]!} chosen={chosen} revealed={revealed} pick={(option) => pick(i, option)} />
         <footer>
@@ -187,7 +172,7 @@ export function Sheet(props: {
       {!practice && <aside className={complete ? "card" : "card running"}>
         <header>
           <h2>{session.title}</h2>
-          {session.mode === "exam" && !complete && <Countdown session={session} onEnd={finish} />}
+          {session.mode === "exam" && !complete && <Countdown until={session.startedAt + EXAM_SECONDS * 1000} low={60} onEnd={finish} />}
         </header>
         <AnswerForm session={session} go={go} pick={pick} />
         {!complete && (

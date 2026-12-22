@@ -12,6 +12,7 @@ import { Question } from "./Question.tsx";
 import { clock } from "./session.ts";
 import { ADDRESS, share } from "./share.ts";
 import { play } from "./sound.ts";
+import { Countdown } from "./Timer.tsx";
 import { isDeck, load, MEMORY_KEY, useStored, WORD_RESULTS_KEY } from "./store.ts";
 
 const MOST_KEPT = 30;
@@ -81,20 +82,6 @@ function Start({ title, lead, action, name: before, begin, children }: {
       {children}
     </>
   );
-}
-
-/** Counts down to the end of a part. */
-function Clock({ until, onEnd }: { until: number; onEnd(): void }) {
-  const [now, setNow] = useState(Date.now);
-  const left = Math.max(0, Math.ceil((until - now) / 1000));
-  useEffect(() => {
-    const timer = setInterval(() => setNow(Date.now()), 250);
-    return () => clearInterval(timer);
-  }, []);
-  useEffect(() => {
-    if (left === 0) onEnd();
-  }, [left, onEnd]);
-  return <strong className={left < 30 ? "clock low" : "clock"} role="timer">{clock(left)}</strong>;
 }
 
 function WordQuestion({ word, meanings, chosen, pick }: { word: Word; meanings: string[]; chosen: number | null; pick(i: number): void }) {
@@ -167,7 +154,7 @@ function Play({ run, challenge, answer, next, leave }: {
     <div className="desk solo duel-play">
       <div className="duel-bar">
         <h1>{run.part === 0 ? "10 ord" : "10 MEK"}</h1>
-        <Clock until={run.started! + PART_SECONDS[run.part]! * 1000} onEnd={next} />
+        <Countdown until={run.started! + PART_SECONDS[run.part]! * 1000} low={30} onEnd={next} />
         <div className="track" role="group" aria-label="Uppgifter">
           {picks.map((value, i) => (
             <button key={i} type="button" className={value === null ? "" : "given"} aria-current={i === at ? "step" : undefined} aria-label={`Uppgift ${i + 1}, ${value === null ? "obesvarad" : "besvarad"}`} onClick={() => go(i)} />

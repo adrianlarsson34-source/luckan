@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useMemo, useRef, type ReactNode } from "react";
 import { Rating, review, type Deck } from "../core/memory.ts";
 import { buildPasses, buildUnits, mekTask, PARTS, PASS_SECONDS, PER_PART, readingTasks, wordTask, type PartId, type ReadingText, type Task } from "../core/reading.ts";
 import { decimal, estimate, VERBAL } from "../core/scale.ts";
@@ -9,12 +9,13 @@ import { Confirm } from "./Confirm.tsx";
 import { Example } from "./Example.tsx";
 import { bringUp, calm, isOnward, slotOf } from "./motion.ts";
 import { Question } from "./Question.tsx";
-import { isPassResults, isSavedRun, newRun, PASS_KEY, PASS_RESULTS_KEY, passSecondsLeft, READING_KEY, READING_RESULTS_KEY, sum, type PassResult, type Run } from "./run.ts";
+import { isPassResults, isSavedRun, newRun, PASS_KEY, PASS_RESULTS_KEY, READING_KEY, READING_RESULTS_KEY, sum, type PassResult, type Run } from "./run.ts";
 import { range } from "./Scale.tsx";
 import { clock } from "./session.ts";
 import { play } from "./sound.ts";
 import { emptyProgress, isDeck, isProgress, isWordResults, load, MEMORY_KEY, recordAnswer, useStored, WORD_RESULTS_KEY, type Progress } from "./store.ts";
 import { Synonyms } from "./Synonyms.tsx";
+import { Countdown, Stopwatch } from "./Timer.tsx";
 
 const TEXTS = rawTexts as ReadingText[];
 const UNITS = buildUnits(TEXTS);
@@ -104,19 +105,6 @@ function Body({ task, tasks, run, revealed, title, pick }: { task: Task; tasks: 
   );
 }
 
-function Clock({ run, onEnd }: { run: Run; onEnd(): void }) {
-  const [now, setNow] = useState(Date.now);
-  const left = passSecondsLeft(run, now);
-  useEffect(() => {
-    const timer = setInterval(() => setNow(Date.now()), 500);
-    return () => clearInterval(timer);
-  }, []);
-  useEffect(() => {
-    if (left === 0) onEnd();
-  }, [left, onEnd]);
-  return <strong className={left < 300 ? "clock low" : "clock"} role="timer">{clock(left)}</strong>;
-}
-
 /** The questions one at a time. A whole test shows the answers when it is handed in, a text shows them at once. */
 function Player({ run, tasks, exam, set, answer, finish, leave, result }: {
   run: Run;
@@ -184,7 +172,7 @@ function Player({ run, tasks, exam, set, answer, finish, leave, result }: {
       <div className={exam && !done ? "pass-bar timed" : "pass-bar"}>
         {exam && (
           <div>
-            {!done && <Clock run={run} onEnd={finish} />}
+            {!done && <Countdown until={run.startedAt + PASS_SECONDS * 1000} low={300} onEnd={finish} />}
             <div className="switch" role="group" aria-label="Delprov">
               {parts.map(({ id, name }) => (
                 <button key={id} type="button" aria-pressed={id === task.part} onClick={() => go(tasks.findIndex((other) => other.part === id))}>{name}</button>
@@ -192,6 +180,7 @@ function Player({ run, tasks, exam, set, answer, finish, leave, result }: {
             </div>
           </div>
         )}
+        {!exam && <Stopwatch round={`${run.name} ${run.startedAt}`} minutes={minutesFor(tasks)} done={!open} />}
         <div className="numbers" role="group" aria-label="Uppgifter">
           {tasks.map((other, at) => {
             if (other.part !== task.part) return null;
@@ -339,7 +328,6 @@ export default function Reading({ view, words, mekTests }: { view: "las" | "elf"
     );
   }
 
-  const minutes = (tasks: Task[]) => Math.round((tasks.length * PARTS.find(({ id }) => id === view)!.minutes) / PER_PART);
   return (
     <section className="page">
       <h1>{view === "las" ? "Läsförståelse på svenska" : "Läsförståelse på engelska"}</h1>
@@ -352,7 +340,7 @@ export default function Reading({ view, words, mekTests }: { view: "las" | "elf"
             <li key={id}>
               <button type="button" onClick={() => start(id, tasks)}>
                 <strong lang={view === "elf" && !id.endsWith("korta") ? "en" : undefined}>{title}</strong>
-                <span>{topic}. {tasks.length} frågor, ungefär {minutes(tasks)} minuter.</span>
+                <span>{topic}. {tasks.length} frågor, ungefär {minutesFor(tasks)} minuter.</span>
                 <b>{answered.length ? `${right} av ${tasks.length} rätt` : "Ny"}</b>
               </button>
             </li>
@@ -363,6 +351,8 @@ export default function Reading({ view, words, mekTests }: { view: "las" | "elf"
   );
 }
 
+/** The time the exam gives for as many questions of the same kind. */
+const minutesFor = (tasks: Task[]) => Math.round((tasks.length * PARTS.find(({ id }) => id === tasks[0]!.part)!.minutes) / PER_PART);
 const rightByPart = (tasks: Task[], run: Run) =>
   PARTS.map(({ id }: { id: PartId }) => tasks.filter((task, i) => task.part === id && run.picks[i] === task.answer).length);
 const secondsOf = (run: Run, end: number) => Math.min(PASS_SECONDS, Math.round((end - run.startedAt) / 1000));
