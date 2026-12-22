@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { fromExams, total } from "virtual:front";
+import { fromExams } from "virtual:front";
 import { MEMORY_DAY, Rating, review, type Deck, type Grade } from "../core/memory.ts";
 import { PARTS, PER_PART } from "../core/reading.ts";
 import { decimal, estimate, VERBAL } from "../core/scale.ts";
@@ -14,7 +14,6 @@ export const REASONS = [
   { id: "repetition", question: "Varför kommer orden tillbaka?", answer: "Det du repeterar flera gånger med längre och längre mellanrum sitter bättre än det du pluggar in på en kväll." },
   { id: "poang", question: "Hur räknas min poäng?", answer: `Vi räknar om din andel rätt till antal rätt av ${VERBAL.questions} och läser av den officiella tabellen från ${VERBAL.name}.` },
   { id: "forklaringar", question: "Varför förklaras även fel svar?", answer: "På provet är flera förslag nästan rätt. När du vet varför de faller är det lättare att se det nästa gång." },
-  { id: "uppgifter", question: "Vem har gjort uppgifterna?", answer: "AI skriver dem. Sedan får andra AI-granskare lösa dem utan facit, och det som inte håller ändras eller stryks." },
 ] as const;
 
 /** How common 959 single words from real exams are, in percent, by their Zipf frequency in wordfreq. */
@@ -104,7 +103,7 @@ export function How() {
         <ul className="rare">
           {RARE.map(([name, share]) => <li key={name}><span>{name}</span><i style={{ width: `${(100 * share) / 43}%` }} /><b>{share} %</b></li>)}
         </ul>
-        <p>När vi väljer nya ord börjar vi där provorden är flest och tar det som liknar dem mest. Namn, vardagsord och smala facktermer väljs bort. Därför är det inte ord på måfå, utan ord av samma slag som på provet.</p>
+        <p>När vi väljer nya ord utgår vi från vilka slags ord som brukar komma på provet.</p>
         <p><b>Ingen kan veta vilka ord som kommer.</b> Därför övar du både på ord som har varit med förut och på nya ord av samma slag.</p>
       </Part>
 
@@ -132,15 +131,6 @@ export function How() {
         <p>Ord du missar i ett ordtest läggs automatiskt bland dina repetitioner. Det gör även de svåra orden i en MEK-uppgift du svarar fel på, så att du får en ny chans.</p>
       </Part>
 
-      <Part id="uppgifter" title="Vem har gjort uppgifterna?">
-        <ol className="made">
-          <li><b>AI skriver</b><span>Alla MEK-uppgifter och lästexter är nyskrivna i provets stil. {number(fromExams)} av {number(total)} ord har kommit på riktiga högskoleprov, och de får användas fritt.</span></li>
-          <li><b>Andra löser utan facit</b><span>AI-granskare löser uppgifterna utan att se svaret. Tycker de att något annat stämmer ändras uppgiften eller stryks.</span></li>
-          <li><b>Texterna jämförs</b><span>MEK-uppgifter och lästexter jämförs med gamla prov och miljontals webbsidor, så att de inte ligger för nära någon annans text.</span></li>
-        </ol>
-        <p><b>Det vi inte vet</b> är exakt hur svåra uppgifterna är, eftersom inga provdeltagare har testat dem än. Hittar du ett fel har du troligen rätt. Gör därför också riktiga gamla prov, som finns gratis på <a href="https://www.studera.nu/hogskoleprov/om/forbereda/tidigare/">studera.nu</a>.</p>
-      </Part>
-
       <Part id="klockan" title="Varför finns det en klocka?">
         <p>På provet har du 55 minuter till 40 uppgifter, så det gäller att hålla tempot. Klockan visar hur lång tid som är rimlig för varje del. Blir du stressad kan du dölja den.</p>
         <ul className="times">
@@ -152,7 +142,7 @@ export function How() {
   );
 }
 
-/** Four of the questions in short on the start page. */
+/** The same questions in short on the start page. */
 export function Reasons() {
   return (
     <section className="band reasons">
@@ -161,7 +151,7 @@ export function Reasons() {
         <p className="big">Därför är sidan gjord så här.</p>
       </div>
       <ul>
-        {REASONS.filter(({ id }) => id !== "forklaringar").map(({ id, question, answer }) => (
+        {REASONS.map(({ id, question, answer }) => (
           <li key={id}><a href={`#sa-funkar/${id}`}><strong>{question}</strong><span>{answer}</span><b>Läs mer</b></a></li>
         ))}
       </ul>

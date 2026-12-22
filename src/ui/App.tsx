@@ -447,7 +447,7 @@ export function App() {
             <h2>Det här vet vi inte</h2>
             <p>Uppgifterna är inte utprövade på provdeltagare. Nivåerna lätt, medel och svår är en bedömning, så de kan vara lättare eller svårare än de riktiga. Hittar du ett fel har du troligen rätt.</p>
             <h2>Så funkar det</h2>
-            <p>Hur repetitionen, poängen och kontrollen av uppgifterna fungerar står under <a href="#sa-funkar">Så funkar Luckan</a>.</p>
+            <p>Hur orden väljs och hur repetitionen och poängen fungerar står under <a href="#sa-funkar">Så funkar Luckan</a>.</p>
             {SYNC ? (
               <>
                 <h2>Det här sparar vi om dig</h2>
