@@ -10,6 +10,10 @@ export interface ReadingQuestion {
   why: string;
   /** Why each option is wrong, empty for the right one. */
   wrong: string[];
+  /** Our own estimate: 1 easy, 2 medium, 3 hard. */
+  level: 1 | 2 | 3;
+  /** Set when the question was replaced, so that an answer to the old one is not counted for it. */
+  rev?: number;
   /** The place in the text that decides the answer, word for word. */
   quote: string;
 }
@@ -52,7 +56,7 @@ export interface Task {
 export const wordTask = (word: Word): Task => ({ id: `ord:${word.word}`, part: "ord", options: [word.meaning, ...word.wrong], answer: 0, word });
 export const mekTask = (mek: MekItem): Task => ({ id: `mek:${mek.id}`, part: "mek", options: mek.options.map(({ words }) => words.join(" – ")), answer: mek.answer, mek });
 export const readingTasks = (text: ReadingText): Task[] =>
-  text.questions.map(({ options, answer }, i) => ({ id: `${text.id}-${i + 1}`, part: text.part === "LÄS" ? "las" : "elf", options, answer, reading: { text, number: i + 1 } }));
+  text.questions.map(({ options, answer, rev }, i) => ({ id: `${text.id}-${i + 1}${rev ? `.${rev}` : ""}`, part: text.part === "LÄS" ? "las" : "elf", options, answer, reading: { text, number: i + 1 } }));
 
 /** Texts to practise together: the short English ones have a single question each, so they come in a group. */
 export interface Unit {

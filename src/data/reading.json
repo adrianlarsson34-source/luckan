@@ -27,23 +27,24 @@
     "level": 2
    },
    {
-    "question": "Vad använder författaren exemplet med akutmottagningen till att visa?",
+    "rev": 2,
+    "question": "Vad krävs enligt texten för att de väntande på en akutmottagning ska godta att någon går före?",
     "options": [
-     "Att avsteg från turordningen godtas när skälet är begripligt för de väntande.",
-     "Att regeln om först till kvarn förlorar sitt stöd när något viktigt står på spel.",
-     "Att de som är sjuka har större tålamod med väntan än människor i vanliga köer.",
-     "Att personalen bör få bestämma ordningen utan att behöva redovisa sina skäl."
+     "Att de förstår varför någon annan får hjälp först.",
+     "Att de har blivit tillfrågade innan någon annan släpps fram.",
+     "Att personalen har en genomtänkt turordning.",
+     "Att den som går före har väntat längre än de själva."
     ],
     "answer": 0,
-    "why": "Få protesterar när den svårast sjuke går före, så länge de förstår varför. Protesterna kommer när någon går före utan förklaring.",
+    "why": "Få protesterar när den svårast sjuke går före, så länge skälet är begripligt.",
     "wrong": [
      "",
-     "Regeln finns kvar även på akuten: folk protesterar ju när någon går före och ingen säger varför.",
-     "Texten jämför inte sjukas och friskas tålamod. Det avgörande är om man förstår ordningen.",
-     "Det är tvärtom personalens tystnad som skapar problemet, även när turordningen är klok."
+     "Texten säger inget om att de väntande får frågan. Att själv släppa fram någon hör till exemplet med postkön.",
+     "En klok turordning räcker inte. Den hjälper inte om personalen tiger om den.",
+     "På akuten avgör hur sjuk man är, inte hur länge man har väntat."
     ],
     "quote": "Där går den svårast sjuke före, och få protesterar så länge de förstår varför.",
-    "level": 2
+    "level": 1
    }
   ]
  },
@@ -75,23 +76,24 @@
     "level": 1
    },
    {
-    "question": "Varför jämför författaren soluret med det mekaniska uret?",
+    "rev": 2,
+    "question": "Hur kom man fram till den gemensamma tid som infördes i Sverige 1879?",
     "options": [
-     "För att visa att kyrktornens klockor var för opålitliga för tågtrafiken.",
-     "För att ifrågasätta tanken att den lokala tiden var naturens egen.",
-     "För att förklara varför klockorna visade olika i olika delar av landet.",
-     "För att framhålla att järnvägens tid låg närmare solens gång."
+     "Man utgick från en tänkt linje mitt emellan Stockholm och Göteborg.",
+     "Man räknade ut ett medelvärde av alla orters lokala tider.",
+     "Man införde huvudstadens tid i resten av landet.",
+     "Man lät den tid som tågen följde gälla för alla orter."
     ],
-    "answer": 1,
-    "why": "Tornuret var en maskin som följde en uträknad medelsol. Därför stämmer inte berättelsen om att människor förr levde i naturens tid tills järnvägen kom.",
+    "answer": 0,
+    "why": "Tiden hämtades varken från huvudstaden eller från järnvägen utan från en tänkt linje mitt emellan.",
     "wrong": [
-     "Texten säger att tornuret gick jämnare än solen. Det beskrivs alltså inte som opålitligt.",
      "",
-     "Jämförelsen gäller två ur på samma plats. Skillnaden mellan orter förklaras i början av texten med solens läge.",
-     "Det säger inte texten. Järnvägens tid var för de flesta orter längre från den egna solen än den lokala tiden."
+     "Bara en enda linje genom landet användes. Något medelvärde av alla orter nämns inte.",
+     "Också Stockholm fick flytta sina visare ungefär tolv minuter.",
+     "Tågen gick efter Göteborgs tid, och den blev inte den gemensamma."
     ],
-    "quote": "Den lokala tiden var med andra ord också en överenskommelse. Den hade bara kortare räckvidd.",
-    "level": 3
+    "quote": "Man utgick från en tänkt linje mitt emellan",
+    "level": 1
    },
    {
     "question": "Vad gick enligt författaren förlorat när den gemensamma tiden infördes?",
@@ -113,22 +115,23 @@
     "level": 2
    },
    {
-    "question": "Hur ser författaren på motståndet i de engelska städerna?",
+    "rev": 2,
+    "question": "Vilken underrubrik passar bäst till texten?",
     "options": [
-     "Det var löjeväckande, eftersom skillnaden bara gällde några minuter.",
-     "Det var befogat, eftersom tågen struntade i invånarnas behov.",
-     "Det var begripligt, eftersom det gällde stadens självbestämmande.",
-     "Det var missriktat, eftersom de flesta inte berördes av reformen."
+     "Därför fick en stad i väster bestämma tiden i hela landet",
+     "Vad vi vann och miste när klockorna skulle gå lika",
+     "Så kan vi återgå till den tid som solen visar",
+     "Så tvingade tågen bort människan från naturens egen tid"
     ],
-    "answer": 2,
-    "why": "Författaren säger att det knappast var minuterna man försvarade. Det var rätten att vara mittpunkt i sin egen dag, alltså att själv få råda över sin tid.",
+    "answer": 1,
+    "why": "Texten berättar hur den gemensamma tiden kom till och väger sedan vinsten mot förlusten.",
     "wrong": [
-     "Så kan den tänka som bara hör hur få minuter det rörde sig om. Men författaren säger emot den läsaren i nästa mening.",
-     "Att tågen slutade bry sig om städernas tid nämns, men texten säger inget om att invånarnas behov åsidosattes.",
+     "Göteborgs tid gällde bara tågen, och det är en liten del av texten.",
      "",
-     "Att många på landet knappt märkte reformen är en annan tanke, i stycket efter. Den används inte som kritik mot städerna."
+     "Författaren förstår önskan men undrar vilken tid som i så fall avses.",
+     "Den berättelsen nämns, men författaren säger att den inte riktigt håller."
     ],
-    "quote": "Men vad man försvarade var knappast minuterna. Det var rätten att vara mittpunkt i sin egen dag.",
+    "quote": "Vad vann man? Det vanliga svaret är ordning, och det är sant men lite fattigt.",
     "level": 2
    }
   ]
@@ -142,22 +145,23 @@
   "text": "På ett stenblock vid stigen sitter en gulgrön fläck med svarta streck, stor som en handflata. Det är en kartlav, och den kan ha suttit där i flera hundra år. Den växer så långsamt, ofta mindre än en millimeter om året, att geologer har använt sådana fläckar för att uppskatta hur länge en sten har legat blottad. Allt hos den tyder på envis självständighet. Den har inga rötter, den kräver ingen jord och den tycks inte behöva någon.\n\nSkenet bedrar. Det vi kallar en lav är en svamp som lever ihop med alger, ibland med cyanobakterier, ibland med bådadera. Svampen bygger kroppen och håller kvar fukt och mineralämnen, medan algerna fångar solljus och tillverkar socker. Tillsammans klarar de kala klippor, torka och kyla på platser där de flesta av dem inte hade rett sig ensamma.\n\nNär den schweiziske botanikern Simon Schwendener lade fram detta i slutet av 1860-talet blev han ingen älskad man bland lavkännarna. Många av dem hade ägnat sina liv åt att beskriva lavar som självständiga växter och fick nu höra att föremålet för deras kärlek var två andra saker. Schwendener gjorde inte chocken mindre genom sitt bildspråk. Han skildrade svampen som en herre och algerna som slavar som den hade fångat in. Bilden var tillspetsad, men den ställde en fråga som ännu inte är riktigt besvarad: är detta ett samarbete eller ett övertag?\n\nOmkring ett årtionde senare fick företeelsen sitt namn. Med symbios menade den tyske botanikern Anton de Bary att olika slags organismer lever tillsammans. I dag hör de flesta ordet som ett beröm, nästan som en synonym för vänskap. För de Bary var det neutralt. Också parasiten och dess värd levde i symbios enligt hans sätt att se, och det är synd att den betydelsen har bleknat, för lavarna behöver den. Inne i laven släpper algerna ifrån sig en stor del av sitt socker till svampen, långt mer än när de lever fritt, och de förökar sig långsammare. I gengäld får de skydd mot stark sol och hastig uttorkning. En ofta upprepad liknelse säger att lavar är svampar som har upptäckt jordbruket. Den är träffande, för också kornet på åkern har ett tvetydigt förhållande till sin bonde. Det har spritts över världen, och det skördas varje höst.\n\nSå långt kunde man ändå tänka sig en enkel lösning: räkna till två individer och kalla deras gemensamma bo för en lav. Ungefär så såg det länge ut i läroböckerna. Men räkningen går inte ihop. När svampen odlas ensam i laboratorium bildar den oftast en oansenlig klump utan större likhet med laven ute på stenen. Formen ligger alltså inte färdig hos den ena parten och väntar, den blir till i mötet. Dessutom har man i många lavar funnit fler deltagare än de två klassiska: bakterier i mängd och ibland jästsvampar inbäddade i det yttersta skiktet. Vad alla dessa gör där är omstritt. En del kan vara tillfälliga gäster. Men var går gränsen mellan en gäst och en medlem av hushållet?\n\nOrdet individ betyder ursprungligen odelbar. För en häst fungerar det utmärkt, eftersom en halv häst inte är någon häst. Laven är däremot påfallande delbar. En torr flisa som blåser bort kan växa vidare någon annanstans, och två fläckar som möts på en sten kan ibland smälta samman. Det frestar till en ståtlig slutsats: att individen är en illusion. Den som vill dra den hittar gott om stöd på närmare håll. Våra tarmar är fulla av bakterier som hjälper till med maten, och i nästan alla kroppens celler finns mitokondrier, som härstammar från bakterier som en gång levde fritt. Vi är också lavar, heter det då gärna.\n\nJag förstår lockelsen men tror att priset är för högt. Om allt är sammanvävt med allt förlorar ordet symbios sin udd, och vi kan inte längre säga vad som gör laven märkligare än björken bredvid. Även björken lever ihop med svampar, nere vid rötterna. Men björkens frö ger sig av ensamt, och den nya plantan får hitta sina svampar där den hamnar. Många lavar gör på ett annat sätt. De sprider små korn där några svamptrådar redan är slingrade kring en handfull algceller, ett hushåll i miniatyr. Då reser parterna tillsammans, och det som gynnar den ena gynnar i stort sett den andra. Hos andra lavar skickar svampen ut sina sporer utan sällskap. Varje ny svamp måste då söka upp en alg, och de gamla partnerna har inte längre samma framtid.\n\nKanske är det där man ska leta. I stället för att fråga om laven är en eller flera kan man fråga hur hårt delarnas öden är knutna till varandra, och då går det att svara i grader. En människa hamnar långt åt ena hållet och ett fiskstim långt åt det andra. Lavarna ligger utspridda däremellan, vissa arter närmare oss än andra. Individen är med detta sätt att se verklig nog, men den var inte given från början. Den är något som levande varelser har blivit i olika hög grad, och som kan luckras upp igen.\n\nDet finns en liten ironi i hur vetenskapen har löst den praktiska sidan av saken. En lav måste ju heta något, och enligt de botaniska namnreglerna hör lavens vetenskapliga namn till svampen. Algerna har egna namn, som sällan nämns. Schwendeners herre har alltså fått sätta sin skylt på dörren. Det är en rimlig ordning, någon måste man välja, men när jag går förbi stenblocket vid stigen tänker jag ändå på de onämnda där inne, som arbetar så länge det är ljust och stenen är fuktig.",
   "questions": [
    {
-    "question": "Varför beklagar författaren att de Barys betydelse av ordet symbios har bleknat?",
+    "rev": 2,
+    "question": "Vilket är ett återkommande tema i texten?",
     "options": [
-     "Den gjorde det lättare att skilja lavar från rena parasiter.",
-     "Den lämnade öppet om båda parter har nytta av att leva ihop.",
-     "Den framhöll att svampen och algerna är beroende av varandra.",
-     "Den visade att Schwendeners bild av laven var överdriven."
+     "Hur forskare har tävlat om att få namnge lavarna",
+     "Hur människan har dragit nytta av svampar och alger",
+     "Var gränsen går för vad som är en enda varelse",
+     "Hur svårt det är att överleva i en karg miljö"
     ],
-    "answer": 1,
-    "why": "För de Bary var ordet neutralt och omfattade även parasiter. Det passar lavarna, där det är oklart om algerna vinner eller förlorar på samlivet.",
+    "answer": 2,
+    "why": "Texten frågar gång på gång om laven är en eller flera: när parterna räknas, när ordet individ förklaras och när laven jämförs med björken.",
     "wrong": [
-     "Tvärtom räknade de Bary även parasiten och dess värd som symbios. Hans ord drog alltså ingen gräns mellan dem.",
+     "Namnen tas upp, men texten beskriver ingen tävlan om dem.",
+     "Åkern nämns bara som en liknelse för hur svampen lever med algerna.",
      "",
-     "Att parterna gynnar varandra ligger närmare dagens positiva betydelse. De Barys ord sade bara att de lever tillsammans.",
-     "Texten säger inte att de Bary motbevisade Schwendener. Frågan om samarbete eller övertag kallas fortfarande obesvarad."
+     "Den karga miljön nämns i början men blir ingen huvudsak."
     ],
-    "quote": "Också parasiten och dess värd levde i symbios enligt hans sätt att se, och det är synd att den betydelsen har bleknat, för lavarna behöver den.",
+    "quote": "Men var går gränsen mellan en gäst och en medlem av hushållet?",
     "level": 2
    },
    {
@@ -180,23 +184,24 @@
     "level": 2
    },
    {
-    "question": "Vad vill författaren visa med jämförelsen mellan laven och björken?",
+    "rev": 2,
+    "question": "Vad får algerna ut av att leva i en lav?",
     "options": [
-     "Att det finns olika slags samliv som är värda att hålla isär.",
-     "Att även ett träd bör uppfattas som flera varelser i en.",
-     "Att lavar sprider sig säkrare än växter som bildar frön.",
-     "Att lavens svamp är av ett annat slag än den vid trädets rötter."
+     "De förökar sig fortare än när de lever på egen hand.",
+     "De får del av det socker som svampen tillverkar.",
+     "De får behålla mer av den näring som de själva gör.",
+     "De skyddas mot stark sol och mot att torka ut snabbt."
     ],
-    "answer": 0,
-    "why": "Både laven och björken lever med svampar, men björkens frö reser ensamt medan många lavar sprider båda parterna tillsammans. Den skillnaden försvinner om man säger att allt är sammanvävt.",
+    "answer": 3,
+    "why": "Algerna lämnar ifrån sig mycket socker, och i gengäld får de skydd.",
     "wrong": [
-     "",
-     "Det är den slutsats författaren vill undvika. Om allt räknas som sammanvävt säger ordet symbios inte längre något.",
-     "Texten jämför hur de sprider sig men säger inget om vilket sätt som är säkrast.",
-     "Det kan vara sant, men texten tar inte upp vilka sorters svampar det gäller."
+     "Texten säger tvärtom att de förökar sig långsammare.",
+     "Det är algerna som tillverkar sockret, inte svampen.",
+     "Inne i laven släpper algerna ifrån sig långt mer socker än när de lever fritt.",
+     ""
     ],
-    "quote": "Men björkens frö ger sig av ensamt, och den nya plantan får hitta sina svampar där den hamnar.",
-    "level": 2
+    "quote": "I gengäld får de skydd mot stark sol och hastig uttorkning.",
+    "level": 1
    },
    {
     "question": "Vilken syn på begreppet individ kommer författaren fram till?",
@@ -228,41 +233,43 @@
   "text": "HUSET PÅ UDDEN\n\nDörren går upp av sig själv numera.\nVinden hälsar på när den vill\noch torkar inte av sig om fötterna.\n\nI köket dukar sanden,\nett tunt lager på bordet, ett på varje stol,\nsom om den väntade folk.\n\nEn gång stängde någon här\nså noga att det hörs än:\ntvå varv med nyckeln, ett ryck i handtaget.\n\nNu räknar havet trappstegen.\nFem i våras. Fyra i natt.\nDet har inte bråttom,\ndet kan huset utantill.\n\nTITTA TILL TAKET\n\nJag hade lovat min bror att titta till taket, ingenting annat. Han ville ha ett foto av läckan, så att ingen i släkten skulle kunna säga att huset gick att rädda. Tomten var redan såld och grävmaskinen beställd till oktober.\n\nNyckeln låg kvar under krukan, fast en fönsterruta var borta och vem som helst kunde ha klivit rakt in. Jag låste upp ändå. Innanför luktade det våt ull och gammal aska. På köksväggen hängde almanackan från den sista sommaren, uppslagen på augusti. I rutan för den trettonde hade mor skrivit ”köp kaffe”. Efter det stod ingenting.\n\nJag fotograferade läckan. Sedan fotograferade jag trösklarna, strecken på dörrkarmen där vi hade mätts varje midsommar, kroken som fars oljerock hade dragit sned. Havet hördes genom den trasiga rutan, men det hade det alltid gjort, och jag lyssnade inte på det. När det inte fanns mer att fotografera letade jag reda på kvasten och sopade golvet. Det var en enfaldig sak att göra, det visste jag.\n\nPå kvällen ringde min bror och frågade hur det såg ut där ute.\n\n”Det är slut på kaffet”, sa jag.",
   "questions": [
    {
-    "question": "Vad visar berättarens sätt att utföra sitt ärende i ”TITTA TILL TAKET”?",
+    "rev": 2,
+    "question": "I vilket syfte har berättarens bror bett om ett foto av läckan i ”TITTA TILL TAKET”?",
     "options": [
-     "Berättaren försöker samla bevis för att huset ändå är i gott skick.",
-     "Berättaren städar undan det som påminner om föräldrarna i huset.",
-     "Berättaren tar hand om huset som ett hem, trots att det snart ska rivas.",
-     "Berättaren ångrar försäljningen och lägger skulden på sin bror."
+     "Han vill övertyga köparen om att huset måste rivas.",
+     "Han vill visa släkten att huset inte går att rädda.",
+     "Han vill få veta om taket kan lagas före oktober.",
+     "Han vill ha ett minne av huset innan det är borta."
     ],
-    "answer": 2,
-    "why": "Ärendet var att fotografera läckan, men berättaren låser upp, dokumenterar familjens spår och sopar golvet, fast grävmaskinen redan är beställd. Repliken om kaffet låter också som om vardagen i huset pågick.",
+    "answer": 1,
+    "why": "Fotot ska hindra släkten från att påstå att huset hade gått att rädda.",
     "wrong": [
-     "Bilderna av trösklar, streck och krok visar minnen och slitage. Texten nämner en läcka, en trasig ruta och lukten av våt ull, så det goda skicket finns det inget stöd för.",
-     "Det är tvärtom sådant som påminner om familjen som berättaren stannar vid och fotograferar. Det enda som städas är golvet.",
+     "Tomten är redan såld, och fotot är till för släkten.",
      "",
-     "Brodern har bett om fotot och vill inte ha någon diskussion, men berättaren anklagar honom inte för något. Skuld är inget som texten tar upp."
+     "Grävmaskinen är redan beställd. Ingen räknar med att taket ska lagas.",
+     "Det är berättaren som fotograferar trösklar och dörrkarmar. Brodern vill bara ha en bild av läckan."
     ],
-    "quote": "När det inte fanns mer att fotografera letade jag reda på kvasten och sopade golvet. Det var en enfaldig sak att göra, det visste jag.",
-    "level": 2
+    "quote": "Han ville ha ett foto av läckan, så att ingen i släkten skulle kunna säga att huset gick att rädda.",
+    "level": 1
    },
    {
-    "question": "Vilken jämförelse mellan de två texterna är rimligast?",
+    "rev": 2,
+    "question": "Vilket tema har de båda texterna gemensamt?",
     "options": [
-     "I dikten är det vind, sand och hav som agerar, i prosatexten är det en människa som minns.",
-     "I dikten är havet långsamt och tålmodigt, i prosatexten är det havet som ska ta huset.",
-     "I dikten är huset utan ett förflutet, i prosatexten är det fullt av spår från förr.",
-     "I dikten beskrivs förfallet som en förlust, i prosatexten beskrivs det som en lättnad."
+     "Naturens seger över det som människan har byggt",
+     "Skulden hos den som har låtit ett hus förfalla",
+     "Spåren av ett liv i ett hus som snart är borta",
+     "Saknaden efter en förälder som inte längre finns"
     ],
-    "answer": 0,
-    "why": "I dikten hälsar vinden på, sanden dukar och havet räknar trappstegen. I prosatexten går en familjemedlem runt bland almanackan, strecken på dörrkarmen och fars krok, medan havet bara hörs i bakgrunden.",
+    "answer": 2,
+    "why": "I dikten minns huset hur någon låste, medan havet tar trappstegen. I prosatexten finns almanackan och strecken på dörrkarmen kvar i ett hus som ska rivas.",
     "wrong": [
+     "I dikten närmar sig havet. I prosatexten är det en grävmaskin som ska ta huset.",
+     "Ingen av texterna säger att någon känner skuld för hur huset ser ut.",
      "",
-     "Den första halvan stämmer, men i prosatexten är det grävmaskinen som väntar. Där lyssnar berättaren inte ens på havet.",
-     "Den andra halvan stämmer, men även diktens hus har en historia: någon låste en gång så noga att det hörs än.",
-     "Inget i prosatexten tyder på lättnad. Berättaren dröjer sig kvar och vårdar det som snart är borta."
+     "En saknad förälder kan anas i prosatexten, men dikten säger ingenting om det."
     ],
-    "quote": "Havet hördes genom den trasiga rutan, men det hade det alltid gjort, och jag lyssnade inte på det.",
+    "quote": "strecken på dörrkarmen där vi hade mätts varje midsommar",
     "level": 2
    }
   ]
@@ -276,23 +283,24 @@
   "text": "Kommer man från den soliga trapphallen ser man först nästan ingenting. Mitt i rummet står en klänning som enligt skylten är sydd av grönt siden, men i det svaga skenet från taket kunde den lika gärna vara grå. Bredvid mig suckar en man och lyser med sin telefon, tills en vakt vänligt ber honom låta bli. Han har betalat inträde, säger han. Då borde man väl få se något för pengarna.\n\nJag förstår honom, och jag förstår vakten. Mellan dem ryms ett problem som varje museum lever med men sällan skyltar med: att visa ett föremål är att förbruka det. Ljus bleker färger och gör fibrer sköra, och skadan går inte att vila bort. Därför hålls belysningen ofta kring femtio lux när materialet är som känsligast, ungefär som i ett vardagsrum med ett par lampor tända, och därför byts textilier och akvareller ut efter några månader. Tiden i ljuset dras från ett konto där ingen kan göra insättningar.\n\nDen som bara tänkte på bevarandet skulle alltså släcka lampan och låsa dörren. Så ser det också ut för det mesta. Stora museer visar i regel en bråkdel av vad de äger, och resten ligger i magasin med jämn temperatur och jämn luftfuktighet. När någon påpekar det i en tidning är tonen gärna upprörd, som om skatterna hade gömts undan. Museernas svar brukar lyda att man vårdar dem åt kommande generationer.\n\nDet är ett vackert svar, och det har ett hål i mitten. Vi är ju själva en kommande generation. De som en gång lade klänningen i silkespapper tänkte på oss, och övertar vi deras sätt att resonera lägger vi den i silkespapper åt nästa, som lägger den i silkespapper åt nästa. Arvet går från hand till hand och ingen öppnar paketet. Ett bevarande som aldrig övergår i ett seende får svårt att förklara vad det är till för.\n\nLänge tyckte jag att den invändningen avgjorde saken. Nu är jag mindre säker, för det finns en skevhet mellan de två fel man kan begå. Den som visar för lite fattar ett beslut som går att ändra: nästa chef kan hämta klänningen ur magasinet och tända lampan. Den som visar för mycket har bestämt även åt alla som kommer sedan, och de kan inte överklaga. Så länge man inte vet vilket av felen man är på väg att begå är det klokt att luta åt det första. Jag misstänker att den tanken, mer än snålhet eller hemlighetsmakeri, ligger bakom de flesta släckta lampor.\n\nÄndå kan försiktigheten inte vara hela svaret. Mörkret är mindre oskyldigt än det låter. Också i ett magasin bryts material ned, om än långsammare, och där ingen öppnar lådorna är det heller ingen som märker att malen har varit på besök. Dessutom kostar magasinen hyra, personal och ventilation, och pengarna ska beviljas av människor som någon gång måste ha blivit gripna av något de sett. Ett föremål som ingen minns har inga försvarare när budgeten krymper. Att visa kan på så vis vara ett sätt att bevara, även om det sliter.\n\nDet mest kända försöket att slippa välja gjordes i Lascaux i sydvästra Frankrike. Grottan med de väldiga djurmålningarna upptäcktes 1940 och öppnades för allmänheten några år senare. Besökarna kom i stora skaror, och med dem kom värme, fukt och koldioxid från deras andedräkt. Bilder som hade klarat sig i årtusenden började ta skada på mindre än två decennier; bland annat växte det alger på väggarna. År 1963 stängdes grottan. Tjugo år senare kunde man i stället gå in i en noggrann kopia alldeles i närheten, och dit har folk fortsatt att resa.\n\nMan kan fnysa åt det och kalla det teater. Jag tycker att det är för enkelt. Människor som har stått i kopian berättar att de blev tagna, och jag ser ingen anledning att misstro dem. Djuren är ju där, liksom dunklet och svalkan. Men en del av kraften är lånad. Man står framför väggen och vet att den andra väggen, den som någon faktiskt målade i skenet från en talglampa, finns en kort promenad bort bakom en låst dörr. Skulle originalet en dag falla sönder vore kopian med ens något annat, ett minnesmärke över det förlorade. Den kan ta emot våra blickar i originalets ställe, men den kan inte överta dess betydelse.\n\nKanske letar man fel när man letar efter den rätta punkten mellan att bevara och att visa, som om den kunde bestämmas en gång för alla. Den fråga jag saknar på skyltarna är en annan: vad är just det här föremålet värt att slitas för? Den lärare som vill låta en skolklass känna på en stenyxa har ett gott svar, särskilt om museet äger hundratals nästan likadana. Den som vill ha något vackert i bakgrunden vid en middag för sponsorer har ett sämre. Frågan är obekväm, eftersom den medger att något går förlorat varje gång. Men en besökare som fick veta att klänningen lämnar ifrån sig en aning av sitt gröna medan han tittar skulle nog titta på ett annat sätt.\n\nMannen med telefonen hade gått när jag upptäckte att jag såg. Det hade tagit några minuter. Ögat är långsamt när det kommer från solsken, och det hade ingen skylt talat om. Först kom vecken fram, sedan en rad små klädda knappar och till sist det gröna, svagt men omisskännligt. Femtio lux hade räckt hela tiden.",
   "questions": [
    {
-    "question": "Vad menar författaren med att museernas svar ”har ett hål i mitten”?",
+    "rev": 2,
+    "question": "Vad var orsaken till att grottan i Lascaux stängdes 1963?",
     "options": [
-     "Eftersom föremålen bryts ned även i magasin kan löftet om att vårda dem inte hållas.",
-     "Om varje generation tänker likadant får till slut ingen tillfälle att se föremålen.",
-     "Eftersom museerna visar så lite är det få besökare som tror på deras förklaring.",
-     "Om ingen vet vad framtidens människor vill se går det inte att vårda föremål åt dem."
+     "Ljuset från lamporna hade fått färgerna att blekna.",
+     "Målningarna hade blivit så gamla att de föll sönder.",
+     "En kopia hade blivit färdig och kunde ta emot besökarna.",
+     "Besökarnas andedräkt gjorde att målningarna tog skada."
     ],
-    "answer": 1,
-    "why": "Författaren påpekar att vi själva är en kommande generation. Tar alla över samma resonemang skickas föremålen vidare utan att någon öppnar paketet.",
+    "answer": 3,
+    "why": "Med besökarna kom värme, fukt och koldioxid, och bilderna började ta skada på mindre än två decennier.",
     "wrong": [
-     "Att nedbrytningen fortsätter i magasinen tas upp senare i texten, som ett skäl mot överdriven försiktighet. Hålet i svaret gäller vem som ska få se föremålen.",
-     "",
-     "Texten säger att tonen i tidningarna kan vara upprörd, men hålet gäller en brist i själva resonemanget, som finns där vare sig folk tror på det eller inte.",
-     "Det är en tänkbar invändning, men författaren tar inte upp vad framtidens människor kan tänkas vara intresserade av."
+     "Ljus bleker textilier i museer, men om grottan nämns värme, fukt och koldioxid.",
+     "Bilderna hade klarat sig i årtusenden. Det var besöken som förändrade läget.",
+     "Kopian kunde besökas först tjugo år efter stängningen.",
+     ""
     ],
-    "quote": "Arvet går från hand till hand och ingen öppnar paketet.",
-    "level": 2
+    "quote": "med dem kom värme, fukt och koldioxid från deras andedräkt.",
+    "level": 1
    },
    {
     "question": "Varför anser författaren att det kan vara klokt att hellre visa för lite än för mycket?",
@@ -314,22 +322,23 @@
     "level": 2
    },
    {
-    "question": "Vilken uppfattning om kopian av Lascauxgrottan framför författaren?",
+    "rev": 2,
+    "question": "Vad av följande är enligt texten ett skäl till att museer behöver visa det de äger?",
     "options": [
-     "Den kan gripa besökaren, men till en del tack vare att originalet finns kvar.",
-     "Den kan lura besökaren, men den som känner till originalet förblir oberörd av den.",
-     "Den visar att besökaren är nöjd så länge bilderna är tillräckligt välgjorda.",
-     "Den visar att man med rätt teknik kan slippa välja mellan att bevara och att visa."
+     "Föremål bryts ned snabbare i magasin än i en utställning.",
+     "Föremål som bara finns som kopior lämnar besökarna oberörda.",
+     "De som ger pengar till vården måste ha sett något som har gripit dem.",
+     "Den som visar för mycket kan alltid ändra sig och släcka lampan."
     ],
-    "answer": 0,
-    "why": "Författaren tror på dem som säger att de blev tagna men menar att en del av kraften är lånad från den riktiga grottan. Utan originalet skulle kopian bli ett minnesmärke.",
+    "answer": 2,
+    "why": "Magasinen kostar pengar, och de beviljas av människor som måste ha sett något som har gripit dem.",
     "wrong": [
+     "Nedbrytningen fortsätter i magasinet, men långsammare.",
+     "Människor som har stått i kopian av Lascaux berättar att de blev tagna.",
      "",
-     "Texten säger att besökarna vet att originalet finns bakom en låst dörr, och att just den vetskapen ger kopian en del av dess kraft.",
-     "Då skulle originalet sakna betydelse för upplevelsen, men författaren säger att kopian inte kan överta originalets betydelse.",
-     "Det kallas ett försök att slippa välja, men författaren visar att kopian är beroende av originalet och därför inte löser problemet helt."
+     "Det är tvärtom. Den skada som ljuset gör går inte att ta tillbaka."
     ],
-    "quote": "Skulle originalet en dag falla sönder vore kopian med ens något annat, ett minnesmärke över det förlorade.",
+    "quote": "Ett föremål som ingen minns har inga försvarare när budgeten krymper.",
     "level": 2
    },
    {
@@ -362,42 +371,44 @@
   "text": "Jacques Cousteaus berömda undervattensfilm från 1950-talet heter i översättning ”Den tysta världen”. Titeln säger mer om dykaren än om havet. Människans öra är byggt för luft, och den som sticker ner huvudet under ytan hör mest sina egna bubblor. Sänker man i stället ner en undervattensmikrofon blir det liv: torskar grymtar, is knakar, i varma vatten smäller små räkor med klorna, och genom alltihop går läten från djur som kan befinna sig många mil bort.\n\nAtt just valar har gjort hörseln till sitt viktigaste sinne är lätt att förstå. Nästan allt ljus sväljs av vattnet på vägen ner till ett par hundra meters djup, och även nära ytan ser man sällan längre än några tiotal meter. Ljud går däremot mer än fyra gånger så fort i vatten som i luft, och låga toner dämpas mycket lite. För ett djur som ska hitta mat, släktingar och partner i en sådan rymd är örat en bättre vägvisare än ögat.\n\nMen ”valar” är ett vitt ord. Tandvalarna, dit kaskeloten och tumlaren hör, sänder ut korta klick och läser av ekot. Så kan en kaskelot jaga bläckfisk på tusen meters djup, i kompakt mörker. Bardvalarna saknar såvitt man vet den förmågan. Deras läten är riktade till andra valar, och hos blåval och sillval ligger de så lågt att vi knappt kan uppfatta dem. När marinens hydrofoner vid mitten av förra seklet fångade upp djupa, regelbundna pulser dröjde det innan man förstod att de kom från sillvalar. Så jämna var de att somliga gissade på maskiner eller på rörelser i havsbottnen.\n\nSkillnaden får betydelse när man frågar vad vårt eget oväsen ställer till med. Ett lastfartyg låter främst därför att propellern river upp små bubblor i vattnet som genast faller ihop igen, och mullret hamnar i just det låga register där bardvalarna ropar. Tandvalarnas klick är betydligt ljusare och dränks inte lika lätt, åtminstone inte på håll. I gengäld är det bland tandvalarna man finner de arter som tycks tåla militär sonar sämst. Djupdykande näbbvalar har vid flera tillfällen strandat i samband med marinövningar, troligen därför att ljudet skrämmer dem att dyka på ett sätt som kroppen inte klarar. Den som undrar om buller är farligt för valar får alltså fråga tillbaka: vilket buller, och vilken val?\n\nFartygsmullret är den mindre dramatiska historien, och kanske just därför den som förtjänar mest uppmärksamhet. Det driver inga djur upp på land. Vad det gör är att krympa rummet. En sillval som en gång kunde höras över väldiga avstånd når i ett hårt trafikerat hav bara en del av den sträckan. Ropet är lika starkt som förr, men bakgrunden har stigit. Var och en som har försökt föra ett samtal på en fest vet hur det går till, och valarna beter sig ungefär som gästerna. Flera arter höjer rösten när det bullrar, och nordkapare, en hotad bardval i Atlanten, har visat sig flytta sina läten uppåt i tonhöjd.\n\nDet vore frestande att läsa detta som en god nyhet: djuren anpassar sig. Men den som ropar hela kvällen blir hes, och någonstans finns ett tak för hur högt man kan ta i. Samma försiktighet behövs inför ett annat vanligt argument, nämligen att valarna faktiskt stannar i de bullriga vikarna och därför inte kan ha det så illa där. Folk bor också kvar intill motorvägar, och få av dem gör det för trafikens skull. Finns maten i viken stannar valen i viken, vad det än kostar.\n\nVad det kostar är svårt att mäta, eftersom ingen kan stänga av havet och jämföra. En gång hände ändå nästan just det. Efter terrordåden i USA i september 2001 minskade fartygstrafiken tillfälligt, och det blev tystare i Fundybukten i östra Kanada, där forskare redan höll på att studera nordkapare. I valarnas spillning från de dagarna sjönk halterna av stresshormon, en nedgång som inte syntes vid samma tid andra år. Materialet var litet, och en enda händelse bevisar inte så mycket. Men den antydde något obehagligt. Det som man dittills hade räknat som djurens vanliga nivå var kanske nivån hos djur som inte fick någon ro.\n\nHär blir det också tydligt varför gränsvärden är ett trubbigt redskap. Regler för buller till havs tar helst fasta på sådant som går att påvisa, som skador på hörseln eller djur som flyr. Det är begripligt. Men mullrets vanligaste följd är något som uteblir: en hona hör inte den hane som ropar, en kalv tappar kontakten med sin mor lite oftare än förut. Ett rop som ingen svarar på lämnar ingenting efter sig att räkna.\n\nPå en punkt skiljer sig ändå buller från de flesta föroreningar. Plast och miljögifter finns kvar i generationer, medan ljudet är borta strax efter att källan har tystnat. Det gör åtgärderna ovanligt tacksamma. Fartyg som sänker farten låter i regel mindre och drar dessutom mindre bränsle, och propellrar kan formas så att färre bubblor bildas. En invändning är att ett långsammare fartyg dröjer sig kvar längre och att det kan behövas fler för att frakta lika mycket. Den är värd att ta på allvar, men de som har räknat på saken brukar komma fram till att lägre fart lönar sig ändå.\n\nSvårast är kanske att problemet inte hörs. En nedskräpad strand gör folk arga redan första dagen. En sillvals rop måste spelas upp flera gånger snabbare än i verkligheten för att vi ska höra det ordentligt. Det vi ombeds göra är att sänka volymen i ett rum där vi själva aldrig har lyssnat, för att någon annan ska kunna fortsätta sitt samtal.",
   "questions": [
    {
-    "question": "Varför tar författaren upp skillnaden mellan tandvalar och bardvalar?",
+    "rev": 2,
+    "question": "Vad skiljer enligt texten buller från de flesta andra föroreningar?",
     "options": [
-     "För att visa att bardvalarna är den grupp som är känsligast för buller.",
-     "För att visa att forskarna länge blandade ihop de två gruppernas läten.",
-     "För att visa att ekolokalisering är bättre lämpad för djuphavet än sång.",
-     "För att visa att följderna av buller beror på både ljudet och valarten."
+     "Det sprids längre från källan än andra utsläpp.",
+     "Det upphör nästan genast när källan tystnar.",
+     "Det skadar bara de djur som är närmast källan.",
+     "Det saknas regler för hur mycket som får släppas ut."
     ],
-    "answer": 3,
-    "why": "Fartygsmullret ligger i bardvalarnas register, medan de arter som tål sonar sämst är tandvalar. Därför säger författaren att man måste fråga vilket buller och vilken val.",
+    "answer": 1,
+    "why": "Plast och miljögifter blir kvar i generationer, men ljudet är borta strax efter att källan har tystnat.",
     "wrong": [
-     "Bardvalarna störs mest av fartygsmullret, men de arter som tycks tåla sonar sämst är tandvalar. Texten utser alltså ingen grupp till den känsligaste.",
-     "Det som misstolkades var sillvalarnas pulser, och då gissade man på maskiner eller havsbottnen. Ingen förväxling mellan de två valgrupperna nämns.",
-     "Kaskeloten kan jaga på djupet tack vare sina klick, men texten rangordnar inte de två sätten att använda ljud.",
-     ""
+     "Låga toner når långt i vatten, men texten jämför inte det med hur andra föroreningar sprids.",
+     "",
+     "Fartygsmullret sägs tvärtom krympa rummet för valar som ropar över stora avstånd.",
+     "Regler finns. Författaren kallar dem ett trubbigt redskap."
     ],
-    "quote": "Den som undrar om buller är farligt för valar får alltså fråga tillbaka: vilket buller, och vilken val?",
+    "quote": "medan ljudet är borta strax efter att källan har tystnat.",
     "level": 1
    },
    {
-    "question": "Vad vill författaren visa genom att nämna dem som bor intill motorvägar?",
+    "rev": 2,
+    "question": "Varför har hörseln enligt texten blivit valarnas viktigaste sinne?",
     "options": [
-     "Att djuren med tiden vänjer sig vid ett buller som är konstant.",
-     "Att djurens närvaro i en vik säger lite om hur väl de trivs där.",
-     "Att fartygstrafik går lättare att flytta på än trafiken på land.",
-     "Att människor och valar tar skada av buller på liknande sätt."
+     "Ljud når betydligt längre än ljus i vattnet.",
+     "De lever på så stora djup att ögonen har försvagats.",
+     "Deras läten är starkare än andra ljud i havet.",
+     "Deras byten avslöjar sig genom höga ljud."
     ],
-    "answer": 1,
-    "why": "Exemplet är ett svar på argumentet att valar som stannar inte kan ha det så illa. Precis som människor kan bo kvar trots trafiken stannar valen för matens skull, vad det än kostar.",
+    "answer": 0,
+    "why": "Ljuset sväljs snabbt av vattnet, medan låga toner dämpas mycket lite.",
     "wrong": [
-     "Författaren varnar just för att tolka djurens beteende som lyckad anpassning. Att de vänjer sig vid ljudet sägs inte.",
      "",
-     "Texten jämför inte hur trafik kan läggas om. Exemplet handlar om varför någon stannar på en bullrig plats.",
-     "Jämförelsen gäller varför man stannar kvar, och säger ingenting om vilka skador bullret ger hos människor."
+     "Texten säger att man ser dåligt även nära ytan, men inte att valarnas ögon har försvagats.",
+     "Hur starka lätena är jämfört med andra ljud är inte skälet som ges.",
+     "Kaskeloten hittar bytet genom ekot av sina egna klick. Att byten låter sägs inte."
     ],
-    "quote": "Folk bor också kvar intill motorvägar, och få av dem gör det för trafikens skull.",
-    "level": 2
+    "quote": "Ljud går däremot mer än fyra gånger så fort i vatten som i luft, och låga toner dämpas mycket lite.",
+    "level": 1
    },
    {
     "question": "Vad var det ”obehagliga” som iakttagelserna i Fundybukten antydde?",
@@ -448,22 +459,23 @@
   "text": "Den som klagar på ljudet i ett öppet kontorslandskap får ofta ett välment svar: på ett kafé är det ju betydligt mer oväsen, och där sitter folk frivilligt och arbetar. Iakttagelsen är riktig, och just därför är den värd att ta på allvar. Om det var ljudstyrkan som störde borde kafégästen ha det värst.\n\nForskare som har undersökt saken pekar gång på gång på en annan egenskap än decibel, nämligen hur begripligt talet är. Sorlet av trettio röster går inte att följa och kan därför lämnas åt sitt öde. En enda kollega som i normal samtalston reder ut en försenad leverans går alldeles utmärkt att följa, och hjärnan gör det vare sig vi vill eller inte. Särskilt påträngande tycks telefonsamtal vara. Då hörs bara den ena parten, och lyssnaren börjar ofrivilligt fylla i den andras repliker.\n\nDetta ställer en del goda råd på huvudet. Mattor och ljuddämpande skivor i taket sänker bullret, men när det allmänna sorlet försvinner kan de enskilda rösterna träda fram desto tydligare. Ett landskap kan med andra ord bli tystare och samtidigt svårare att tänka i.\n\nLandskapets försvarare brukar svara att poängen är samarbete och att tystnad aldrig var utlovad. Det är ett rimligt argument, så länge samarbetet verkligen uppstår. Men när man har mätt före och efter en flytt från avskärmade platser till öppna har det hänt att de anställda pratade mindre med varandra och i stället skickade fler meddelanden. Det låter bakvänt men är lätt att förstå: den som vet att tjugo personer hör på väljer gärna tangentbordet.\n\nAv detta följer inte att alla måste ha en egen dörr att stänga. Många arbetsuppgifter tål avbrott, och några blir rentav roligare av dem. Men den som planerar ett kontor gör klokt i att fråga vad som sägs i rummet, och vem som tvingas höra det, innan någon tar fram bullermätaren.",
   "questions": [
    {
-    "question": "Vilken roll spelar jämförelsen med kaféet i författarens resonemang?",
+    "rev": 2,
+    "question": "Varför är telefonsamtal enligt texten särskilt störande för den som sitter bredvid?",
     "options": [
-     "Den visar att klagomålen på ljudet i kontorslandskap till stor del är överdrivna.",
-     "Den visar att folk störs mindre av ljud på platser som de själva har valt.",
-     "Den visar att ljudnivån inte räcker som förklaring till att folk blir störda.",
-     "Den visar att ett jämnt sorl gör det lättare att hålla tankarna på arbetet."
+     "Man har svårt att avgöra om samtalet rör en själv.",
+     "Man hör dem bättre, eftersom folk höjer rösten i telefon.",
+     "Man vet att den som talar gärna hade haft samtalet i fred.",
+     "Man börjar ofrivilligt gissa vad den andra parten säger."
     ],
-    "answer": 2,
-    "why": "Författaren godtar iakttagelsen att det låter mer på kaféet och vänder den: om styrkan var orsaken borde kafégästen störas mest. Därför måste något annat än ljudnivån förklara problemet.",
+    "answer": 3,
+    "why": "Bara den ena parten hörs, och då börjar lyssnaren ofrivilligt fylla i den andras repliker.",
     "wrong": [
-     "Den som svarar med kaféet kanske menar det, men författaren använder jämförelsen för att hitta den verkliga orsaken till klagomålen, inte för att avfärda dem.",
-     "Texten nämner att folk sitter där frivilligt, men förklaringen som följer handlar om hur begripligt talet är, inte om att man har valt platsen.",
-     "",
-     "Texten säger att sorlet går att låta bli att lyssna på, inte att det hjälper någon att arbeta bättre."
+     "Texten säger ingenting om att lyssnaren undrar vem samtalet gäller.",
+     "Texten säger inget om högre röster. Det avgörande är hur begripligt talet är, inte ljudstyrkan.",
+     "Att vilja prata i fred nämns i samband med att folk skriver meddelanden, inte som skäl till att samtalen stör.",
+     ""
     ],
-    "quote": "Om det var ljudstyrkan som störde borde kafégästen ha det värst.",
+    "quote": "Då hörs bara den ena parten, och lyssnaren börjar ofrivilligt fylla i den andras repliker.",
     "level": 1
    },
    {
@@ -496,23 +508,24 @@
   "text": "Jag har en god vän som talar om en björntjänst när någon hjälper henne att flytta ett piano. Hon menar att tjänsten är stor och tung, som en björn. Själv har jag lärt mig att uttrycket kommer ur en fabel, där björnen vill jaga bort en fluga från sin sovande väns ansikte, tar till en sten och slår ihjäl honom. Jag känner det välbekanta sticket av irritation. Så säger man inte. Sedan bär vi pianot.\n\nSticket är värt att undersöka, för ur sådana stick har de flesta insändare om språket blivit till. Den som irriteras upplever att något håller på att gå sönder. Men historien är full av sådant som enligt samtiden höll på att gå sönder och som ingen längre sörjer. Långt in på 1900-talet förväntades den som skrev vårdat skriva ”vi voro” och ”de gingo”, fast de flesta sedan länge hade slutat säga så. När pluralformerna till slut gavs upp försvann en böjning som hade funnits lika länge som det har funnits svenska texter. Ändå är det svårt att peka på en enda tanke som inte går att uttrycka i dag därför att vi skriver ”vi var”. Att det rörde sig om flera personer framgick redan av subjektet, och böjningen upprepade beskedet.\n\nAv sådana exempel drar många slutsatsen att det som kallas förfall bara är förändring som ännu inte har hunnit bli gammal. Det är en tilltalande tanke, och den har den stora förtjänsten att stämma på det mesta. Ordet ”rolig” hängde en gång ihop med ro, som det fortfarande gör i danskan, och ingen svensk känner sig bestulen på något. Lågtyskan gav oss under medeltiden så vanliga ord som ”arbeta” och ”betala”, och den som i dag ville rensa ut dem skulle få svårt att ens beskriva sitt jobb.\n\nMen tanken bevisar för lite. Om brandvarnaren har tjutit tjugo gånger på grund av rostat bröd har vi lärt oss en del om brandvarnare. Om bränder har vi inte lärt oss någonting. Ska vi kunna tala om förfall på ett vettigt sätt måste vi därför säga vad det är som i så fall går förlorat, och för vem.\n\nTa björntjänsten igen. Så länge alla menade samma sak hade uttrycket en egen uppgift: det satte namn på hjälpen som stjälper, och något annat lika kort ord för den saken har vi knappast. När hälften av läsarna i stället tänker på en jättestor tjänst blir det oanvändbart för båda grupperna, eftersom ingen kan veta hur det uppfattas. Här invänder förändringens försvarare att språket läker. Behöver vi ett ord för en sak så skaffar vi oss ett. Det tror jag är riktigt, och språket som helhet kommer säkert att klara sig. Men språket som helhet har inga avtal att tolka och inga brev att besvara. Det har de människor som lever under åren då ordet betyder två saker, och deras besvär är verkligt även om barnbarnen inte kommer att märka något.\n\nSett så är förfallet en svacka mellan två ordningar. Det är en blygsammare sak än insändarna brukar beskriva, och den ger språkvårdaren en blygsammare uppgift: att avråda från ett ord medan det är tvetydigt och sluta med det när ordet har stadgat sig. Samma råd kan vara klokt ett årtionde och pedantiskt nästa, och den som ger det bör inte bli förolämpad när det blir föråldrat.\n\nDet finns emellertid en försämring som sällan ger något stick alls, eftersom den sker med oklanderlig grammatik. ”En översyn av insatsernas utformning har inletts i syfte att säkerställa en ändamålsenlig resursanvändning.” Varje böjning i den meningen är korrekt. Vad som sannolikt döljer sig i den är att vissa människor ska få mindre hjälp, men det får läsaren gissa sig till, liksom vem som har bestämt det. Den som berörs kan svårligen protestera mot något som inte har sagts.\n\nLika obemärkt går det till när ett helt område slutar att skötas på svenska. Om allt i en vetenskap skrivs på engelska uppstår inga svenska ord för det nya, och den dag forskaren ska förklara sin sak för en patient eller en domstol blir det svårt. Jag vill inte överdriva. Engelskan ger forskaren läsare som svenskan inte kan ge, och på de flesta håll är vi långt ifrån den dagen. Men en sådan tystnad är något helt annat än ett engelskt lånord som får svensk böjning. Lånordet är snarast ett tecken på att språket fortfarande arbetar.\n\nDet märkliga är hur illa vår irritation är fördelad. Den som skriver ”dem” där det skulle stå ”de” blir rättad inom några minuter. Den som skriver meningen om insatsernas utformning blir möjligen befordrad. Jag misstänker att det beror på att det första felet går att se utan att man läser vad som står. Det andra upptäcker man först när man har försökt förstå och misslyckats, och då ligger det nära till hands att tro att felet är ens eget.\n\nDärmed inte sagt att de små reglerna saknar värde. En gemensam norm gör att läsaren slipper snubbla, och den som vill bli tagen på allvar gör klokt i att behärska den. Men när normen mest används för att sortera människor har den bytt uppgift, ungefär som björntjänsten.\n\nMin vän vet numera vad uttrycket betydde från början. Hon använder det som förr, och jag har börjat fråga vad hon menar. Det tar två sekunder. Den frågan skulle jag gärna höra oftare, i synnerhet riktad till dem som har inlett en översyn.",
   "questions": [
    {
-    "question": "Vad vill författaren säga med exemplet om brandvarnaren?",
+    "rev": 2,
+    "question": "Vad gör enligt författaren ordet björntjänst oanvändbart för tillfället?",
     "options": [
-     "Att den som larmar för ofta till slut får omgivningen att sluta lyssna",
-     "Att många falska larm inte visar att språket är utom all fara",
-     "Att de flesta larm om språket med tiden har visat sig vara riktiga",
-     "Att språkvårdare bör lära sig att skilja stora språkfel från små"
+     "Man kan inte veta vilken av betydelserna den andre tänker på.",
+     "Man har fått ett nytt ord för hjälp som gör mer skada än nytta.",
+     "De som kan den gamla betydelsen är för få för att bli förstådda.",
+     "De som bryr sig om språket blir irriterade när de hör det."
     ],
-    "answer": 1,
-    "why": "Författaren håller med om att det mesta som har kallats förfall var ofarligt, men menar att tanken ”bevisar för lite”. Falska larm säger något om larmen och ingenting om ifall det någon gång brinner på riktigt.",
+    "answer": 0,
+    "why": "Hälften av läsarna tänker på en jättestor tjänst, och därför vet ingen hur ordet uppfattas.",
     "wrong": [
-     "Det är en rimlig tanke om falska larm i allmänhet, men texten handlar här om vad larmen bevisar, inte om att folk slutar lyssna.",
      "",
-     "Tvärtom: texten säger att tanken att förfall bara är förändring stämmer på det mesta, alltså att larmen oftast var falska.",
-     "Exemplet handlar inte om hur allvarliga olika fel är utan om vad man kan dra för slutsats av tidigare larm."
+     "Författaren säger att vi knappast har något annat lika kort ord för den saken.",
+     "Ungefär hälften sägs använda den nya betydelsen. Den gamla är alltså inte ovanlig.",
+     "Irritationen finns, men det är tvetydigheten som gör ordet oanvändbart."
     ],
-    "quote": "Om brandvarnaren har tjutit tjugo gånger på grund av rostat bröd har vi lärt oss en del om brandvarnare.",
-    "level": 2
+    "quote": "blir det oanvändbart för båda grupperna, eftersom ingen kan veta hur det uppfattas.",
+    "level": 1
    },
    {
     "question": "Hur ställer sig författaren till invändningen att språket läker?",
@@ -534,23 +547,24 @@
     "level": 2
    },
    {
-    "question": "Vad menar författaren med att normen kan ha ”bytt uppgift”?",
+    "rev": 2,
+    "question": "Vilket problem ser författaren med meningen om insatsernas utformning?",
     "options": [
-     "Den visar vem som räknas i stället för att göra texter lättare att läsa.",
-     "Den tolkas på så olika sätt att läsare och skribenter missförstår varandra.",
-     "Den har blivit så krånglig att de flesta har gett upp försöken att följa den.",
-     "Den hjälper den osäkre att bli tagen på allvar i stället för att stå i vägen."
+     "Den bryter mot reglerna för hur svenska ska skrivas.",
+     "Den döljer vad som ska hända och vem som ligger bakom.",
+     "Den innehåller ord som har fått en ny betydelse.",
+     "Den är översatt från engelska på ett klumpigt sätt."
     ],
-    "answer": 0,
-    "why": "Normens uppgift är enligt texten att läsaren ska slippa snubbla. När den mest används för att ”sortera människor” har den blivit ett sätt att skilja folk åt.",
+    "answer": 1,
+    "why": "Läsaren får gissa att vissa människor ska få mindre hjälp, och även vem som har bestämt det.",
     "wrong": [
+     "Varje böjning i meningen sägs vara korrekt.",
      "",
-     "Det är vad som har hänt med ordet björntjänst. Likheten med normen är att båda har fått en ny uppgift, inte att normen har blivit tvetydig.",
-     "Texten säger ingenting om att reglerna har blivit krångligare eller att folk har gett upp.",
-     "Texten säger att den som vill bli tagen på allvar bör kunna normen, men det är ett råd och inte den nya uppgift som författaren kritiserar."
+     "Ändrad betydelse gäller ordet björntjänst, inte den här meningen.",
+     "Engelskan tas upp i ett annat stycke och gäller vetenskapens språk."
     ],
-    "quote": "Men när normen mest används för att sortera människor har den bytt uppgift, ungefär som björntjänsten.",
-    "level": 2
+    "quote": "men det får läsaren gissa sig till, liksom vem som har bestämt det.",
+    "level": 1
    },
    {
     "question": "Vilket påstående sammanfattar bäst författarens syn på språkförfall?",
@@ -601,22 +615,23 @@
     "level": 2
    },
    {
-    "question": "Varför tar författaren upp mätningarna i de grönländska borrhålen?",
+    "rev": 2,
+    "question": "Hur förklarar texten att luften i ett borrprov är yngre än isen runt omkring?",
     "options": [
-     "De visar att luften i isen ger säkrare besked om temperaturen än vad vattnet gör.",
-     "De visar att en källa kan ge en skev bild utan att det märks på uppgifterna.",
-     "De visar att temperaturen under istiden växlade betydligt mer än man hade trott.",
-     "De visar att äldre metoder för att räkna årslager har gett en felaktig tidsskala."
+     "Luften byts ut när provet dras upp till ytan.",
+     "Luften kan dateras noggrannare än isen.",
+     "Luften kan röra sig i snön tills den har packats hårt.",
+     "Luften tränger in i isen när lagren blir uttunnade på djupet."
     ],
-    "answer": 1,
-    "why": "Syret visade för mild istid, troligen för att det snöade så lite på vintrarna. Felet upptäcktes först med en annan metod, eftersom det inte fanns något i syrehalterna som avslöjade luckan.",
+    "answer": 2,
+    "why": "Bubblorna stängs först flera tiotal meter ner. Dittills kan ny luft blandas in i gammal snö.",
     "wrong": [
-     "Det som jämförs är syret i isen och temperaturen i borrhålen. Luftbubblorna används inte som termometer i texten.",
+     "Att provet skulle förändras vid borrningen nämns inte.",
+     "Bättre dateringar har ändrat hur stor skillnaden tros vara, men de är inte orsaken till den.",
      "",
-     "Mätningarna visade att istiden var kallare än syret antydde, inte att temperaturen växlade mer.",
-     "Räkningen av årslager tas upp i ett senare stycke och har inget med borrhålens temperatur att göra."
+     "Uttunnade lager gör det svårt att räkna åren men sägs inte släppa in luft."
     ],
-    "quote": "Arkivet hade fört bok över somrarna och hoppat över det mesta av resten, och i syrehalterna fanns ingenting som avslöjade luckan.",
+    "quote": "Fram till dess kan luften röra sig i den.",
     "level": 2
    },
    {
@@ -639,22 +654,23 @@
     "level": 3
    },
    {
-    "question": "Vilken slutsats om den äldsta isen ger texten stöd för?",
+    "rev": 2,
+    "question": "Vad av följande sammanfattar bäst vad texten handlar om?",
     "options": [
-     "Den tyder på att klimatet var jämnare då än under den senaste istiden.",
-     "Den kan mycket väl dölja en lika stor ökning av koldioxiden som dagens.",
-     "Den avslöjar kanske inte alla de svängningar som klimatet har gjort.",
-     "Dess luft har blandats så mycket att koldioxidhalten inte går att mäta."
+     "Hur en dansk forskares idé visade sig bygga på ett missförstånd",
+     "Hur klimatet har växlat mellan istider och varma perioder i 800 000 år",
+     "Varför koldioxiden har fått för stor plats i debatten om klimatet",
+     "Vad inlandsisen kan berätta om klimatet och var gränserna för det går"
     ],
-    "answer": 2,
-    "why": "I den äldsta isen ryms mer än tusen år i en meter och luften hann blandas, så en kort topp slätas ut eller försvinner. Svängningar kan därför ha funnits utan att synas.",
+    "answer": 3,
+    "why": "Texten förklarar vad vattnet och bubblorna i isen visar och går sedan igenom felkällorna, en efter en.",
     "wrong": [
-     "Just den slutsatsen varnar texten för: en jämn kurva är inget bevis för ett jämnt klimat.",
-     "Texten säger tvärtom att en så stor ökning borde ha lämnat spår. Det är de mindre och kortare som kan ha försvunnit.",
-     "",
-     "Att korta toppar slätas ut betyder inte att halten är omätbar. Texten använder mätningar från hela perioden."
+     "Dansgaards idé visade sig stämma.",
+     "Växlingarna nämns, men texten handlar om källan till kunskapen och inte om klimatets historia i sig.",
+     "Författaren avvisar tvärtom slutsatsen att koldioxiden saknar betydelse.",
+     ""
     ],
-    "quote": "En ökning så stor som dagens borde ha lämnat spår, men mindre och kortare svängningar kan ha kommit och gått utan att vi ser dem.",
+    "quote": "man har tagit reda på varifrån det såg och vad som skymde sikten.",
     "level": 2
    }
   ]
@@ -687,22 +703,23 @@
     "level": 1
    },
    {
-    "question": "”Rättelsen upprepar därmed något av felet.” Vad är det som upprepas?",
+    "rev": 2,
+    "question": "Vilken underrubrik passar bäst till texten?",
     "options": [
-     "Ländernas storlek i förhållande till varandra blir missvisande.",
-     "En karta avsedd för experter sprids till elever utan förklaring.",
-     "Sjöfartens behov får styra hur kontinenterna ska återges.",
-     "Ett av flera möjliga val får framstå som den sanna bilden."
+     "Därför bör Mercators karta tas ner från väggen",
+     "Så rättades Mercators gamla misstag till",
+     "Så påverkar kartor hur vi ser på andra länder",
+     "Därför kan ingen världskarta visa allt rätt"
     ],
     "answer": 3,
-    "why": "Direkt efteråt förklaras vad som menas: en bild av hur världen ”egentligen” ser ut byts mot en annan, och betraktaren fortsätter att tro att det finns en sådan bild på plant papper.",
+    "why": "Texten börjar med att ett klot inte kan plattas till utan att något förvrids och slutar med att varje karta bygger på ett val.",
     "wrong": [
-     "Det gäller Mercators karta. De ytriktiga kartorna ger tvärtom rätt proportioner.",
-     "Texten säger inget om att de ytriktiga kartorna var gjorda för experter eller att en förklaring saknades.",
-     "Sjöfarten styrde Mercators val. De ytriktiga kartorna kom som en reaktion mot just den kartan.",
+     "Författaren kritiserar inte en enda karta utan tanken att någon karta är den riktiga. Till sjöss var Mercators val klokt.",
+     "Rättelsen sägs upprepa något av felet. Den blev ingen lösning.",
+     "Kartornas påverkan berörs när proportionerna nämns, men texten handlar främst om att kartan måste välja.",
      ""
     ],
-    "quote": "Den ersätter en bild av hur världen egentligen ser ut med en annan, och låter betraktaren behålla tron att det finns en sådan bild på plant papper.",
+    "quote": "Kartritaren kan bevara vinklarna eller ytornas inbördes storlek, men måste välja.",
     "level": 2
    }
   ]
@@ -735,42 +752,44 @@
     "level": 3
    },
    {
-    "question": "Författaren skriver att slumpen ”har fått ett nytt uppdrag”. Vari ligger skillnaden mot Aten?",
+    "rev": 2,
+    "question": "Vad gällde för den som hade lottats till ett ämbete i Aten?",
     "options": [
-     "Förr skulle den sprida makten till en snäv krets, nu ska den nå ut till hela folket.",
-     "Förr tillsatte den dem som skulle besluta, nu mäter den vad folk redan tycker.",
-     "Förr lät den många turas om vid makten, nu ska den ge ett urval som speglar alla.",
-     "Förr hindrade den rika från att styra, nu ska den hindra partierna från att göra det."
+     "Han hade rätt att lämna över uppdraget till någon annan.",
+     "Han kunde få sitta kvar om folkförsamlingen var nöjd.",
+     "Han måste ha suttit i rådet innan han kunde tillträda.",
+     "Han fick stå till svars för sitt arbete efteråt."
     ],
-    "answer": 2,
-    "why": "I Aten hann en stor del av medborgarna sitta i rådet. I dag når brevet bara några få, och därför ska slumpen i stället ge ett tvärsnitt av befolkningen.",
+    "answer": 3,
+    "why": "Den som lottats satt vanligen ett år och måste efteråt redovisa vad han hade gjort.",
     "wrong": [
-     "Kretsen var snäv i Aten, men texten säger att de allra flesta i dag aldrig får något brev. Det nya uppdraget är att ge ett tvärsnitt.",
-     "Jämförelsen med opinionsundersökningen gäller urvalet. Deltagarna i råden överlägger, frågar ut sakkunniga och byter ofta åsikt.",
-     "",
-     "Medborgarråden bereder frågor som partierna undvikit, men texten säger inte att de ska hindra partierna från att styra."
+     "Någon sådan rätt nämns inte.",
+     "Uppdraget gällde vanligen ett år, och texten säger inget om förlängning.",
+     "Den som skulle tillträda fick svara på frågor om sin vandel. Något krav på att ha suttit i rådet nämns inte.",
+     ""
     ],
-    "quote": "Den ska ge ett tvärsnitt, en befolkning i miniatyr vars slutsatser vi andra antas kunna känna igen som våra.",
-    "level": 2
+    "quote": "satt vanligen ett år och måste efteråt redovisa vad han hade haft för sig.",
+    "level": 1
    },
    {
-    "question": "Vad vill författaren ha sagt med jämförelsen mellan två jämnåriga från samma kommun?",
+    "rev": 2,
+    "question": "Vad gör arrangörerna för att ett medborgarråd ska likna befolkningen?",
     "options": [
-     "Att den andra lottningen lägger större vikt vid ålder och bostadsort än vid kunskap.",
-     "Att det kan finnas osynliga skillnader mellan dem som avstår och dem som deltar.",
-     "Att medborgarråd borde välja deltagare efter hur starkt deras engagemang är.",
-     "Att den som är ointresserad av politik sällan har något att tillföra ett råd."
+     "De bjuder in fler från grupper som är ointresserade av politik.",
+     "De låter dem som har tackat nej utse en ersättare.",
+     "De lottar en gång till bland dem som har tackat ja.",
+     "De ger deltagarna tid att lyssna på människor med olika bakgrund."
     ],
-    "answer": 1,
-    "why": "Den andra lottningen rättar till ålder, kön, bostadsort och utbildning. Men den som finner politik meningslös och den som finner den spännande kan ha samma uppgifter på blanketten, och då märks inte att den ene saknas.",
+    "answer": 2,
+    "why": "Många tackar nej, och därför lottar man på nytt bland de villiga så att ålder, kön, bostadsort och utbildning fördelas som i befolkningen.",
     "wrong": [
-     "Utbildning är en av de saker som lottningen tar hänsyn till. Det som går förlorat är de människor som inte bryr sig om politik alls.",
+     "Just ointresse går inte att fylla i på en blankett, och därför kommer man inte åt det.",
+     "Ingen utser själv sin ersättare. En andra lottning avgör.",
      "",
-     "Författaren beskriver ett problem med urvalet men föreslår inte att man ska välja efter engagemang.",
-     "Det är nästan tvärtom: författaren ser det som en brist att de ointresserade saknas."
+     "Deltagarna får gott om tid och får fråga ut sakkunniga, men det påverkar inte vilka som sitter i rådet."
     ],
-    "quote": "Det hjälper, men bara mot sådant som går att fylla i på en blankett.",
-    "level": 2
+    "quote": "Arrangörerna brukar svara med att lotta en andra gång bland de villiga",
+    "level": 1
    },
    {
     "question": "Vilken tanke ligger bakom den fråga som författaren låter en atenare ställa i slutet?",
@@ -802,22 +821,23 @@
   "text": "Den som ror över en grund vik en stilla sommardag kan få se en äng under båten. Långa smala blad lutar åt samma håll, som om det blåste där nere, och mellan dem står småfisk orörlig i skuggan. Det är ålgräs, och trots läget är det ingen alg. Växten har rötter, blommor och frön, och den härstammar från förfäder på land som för mycket länge sedan återvände till havet. Länge intresserade den mest fiskare, sjöfåglar och en och annan botanist. På senare år har den fått en ny publik, för i bottnen under bladen ligger kol.\n\nAlla växter tar upp koldioxid, och det mesta lämnas snart tillbaka. När ett löv faller i skogen bryts det ner av svampar och bakterier som andas ut kolet igen. I en ålgräsäng går det trögare, eftersom slammet en liten bit ner är nästan fritt från syre. Döda rötter kan bli liggande i hundratals år. Dessutom bromsar bladen vattnet, så att partiklar som svävat förbi sjunker och begravs. En del av förrådet kommer alltså från plankton, tång och jord någon annanstans ifrån, och ängen är i lika hög grad en fälla som en producent. Mangroveskogar längs tropiska kuster och saltängar i tidvattenzonen fungerar på liknande sätt. Tillsammans har de gett upphov till ett begrepp, blått kol, som numera dyker upp i både klimatplaner och investeringsprospekt.\n\nSiffrorna bakom begreppet är lockande, men de förtjänar att läsas långsamt. Räknat per kvadratmeter kan de rikaste ängarna mäta sig med skogsmark. Räknat på hela jorden täcker de en mycket liten yta, och bredvid utsläppen från olja, gas och stenkol är deras årliga upptag blygsamt. Dessutom är variationen stor. En äng i en skyddad, lerig vik kan ha ett förråd som är många gånger större än det i en äng på sandbotten vid öppen kust, fast bladen ser likadana ut från båten. Den som tar ett medelvärde från det ena stället och multiplicerar med ytan på det andra får fram ett tal, men knappast kunskap.\n\nViktigare än vad ängarna tar upp under ett år är kanske vad de redan håller i. Om gräset försvinner slutar rötterna att binda bottnen, vågorna kommer åt slammet, och det som legat begravt i sekler virvlar upp i syrerikt vatten. Hur mycket som då blir koldioxid är osäkert, eftersom en del sjunker till bottnen på nytt, men åt vilket håll det bär är klart. Ett förråd som har byggts upp sedan medeltiden kan skingras på några stormiga vintrar. Åt andra hållet finns ingen genväg.\n\nFörluster av det slaget har skett på många håll. Av de ålgräsängar som växte längs den svenska västkusten på 1980-talet är nära hälften borta i dag, och orsakerna går in i varandra. Övergödning gynnar trådformiga alger som lägger sig över bladen och tar ljuset. Algerna hålls normalt efter av små betande kräftdjur, men när torsken fiskades ner blev det gott om de mindre rovfiskar som torsken brukade äta, och de lever bland annat av kräftdjur. Ett hårt fiske efter en stor fisk kan på så sätt till slut visa sig som ludd på ett grässtrå.\n\nVarför då inte plantera nytt? Det går, och det görs: dykare sätter skott för hand, ett i taget. Men på flera platser har skotten dött trots att tillförseln av näring har minskat och mycket på papperet talade för dem. En förklaring är att en äng i hög grad skapar de villkor den själv behöver. Så länge den fanns dämpade den vågorna och höll slammet på plats, och därför var vattnet klart nog för att ljuset skulle nå ner till den. Utan äng grumlas vattnet så fort det blåser upp. En botten som en gång var täckt av gräs har blivit en plats där gräs inte kan växa, och den kan vara lika stabil i sitt nya tillstånd som i sitt gamla.\n\nEtt av de mest kända lyckade försöken gjordes under andra förutsättningar. I några grunda laguner i Virginia, på den amerikanska östkusten, slogs ålgräset ut på 1930-talet av en sjukdom och en orkan. Vattnet var i årtiondena därefter fortfarande klart nog, men de närmaste bestånden låg för långt bort för att deras frön skulle nå dit. När forskare omkring år 2000 började så ut frön bredde ängarna med tiden ut sig över tusentals hektar, långt utanför de rutor där någon hade sått. Det som fattades där var alltså frön. I en grumlig vik fattas något annat, och det går inte att köpa på säck.\n\nDetta har betydelse för vad man kan begära av det blå kolet. Företag som vill kompensera för sina utsläpp visar intresse för kustens växter, och pengarna behövs. Men ett planterat skott är ett löfte om ett upptag som ligger årtionden framåt, på en plats där det kanske inte överlever, medan utsläppet sker nu. Den som i stället stoppar en muddring eller flyttar en brygga, så att en gammal äng får vara i fred, räddar ett förråd som redan finns. Det är svårare att sälja, eftersom resultatet består i att ingenting händer.\n\nDet finns också skäl att inte låta kolet föra hela talan. De ängar som lagrar mest är inte säkert de där flest torskyngel växer upp, eller de som bäst skyddar en strand mot vågorna. Om kolet blir det enda som räknas får den leriga viken skydd och den sandiga en småbåtshamn, fast småfisken står lika stilla i skuggan på båda ställena.",
   "questions": [
    {
-    "question": "Vad innebär det att man kan få fram ”ett tal, men knappast kunskap”?",
+    "rev": 2,
+    "question": "Varför bryts växtdelar ner långsammare i en ålgräsäng än i en skog?",
     "options": [
-     "Att ängarnas förråd är för små för att kunna mätas med säkerhet.",
-     "Att mängden kol i en äng inte säger något om dess värde för fisken.",
-     "Att en uppgift från en plats inte utan vidare gäller på en annan.",
-     "Att forskare hellre mäter ängarnas yta än kolet i bottnen under dem."
+     "Ålgräsets rötter är segare än löven från träden.",
+     "Det finns nästan inget syre en bit ner i bottnen.",
+     "Det finns varken svampar eller bakterier i havet.",
+     "Bladen skymmer det ljus som nedbrytningen kräver."
     ],
-    "answer": 2,
-    "why": "En lerig vik kan hålla många gånger mer kol än en sandbotten. Multiplicerar man medelvärdet från det ena stället med ytan på det andra blir svaret en siffra som inte säger hur det faktiskt är.",
+    "answer": 1,
+    "why": "I skogen andas svampar och bakterier ut kolet igen. I bottnen under ängen är det ont om syre, och då går det trögare.",
     "wrong": [
-     "Texten säger att de rikaste ängarna kan mäta sig med skogsmark. Problemet är att förråden skiljer sig så mycket åt.",
-     "Den tanken kommer först i slutet av texten. Här handlar det om att räkna på mängden kol.",
+     "Hur sega rötterna är nämns inte.",
      "",
-     "Texten säger inget om vad forskare föredrar att mäta. Den varnar för att flytta ett medelvärde mellan olika platser."
+     "Texten säger att nedbrytningen går trögare, inte att det saknas något som bryter ner.",
+     "Bladen bromsar vattnet. Ljus sägs inte behövas för nedbrytningen."
     ],
-    "quote": "Den som tar ett medelvärde från det ena stället och multiplicerar med ytan på det andra får fram ett tal, men knappast kunskap.",
+    "quote": "I en ålgräsäng går det trögare, eftersom slammet en liten bit ner är nästan fritt från syre.",
     "level": 1
    },
    {
@@ -859,22 +879,23 @@
     "level": 3
    },
    {
-    "question": "Varför är det, enligt författaren, ”svårare att sälja” skyddet av gamla ängar?",
+    "rev": 2,
+    "question": "Vilken underrubrik passar bäst till texten?",
     "options": [
-     "Vinsten kommer så långt fram i tiden att få företag vill vänta på den.",
-     "Vinsten är en utebliven förlust och ger därför inget nytt att visa upp.",
-     "Vinsten är osäker eftersom gamla ängar ofta dör trots att de skyddas.",
-     "Vinsten tillfaller fisket och stränderna snarare än dem som betalar för den."
+     "Bättre att bevara gamla ängar än att lita på nya",
+     "Havets ängar kan ta hand om industrins utsläpp",
+     "Företagen måste betala för ängarna de förstör",
+     "Planterat ålgräs växer sällan på svenska bottnar"
     ],
-    "answer": 1,
-    "why": "Den som stoppar en muddring ser till att kolet ligger kvar. Nyttan är att något inte händer, och det är svårare att marknadsföra än en ny plantering.",
+    "answer": 0,
+    "why": "Det som redan ligger i bottnen är viktigast, nya ängar är osäkra och att låta en gammal äng vara räddar ett förråd som finns.",
     "wrong": [
-     "Det är planteringen som ger resultat först om årtionden. Skyddet räddar ett förråd som redan finns.",
      "",
-     "Osäkerheten gäller de planterade skotten. Texten säger inte att skyddade gamla ängar brukar dö.",
-     "Fisk och stränder tas upp i nästa stycke, men inte som en förklaring till varför skyddet är svårt att sälja."
+     "Bredvid utsläppen från olja, gas och stenkol sägs ängarnas upptag vara blygsamt.",
+     "Företagen nämns för att de vill kompensera för sina utsläpp, inte för att de har förstört ängar.",
+     "Misslyckade planteringar tas upp, men de är en del av ett större resonemang."
     ],
-    "quote": "Det är svårare att sälja, eftersom resultatet består i att ingenting händer.",
+    "quote": "räddar ett förråd som redan finns.",
     "level": 2
    }
   ]
@@ -888,41 +909,43 @@
   "text": "Den som antecknar på dator hinner med mer. Det är maskinens självklara fördel, och kanske också problemet med den. En van skribent kan nästan hålla jämna steg med en föreläsare, och då är frestelsen stor att låta orden gå raka vägen från örat till fingrarna. Med penna är det omöjligt. Handen är för långsam, och den som skriver för hand tvingas därför hela tiden avgöra vad som är värt att få med. Det valet kräver att man har förstått något av det som sägs.\n\nSå lyder i alla fall den vanliga förklaringen till att studenter som antecknat för hand i några uppmärksammade försök har klarat frågor om sammanhang bättre än de som suttit vid datorn. Resultaten har spritts ivrigt, inte minst av oss som redan tyckte om pennor. Mindre känt är att senare försök att upprepa dem har gett en splittrad bild, där skillnaden ibland har varit liten och ibland inte gått att finna alls.\n\nÄndå tycker jag att förklaringen förtjänar att tas på allvar, just därför att den säger mindre om pennan än vi pennvänner gärna vill tro. Är det urvalet som gör nytta, borde den som sammanfattar på tangentbord lära sig lika mycket. Haken är att få verkar göra det. När deltagarna i ett försök uttryckligen ombads att använda egna ord fortsatte många vid datorerna att skriva av. En god föresats räcker tydligen inte långt när verktyget drar åt ett annat håll.\n\nTill detta kommer en fråga som sällan ställs: vad ska anteckningarna användas till? För den som aldrig öppnar blocket igen är det själva skrivandet som ska göra jobbet. Den som däremot ska läsa in en kurs tre månader senare, när föreläsningen är glömd, kan ha större glädje av datorns utförliga avskrift än av fyra välvalda rader och en pil som pekar mot något oläsligt.",
   "questions": [
    {
-    "question": "Vad menar författaren med att förklaringen ”säger mindre om pennan än vi pennvänner gärna vill tro”?",
+    "rev": 2,
+    "question": "Vad har enligt texten hänt när man har försökt upprepa de uppmärksammade försöken?",
     "options": [
-     "Att skillnaden mellan redskapen har krympt när försöken har gjorts om.",
-     "Att pennan främst är till hjälp för den som redan trivs med att skriva för hand.",
-     "Att det som ger nytta är att välja ut, något som i princip går med båda redskapen.",
-     "Att den som skriver för hand ofta har förstått ämnet redan före föreläsningen."
+     "Det har visat sig att de första försöken hade gjorts på fel sätt.",
+     "Resultaten har blivit desamma så länge deltagarna är studenter.",
+     "Pennans fördel har ibland visat sig liten eller saknats helt.",
+     "Datorn har visat sig vara bättre när det gäller frågor om sammanhang."
     ],
     "answer": 2,
-    "why": "Enligt texten är det urvalet som gör nytta, och då borde den som sammanfattar på tangentbord lära sig lika mycket. Fördelen sitter alltså i arbetssättet och är inte bunden till pennan.",
+    "why": "De senare försöken ger en splittrad bild, där skillnaden ibland är liten och ibland inte går att finna.",
     "wrong": [
-     "Det stämmer att senare försök gett en splittrad bild, men det sägs i stycket innan. Formuleringen handlar om vad förklaringen innebär, även om den är riktig.",
-     "Pennvänner nämns som de som gärna spred resultaten. Texten säger inget om att de skulle ha större nytta av pennan än andra.",
+     "Inget fel i de första försöken nämns.",
+     "Bilden sägs vara splittrad, och texten kopplar inte det till vilka deltagarna var.",
      "",
-     "Texten säger att urvalet kräver att man förstår något av det som sägs medan man lyssnar. Om förkunskaper står det ingenting."
+     "Texten säger att skillnaden kunde försvinna, men inte att den vändes till datorns fördel."
     ],
-    "quote": "Är det urvalet som gör nytta, borde den som sammanfattar på tangentbord lära sig lika mycket.",
-    "level": 2
+    "quote": "där skillnaden ibland har varit liten och ibland inte gått att finna alls.",
+    "level": 1
    },
    {
-    "question": "Vad vill författaren få fram med exemplet om den som läser in en kurs tre månader senare?",
+    "rev": 2,
+    "question": "Vad av följande sammanfattar bäst vad texten kommer fram till?",
     "options": [
-     "Att det bästa sättet att anteckna beror på om anteckningarna ska läsas igen.",
-     "Att minnet av en föreläsning bleknar fortare för den som har skrivit av den.",
-     "Att handskrivna anteckningar i regel är för knapphändiga för att vara till hjälp.",
-     "Att förståelsen fördjupas om det går en tid mellan föreläsningen och läsningen."
+     "Den som vill förstå det som sägs bör lämna datorn hemma och anteckna för hand.",
+     "Det avgörande är att välja ut det viktiga och vad anteckningarna ska användas till.",
+     "Datorn är att föredra, eftersom den som skriver fort kan få med allt som sägs.",
+     "Försöken är så motstridiga att de inte säger något om hur man bör anteckna."
     ],
-    "answer": 0,
-    "why": "Sista stycket ställer två användningar mot varandra: för den som aldrig läser om är skrivandet det viktiga, för den som läser igen kan en utförlig avskrift vara bättre. Syftet avgör vad som är bäst.",
+    "answer": 1,
+    "why": "Nyttan verkar ligga i urvalet och inte i pennan, och den som ska läsa in kursen senare kan ha mer glädje av datorns avskrift.",
     "wrong": [
+     "Så enkelt gör inte författaren det. Datorns avskrift kan vara bättre för den som läser den långt senare.",
      "",
-     "Föreläsningen är glömd efter tre månader, men texten säger inte att den som skrev av glömde fortare än någon annan.",
-     "Det säger för mycket. De få raderna och den oläsliga pilen gäller den som ska läsa igen långt senare, och för andra läsare är handskriften enligt texten ingen nackdel.",
-     "De tre månaderna förklarar varför man behöver bra anteckningar. Att själva väntan skulle ge bättre förståelse står det inget om."
+     "Att få med allt sägs vara datorns fördel men kanske också dess problem.",
+     "Resultaten är splittrade, men författaren vill ändå ta förklaringen på allvar."
     ],
-    "quote": "För den som aldrig öppnar blocket igen är det själva skrivandet som ska göra jobbet.",
+    "quote": "Till detta kommer en fråga som sällan ställs: vad ska anteckningarna användas till?",
     "level": 2
    }
   ]
@@ -936,42 +959,44 @@
   "text": "År 1688 lade en ung läkarstudent i Basel, Johannes Hofer, fram en avhandling om en åkomma som vanligt folk redan hade ett namn på. Schweizare som vistades långt hemifrån, ofta som soldater eller i tjänst hos andra, kunde drabbas av Heimweh, hemsjuka: de sov illa, slutade äta, fick hjärtklappning och tynade i värsta fall bort. För att bli en sak för läkarvetenskapen behövde sjukdomen ett lärdare namn, och Hofer satte samman ett av två grekiska ord, nostos för hemkomst och algos för smärta. Det är lätt att tro att ordet nostalgi är antikt. I själva verket är det yngre än mikroskopet.\n\nDärmed hade längtan fått en diagnos, och diagnosen krävde en orsak. Under 1700-talet föreslogs flera. En schweizisk naturforskare skyllde på lufttrycket: den som vuxit upp i tunn alpluft pressades samman av den tyngre luften nere på slätten, så att blodet inte kunde röra sig som det skulle. Den hemsjuke led alltså av en höjdskillnad. Man ler gärna åt förklaringen och missar då vad den uträttade. Mot lufttrycket hjälper inget mod. Den som grät efter sin hemby kunde vara hur tapper som helst; det var fysiken som hade tagit honom.\n\nMärkligare är att också botemedlet togs på allvar. Läkarna ordinerade det mesta som tiden hade att erbjuda, från laxermedel till opium, men flera av dem medgav att det säkraste var att skicka hem patienten. Ibland sades det räcka med löftet: den sjuke började repa sig så snart resan var bestämd. Om dem som inte fick resa berättades det att de dog. Vad de faktiskt dog av går knappast att säga i efterhand, för härlägren var fulla av smitta, och mycket som vi skulle kalla depression fick rymmas under ordet. Men själva tanken är värd att stanna vid. Nostalgi var en sjukdom med en adress. Den som led visste vart han ville, och dit gick det en väg.\n\nFilosofen Jean-Jacques Rousseau, själv från Genève, återgav i sitt musiklexikon en uppgift om att schweiziska trupper var förbjudna att spela en viss vallåt, eftersom soldater som hörde den brast i gråt, deserterade eller dog. Om förbudet verkligen har funnits är osäkert. Intressantare är Rousseaus kommentar. Den som sökte hemligheten i själva melodin letade på fel ställe, menade han, för på främlingar hade den ingen verkan alls. Låten fungerade som ett minnestecken. Den väckte landet, vanorna och ungdomen till liv, och med dem sorgen över att ha förlorat alltsammans. Här, i en anmärkning om en vallåt, börjar adressen bli otydlig. Bergen ligger kvar där de låg. Det gör inte ungdomen.\n\nNågra årtionden senare drog Immanuel Kant ut konsekvensen. Han hade hört att de hemsjuka som verkligen kom hem ofta blev besvikna, och därmed också botade. Själva trodde de att det var hembygden som hade förändrats. Kant misstänkte att det de hade saknat var sin egen ungdom, och dit finns det ingen skjuts.\n\nUngefär så förstår vi ordet i dag. Under 1800-talet försvann nostalgin långsamt ur läkarnas värld, även om fältläkare antecknade den som sjukdom ännu under det amerikanska inbördeskriget. Längtan bytte föremål, från en plats till en tid, och den bytte samtidigt status, från farlig till harmlös och så småningom till lite löjlig. Det sägs ibland att vi därmed har lärt oss att förstå känslan rätt. Jag är inte säker. Den som i dag ligger sömnlös av längtan efter ett land hon har tvingats lämna får sällan höra ordet nostalgi. Det har flyttat till dem av oss som har det ganska bra.\n\nOch hos oss har det blivit en affär. Gamla skivor pressas på nytt i vinyl, filmer görs om för dem som såg originalet som barn, och telefoner med skarpare kameror än någonsin har filter som får bilderna att se blekta ut. Att sådant lockar även människor som är för unga för att ha varit med brukar anses avslöjande, eftersom de längtar efter något de inte har förlorat. Vallåten gick bara hem hos den som hade vuxit upp med den. Den moderna nostalgivaran har löst det problemet och levererar minnet på köpet. Den skiljer sig också från Hofers kur på en annan punkt. Den som kom hem var frisk och behövde inget mer. En tid kan man däremot inte resa till, och därför går det att sälja biljetter dit hur länge som helst.\n\nAv detta kunde man dra slutsatsen att nostalgi är en sorts bedrägeri, och så har den ofta beskrivits: som en förfalskning av det förflutna, där regniga somrar blir soliga och trånga kök blir hemtrevliga. Den kritiken är riktig och ganska ointressant. Knappast någon begär av sin längtan att den ska hålla i en domstol. Psykologer som under de senaste decennierna har studerat känslan har dessutom funnit att den ofta gör människor gott. Den infinner sig gärna när vi är ensamma, och den handlar för det mesta om stunder med andra; efteråt känner vi oss en aning mindre övergivna. Det låter mer som en medicin än som en sjukdom, låt vara en medicin med kort verkan.\n\nKanske kan man läsa själva förfalskningen på ett annat sätt. Där minnet har putsat som mest syns det också vad vi tycker fattas. Den som talar varmt om barndomens långa, händelselösa eftermiddagar ger dåliga upplysningar om sin barndom men ganska goda om sin kalender. Vart vill du? Den frågan kunde Hofers patienter svara på utan att tveka. Den är fortfarande värd att ställa, även om svaret numera sällan går att hitta på en karta.",
   "questions": [
    {
-    "question": "Vilken betydelse tillskriver författaren teorin om lufttrycket?",
+    "rev": 2,
+    "question": "Vad av följande sammanfattar bäst den utveckling som texten beskriver?",
     "options": [
-     "Den gav läkarna ett skäl att pröva andra kurer än hemresan.",
-     "Den befriade de hemsjuka från misstanken om svag karaktär.",
-     "Den förklarade varför så många soldater dog långt hemifrån.",
-     "Den gjorde folkets benämning på sjukdomen vetenskapligt godtagbar."
+     "En sjukdom som gick att bota blev en känsla att tjäna pengar på.",
+     "En känsla som alla delade blev en sjukdom som drabbade få.",
+     "En påhittad diagnos ersattes av en riktig medicinsk förklaring.",
+     "En längtan efter ungdomen blev en längtan efter hemlandet."
     ],
-    "answer": 1,
-    "why": "Författaren säger att man missar vad förklaringen uträttade om man bara ler åt den: mot lufttrycket hjälper inget mod. Den som led kunde alltså vara tapper och ändå bli sjuk.",
+    "answer": 0,
+    "why": "Hofers patienter blev friska när de fick resa hem. I dag är nostalgin harmlös och har blivit en affär.",
     "wrong": [
-     "Laxermedel och opium nämns, men texten kopplar dem inte till lufttrycket. De beskrivs som det mesta som tiden hade att erbjuda.",
      "",
-     "Dödsfallen tas upp i ett annat stycke, och där sägs orsaken vara svår att veta, med smitta och depression som möjligheter.",
-     "Det var Hofers grekiska namn som gjorde sjukdomen till en sak för läkarvetenskapen. Teorin om lufttrycket kom senare."
+     "Det är tvärtom. Nostalgin började som en sjukdom hos människor långt hemifrån.",
+     "Nostalgin försvann ur läkarnas värld. Den fick ingen ny medicinsk förklaring.",
+     "Det är tvärtom. Längtan gick från en plats till en tid."
     ],
-    "quote": "Mot lufttrycket hjälper inget mod. Den som grät efter sin hemby kunde vara hur tapper som helst; det var fysiken som hade tagit honom.",
+    "quote": "Längtan bytte föremål, från en plats till en tid, och den bytte samtidigt status",
     "level": 2
    },
    {
-    "question": "Vilken funktion har Rousseau och Kant i författarens resonemang?",
+    "rev": 2,
+    "question": "Varför hittade Johannes Hofer på ett nytt ord för hemsjuka?",
     "options": [
-     "De visar att läkarnas tro på hemresan som botemedel saknade grund.",
-     "De visar hur hemsjukan började betraktas som harmlös och lite löjlig.",
-     "De visar att en melodi kan väcka längtan även hos dem utan egna minnen.",
-     "De visar hur längtans mål gled från en plats till ett skede i livet."
+     "Det grekiska ordet hade fallit i glömska.",
+     "Läkarvetenskapen krävde ett mer lärt namn.",
+     "Det vanliga ordet hade fått en löjlig klang.",
+     "Det vanliga ordet användes bara om soldater."
     ],
-    "answer": 3,
-    "why": "Hos Rousseau ingår ungdomen i det som är förlorat, och där börjar adressen enligt texten bli otydlig. Kant drar ut konsekvensen: det de hemsjuka saknade var sin ungdom, alltså en tid.",
+    "answer": 1,
+    "why": "Folk hade redan ett namn på åkomman, men för att räknas inom läkarvetenskapen behövde den ett lärdare.",
     "wrong": [
-     "Tvärtom återger Kant att de som kom hem ofta blev botade, om än genom besvikelse. Resan hjälpte alltså.",
-     "Att känslan blev harmlös och lite löjlig hör enligt texten till en senare tid. I Rousseaus uppgift får vallåten soldater att desertera eller dö.",
-     "Rousseau säger motsatsen: på främlingar hade vallåten ingen verkan alls. Det är den moderna nostalgivaran som når dem som saknar egna minnen.",
-     ""
+     "Något sådant ord fanns inte. Hofer satte själv samman det av två grekiska ord.",
+     "",
+     "Löjlig blev känslan långt senare, och då gällde det ordet nostalgi.",
+     "Soldater nämns som exempel, men också de som var i tjänst hos andra kunde drabbas."
     ],
-    "quote": "Kant misstänkte att det de hade saknat var sin egen ungdom, och dit finns det ingen skjuts.",
-    "level": 2
+    "quote": "För att bli en sak för läkarvetenskapen behövde sjukdomen ett lärdare namn",
+    "level": 1
    },
    {
     "question": "Vilken skillnad ser författaren mellan Hofers kur och dagens nostalgivaror?",
@@ -1041,23 +1066,24 @@
     "level": 2
    },
    {
-    "question": "Vad använder författaren jämförelsen med Pantheon till?",
+    "rev": 2,
+    "question": "Vad är enligt texten en viktig förklaring till att Pantheons kupol har hållit så länge?",
     "options": [
-     "Till att visa att armering blir överflödig om bara blandningen är den rätta.",
-     "Till att visa att modern betongs kortare liv följer av de krav vi ställer.",
-     "Till att visa att romarna hade en kunskap om betong som sedan gick förlorad.",
-     "Till att visa att byggnader från äldre tid är bättre genomtänkta än dagens."
+     "Sprickorna har lagats så snart de har upptäckts.",
+     "Tyngden är mindre än i moderna byggnader.",
+     "Formen gör att den klarar sig utan stål.",
+     "Askan i blandningen skyddar stålet mot rost."
     ],
-    "answer": 1,
-    "why": "Kupolen håller bland annat för att den saknar stål, men då måste man bygga tjockt och rundat. Slanka broar och höghus kräver armering, och stycket slutar med att vår betong åldras snabbare för att vi begärt mer av den.",
+    "answer": 2,
+    "why": "Kupolen är välvd så att tyngden trycker samman materialet. Då behövs ingen armering, och där finns inget som kan rosta.",
     "wrong": [
-     "Kupolen klarar sig utan armering tack vare sin välvda form. En slank bro går enligt texten inte att bygga så, oavsett blandning.",
+     "Lagning tas upp för vår tids betong, inte för Pantheon.",
+     "Romarna byggde tvärtom tjockt.",
      "",
-     "Forskare studerar den romerska blandningen med respekt, men texten säger inte att något gick förlorat. Författaren tar tvärtom upp varför jämförelsen haltar.",
-     "Texten påpekar att vi bara ser det som blev kvar och att annan romersk betong föll sönder. Det talar mot att äldre byggnader i allmänhet var bättre."
+     "Askan nämns, men det finns inget stål i kupolen att skydda."
     ],
-    "quote": "Vår betong åldras snabbare därför att vi har begärt mer av den.",
-    "level": 2
+    "quote": "Den är välvd så att tyngden till största delen trycker samman materialet, och där finns inget stål som kan rosta.",
+    "level": 1
    },
    {
     "question": "Vilken slutsats om byggande och utsläpp ger texten stöd för?",
@@ -1079,23 +1105,24 @@
     "level": 3
    },
    {
-    "question": "Varför är det enligt författaren en fördel att vi har ”hunnit se [betongen] gå sönder”?",
+    "rev": 2,
+    "question": "Vad händer enligt texten när betong hårdnar?",
     "options": [
-     "Dess brister är kända och går därmed att räkna med och åtgärda.",
-     "Dess brister har rättats till efter hand som recepten har förfinats.",
-     "Dess brister har gjort byggnormerna strängare än de var tidigare.",
-     "Dess brister har visat sig vara mindre än hos de nya materialen."
+     "Cementen suger åt sig koldioxid och blir till sten igen.",
+     "Cementen smälter av den värme som bildas i blandningen.",
+     "Vattnet försvinner så att sand och sten packas tätare.",
+     "Vattnet går in i nya ämnen som binder ihop allt."
     ],
-    "answer": 0,
-    "why": "Texten fortsätter med att vi vet var sprickorna brukar komma och varför, och att vi har lärt oss att laga dem. Fördelen är erfarenheten, som ett nytt material saknar hur bra det än mäter i dag.",
+    "answer": 3,
+    "why": "Vattnet ska inte bort, det ska bindas. Tillsammans med cementen bildar det hårda föreningar.",
     "wrong": [
-     "",
-     "Texten talar om att vi lärt oss att laga sprickorna, inte om att receptet har blivit bättre. Det kallas tvärtom det gamla receptet.",
-     "Normerna beskrivs som försiktiga, men inget sägs om att de blivit strängare eller att det skulle bero på betongens brister.",
-     "Ett nytt material kan enligt texten vara bättre på varje punkt som går att mäta. Det som skiljer är hur väl vi känner till bristerna."
+     "Koldioxiden tränger in långsamt när betongen åldras. Den får den inte att hårdna.",
+     "Hög värme behövs när cementen tillverkas, inte när betongen hårdnar.",
+     "Det är den vanliga missuppfattningen. Betong hårdnar även under vatten.",
+     ""
     ],
-    "quote": "Vi vet var sprickorna brukar komma och varför, och vi har lärt oss att laga dem.",
-    "level": 2
+    "quote": "Cementen reagerar med vattnet och bildar nya, hårda föreningar som kittar ihop sand och sten",
+    "level": 1
    }
   ]
  },
@@ -1127,23 +1154,24 @@
     "level": 2
    },
    {
-    "question": "Vad vill författaren visa med exemplet om de två personerna i kassan?",
+    "rev": 2,
+    "question": "Vem kan enligt texten avgöra om köpet av en begagnad vara har gjort någon nytta?",
     "options": [
-     "Att samma köp kan göra olika stor nytta beroende på vad det ersätter",
-     "Att nyttan med ett enskilt begagnatköp är för liten för att kunna märkas",
-     "Att köpare av begagnat sällan är ärliga mot sig själva om sina motiv",
-     "Att likadana varor kan ha belastat miljön olika mycket när de tillverkades"
+     "På sin höjd köparen, som kan fundera över vad alternativet var.",
+     "Bara butiken, som kan se om försäljningen av nytt har minskat.",
+     "Bara den som räknar på hur mycket tillverkningen har kostat.",
+     "På sin höjd säljaren, som vet hur länge varan har använts."
     ],
     "answer": 0,
-    "why": "Jackorna är likadana, men bara den ena köparen har minskat någonting. Skillnaden ligger i vad de annars hade gjort, alltså om den begagnade jackan kom i stället för en ny eller inte.",
+    "why": "Nyttan syns varken på varan eller på kvittot. Köparen kan fråga sig vad hon hade gjort om affären inte hade funnits.",
     "wrong": [
      "",
-     "Att kvittot inte avslöjar något betyder att nyttan inte syns på varan, inte att den är liten. Den ena köparen har faktiskt minskat något.",
-     "Ordet självbedrägeri finns i texten, men det är andras omdöme och författaren kallar det förhastat.",
-     "Tillverkningen skiljer sig inte i exemplet. Det som skiljer är köparna och vad de annars hade köpt."
+     "Texten säger att kvittot inte avslöjar vem av köparna som har minskat någonting. Någon mätning i butiken nämns inte.",
+     "Tillverkningen är densamma i båda fallen. Skillnaden ligger i vad köpet ersätter.",
+     "Hur länge varan har använts sägs ha betydelse, men inte att säljaren kan bedöma nyttan."
     ],
-    "quote": "Två personer kan stå i samma kassa med var sin likadan begagnad jacka, och bara den ena har minskat någonting.",
-    "level": 2
+    "quote": "Det vet på sin höjd köparen själv, som kan fråga sig vad hon hade gjort om affären inte hade funnits.",
+    "level": 1
    }
   ]
  },
@@ -1156,23 +1184,24 @@
   "text": "I en engelsk roman står det att en pojke tillbringar somrarna hos sin ”grandmother”. Meningen är så enkel att en engelsk läsare knappt märker den. Den svenska översättaren kommer däremot inte vidare. Är det mormor eller farmor? Det engelska ordet tiger om saken, och svenskan har inget naturligt sätt att tiga lika obesvärat. Översättaren får bläddra framåt i hopp om en ledtråd, kanske skriva till författaren, som i värsta fall svarar att hon aldrig har tänkt på det. Sedan måste ett av orden skrivas ned, och i samma stund påstår den svenska romanen någonting som den engelska aldrig har påstått.\n\nExemplet är litet men rymmer en obekväm insikt. Vi brukar föreställa oss att det svåra i översättning är allt som går förlorat på vägen: klangen, ordlekarna, skiftningarna som saknar motsvarighet. Språkvetaren Roman Jakobson pekade på ett annat problem när han framhöll att språk skiljer sig åt mindre genom vad de kan uttrycka än genom vad de tvingar sina talare att uttrycka. Den som går från ett språk till ett annat blir alltså av med saker, men hon får också frågor som originalet aldrig behövde besvara, och hon kan inte lämna dem därhän.\n\nMot den bakgrunden låter det gamla kravet på trohet en smula orättvist. Det har följt yrket länge. Italienarna har en ordlek som gör översättaren till förrädare, traduttore, traditore, och i 1600-talets Frankrike talade man om ”de sköna otrogna”, översättningar som var behagliga att läsa just för att de tog sig friheter. Bilderna är hämtade från kriget och kärlekslivet, och de har en sak gemensam: de förutsätter att man vet vem man är skyldig sin lojalitet. Det vet översättaren sällan. Ska hon hålla fast vid ordens betydelse, vid meningens rytm, vid tonfallet eller vid den verkan som texten en gång hade på sina läsare? I lyckliga fall går allt att förena. I de övriga måste något svikas för att något annat ska kunna hållas.\n\nDen som ogillar resonemanget kan invända att det är en bekväm filosofi. Om varje val är ett svek kan ju inget val kritiseras, och slarv får heta tolkning. Invändningen är befogad. Det finns översättningsfel i ordets enklaste mening, ställen där någon har missförstått ett verb eller hoppat över en rad, och de blir inte djupsinniga av att trohet är ett svårt begrepp. Men den kritiker som sätter sig med originalet i ena handen och översättningen i den andra, och som bockar av mening för mening, kommer att hitta de felen och gå förbi de större. Ett skämt kan vara korrekt återgivet i varje led och ha upphört att vara roligt. Det felet står inte på någon särskild rad, och därför brukar det inte komma med på listan.\n\nSå långt kan det låta som ett försvar för den fria översättningen. Friheten har emellertid en egen frestelse, som är svårare att få syn på än slarvet: att göra texten bättre. Många författare skriver med avsikt knaggligt. De upprepar samma ord fyra gånger på en halv sida, låter bisatser hänga i luften, väljer ett uttryck som skaver. En översättare med gott språköra känner ett nästan kroppsligt behov av att rätta till sådant, och hon har dessutom skäl att göra det, för när en översatt bok skaver är det sällan författaren som får skulden. Alltså byts den fjärde upprepningen mot en synonym, bisatsen får sitt fäste, och boken blir lättläst, välskriven och en aning mindre sig själv. Recensenten berömmer flytet.\n\nDen tyske teologen och filosofen Friedrich Schleiermacher menade i början av 1800-talet att det bara finns två vägar att gå. Antingen lämnar översättaren författaren i fred och för läsaren till honom, eller så lämnar hon läsaren i fred och för författaren till läsaren. Själv förordade han den första vägen, och han varnade för att blanda dem. Som princip är det klargörande. Som beskrivning av en arbetsdag är det nog mindre träffande. Den som har trehundra sidor framför sig växlar väg många gånger före lunch. Hon behåller namnet på en främmande maträtt utan ett ord till förklaring, och på nästa rad gör hon om en svordom från grunden för att den ska svida lika mycket på svenska.\n\nSäg nu att en ordlek på sidan 40 inte går att rädda. Några sidor senare erbjuder svenskan plötsligt en annan, som originalet saknar men som ligger helt i linje med hur berättaren brukar skämta. Ska översättaren ta den? Mäter man trohet som likhet, punkt för punkt, har hon då begått två fel i stället för ett: först en utelämning, sedan ett tillägg. Ändå tror jag att de flesta läsare, om de fick saken förklarad för sig, skulle säga att hon hade stått vid sitt ord. De skulle få möta en lekfull berättare, och det har de fått.\n\nKanske är det där det skär sig i den gamla frågan om en översättning kan vara trogen. Den ställs som om trohet vore en egenskap hos texten, något som går att mäta med linjal mellan två uppslagna böcker. I vardagslivet använder vi ordet annorlunda. Trogen är den som har gett ett löfte och håller det under omständigheter som ingen kunde förutse, och ibland kräver det handlingar som aldrig var avtalade. Ett sådant löfte går att bryta, av lättja såväl som av övermod, så någon fribiljett är det inte fråga om. Men det säger något om vad kritiken bör gälla: vad översättaren har tagit på sig inför just den här boken, och om hon har stått för det hela vägen.\n\nVilket för oss tillbaka till pojken och hans somrar. Översättaren har läst romanen en gång till och lagt märke till att pojkens mor blir tyst varje gång det där huset kommer på tal. Hon skriver ”farmor”. Det står ingenstans i originalet, och hon kan inte bevisa det. Men hon kan säga varför, och det är mer än ordboken kan.",
   "questions": [
    {
-    "question": "Vad vill författaren visa med exemplet ”grandmother” i textens början?",
+    "rev": 2,
+    "question": "Vad får översättaren att till slut välja ordet ”farmor”?",
     "options": [
-     "Att svenskan är rikare på nyanser än engelskan när det gäller släktskap",
-     "Att översättaren kan tvingas precisera något som originalet lämnar öppet",
-     "Att viktiga betydelser går förlorade när det saknas ett motsvarande ord",
-     "Att författare ofta är omedvetna om vad som saknas i deras berättelser"
+     "Hur ordet passar in i meningens rytm",
+     "Hur författaren svarar på en fråga om saken",
+     "Hur ordet förklaras i en engelsk ordbok",
+     "Hur pojkens mor beter sig när huset nämns"
     ],
-    "answer": 1,
-    "why": "Svenskan kräver ett val mellan mormor och farmor, och därmed säger den svenska texten något som den engelska inte har sagt. Översättaren får svara på en fråga som originalet aldrig behövde ställa.",
+    "answer": 3,
+    "why": "Modern blir tyst varje gång huset kommer på tal. Det tyder på att det inte är hennes egen mor som bor där.",
     "wrong": [
-     "Exemplet visar en skillnad i ett enda ord. Författaren rangordnar inte språken utan intresserar sig för valet som översättaren tvingas göra.",
-     "",
-     "Det är den vanliga föreställningen om vad som är svårt. Exemplet ska visa ett annat problem, där något tillkommer.",
-     "Att författaren kanske aldrig har tänkt på saken nämns i förbigående. Det är översättarens läge som exemplet handlar om."
+     "Rytmen är något en översättare kan vara trogen, men den avgör inte det här valet.",
+     "Att skriva till författaren nämns bara som en möjlighet, och det kan sluta utan svar.",
+     "Det engelska ordet lämnar saken öppen, och översättaren sägs kunna mer än ordboken.",
+     ""
     ],
-    "quote": "Sedan måste ett av orden skrivas ned, och i samma stund påstår den svenska romanen någonting som den engelska aldrig har påstått.",
-    "level": 1
+    "quote": "pojkens mor blir tyst varje gång det där huset kommer på tal.",
+    "level": 2
    },
    {
     "question": "Hur ställer sig författaren till invändningen att resonemanget är ”en bekväm filosofi”?",
@@ -1194,23 +1223,24 @@
     "level": 2
    },
    {
-    "question": "Vad är poängen med meningen ”Recensenten berömmer flytet”?",
+    "rev": 2,
+    "question": "Vilken fråga är det främst texten försöker besvara?",
     "options": [
-     "Att en översättare kan få beröm för något som fört texten bort från originalet",
-     "Att recensenter hellre uttalar sig om språket än om vad boken handlar om",
-     "Att en god stilist kan höja en bok som är slarvigt skriven på originalspråket",
-     "Att översättaren gjorde rätt i att tänka på hur boken skulle komma att tas emot"
+     "Vem bör få beröm när en översatt bok är bra?",
+     "Varför går vissa ordlekar inte att översätta?",
+     "Vad innebär det att en översättning är trogen?",
+     "Hur undviker en översättare att göra fel?"
     ],
-    "answer": 0,
-    "why": "Flytet har uppstått genom att översättaren har slätat ut sådant som författaren skrev knaggligt med avsikt. Boken har blivit ”en aning mindre sig själv”, och det är just det som belönas. Meningen är ironisk.",
+    "answer": 2,
+    "why": "Kravet på trohet återkommer genom hela texten, och mot slutet föreslår författaren hur ordet kan förstås.",
     "wrong": [
+     "Recensentens beröm är en detalj i resonemanget om friheten.",
+     "Ordleken på sidan 40 är ett exempel på vad trohet kan kräva.",
      "",
-     "Meningen kritiserar inte recensenters intresse för språk. Poängen är vad flytet har kostat, något som recensenten inte ser.",
-     "Författarna i exemplet skriver knaggligt med avsikt, inte av slarv, och förbättringen beskrivs som en frestelse.",
-     "Texten förstår varför översättaren rättar till det som skaver, men beskriver resultatet som en förlust för boken."
+     "Fel nämns, men texten ger inga råd om hur de undviks."
     ],
-    "quote": "boken blir lättläst, välskriven och en aning mindre sig själv. Recensenten berömmer flytet.",
-    "level": 3
+    "quote": "den gamla frågan om en översättning kan vara trogen.",
+    "level": 1
    },
    {
     "question": "Hur vill författaren att man ska förstå trohet när det gäller översättning?",
@@ -1261,22 +1291,23 @@
     "level": 1
    },
    {
-    "question": "Vad vill författaren belysa med människan som når sin port i totalt mörker?",
+    "rev": 2,
+    "question": "Vad visade försöket där lamporna tändes och släcktes på fel tider?",
     "options": [
-     "Att den som har gått en väg många gånger till slut hittar utan att tänka",
-     "Att något kan användas i vanliga fall även om man klarar sig utan det",
-     "Att ett sinne skärps när ett annat under en längre tid inte kan användas",
-     "Att försök som görs i mörker är mindre tillförlitliga än försök i dagsljus"
+     "Att fåglar blir oroliga när deras dygnsrytm störs",
+     "Att fåglar tar hänsyn till vilken tid på dagen det är",
+     "Att fåglar i bur tappar förmågan att välja riktning",
+     "Att fåglar styr lika bra utan solen som med den"
     ],
     "answer": 1,
-    "why": "Den som hittar hem i mörker brukar ändå använda ögonen. På samma sätt visar försöket utan stjärnor att fågeln klarar sig utan dem, men inte att den struntar i dem när de syns.",
+    "why": "Fåglarna valde fel riktning, och felet motsvarade hur många timmar deras klocka hade förskjutits.",
     "wrong": [
-     "Vana är en rimlig förklaring till att människan hittar, men jämförelsen handlar om vilka slutsatser man får dra av ett försök.",
+     "Rastlösheten hör till flyttningstiden och beror inte på lamporna.",
      "",
-     "Texten säger inget om att sinnen skärps. Den säger att fågeln kan ha flera hjälpmedel på en gång.",
-     "Försöken ifrågasätts inte. Det är tolkningen av dem som kan bli förhastad."
+     "De valde en riktning. Den var fel på ett sätt som gick att förutsäga.",
+     "Det försöket gällde hur fåglarna använder solen. Att de kan hitta utan himmel visades med rödhakarna."
     ],
-    "quote": "Man har inte visat att den struntar i dem när de syns. En människa som når sin port i totalt mörker har inte därmed bevisat att hon brukar gå dit med slutna ögon.",
+    "quote": "så den som styr efter den måste också veta vad klockan är.",
     "level": 2
    },
    {
@@ -1299,23 +1330,24 @@
     "level": 3
    },
    {
-    "question": "Vad tillför det avslutande stycket om unga gökar resonemanget?",
+    "rev": 2,
+    "question": "Vilket är ett återkommande tema i texten?",
     "options": [
-     "Det bekräftar att en medfödd riktning räcker för unga fåglar",
-     "Det visar att resultaten från fåglar i bur behöver omprövas",
-     "Det gör gränsen mellan unga och äldre fåglar mindre självklar",
-     "Det klargör att gökar hittar med andra sinnen än småfåglar"
+     "Att nya försök gör en enkel förklaring mer invecklad",
+     "Att försök på fåglar i bur ger missvisande svar",
+     "Att forskare har svårt att tro på varandras resultat",
+     "Att unga fåglar klarar flytten bättre än äldre"
     ],
-    "answer": 2,
-    "why": "Efter försöket med starar såg det ut som om unga fåglar har en riktning men ingen karta. Några av de flyttade unga gökarna tycktes ändå styra tillbaka mot rätt färdväg, och håller det stämmer den enkla uppdelningen inte för alla.",
+    "answer": 0,
+    "why": "Solen följs av stjärnorna, magnetfältet och kartan. Till sist får ännu en prydlig förklaring lämna plats åt en krångligare.",
     "wrong": [
-     "Det är tvärtom. Gökarna som tycktes styra tillbaka skulle i så fall ha ärvt något mer än en kurs.",
-     "Gökarna jämförs med stararna, som också flög fritt. Försöken i bur ifrågasätts inte i slutet.",
      "",
-     "Vilka sinnen gökarna använder nämns inte, och författaren understryker att resultatet är osäkert."
+     "Buren beskrivs som ett mätinstrument som gjorde arbetet lättare.",
+     "Misstro nämns om magnetsinnet, men den är inte det som håller ihop texten.",
+     "I försöket med stararna var det de äldre som hittade rätt."
     ],
-    "quote": "Men om resultatet håller har en fågel som aldrig har mött sina föräldrar ärvt något mer än en kurs",
-    "level": 3
+    "quote": "då får ännu en prydlig förklaring lämna plats åt en krångligare.",
+    "level": 2
    }
   ]
  },
@@ -1452,23 +1484,24 @@
     "level": 3
    },
    {
-    "question": "What does the example of the Challenger disaster suggest?",
+    "rev": 2,
+    "question": "What are we told about the students who were questioned again?",
     "options": [
-     "Shock tends to make people poor observers of their surroundings.",
-     "Seeing one’s own notes can bring a forgotten experience back.",
-     "Public tragedies are remembered less accurately than private ones.",
-     "The significance of an event does not keep our memory of it intact."
+     "Some preferred their later account to the one they had written.",
+     "Those who had been most upset gave the most accurate answers.",
+     "Most were less sure of their memories than on the first occasion.",
+     "Several admitted that they had made up their first account."
     ],
-    "answer": 3,
-    "why": "Stycket börjar med att man kunde vänta sig att stora händelser är undantagna. Studenternas ändrade berättelser visar att de inte är det.",
+    "answer": 0,
+    "why": "Even when they saw their own handwriting, some still felt that the later version was right.",
     "wrong": [
-     "Det låter rimligt, men texten säger inget om att studenterna uppfattade fel när det hände. Berättelserna ändrades under åren efteråt.",
-     "Tvärtom: när de fick se sin egen handstil kom den första versionen inte tillbaka.",
-     "Texten jämför inte offentliga händelser med privata.",
-     ""
+     "",
+     "The text does not compare students who were more or less upset.",
+     "Many gave the changed accounts with great assurance.",
+     "None of them is said to have admitted to making anything up."
     ],
-    "quote": "One might expect momentous occasions to be exempt.",
-    "level": 2
+    "quote": "some still felt that the later one was right.",
+    "level": 1
    },
    {
     "question": "What does the author imply about how certain a witness seems to be?",
@@ -1682,23 +1715,24 @@
     "level": 2
    },
    {
-    "question": "What does the writer mean by saying that some Detroit residents turned down ‘a relationship they already knew’?",
+    "rev": 2,
+    "question": "Why did some residents of Detroit say no to the free trees?",
     "options": [
-     "They feared that the trees would soon push up what they paid in rent",
-     "They had never been informed of the good that street trees can do",
-     "They foresaw being left to cope with the upkeep, as in earlier years",
-     "They wished to remain free of any help that came from the outside"
+     "They felt that other streets needed the trees more.",
+     "They expected to end up doing the work themselves.",
+     "They were afraid that their homes would become dearer.",
+     "They had not been told what good the trees could do."
     ],
-    "answer": 2,
-    "why": "De hade bott länge på gator där stadens träd inte sköttes, och de räknade med att löven, de upplyfta stenarna och de döda grenarna skulle bli deras problem igen. ”Relationen” är den mellan dem och en stad som inte tar ansvar.",
+    "answer": 1,
+    "why": "The city had not looked after its trees before, and they thought that the raking and the dead branches would end up being theirs to deal with.",
     "wrong": [
-     "Oron för dyrare gator tas upp i nästa stycke och kopplas inte till dem som tackade nej i Detroit.",
-     "Texten avfärdar just den förklaringen: de kände väl till vad träden är bra för.",
+     "Nothing is said about their comparing their own street with others.",
      "",
-     "De tackade nej för att de väntade sig för lite hjälp med skötseln, inte för att de ville klara sig själva."
+     "Rising costs are a warning that others have raised. The residents are not said to have mentioned them.",
+     "The interviews showed that the benefits were well understood."
     ],
-    "quote": "they expected that the raking, the lifted paving stones and the dead branches would in the end be theirs to deal with",
-    "level": 3
+    "quote": "they expected that the raking, the lifted paving stones and the dead branches would in the end be theirs to deal with.",
+    "level": 1
    },
    {
     "question": "Which of the following best sums up the writer’s conclusion?",
@@ -1893,22 +1927,23 @@
   "text": "The meal is over, the plates have gone, and a small leather folder lies on the table. For a few seconds everyone looks at something else. Then somebody does the sum, adds a little, takes a little away, and writes down a figure that is supposed to say what the evening was worth. Few customs ask us to pass judgement on a stranger so promptly, or to express it as a sum of money. Ask the people round the table what they are doing and they will say that they are rewarding good service. It is a pleasant thing to believe. It also fits remarkably badly with how they behave.\n\nBegin with the timing. If the money were meant to secure good service, one would expect it to be offered at the start, or only by those who intend to come back. Instead it is handed over when nothing more can be got for it, often in a town the giver will never revisit. Perhaps, then, it is simple gratitude. But gratitude ought to follow the service, and researchers who have compared tips with diners’ own ratings have found the connection to be real but feeble. What predicts the tip far better is the size of the bill. Whoever carries in a bottle costing ninety pounds can expect several times as much for it as a colleague who carries in one costing twenty, though the two weigh the same and are opened with the same twist of the wrist. We seem to arrive with a percentage in our heads and to go home having applied it.\n\nIf the tip is such a poor measure of service, what is it for? Part of the answer lies with the giver. To be waited on by another adult, who must smile while doing it, is faintly embarrassing in a society that professes equality, and money left on the table eases the embarrassment. In the early twentieth century several American states went so far as to prohibit tipping, after campaigners had argued that it belonged to a world of masters and servants. The laws were hard to enforce and did not last, and a country where the habit was once illegal in places now practises it more faithfully than almost any other. Yet the campaigners had noticed something that its later defenders tend to miss. A wage is owed. A gift has to be hoped for, and those who live by hoping must take care to be agreeable.\n\nThe rest of the answer lies with somebody who is seldom mentioned at the table. Where custom can be relied on to top up a waiter’s earnings, the employer can pay less, and in much of the United States the law expressly allows a lower minimum wage for staff who receive tips. The prices on the menu can then stay below the true cost of the evening. More importantly, the risk moves. On a wet Tuesday with six customers, the cook is paid by the hour as usual; the waiter takes home less, having done nothing wrong except stand in an empty room. Nor is it only a matter of weather. American studies have found that tips vary with the server’s skin colour, a criterion that no employer could lawfully write into a contract.\n\nIt will be objected that many waiters are fond of the system, and so they are. A number of American restaurants that replaced tips with higher prices and fixed pay have since gone back, partly because some of their highest earners left for places where tips were still to be had, and partly because guests looked at the new menu and thought it dear, although the final sum was much the same. Those who work Saturday nights in expensive rooms have every reason to defend the arrangement. They should be listened to, as one listens to people who have drawn good tickets in a lottery. The waiter on the morning shift at a roadside café has a ticket too, and is less often asked about it.\n\nHere, I think, the pleasant belief we began with turns out to have work to do. Were we to call the tip what it largely is, a part of somebody’s wages that the customer has been left to fix, we might wonder how the customer came to be given the job. So long as we call it a reward, the question does not arise. A poor evening’s takings look like a verdict on the waiter, a good evening’s like proof that merit pays. As an account of what diners do, this is mostly wrong, but that has never stopped a story from being useful. It keeps our eyes on the two people at the table and off the third, who is not in the room.\n\nNone of this has cured me of tipping. In a country where wages are set on the assumption that I will, keeping my money in my pocket on principle would mean sending the bill for my principles to the one person in the building who had no say in the matter. So I leave the usual percentage, as nearly everybody does. I have merely stopped imagining that the figure says much about the waiter. It says where I am, what I ordered, and what the people there have agreed not to discuss.",
   "questions": [
    {
-    "question": "What does the author want to show with the example of the two bottles?",
+    "rev": 2,
+    "question": "What does most to decide the size of a tip, according to the text?",
     "options": [
-     "Costly orders demand greater skill of the person serving",
-     "What a guest gives has little to do with the work done",
-     "Waiters try to steer their guests towards costly orders",
-     "Guests who can afford good wine are generous by nature"
+     "How hard the waiter has had to work",
+     "How likely the guests are to return",
+     "How much the guests have spent",
+     "How pleased the guests are with the service"
     ],
-    "answer": 1,
-    "why": "De två flaskorna väger lika mycket och öppnas på samma sätt, men ger olika mycket dricks. Exemplet visar att summan följer notan och inte arbetsinsatsen.",
+    "answer": 2,
+    "why": "The size of the bill predicts the tip far better than the guests’ own ratings of the service.",
     "wrong": [
-     "Texten säger tvärtom att flaskorna öppnas med samma handrörelse. Den dyra kräver ingen större skicklighet.",
+     "Two bottles take the same work to open, yet the dearer one brings a larger tip.",
+     "People tip even in towns that they will never visit again.",
      "",
-     "Det kan mycket väl hända i verkligheten, men texten säger inget om att servitörer försöker påverka beställningen.",
-     "Texten förklarar skillnaden med att gästen räknar ut en procentsats, inte med att vissa gäster är mer givmilda som personer."
+     "There is such a connection, but it is described as feeble."
     ],
-    "quote": "though the two weigh the same and are opened with the same twist of the wrist",
+    "quote": "What predicts the tip far better is the size of the bill.",
     "level": 1
    },
    {
@@ -2104,23 +2139,24 @@
     "level": 2
    },
    {
-    "question": "What is the Soviet experiment used to illustrate?",
+    "rev": 2,
+    "question": "Why was the Soviet system of 1929 widely disliked?",
     "options": [
-     "That workers object to changes in a week shaped by religion",
-     "That frequent days of rest make a workforce less efficient",
-     "That factories cannot in the long run be kept going non-stop",
-     "That time off loses much of its value if it is not shared"
+     "People were no longer allowed to observe their day of worship.",
+     "People had to do the work of those who had the day off.",
+     "People were given fewer days off than they had been used to.",
+     "People were seldom free together with family and friends."
     ],
     "answer": 3,
-    "why": "Folk fick fler lediga dagar men avskydde systemet, eftersom familj och vänner var lediga andra dagar. Mer ledighet kändes som mindre när den inte delades.",
+    "why": "Husbands and wives had different days off, and friends could not meet.",
     "wrong": [
-     "Klagomålen i texten handlar om att inte få träffa familj och vänner. Religiösa skäl nämns inte.",
-     "Texten säger ingenting om att arbetarna blev mindre effektiva, bara att de avskydde ordningen.",
-     "Att maskinerna inte skulle stå stilla var regeringens syfte, men texten påstår inte att det misslyckades av tekniska eller praktiska skäl.",
+     "Religion is mentioned in other parts of the text, but not as a reason for disliking this system.",
+     "Working in place of others is not mentioned as a reason.",
+     "They were given more: one day in five instead of one in seven.",
      ""
     ],
-    "quote": "Anyone who thinks of free time as a quantity, to be added up in hours, has to explain why more of it should have felt like less.",
-    "level": 2
+    "quote": "Husbands and wives were released on different days, friends could not meet",
+    "level": 1
    },
    {
     "question": "What, according to the writer, is often wrong with ‘the usual diagnosis’ of why the weekend is dissolving?",
@@ -2353,22 +2389,23 @@
   "text": "Children who complain of being bored have long been given the same answer: only boring people get bored. As a way of ending a conversation it can hardly be improved on. It also contains a small theory of the mind, according to which the world is full of interest and those who fail to find it have themselves to blame. Adults seldom hear the phrase, but they have absorbed it. We will cheerfully tell colleagues that we are exhausted or overworked, since both suggest that somebody needs us. To admit that one’s days are dull feels more like a confession.\n\nThe suspicion is old. The noun ‘boredom’ entered English only in the nineteenth century, but something very like it troubled the Christian hermits who had settled in the Egyptian desert some fifteen hundred years earlier. They described a listlessness that tended to strike around noon, when the sun seemed to stand still, and they counted it among the temptations a monk had to resist. What is striking in their accounts is how busy the afflicted man is. He looks out to see whether anyone is coming, he checks the height of the sun, he persuades himself that he would make a far better monk somewhere else. Tolstoy would later call the condition a desire for desires. The idle are at least content with doing nothing, whereas the bored want badly to want something and cannot discover what it is.\n\nThis restlessness has lately earned boredom a better press. Many psychologists now treat it as a signal, comparable to hunger or pain: a message that whatever we are doing has ceased to repay the attention we are giving it. Seen in that light, the unpleasantness is the whole point. A creature that could gaze at a wall for ever with perfect equanimity would never find out what lay behind it. In one much-discussed experiment, volunteers were left alone in a bare room for a quarter of an hour with only their own thoughts to occupy them, and a fair number chose to give themselves a mild electric shock rather than simply sit there. The result is usually quoted as proof of how helpless we have become without our screens. I read it differently. Boredom, it seems to me, is very good at driving us out of a situation but has no idea where we ought to go next.\n\nBetween recognising that a feeling has a function and prescribing it as a remedy there is a considerable distance, and a good deal of recent writing on the subject has covered it at a run. Parents are urged to leave their children’s afternoons empty so that imagination may rush in. Managers are advised to put idleness in their diaries. Support is sought in laboratory studies where people who have been made to do something tedious, such as copying out telephone numbers, afterwards think of more uses for an everyday object than people who have been spared it, although the effects are modest and the findings mixed. Support is also sought in the memoirs of artists who trace their vocation to some long, wet summer with nothing to do. One is glad for them. The people for whom the same wet summer led nowhere do not, as a rule, publish memoirs.\n\nWhat troubles me more is the kind of boredom these writers have in mind. Their empty afternoon takes place in a house with books in it, and is over by supper. The boredom of a night watchman is another matter, as is that of a resident in a nursing home where the chief event of the day is lunch, or of a pupil who lost the thread of the lessons months ago. Here the signal is working just as it should. Hour after hour it reports that something ought to change, and it reports this to a person who is in no position to change it. Nobody admires an alarm for ringing in a locked room. It is hardly surprising that people who are often bored are also more inclined to gamble, to drink and to feel low, though which of these comes first is hard to say.\n\nThe defenders of boredom have nevertheless seen something true, and it concerns the speed with which we now make the feeling go away. A telephone taken out at the bus stop does not answer the question that boredom asks. It changes the subject, rather as a biscuit takes the edge off one’s hunger and spoils one’s dinner. Someone who never lets the discomfort last beyond a few seconds may go for years without noticing that it keeps saying the same thing, and to that person I would gladly prescribe an empty afternoon or two. The good of it, however, would lie in hearing the message and being free to act on it. I suspect that it is this freedom, rather than the tedium, that the essays in praise of boredom are really praising.\n\nSo when a child tells me that she is bored, I try to avoid both the old answer and the new one. She has not revealed a defect, and she has not been handed a gift. I look to see whether there is anything within reach, some paper, a garden, another child, and whether she knows that she is allowed to use it. If so, the kindest thing I can do is probably to leave the room.",
   "questions": [
    {
-    "question": "Why does the writer mention what people say to their colleagues?",
+    "rev": 2,
+    "question": "What is said about people who are often bored?",
     "options": [
-     "To show that adults blame their boredom on having far too much work to do",
-     "To show that adults feel an admission of boredom reflects poorly on them",
-     "To show that adults talk more openly about their boredom than children do",
-     "To show that adults see through the answer they were given when young"
+     "They find it easier than others to be alone.",
+     "They are better than others at finding new ideas.",
+     "They have usually themselves to blame for it.",
+     "They are more likely than others to drink and gamble."
     ],
-    "answer": 1,
-    "why": "Vuxna säger gärna att de är överarbetade, för det antyder att någon behöver dem. Att erkänna att dagarna är tråkiga känns däremot som en bekännelse, alltså som något som gör att man framstår i sämre dager.",
+    "answer": 3,
+    "why": "They are more inclined to gamble, to drink and to feel low.",
     "wrong": [
-     "Texten ställer överarbete och tråkiga dagar mot varandra. Den säger inte att det ena orsakar det andra.",
-     "",
-     "Det är tvärtom. Barnen klagar högt, medan de vuxna drar sig för att erkänna att de har tråkigt.",
-     "Texten säger motsatsen: de vuxna har tagit till sig svaret (”they have absorbed it”)."
+     "Nothing is said about how well they cope with being alone.",
+     "Some studies suggest that a dull task can help with ideas for a moment, but the effects are modest. Nothing of the kind is said about people who are often bored.",
+     "That is the old view, which the writer rejects.",
+     ""
     ],
-    "quote": "To admit that one’s days are dull feels more like a confession.",
+    "quote": "people who are often bored are also more inclined to gamble, to drink and to feel low",
     "level": 1
    },
    {
@@ -2487,23 +2524,24 @@
   "text": "It is tempting to read the steady fall of sporting records as a story about the human body, as though each generation were issued with an improved model. But the body has scarcely had time to change. A sprinter in the 1930s ran on cinders and dug footholds for the start with a small trowel; put today’s champion in the same lane and a good part of the difference between them would disappear. Much of what remained would be a matter of arithmetic. When a sport once confined to a few wealthy countries, or to those who could afford not to work, is opened to everybody else, the winner is picked from a far larger crowd and will probably be faster, even if nobody in particular has improved. It follows that records need not go on falling for ever. A running track can be perfected only so far, and one day there will be no new crowd to invite.",
   "questions": [
    {
-    "question": "Why does the writer bring up people who were once excluded from sport?",
+    "rev": 2,
+    "question": "Which of the following would be the best alternative title for the text?",
     "options": [
-     "To show how top results can improve although human beings stay the same",
-     "To argue that the records of earlier generations were won unfairly",
-     "To explain why athletes from poorer countries now win so many events",
-     "To suggest that motivation affects performance more than equipment does"
+     "A New Generation of Athletes",
+     "Better Results, Same Bodies",
+     "Sport for the Privileged Few",
+     "Records without End"
     ],
-    "answer": 0,
-    "why": "När fler får vara med väljs vinnaren ur en mycket större grupp och blir troligen snabbare, även om ingen enskild har blivit bättre. Det är vad författaren menar med att det handlar om aritmetik.",
+    "answer": 1,
+    "why": "The writer explains falling records by better conditions and a larger group to choose from, not by changes in the human body.",
     "wrong": [
+     "The writer rejects the idea that each generation is an improved model.",
      "",
-     "Författaren säger att de tävlande var färre förr, men dömer inte ut de gamla rekorden som orättvisa.",
-     "Texten säger att fler länder ger en större grupp att välja ur. Den säger inget om vilka länder som vinner i dag.",
-     "Motivation nämns inte. Underlag och utrustning får tvärtom förklara en god del av skillnaden."
+     "That sport was once for the few is part of the explanation, not the main point.",
+     "The writer says that records need not go on falling for ever."
     ],
-    "quote": "the winner is picked from a far larger crowd and will probably be faster, even if nobody in particular has improved",
-    "level": 2
+    "quote": "But the body has scarcely had time to change.",
+    "level": 1
    }
   ]
  },
@@ -2583,23 +2621,24 @@
     "level": 2
    },
    {
-    "question": "What are the examples of the pause, the aunt and the second helping meant to illustrate?",
+    "rev": 2,
+    "question": "What are we told about the Ubykh language?",
     "options": [
-     "Shared habits that speakers follow without being able to explain them",
-     "Rules of politeness that are harder to learn than vocabulary or grammar",
-     "Family customs that survive even when a community changes language",
-     "Private memories that disappear with the last member of a family"
+     "It was spoken only in Turkey throughout its history.",
+     "It died out before linguists had noticed that it was in danger.",
+     "It had been carefully recorded before its last speaker died.",
+     "It had fewer consonants than most other languages."
     ],
-    "answer": 0,
-    "why": "Exemplen inleds med sådant man gör på sitt eget språk utan att kunna säga hur. Sedan sägs det att detta finns mellan människor och hålls vid liv genom att användas.",
+    "answer": 2,
+    "why": "Linguists had prepared well, with recordings, transcribed stories and a dictionary.",
     "wrong": [
+     "It had come from the Caucasus.",
+     "They had known for decades that Tevfik Esenç would probably be the last fluent speaker.",
      "",
-     "Texten jämför inte vad som är svårt eller lätt att lära sig. Den handlar om vad modersmålstalare redan kan.",
-     "Författaren menar motsatsen: sådant försvinner när språket inte längre används, som en stig som växer igen.",
-     "Författaren säger att ingen enskild talare äger detta. Det är något gemensamt, inte privata minnen."
+     "It had more than eighty consonants, and very few vowels."
     ],
-    "quote": "Think of the things you do in your own language without being able to say how.",
-    "level": 2
+    "quote": "There were recordings, transcribed stories, a dictionary.",
+    "level": 1
    },
    {
     "question": "What does the writer mean by ‘a conversation in which one of the parties is not really there’?",
@@ -2679,23 +2718,24 @@
   "text": "Many modern restaurants have thrown out their carpets, curtains and tablecloths, and with them almost everything that used to soak up sound. What follows is a small tragedy of good manners. Each table speaks up slightly in order to be heard above the others, who then do the same, until a room full of considerate people is shouting. Nobody has behaved badly, and nobody can put it right by lowering their own voice. The obvious remedy is silence, except that anyone who has been the second couple to arrive in a hushed dining room knows what that is like: you whisper, weigh each remark and hear the neighbour’s fork. Other people’s talk, it turns out, is also a kind of curtain. The skill lies in hanging it at the right thickness.",
   "questions": [
    {
-    "question": "What does the writer mean by calling other people’s talk ‘a kind of curtain’?",
+    "rev": 2,
+    "question": "Why does everyone end up shouting in the restaurants described?",
     "options": [
-     "Background conversation gives diners a sense of privacy.",
-     "Loud neighbours keep people from hearing their own company.",
-     "Constant chatter absorbs sound much as heavy fabric once did.",
-     "Lively rooms distract guests from faults in food and service."
+     "Each table tries to be heard over the rest.",
+     "Guests no longer care about good manners.",
+     "The tables have been placed too close together.",
+     "Guests do not want to be overheard by others."
     ],
     "answer": 0,
-    "why": "I den tysta matsalen viskar man och väger varje ord, eftersom allt hörs. Lagom sorl från andra bord döljer det egna samtalet, som ett draperi.",
+    "why": "The things that soaked up sound are gone. Each table speaks up slightly, and then the others do the same.",
     "wrong": [
      "",
-     "Så är det i den högljudda restaurangen, men bilden av draperiet kommer efter den tysta matsalen och visar vad sorlet är bra för.",
-     "Det är att läsa bilden bokstavligt. Prat dämpar inte ljud i texten, utan får tvärtom alla att höja rösten.",
-     "Mat och service nämns inte alls."
+     "The room is said to be full of considerate people.",
+     "The distance between the tables is not mentioned.",
+     "Being overheard is a problem in the silent restaurant, not in the noisy one."
     ],
-    "quote": "you whisper, weigh each remark and hear the neighbour’s fork. Other people’s talk, it turns out, is also a kind of curtain.",
-    "level": 2
+    "quote": "Each table speaks up slightly in order to be heard above the others",
+    "level": 1
    }
   ]
  }

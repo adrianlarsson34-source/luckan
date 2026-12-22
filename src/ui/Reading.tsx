@@ -195,7 +195,7 @@ function Player({ run, tasks, exam, set, answer, finish, leave, result }: {
       <article className="paper" key={task.reading?.text.id ?? task.id} ref={page} tabIndex={-1} aria-label={`Uppgift ${i + 1}`}>
         <header>
           <h2>{exam ? `Uppgift ${i + 1}` : `Fråga ${i + 1} av ${tasks.length}`}</h2>
-          <span>{exam && !done ? `${part.name}: ungefär ${part.minutes} min` : task.mek?.topic ?? task.reading?.text.topic ?? part.name}</span>
+          <span>{exam && !done ? `${part.name}: ungefär ${part.minutes} min` : task.mek?.topic ?? (task.reading ? `${task.reading.text.topic} · ${LEVEL_NAMES[levelOf(task) - 1]}` : part.name)}</span>
         </header>
         <Body key={task.id} task={task} tasks={tasks} run={run} revealed={revealed} title={exam || tasks.some(({ reading }) => reading?.text !== task.reading?.text)} pick={pick} />
         <footer>
@@ -334,7 +334,7 @@ export default function Reading({ view, words, mekTests }: { view: "las" | "elf"
   return (
     <section className="page">
       <h1>{view === "las" ? "Läsförståelse på svenska" : "Läsförståelse på engelska"}</h1>
-      <p className="lead">Välj en text och ta den tid du behöver. När du har svarat ser du varför, och var i texten det står.</p>
+      <p className="lead">Välj en text och ta den tid du behöver. När du har svarat ser du varför, och var i texten det står. Hur svåra frågorna är har vi själva bedömt.</p>
       <ul className="texts">
         {units.map(({ id, title, topic, tasks }) => {
           const answered = tasks.filter((task) => reading[task.id]);
@@ -344,6 +344,7 @@ export default function Reading({ view, words, mekTests }: { view: "las" | "elf"
               <button type="button" onClick={() => start(id, tasks)}>
                 <strong lang={view === "elf" && !id.endsWith("korta") ? "en" : undefined}>{title}</strong>
                 <span>{topic}. {tasks.length} frågor, ungefär {minutesFor(tasks)} minuter.</span>
+                <span>{levelsIn(tasks)}</span>
                 <b>{answered.length ? `${right} av ${tasks.length} rätt` : "Ny"}</b>
               </button>
             </li>
@@ -353,6 +354,15 @@ export default function Reading({ view, words, mekTests }: { view: "las" | "elf"
     </section>
   );
 }
+
+const LEVEL_NAMES = ["Lätt", "Medel", "Svår"];
+const levelOf = ({ reading }: Task) => reading!.text.questions[reading!.number - 1]!.level;
+/** How hard the questions are, such as "1 lätt, 2 medel, 1 svår". */
+const levelsIn = (tasks: Task[]) =>
+  [["lätt", "lätta"], ["medel", "medel"], ["svår", "svåra"]]
+    .map(([one, many], i) => [tasks.filter((task) => levelOf(task) === i + 1).length, one, many] as const)
+    .flatMap(([count, one, many]) => (count ? `${count} ${count === 1 ? one : many}` : []))
+    .join(", ");
 
 /** The time the exam gives for as many questions of the same kind. */
 const minutesFor = (tasks: Task[]) => Math.round((tasks.length * PARTS.find(({ id }) => id === tasks[0]!.part)!.minutes) / PER_PART);

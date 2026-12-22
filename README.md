@@ -22,7 +22,7 @@ Allt utgår från luckan. Orden är fysiska brickor: rätt ord sitter, fel ord f
 
 ## Ord och repetition
 
-`src/data/words.json` hämtas för sig (`src/ui/words.tsx`), så att startsidan inte väntar på ordlistan. Den har 5 440 ord med en rätt och fyra felaktiga betydelser, som i delprovet ORD. Ord med fältet `exam` har kommit på ett riktigt prov. 991 av dem har provets egna alternativ, från UHR:s provhäften och SweSAT Synonyms 1.1 (Yvonne Adesam och Lars Borin, Språkbanken Text, CC BY 4.0, urvalet är bearbetat). Repetitionen (`src/core/memory.ts`) bygger på FSRS genom paketet `ts-fsrs`: varje ord visas igen när chansen att minnas det har sjunkit till 90 procent.
+`src/data/words.json` hämtas för sig (`src/ui/words.tsx`), så att startsidan inte väntar på ordlistan. Den har 6 578 ord med en rätt och fyra felaktiga betydelser, som i delprovet ORD. Ord med fältet `exam` har kommit på ett riktigt prov. 991 av dem har provets egna alternativ, från UHR:s provhäften och SweSAT Synonyms 1.1 (Yvonne Adesam och Lars Borin, Språkbanken Text, CC BY 4.0, urvalet är bearbetat). Repetitionen (`src/core/memory.ts`) bygger på FSRS genom paketet `ts-fsrs`: varje ord visas igen när chansen att minnas det har sjunkit till 90 procent.
 
 Målet (`src/core/goal.ts`) är ett antal ord som besökaren väljer själv. Förslaget är alla ord för 2,0, eftersom den poängen bara tål några få fel, och sjunker sedan snabbt för lägre poäng. Det är vår uppskattning, eftersom det inte finns någon statistik som kopplar antal ord till poäng.
 
@@ -69,3 +69,7 @@ Utan nyckel fungerar allt annat. Sidan kan då ligga gratis på GitHub Pages med
 ## Begränsningar
 
 Uppgifterna är inte utprövade på provdeltagare. Svårighetsgraden är en bedömning, så den normerade poängen är ungefärlig. Projektet har ingen koppling till UHR.
+
+## Lämna tips på sidan
+
+Öppna sidan med `#tips` sist i adressen. Då visas en bubbla på den enheten (`src/ui/Tips.tsx`): peka på något, skriv, och kopiera alla tips på en gång. Inget skickas, och andra besökare laddar aldrig koden.

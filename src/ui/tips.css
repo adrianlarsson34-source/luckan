@@ -1,0 +1,25 @@
+.tips { position: relative; z-index: 40; font: 16px/1.45 var(--sans); }
+.tips button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 22px; background: var(--tint); color: var(--ink); font-weight: 600; }
+.tips button:disabled { opacity: 0.5; }
+.tips .tips-main { background: var(--act); color: var(--on-act); }
+.tips .tips-bubble { position: fixed; right: 0; top: 50%; width: 48px; height: 48px; padding: 0; display: grid; place-items: center; border-radius: 24px 0 0 24px; background: #c2410c; color: #fff; box-shadow: 0 6px 18px -4px rgb(0 0 0 / 0.45); }
+.tips-bubble svg { width: 22px; }
+.tips-bubble b { position: absolute; left: -6px; top: -6px; min-width: 22px; height: 22px; border-radius: 11px; background: var(--ink); color: var(--ground); font-size: 13px; line-height: 22px; }
+.tips-note { position: fixed; right: 56px; top: calc(50% + 4px); max-width: min(280px, 70vw); padding: 8px 14px; border-radius: 18px; background: var(--ink); color: var(--ground); }
+.tips-cover { position: fixed; inset: 0; cursor: crosshair; background: rgb(194 65 12 / 0.08); box-shadow: inset 0 0 0 4px #c2410c; }
+.tips-bar, .tips-panel { position: fixed; left: 50%; translate: -50%; width: min(460px, calc(100vw - 24px)); border-radius: 24px; background: var(--card); color: var(--ink); box-shadow: 0 0 0 1px var(--hair), 0 18px 44px -10px rgb(0 0 0 / 0.5); }
+.tips-bar { top: 12px; display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 18px; }
+.tips-bar p { flex: 1; font-weight: 600; }
+.tips-panel { bottom: 12px; max-height: calc(100dvh - 24px); overflow: auto; display: grid; gap: 12px; padding: 16px; }
+.tips-panel.up { bottom: auto; top: 12px; }
+.tips-panel > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.tips-panel label { font-weight: 600; overflow-wrap: anywhere; }
+/* 16 px or more, or the phone zooms in when the field is pressed. */
+.tips textarea { width: 100%; padding: 12px 14px; border: 1px solid var(--hair); border-radius: 14px; background: var(--ground); color: var(--ink); font: 17px/1.4 var(--sans); resize: vertical; }
+.tips-panel li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--hair); overflow-wrap: anywhere; }
+.tips-panel small { display: block; color: var(--soft); }
+.tips .tips-off { background: none; color: var(--soft); font-weight: 400; text-decoration: underline; justify-self: start; padding: 0; }
+.tips-frame { position: fixed; border: 3px solid #c2410c; border-radius: 10px; pointer-events: none; }
+.tips li button { flex: none; }
+/* At the top on phones, since the keyboard covers the lower half. */
+@media (max-width: 760px) { .tips-panel { bottom: auto; top: 12px; } }

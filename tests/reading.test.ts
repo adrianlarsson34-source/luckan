@@ -14,7 +14,8 @@ const PASSES = buildPasses(words as Word[], buildExams(bank as MekItem[]), TEXTS
 
 describe("reading texts", () => {
   it.each(TEXTS)("$id is complete", ({ text, kind, questions }) => {
-    for (const { question, options, answer, why, wrong, quote } of questions) {
+    for (const { question, options, answer, why, wrong, quote, level } of questions) {
+      expect([1, 2, 3]).toContain(level);
       expect(text).toContain(quote);
       expect(new Set(options).size).toBe(4);
       expect(why).not.toBe("");
