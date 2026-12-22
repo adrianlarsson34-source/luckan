@@ -124,6 +124,12 @@ const onNewDay = (check: () => void) => {
   };
 };
 
+/** Some links lead to a part of a page, which follows after a slash: #om/repetition. */
+const toPart = () => {
+  const part = location.hash.startsWith("#om/") && document.getElementById(location.hash.slice(4));
+  if (part) part.scrollIntoView({ behavior: "instant" });
+  else toTop();
+};
 const toTop = () => window.scrollTo({ top: 0, behavior: "instant" });
 
 export function App() {
@@ -142,7 +148,7 @@ export function App() {
         setView(viewFromHash());
         setChallenge(duelCode());
       });
-      toTop();
+      toPart();
       document.querySelector("main")?.focus({ preventScroll: true });
     };
     // The new page opens like a gap in the old one, where the browser can animate it.
@@ -385,10 +391,21 @@ export function App() {
             )}
             <h2>Det här vet vi inte</h2>
             <p>Uppgifterna är inte utprövade på provdeltagare. Nivåerna lätt, medel och svår är en bedömning, så de kan vara lättare eller svårare än de riktiga. Hittar du ett fel har du troligen rätt.</p>
-            <h2>Så fungerar repetitionen</h2>
-            <p>Två saker har starkt stöd i forskningen om inlärning: att försöka minnas svaret innan man ser det, och att sprida ut repetitionen över tid. En genomgång finns <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10950551">här</a>. Därför ska du först säga vad ordet betyder och sedan vända kortet.</p>
-            <p>När ordet kommer tillbaka avgörs av FSRS, en öppen modell för hur vi glömmer. Den uppskattar hur väl du minns varje ord och visar det igen när chansen att du minns har sjunkit till 90 procent. Väljer du en provdag kommer varje ord dessutom tillbaka en sista gång under de två veckorna före provet. I en <a href="https://expertium.github.io/Benchmark.html">jämförelse på 350 miljoner repetitioner</a> gissade den bättre än den äldre metoden SM-2 för nästan alla användare. Jämförelsen är delvis gjord av den som skapade FSRS.</p>
-            <p>Ett ord går från Ny till Övar när du sett det, till Kan när det dröjer minst en dag till nästa gång och till Sitter när du väntas minnas det i minst tre veckor. Därför kan inget ord sitta första dagen, hur lätt det än känns. Glömmer du ordet går det tillbaka till Övar. Tryck på rutorna för att se när varje ord kommer tillbaka.</p>
+            <h2 id="repetition">Så fungerar repetitionen</h2>
+            <p>Tänk dig en lärare som håller reda på varje ord du övar på. Ord du kan bra får vila i veckor. Ord du kämpar med kommer tillbaka snart. Repeterar du för tidigt slösar du tid, och för sent har du redan glömt. Luckan försöker träffa precis däremellan.</p>
+            <p>Du kanske har pluggat glosor efter ett fast schema: efter en dag, tre dagar och en vecka, lika för alla ord. Här får varje ord ett eget schema som ändras efter hur du svarar. Så här kan det se ut för två ord:</p>
+            <ul className="rhythm">
+              <li><b>Ett ord du minns varje gång</b><span>kommer tillbaka efter 2 dagar, sedan 11 dagar och sedan en och en halv månad.</span></li>
+              <li><b>Ett ord du glömde två gånger i början</b><span>kommer tillbaka efter 1 dag, sedan 2, 3 och 6 dagar.</span></li>
+            </ul>
+            <p>Säg alltid först vad ordet betyder och vänd sedan kortet. Att försöka minnas själv lär dig mer än att bara läsa svaret en gång till. Har du valt en provdag kommer varje ord tillbaka en sista gång under de två veckorna före provet.</p>
+            <p>Varje ord har också en nivå. <b>Ny</b> har du inte sett än, <b>Övar</b> håller du på med, <b>Kan</b> klarar sig minst en dag och <b>Sitter</b> väntas du minnas i minst tre veckor. Därför kan inget ord sitta redan första dagen. Glömmer du ett ord går det tillbaka till Övar.</p>
+            <details>
+              <summary>Läs mer om metoden</summary>
+              <p>Metoden heter FSRS och är öppen för alla att använda. Den går också att välja i <a href="https://docs.ankiweb.net/faqs/what-spaced-repetition-algorithm">Anki</a>, ett av världens mest kända program för ordkort. Där finns även den äldre metoden SM-2. Den räknar med enklare regler från 1980-talet, medan FSRS är utprovad på svaren från tusentals Anki-användare.</p>
+              <p>FSRS uppskattar hur stor chans du har att minnas varje ord just nu. När chansen har sjunkit till 90 procent visas ordet igen. I en <a href="https://expertium.github.io/Benchmark.html">jämförelse på 350 miljoner repetitioner</a> gissade FSRS bättre än SM-2 för nästan alla användare. Där hade FSRS anpassats efter varje persons tidigare svar. Luckan använder grundinställningen, som är lika för alla från början. Den som skapade FSRS har varit med och gjort jämförelsen.</p>
+              <p>Att det hjälper att försöka minnas och att sprida ut övningen har starkt stöd i forskningen. Här finns <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10950551">en genomgång</a>.</p>
+            </details>
             <h2>Så räknas den normerade poängen</h2>
             <p>Vi tar din andel rätt, räknar om den till antal rätt av 80 och läser av UHR:s tabell för verbala delen från senaste provet. Det finns ingen officiell tabell för bara ord eller bara MEK, så poängen är en uppskattning. Bara första gången du ser en uppgift eller ett ord i ordtestet räknas i din nivå.</p>
             <h2>Dina svar stannar hos dig</h2>

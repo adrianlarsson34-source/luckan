@@ -432,7 +432,12 @@ summary { min-height: 32px; cursor: pointer; }
 .exams { display: grid; gap: 10px; }
 .exams li { display: flex; justify-content: space-between; gap: 12px; }
 .about { max-width: calc(720px + 2 * var(--gutter)); gap: 10px; }
-.about h2 { margin-top: 20px; font-size: 24px; }
+.about h2 { margin-top: 20px; font-size: 24px; scroll-margin-top: 90px; }
+.rhythm { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; margin: 6px 0; }
+.rhythm li { display: grid; gap: 4px; align-content: start; padding: 16px 20px; border-radius: 18px; background: var(--sun-wide); color: var(--on-sun); }
+.rhythm li:last-child { background: var(--tint); color: var(--ink); }
+summary { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+details p + p { margin-top: 10px; }
 .about .lead { margin-top: 8px; }
 
 @media (max-width: 880px) {

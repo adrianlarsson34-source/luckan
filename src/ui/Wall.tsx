@@ -88,7 +88,7 @@ export function Wall({ deck, words, latest }: { deck: Deck; words: readonly Card
         </div>
       </div>
       <button type="button" className="main sun" onClick={() => setOpen({ start: "seen" })}>Se när orden kommer tillbaka</button>
-      <p>Varje ruta är ett ord, tryck på en så ser du vilket. Den fylls när du minns ordet flera gånger med längre och längre mellanrum, och blir gul när det sitter i minst tre veckor. <a href="#om">Så fungerar repetitionen</a></p>
+      <p>Varje ruta är ett ord, tryck på en så ser du vilket. Den fylls när du minns ordet flera gånger med längre och längre mellanrum, och blir gul när det sitter i minst tre veckor. <a href="#om/repetition">Så fungerar repetitionen</a></p>
       {open && <WordQueue deck={deck} words={words} start={open.start} word={open.word} close={() => setOpen(null)} />}
     </section>
   );
