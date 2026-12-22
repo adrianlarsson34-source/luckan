@@ -88,6 +88,13 @@ export function review(deck: Deck, word: string, grade: Grade, now: number, exam
   };
 }
 
+/**
+ * Puts a word from a missed MEK question among the repetitions. One that is already there comes back
+ * today, but keeps its history, since the question may have been missed for another reason.
+ */
+export const bringBack = (deck: Deck, word: string, now: number): Deck =>
+  deck[word] ? { ...deck, [word]: { ...deck[word], due: Math.min(deck[word].due, now) } } : review(deck, word, Rating.Again, now);
+
 const startOfDay = (now: number) => new Date(now).setHours(0, 0, 0, 0);
 const daysUntil = (due: number, now: number) => Math.max(0, Math.round((startOfDay(due) - startOfDay(now)) / DAY));
 

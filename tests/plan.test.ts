@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { dailyState } from "../src/core/daily.ts";
-import { beforeExam, LAST_LAP, newPerDay, Rating, replan, review, waits, type Deck } from "../src/core/memory.ts";
+import { beforeExam, bringBack, dueWords, LAST_LAP, newPerDay, Rating, replan, review, waits, type Deck } from "../src/core/memory.ts";
 import { stillWaiting } from "../src/core/queue.ts";
 import type { MekItem } from "../src/core/types.ts";
 import rawBank from "../src/data/bank.json";
@@ -10,6 +10,19 @@ const bank = rawBank as MekItem[];
 const DAY = 86_400_000;
 const now = new Date(2027, 0, 10, 12).getTime();
 const exam = new Date(2027, 3, 10).getTime();
+
+describe("a word from a missed MEK question", () => {
+  it("becomes a word to repeat today", () => {
+    expect(dueWords(bringBack({}, "a", now), now)).toEqual(["a"]);
+  });
+  it("comes back early but keeps what is known about it", () => {
+    const known = review({}, "a", Rating.Easy, now - 3 * DAY);
+    const back = bringBack(known, "a", now);
+    expect(dueWords(known, now)).toEqual([]);
+    expect(dueWords(back, now)).toEqual(["a"]);
+    expect(back.a!.stability).toBe(known.a!.stability);
+  });
+});
 
 describe("exam day", () => {
   it("moves words that would come back after the exam to the last two weeks, spread out", () => {

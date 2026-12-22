@@ -16,6 +16,7 @@ import { play } from "./sound.ts";
 import { emptyProgress, isDeck, isProgress, isWordResults, load, MEMORY_KEY, recordAnswer, useStored, WORD_RESULTS_KEY, type Progress } from "./store.ts";
 import { Synonyms } from "./Synonyms.tsx";
 import { Countdown, Stopwatch } from "./Timer.tsx";
+import { repeatWordsFrom } from "./words.tsx";
 
 const TEXTS = rawTexts as ReadingText[];
 const UNITS = buildUnits(TEXTS);
@@ -255,8 +256,10 @@ export default function Reading({ view, words, mekTests }: { view: "las" | "elf"
   const answer = (task: Task, option: number) => {
     const right = option === task.answer;
     const mark = (before: WordResults, name: string) => ({ ...before, [name]: { first: before[name]?.first ?? right, last: right } });
-    if (task.mek) setProgress((before) => recordAnswer(before, task.mek!.id, right));
-    else if (task.word) {
+    if (task.mek) {
+      setProgress((before) => recordAnswer(before, task.mek!.id, right));
+      if (!right) void repeatWordsFrom([task.mek]);
+    } else if (task.word) {
       setWords((before) => mark(before, task.word!.word));
       // A missed word goes straight into the repetition.
       if (!right) setDeck((before) => review(before, task.word!.word, Rating.Again, Date.now()));

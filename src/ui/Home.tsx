@@ -4,6 +4,7 @@ import { PARTS, PER_PART } from "../core/reading.ts";
 import { GAP, type MekItem } from "../core/types.ts";
 import { calm, clamp, useScroll } from "./motion.ts";
 import { Example } from "./Example.tsx";
+import { Reasons } from "./How.tsx";
 import type { Pile } from "./pile.ts";
 import { play } from "./sound.ts";
 import { WordPile, type Tile } from "./WordPile.tsx";
@@ -355,6 +356,7 @@ export function Home({ bank, resume }: { bank: MekItem[]; resume: { href: string
       <Learn />
       <WholeTest />
       <Compete />
+      <Reasons />
     </>
   );
 }

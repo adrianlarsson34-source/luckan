@@ -14,6 +14,7 @@ import { Duel, duelCode, runningDuel } from "./Duel.tsx";
 import { Fresh } from "./Fresh.tsx";
 import { Home } from "./Home.tsx";
 import { calm } from "./motion.ts";
+import { How } from "./How.tsx";
 import { Hub } from "./Hub.tsx";
 import { Konto } from "./Konto.tsx";
 import { OrdTest } from "./OrdTest.tsx";
@@ -24,7 +25,7 @@ import { useSound } from "./sound.ts";
 import { Stats } from "./Stats.tsx";
 import { SYNC, useAccount } from "./sync.ts";
 import { WordList } from "./WordList.tsx";
-import { WithWords } from "./words.tsx";
+import { repeatWordsFrom, WithWords } from "./words.tsx";
 import { fromExams, total } from "virtual:front";
 import { bestScore, isFilter, isProgress, type Filter, load, emptyProgress, ENOUGH, firstTries, firstWordTries, isDeck, MEMORY_KEY, recordAnswer, useStored, WORD_RESULTS_KEY, type Progress, type Tries } from "./store.ts";
 
@@ -33,7 +34,7 @@ const EXAMS = buildExams(BANK);
 const ROUND = 10;
 /** A new version of the site may have replaced the file while the page was open. */
 const Reading = lazy(() => import("./Reading.tsx").catch(() => ({ default: () => <p className="page">Sidan kunde inte öppnas. Ladda om och försök igen.</p> })));
-const VIEWS = { start: "Start", mek: "MEK", trana: "Öva", prov: "Provpass", dagens: "Dagens lucka", skapa: "Skapa", ord: "Ord", ordkort: "Repetera", ordtest: "Ordtest", ordlista: "Ordlista", lasa: "Läsförståelse", las: "Svenska", elf: "Engelska", helprov: "Helt provpass", tavla: "Tävla", framsteg: "Statistik", konto: "Konto", om: "Om" } as const;
+const VIEWS = { start: "Start", mek: "MEK", trana: "Öva", prov: "Provpass", dagens: "Dagens lucka", skapa: "Skapa", ord: "Ord", ordkort: "Repetera", ordtest: "Ordtest", ordlista: "Ordlista", lasa: "Läsförståelse", las: "Svenska", elf: "Engelska", helprov: "Helt provpass", tavla: "Tävla", framsteg: "Statistik", konto: "Konto", "sa-funkar": "Så funkar det", om: "Om" } as const;
 type View = keyof typeof VIEWS;
 
 /** The generator needs either our server or a host page that provides a model. */
@@ -154,9 +155,9 @@ const onNewDay = (check: () => void) => {
   };
 };
 
-/** Some links lead to a part of a page, which follows after a slash: #om/repetition. */
+/** Some links lead to a part of a page, which follows after a slash: #sa-funkar/repetition. */
 const toPart = () => {
-  const part = location.hash.startsWith("#om/") && document.getElementById(location.hash.slice(4));
+  const part = location.hash.startsWith("#sa-funkar/") && document.getElementById(location.hash.slice(11));
   if (part) part.scrollIntoView({ behavior: "instant" });
   else toTop();
 };
@@ -210,7 +211,10 @@ export function App() {
     if (!practice) newRound(filter);
   }, [practice, filter, newRound]);
 
-  const answered = (item: MekItem, right: boolean) => setProgress((before) => recordAnswer(before, item.id, right));
+  const answered = (item: MekItem, right: boolean) => {
+    setProgress((before) => recordAnswer(before, item.id, right));
+    if (!right) void repeatWordsFrom([item]);
+  };
 
   const practise = (items: MekItem[]) => {
     setPractice(practiceRound(shuffle(items).slice(0, ROUND), "Övning"));
@@ -232,6 +236,7 @@ export function App() {
     if (running.picks.every((pick) => pick === null)) return setExam(null);
     const done = { ...running, finishedAt: Date.now(), current: 0 };
     setExam(done);
+    void repeatWordsFrom(done.items.filter((item, i) => done.picks[i] !== null && done.picks[i] !== item.answer));
     setProgress((before) => {
       const results = done.items.reduce(
         (all, item, i) => (done.picks[i] === null ? all : recordAnswer(all, item.id, done.picks[i] === item.answer)),
@@ -316,7 +321,10 @@ export function App() {
             words={words}
             bank={BANK}
             seen={(id) => id in progress.answers || id in load<WordResults>(WORD_RESULTS_KEY, {}) || id in load<Deck>(MEMORY_KEY, {}, isDeck)}
-            onAnswers={(answers) => setProgress((before) => answers.reduce((all, { item, right }) => recordAnswer(all, item.id, right), before))}
+            onAnswers={(answers) => {
+              setProgress((before) => answers.reduce((all, { item, right }) => recordAnswer(all, item.id, right), before));
+              void repeatWordsFrom(answers.filter(({ right }) => !right).map(({ item }) => item));
+            }}
           />
         )}</WithWords>}
         {view === "lasa" && <ReadingHub />}
@@ -415,7 +423,7 @@ export function App() {
         )}</WithWords></Suspense>}
 
         {view === "konto" && <Konto />}
-
+        {view === "sa-funkar" && <How />}
         {view === "om" && (
           <section className="page about">
             <h1>Om Luckan</h1>
@@ -432,23 +440,8 @@ export function App() {
             )}
             <h2>Det här vet vi inte</h2>
             <p>Uppgifterna är inte utprövade på provdeltagare. Nivåerna lätt, medel och svår är en bedömning, så de kan vara lättare eller svårare än de riktiga. Hittar du ett fel har du troligen rätt.</p>
-            <h2 id="repetition">Så fungerar repetitionen</h2>
-            <p>Mycket av det du pluggar in kvällen före ett prov är borta några veckor senare. Det som sitter är det du har repeterat flera gånger, med allt längre mellanrum. Därför bestämmer Luckan när varje ord ska komma tillbaka. Ord du missar kommer snart igen, och ord du kan dyker upp allt mer sällan. Då går tiden till det du håller på att glömma.</p>
-            <p>Ett vanligt råd är att repetera glosor efter en dag, tre dagar och en vecka, lika för alla ord. Här får varje ord i stället ett eget schema som ändras efter hur du svarar. Samma metod, FSRS, går att välja i Anki, ett av de mest kända programmen för ordkort. Så här kan det se ut för två ord:</p>
-            <ul className="rhythm">
-              <li><b>Ett ord du minns varje gång</b><span>kommer tillbaka efter 2 dagar, sedan 11 dagar och sedan en och en halv månad.</span></li>
-              <li><b>Ett ord du glömde två gånger i början</b><span>kommer tillbaka efter 1 dag, sedan 2, 3 och 6 dagar.</span></li>
-            </ul>
-            <p>Säg alltid först vad ordet betyder och vänd sedan kortet. Att försöka minnas själv lär dig mer än att bara läsa svaret en gång till. Har du valt en provdag kommer varje ord tillbaka en sista gång under de två veckorna före provet.</p>
-            <p>Varje ord har också en nivå. <b>Ny</b> har du inte sett än, <b>Övar</b> håller du på med, <b>Kan</b> klarar sig minst en dag och <b>Sitter</b> väntas du minnas i minst tre veckor. Därför kan inget ord sitta redan första dagen. Glömmer du ett ord går det tillbaka till Övar.</p>
-            <details>
-              <summary>Läs mer om metoden</summary>
-              <p>FSRS är öppen för alla att använda. I <a href="https://docs.ankiweb.net/faqs/what-spaced-repetition-algorithm">Anki</a> finns även den äldre metoden SM-2. Den räknar med enklare regler från 1980-talet, medan FSRS är utprovad på svaren från tusentals Anki-användare.</p>
-              <p>FSRS uppskattar hur stor chans du har att minnas varje ord just nu. När chansen har sjunkit till 90 procent visas ordet igen. I en <a href="https://expertium.github.io/Benchmark.html">jämförelse på 350 miljoner repetitioner</a> gissade FSRS bättre än SM-2 för nästan alla användare. Där hade FSRS anpassats efter varje persons tidigare svar. Luckan använder grundinställningen, som är lika för alla från början. Den som skapade FSRS har varit med och gjort jämförelsen.</p>
-              <p>Att det hjälper att försöka minnas och att sprida ut övningen har starkt stöd i forskningen. Här finns <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10950551">en genomgång</a>.</p>
-            </details>
-            <h2>Så räknas den normerade poängen</h2>
-            <p>Vi tar din andel rätt, räknar om den till antal rätt av 80 och läser av UHR:s tabell för verbala delen från senaste provet. Det finns ingen officiell tabell för bara ord eller bara MEK, så poängen är en uppskattning. Bara första gången du ser en uppgift eller ett ord i ordtestet räknas i din nivå.</p>
+            <h2>Så funkar det</h2>
+            <p>Hur repetitionen, poängen och kontrollen av uppgifterna fungerar står under <a href="#sa-funkar">Så funkar Luckan</a>.</p>
             {SYNC ? (
               <>
                 <h2>Det här sparar vi om dig</h2>
@@ -477,6 +470,7 @@ export function App() {
             <a href="#lasa">Öva läsning</a>
             <a href="#helprov">Helt provpass</a>
             <a href="#tavla">Tävla mot en kompis</a>
+            <a href="#sa-funkar">Så funkar Luckan</a>
             <a href="#om">Om Luckan</a>
             <a href="https://www.studera.nu/hogskoleprov/">Högskoleprovet på studera.nu</a>
           </nav>

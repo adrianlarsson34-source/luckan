@@ -25,7 +25,7 @@ export function Score({ right, total, cards: all, detail, again, againLabel }: {
       {total >= 10 && (
         <p className="worth">
           <b>ca {decimal(guess.score)}</b>
-          <span>i normerad poäng om hela verbala delen gick lika bra (spann {range(guess)}, tabellen från {VERBAL.name}).</span>
+          <span>i normerad poäng om hela verbala delen gick lika bra (spann {range(guess)}, tabellen från {VERBAL.name}). <a href="#sa-funkar/poang">Så räknas den</a></span>
         </p>
       )}
       <p>{detail}</p>

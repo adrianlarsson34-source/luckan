@@ -2,6 +2,7 @@ import { Fragment, useLayoutEffect, useRef } from "react";
 import { GAP, LETTERS, type MekItem } from "../core/types.ts";
 import { calm } from "./motion.ts";
 import { play } from "./sound.ts";
+import { Repeated } from "./words.tsx";
 
 /** A full stop or comma after a gap must not end up alone on the next line. */
 const MARKS = /^[.,;:!?)”]+/;
@@ -92,6 +93,7 @@ export function Question({ item, order, chosen, revealed, pick }: {
           ))}
         </dl>
       )}
+      {revealed && chosen !== null && chosen !== item.answer && <Repeated item={item} />}
       <p className="sr" role="status">
         {revealed && (chosen === null ? "Obesvarad." : chosen === item.answer ? "Rätt svar." : "Fel svar.")}
       </p>
