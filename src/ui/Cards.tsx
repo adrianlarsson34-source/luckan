@@ -9,6 +9,7 @@ import { ExamDay, PacePicker, useExam, usePace } from "./ExamDay.tsx";
 import { Example } from "./Example.tsx";
 import { Synonyms } from "./Synonyms.tsx";
 import { Wall } from "./Wall.tsx";
+import { Why } from "./Why.tsx";
 
 const GRADES: { grade: Grade; name: string; hint: string }[] = [
   { grade: Rating.Again, name: "Minns inte", hint: "fel eller nästan" },
@@ -300,6 +301,7 @@ export function Cards({ cards }: { cards: Card[] }) {
       </p>
       {left > started && <PacePicker words={cards} deck={deck} />}
       <ExamDay words={cards} />
+      <Why title="Varför kommer orden tillbaka?" part="repetition">Du minns bäst det du repeterar strax innan du hinner glömma det. Varje ord får därför ett eget schema, efter hur du svarar.</Why>
       <Wall deck={deck} words={cards} latest={last?.word} />
     </section>
   );

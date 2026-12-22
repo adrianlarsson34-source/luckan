@@ -792,3 +792,13 @@ body:has(.timed) .dock { display: none; }
 .reasons b { align-self: end; text-decoration: underline; text-underline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .waits i { animation: none; } }
 .repeated { color: var(--soft); }
+
+/* Why something is made the way it is, beside it */
+.why-box { justify-self: start; display: grid; gap: 4px; max-width: 640px; padding: 16px 20px; border-left: 5px solid var(--sun); border-radius: 6px 18px 18px 6px; background: var(--tint); }
+.why-box h2 { font-size: 18px; }
+.rare { display: grid; gap: 8px; }
+.rare li { display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 1fr) 3em; align-items: center; gap: 12px; }
+.rare i { display: block; height: 22px; border-radius: 7px; background: var(--main); }
+.rare b { text-align: right; font-variant-numeric: tabular-nums; }
+.cards .why-box { text-align: left; justify-self: stretch; max-width: none; }
+.why-box a { white-space: nowrap; }

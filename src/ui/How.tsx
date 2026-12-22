@@ -10,11 +10,15 @@ const days = (count: number) => (count < 1 ? "samma dag" : count === 1 ? "1 dag"
 
 /** The questions, their short answers for the start page, and the part of the page that explains more. */
 export const REASONS = [
+  { id: "orden", question: "Varför just de här orden?", answer: `${number(fromExams)} av dem har kommit på riktiga högskoleprov. De flesta andra är valda för att likna dem.` },
   { id: "repetition", question: "Varför kommer orden tillbaka?", answer: "Det du repeterar flera gånger med längre och längre mellanrum sitter bättre än det du pluggar in på en kväll." },
   { id: "poang", question: "Hur räknas min poäng?", answer: `Vi räknar om din andel rätt till antal rätt av ${VERBAL.questions} och läser av den officiella tabellen från ${VERBAL.name}.` },
   { id: "forklaringar", question: "Varför förklaras även fel svar?", answer: "På provet är flera förslag nästan rätt. När du vet varför de faller är det lättare att se det nästa gång." },
   { id: "uppgifter", question: "Vem har gjort uppgifterna?", answer: "AI skriver dem. Sedan får andra AI-granskare lösa dem utan facit, och det som inte håller ändras eller stryks." },
 ] as const;
+
+/** How common 959 single words from real exams are, in percent, by their Zipf frequency in wordfreq. */
+const RARE = [["Vardagliga", 1], ["Ganska vanliga", 21], ["Ovanliga", 43], ["Mycket ovanliga", 29], ["Extremt ovanliga", 6]] as const;
 
 const WORD = "exempel";
 const START = new Date(2027, 0, 11, 12).getTime();
@@ -94,6 +98,16 @@ export function How() {
         <a href="#sa-funkar/klockan">Varför finns det en klocka?</a>
       </nav>
 
+      <Part id="orden" title="Varför just de här orden?">
+        <p>{number(fromExams)} av orden har kommit på riktiga högskoleprov mellan 2006 och 2026. De är märkta med vilket prov de kom på, och du får dem först när du repeterar.</p>
+        <p>Vi har mätt hur vanliga provorden är i svenska texter. Nästan inget av dem är ett vardagsord, men de flesta är inte heller extremt ovanliga:</p>
+        <ul className="rare">
+          {RARE.map(([name, share]) => <li key={name}><span>{name}</span><i style={{ width: `${(100 * share) / 43}%` }} /><b>{share} %</b></li>)}
+        </ul>
+        <p>När vi väljer nya ord börjar vi där provorden är flest och tar det som liknar dem mest. Namn, vardagsord och smala facktermer väljs bort. Därför är det inte ord på måfå, utan ord av samma slag som på provet.</p>
+        <p><b>Ingen kan veta vilka ord som kommer.</b> Gamla ord kommer sällan tillbaka: av 440 ord på prov från 2016 och framåt hade bara 11 varit med på ett tidigare prov sedan 2006. Därför räcker det inte att plugga gamla provord. Du behöver ett stort ordförråd av rätt sort.</p>
+      </Part>
+
       <Part id="repetition" title="Varför kommer orden tillbaka?">
         <p>Mycket av det du pluggar in kvällen före ett prov är borta några veckor senare. Det som sitter är det du har repeterat flera gånger, med allt längre mellanrum. Därför får varje ord ett eget schema som ändras efter hur du svarar. Ord du kan dyker upp allt mer sällan, så att tiden går till det du håller på att glömma.</p>
         <Rhythm />
@@ -138,7 +152,7 @@ export function How() {
   );
 }
 
-/** The same questions in short on the start page. */
+/** Four of the questions in short on the start page. */
 export function Reasons() {
   return (
     <section className="band reasons">
@@ -147,7 +161,7 @@ export function Reasons() {
         <p className="big">Därför är sidan gjord så här.</p>
       </div>
       <ul>
-        {REASONS.map(({ id, question, answer }) => (
+        {REASONS.filter(({ id }) => id !== "forklaringar").map(({ id, question, answer }) => (
           <li key={id}><a href={`#sa-funkar/${id}`}><strong>{question}</strong><span>{answer}</span><b>Läs mer</b></a></li>
         ))}
       </ul>

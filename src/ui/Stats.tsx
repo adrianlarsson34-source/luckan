@@ -11,6 +11,7 @@ import { firstReadingTries, isPassResults, PASS_RESULTS_KEY, READING_RESULTS_KEY
 import { backup, ENOUGH, firstTries, firstWordTries, forget, isDeck, MEMORY_KEY, restore, useStored, WORD_RESULTS_KEY, WORD_ROUND_KEY, type Progress, type Tries } from "./store.ts";
 import { SYNC, useAccount } from "./sync.ts";
 import { Wall } from "./Wall.tsx";
+import { Why } from "./Why.tsx";
 
 const PARTS: { id: Part; name: string }[] = [
   { id: "hela", name: "Alla" },
@@ -144,6 +145,7 @@ export function Stats({ progress, items, words, practise, reset }: {
       {part === "las" && <Level name="läsförståelse" tries={las} unit="frågor" one="fråga" href="#las" />}
       {part === "elf" && <Level name="ELF" tries={elf} unit="frågor" one="fråga" href="#elf" />}
       <Scale key={part} part={part} />
+      <Why title="Varför räknas bara ditt första svar?" part="poang">Annars skulle nivån stiga när du gör om samma uppgifter. Nu visar den hur du klarar uppgifter du inte har sett förut, som på provet.</Why>
       {part === "ord" && ord.total + Object.keys(deck).length > 0 && (
         <Reset key="ord" what="ordstatistiken" onReset={() => { setDeck({}); setResults({}); forget(WORD_ROUND_KEY); }} />
       )}

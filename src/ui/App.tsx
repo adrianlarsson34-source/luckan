@@ -24,6 +24,7 @@ import { firstReadingTries, isRunning, isSavedRun, PASS_KEY, READING_RESULTS_KEY
 import { useSound } from "./sound.ts";
 import { Stats } from "./Stats.tsx";
 import { SYNC, useAccount } from "./sync.ts";
+import { Why } from "./Why.tsx";
 import { WordList } from "./WordList.tsx";
 import { repeatWordsFrom, WithWords } from "./words.tsx";
 import { fromExams, total } from "virtual:front";
@@ -116,6 +117,7 @@ function WordHub() {
           art: "A–E",
         },
       ]}
+      why={<Why title="Varför just de här orden?" part="orden">{fromExams.toLocaleString("sv-SE")} av dem har kommit på riktiga högskoleprov, och dem får du först. De flesta av de andra är valda för att likna dem: ovanliga, men inte alltför ovanliga.</Why>}
       more={[
         WHOLE,
         { href: "#ordlista", title: "Ordlista", text: "Slå upp och läs igenom alla ord." },
@@ -141,6 +143,7 @@ function ReadingHub() {
         { href: "#las", title: "Svenska texter", text: "Delprovet Läs. Korta och långa texter om samhälle, kultur och vetenskap, med två eller fyra frågor.", action: "Välj en text", art: "Läs" },
         { href: "#elf", title: "Engelska texter", text: "Delprovet ELF. Långa texter, korta texter och texter med luckor.", action: "Välj en text", art: "ELF" },
       ]}
+      why={<Why title="Varför visar vi stället i texten?" part="forklaringar">På provet ska svaret ha stöd i texten. Därför ser du efter varje fråga var stödet finns, och varför de andra svaren faller.</Why>}
       more={[WHOLE]}
     />
   );
@@ -308,6 +311,7 @@ export function App() {
                 art: "8:00",
               },
             ]}
+            why={<Why title="Varför är flera förslag nästan rätt?" part="forklaringar">Så är det på provet. Därför får du veta varför varje förslag passar eller inte, och svåra ord från uppgifter du missar läggs bland dina repetitioner.</Why>}
             more={[
               WHOLE,
               { href: "#dagens", title: "Dagens lucka", text: dailyDone() ? "Klar för i dag. En ny kommer vid midnatt." : "En uppgift om dagen, samma för alla." },

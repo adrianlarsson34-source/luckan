@@ -16,6 +16,7 @@ import { play } from "./sound.ts";
 import { emptyProgress, isDeck, isProgress, isWordResults, load, MEMORY_KEY, recordAnswer, useStored, WORD_RESULTS_KEY, type Progress } from "./store.ts";
 import { Synonyms } from "./Synonyms.tsx";
 import { Countdown, Stopwatch } from "./Timer.tsx";
+import { Why } from "./Why.tsx";
 import { repeatWordsFrom } from "./words.tsx";
 
 const TEXTS = rawTexts as ReadingText[];
@@ -327,6 +328,7 @@ export default function Reading({ view, words, mekTests }: { view: "las" | "elf"
             );
           })}
         </ul>
+        <Why title="Varför 55 minuter?" part="klockan">Så lång tid får du på riktiga provet. Att hinna är en del av svårigheten, och den kan du bara öva på med hela pass.</Why>
       </section>
     );
   }
