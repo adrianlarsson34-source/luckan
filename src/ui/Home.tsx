@@ -18,9 +18,7 @@ const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 const smooth = (t: number) => t * t * (3 - 2 * t);
 
 function Hero({ cards, resume }: { cards: Card[]; resume: { href: string; text: string } | null }) {
-  const track = useRef<HTMLElement>(null);
   const gap = useRef<HTMLSpanElement>(null);
-  const flood = useRef<HTMLDivElement>(null);
   const pile = useRef<Pile | null>(null);
   const busy = useRef(false);
   const [placed, setPlaced] = useState<number | null>(null);
@@ -76,22 +74,9 @@ function Hero({ cards, resume }: { cards: Card[]; resume: { href: string; text: 
     if (x > box.left - 50 && x < box.right + 50 && y > box.top - 50 && y < box.bottom + 50) void attempt(i);
   };
 
-  // Scrolling opens the gap until it fills the window.
-  useScroll(track, "pin", (progress) => {
-    const layer = flood.current!;
-    if (calm()) return;
-    const open = smooth(clamp((progress - 0.04) / 0.7));
-    layer.style.visibility = progress > 0.02 ? "visible" : "hidden";
-    const box = gap.current!.getBoundingClientRect();
-    const frame = layer.getBoundingClientRect();
-    const side = (from: number) => `${Math.max(0, from) * (1 - open)}px`;
-    layer.style.clipPath = `inset(${side(box.top - frame.top)} ${side(frame.right - box.right)} ${side(frame.bottom - box.bottom)} ${side(box.left - frame.left)} round ${16 * (1 - open)}px)`;
-    layer.style.setProperty("--shown", String(clamp((progress - 0.45) / 0.3)));
-  });
-
   const shown = placed === null ? null : tiles[placed]!.word;
   return (
-    <section className="hero" ref={track}>
+    <section className="hero">
       <div className="stage">
         <div className="lines">
           <h1>
@@ -113,9 +98,29 @@ function Hero({ cards, resume }: { cards: Card[]; resume: { href: string; text: 
           {resume && <a className="resume" href={resume.href}>{resume.text}</a>}
         </div>
         <WordPile tiles={tiles} label="Ord att lägga i luckan" hidden={pile.current ? placed : null} pressed={placed} pile={pile} onPick={pick} onRelease={release} />
-        <div className="flood" ref={flood}>
-          <p>Rätt ord sitter.<br />Fel ord faller.</p>
-        </div>
+      </div>
+    </section>
+  );
+}
+
+/** A small gap that opens to the full width as it is scrolled up the window. The page never stops for it. */
+function Opening() {
+  const band = useRef<HTMLElement>(null);
+  const flood = useRef<HTMLDivElement>(null);
+  useScroll(band, (progress) => {
+    if (calm()) return;
+    const layer = flood.current!;
+    const open = smooth(clamp((progress - 0.2) / 0.28));
+    const { width, height } = band.current!.getBoundingClientRect();
+    const side = Math.max(0, (width - 150) / 2) * (1 - open);
+    const edge = Math.max(0, (height - 76) / 2) * (1 - open);
+    layer.style.clipPath = `inset(${edge}px ${side}px round ${16 * (1 - open)}px)`;
+    layer.style.setProperty("--shown", String(clamp((open - 0.5) / 0.4)));
+  });
+  return (
+    <section className="opening" ref={band}>
+      <div className="flood" ref={flood}>
+        <p>Rätt ord sitter.<br />Fel ord faller.</p>
       </div>
     </section>
   );
@@ -176,6 +181,7 @@ export function Home({ bank, words, resume }: { bank: MekItem[]; words: Card[]; 
   return (
     <>
       <Hero cards={words} resume={resume} />
+      <Opening />
       <Solve item={bank.find((item) => item.text.includes(CLUE))!} />
     </>
   );

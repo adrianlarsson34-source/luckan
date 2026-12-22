@@ -5,10 +5,9 @@ export const clamp = (value: number, low = 0, high = 1) => Math.min(high, Math.m
 
 /**
  * Follows how far an element has been scrolled, from 0 to 1, with a little inertia.
- * "pin": from its top meeting the top of the window to its bottom meeting the bottom.
- * "pass": from entering the window at the bottom to leaving it at the top.
+ * It starts when the element enters the window at the bottom and ends when it leaves at the top.
  */
-export function useScroll(ref: RefObject<HTMLElement | null>, mode: "pin" | "pass", onMove: (progress: number) => void) {
+export function useScroll(ref: RefObject<HTMLElement | null>, onMove: (progress: number) => void) {
   const callback = useRef(onMove);
   callback.current = onMove;
   useEffect(() => {
@@ -19,9 +18,7 @@ export function useScroll(ref: RefObject<HTMLElement | null>, mode: "pin" | "pas
     let shown = -1;
     const target = () => {
       const { top, height } = element.getBoundingClientRect();
-      return mode === "pin"
-        ? clamp(-top / Math.max(1, height - innerHeight))
-        : clamp((innerHeight - top) / (height + innerHeight));
+      return clamp((innerHeight - top) / (height + innerHeight));
     };
     const step = () => {
       const goal = target();
@@ -42,5 +39,5 @@ export function useScroll(ref: RefObject<HTMLElement | null>, mode: "pin" | "pas
       removeEventListener("scroll", wake);
       removeEventListener("resize", wake);
     };
-  }, [ref, mode]);
+  }, [ref]);
 }
