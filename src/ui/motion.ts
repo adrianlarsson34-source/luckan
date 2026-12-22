@@ -42,6 +42,15 @@ export function useScroll(ref: RefObject<HTMLElement | null>, onMove: (progress:
   }, [ref]);
 }
 
+/** The option that a letter or a number stands for, or -1. */
+export const slotOf = ({ key }: KeyboardEvent) => (key.length === 1 ? Math.max("abcde".indexOf(key.toLowerCase()), "12345".indexOf(key)) : -1);
+
+/** Whether Enter should lead on to the next question. On any other button than the chosen option it presses the button. */
+export function isOnward(event: KeyboardEvent) {
+  const pressed = (event.target as HTMLElement).closest("button, a, summary, dialog");
+  return event.key === "Enter" && !event.repeat && (!pressed || pressed.matches('.option[aria-pressed="true"]'));
+}
+
 /** Shows the top of a question when the visitor goes to another one, and moves the keyboard there. */
 export function useStep<T extends HTMLElement>(step: number) {
   const element = useRef<T>(null);
@@ -50,7 +59,9 @@ export function useStep<T extends HTMLElement>(step: number) {
     if (before.current === step) return;
     before.current = step;
     element.current?.focus({ preventScroll: true });
-    if (element.current && element.current.getBoundingClientRect().top < 70) element.current.scrollIntoView({ block: "start", behavior: "instant" });
+    const box = element.current?.getBoundingClientRect();
+    // The buttons follow along at the bottom, so there is less room than the window.
+    if (box && (box.top < 0 || box.bottom > innerHeight)) element.current!.scrollIntoView({ block: "start", behavior: "instant" });
   }, [step]);
   return element;
 }

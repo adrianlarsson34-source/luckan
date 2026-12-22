@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Rating, review, type Deck } from "../core/memory.ts";
 import { newWordRound, pickWords, WORD_LETTERS, type Word, type WordResults, type WordRound } from "../core/words.ts";
-import { calm, useStep } from "./motion.ts";
+import { calm, isOnward, slotOf, useStep } from "./motion.ts";
 import { Example } from "./Example.tsx";
 import { Score } from "./Score.tsx";
 import { play } from "./sound.ts";
@@ -56,10 +56,13 @@ export function OrdTest({ words }: { words: Word[] }) {
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.ctrlKey || event.metaKey || event.altKey) return;
-      const slot = event.key.length === 1 ? "abcde".indexOf(event.key.toLowerCase()) : -1;
+      const slot = slotOf(event);
       if (slot >= 0) pick(round.options[at]![slot]!);
       else if (event.key === "ArrowRight" && !last) setAt(at + 1);
-      else if (event.key === "ArrowLeft" && at > 0) setAt(at - 1);
+      else if (isOnward(event) && chosen !== null) {
+        event.preventDefault();
+        next();
+      } else if (event.key === "ArrowLeft" && at > 0) setAt(at - 1);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -107,7 +110,7 @@ export function OrdTest({ words }: { words: Word[] }) {
           </p>
           <footer>
             <button type="button" className="quiet" disabled={at === 0} onClick={() => setAt(at - 1)}>Föregående</button>
-            <button type="button" className="main" ref={onward} onClick={next}>{last && complete ? "Se resultatet" : "Nästa"}</button>
+            <button type="button" className="main" ref={onward} onClick={next}>{last && complete ? "Se resultatet" : "Nästa"}{chosen !== null && <kbd aria-hidden="true">Enter</kbd>}</button>
           </footer>
         </article>
         {complete && (

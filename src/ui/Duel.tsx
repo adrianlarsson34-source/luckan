@@ -7,7 +7,7 @@ import { Rating, review, type Deck } from "../core/memory.ts";
 import { GAP, type MekItem } from "../core/types.ts";
 import { WORD_LETTERS, type Word, type WordResults } from "../core/words.ts";
 import { isPlayed, isRun, PLAYED_KEY, RUN_KEY, type Played, type Run } from "./duels.ts";
-import { useStep } from "./motion.ts";
+import { slotOf, useStep } from "./motion.ts";
 import { Question } from "./Question.tsx";
 import { clock } from "./session.ts";
 import { ADDRESS, share } from "./share.ts";
@@ -153,7 +153,7 @@ function Play({ run, challenge, answer, next, leave }: {
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
-      const slot = event.key.length === 1 ? "abcde".indexOf(event.key.toLowerCase()) : -1;
+      const slot = slotOf(event);
       if (run.part === 0 && slot >= 0) pick(slot);
       else if (run.part === 1 && slot >= 0 && slot < 4) pick(orders[at]![slot]!);
       else if (event.key === "ArrowRight" && at < picks.length - 1) go(at + 1);

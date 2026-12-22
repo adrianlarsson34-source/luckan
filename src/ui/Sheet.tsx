@@ -3,7 +3,7 @@ import { FIRST_QUESTION } from "../core/exam.ts";
 import { LETTERS } from "../core/types.ts";
 import { glossaryOf } from "../core/words.ts";
 import { Confirm } from "./Confirm.tsx";
-import { calm, useStep } from "./motion.ts";
+import { calm, isOnward, slotOf, useStep } from "./motion.ts";
 import { Question } from "./Question.tsx";
 import { Score } from "./Score.tsx";
 import { clock, isComplete, isRevealed, isRight, score, secondsLeft, secondsUsed, type Session } from "./session.ts";
@@ -131,9 +131,15 @@ export function Sheet(props: {
     const onKey = (event: KeyboardEvent) => {
       if (event.ctrlKey || event.metaKey || event.altKey) return;
       if ((event.target as HTMLElement).closest("input, select, textarea")) return;
-      const slot = "abcd".indexOf(event.key.toLowerCase());
-      if (event.key.length === 1 && slot >= 0 && !revealed) pick(i, session.orders[i]![slot]!);
+      const option = session.orders[i]![slotOf(event)];
+      if (option !== undefined) {
+        if (!revealed) pick(i, option);
+      }
       else if (event.key === "ArrowRight") next();
+      else if (isOnward(event) && chosen !== null && !last) {
+        event.preventDefault();
+        next();
+      }
       else if (event.key === "ArrowLeft" && i > 0) go(i - 1);
     };
     window.addEventListener("keydown", onKey);
@@ -172,7 +178,7 @@ export function Sheet(props: {
             </button>
           ) : (
             <button type="button" className="main" ref={onward} disabled={last && !(firstOpen >= 0 && firstOpen !== i)} onClick={next}>
-              Nästa
+              Nästa{chosen !== null && <kbd aria-hidden="true">Enter</kbd>}
             </button>
           )}
         </footer>
