@@ -8,26 +8,35 @@ import type { MekItem } from "../core/types.ts";
 import rawBank from "../data/bank.json";
 import { Cards } from "./Cards.tsx";
 import { Create } from "./Create.tsx";
-import { Daily } from "./Daily.tsx";
+import { Daily, dailyDone } from "./Daily.tsx";
 import { Home } from "./Home.tsx";
 import { calm } from "./motion.ts";
+import { Mek } from "./Mek.tsx";
 import { newSession, score, secondsUsed, type Session } from "./session.ts";
 import { Sheet } from "./Sheet.tsx";
 import { useSound } from "./sound.ts";
 import { ENOUGH, Stats } from "./Stats.tsx";
+import { WordList } from "./WordList.tsx";
 import { emptyProgress, firstTries, recordAnswer, useStored, type Progress } from "./store.ts";
 
 const BANK = rawBank as MekItem[];
 const EXAMS = buildExams(BANK);
 const CARDS = allCards(BANK);
 const ROUND = 10;
-const VIEWS = { start: "Start", trana: "Träna", prov: "Provpass", ord: "Ordkort", skapa: "Skapa", framsteg: "Statistik", dagens: "Dagens lucka", om: "Om" } as const;
+const VIEWS = { start: "Start", mek: "MEK", trana: "Öva", prov: "Provpass", dagens: "Dagens lucka", skapa: "Skapa", ord: "Ordkort", ordlista: "Ordlista", framsteg: "Statistik", om: "Om" } as const;
 type View = keyof typeof VIEWS;
 
 /** The generator needs either our server or a host page that provides a model. */
 const CAN_CREATE = Boolean(import.meta.env.VITE_GENERATOR_API || window.claude?.use);
 const OPEN_VIEWS = Object.entries(VIEWS).filter(([id]) => id !== "skapa" || CAN_CREATE);
-const MENU = OPEN_VIEWS.filter(([id]) => !["start", "dagens", "om"].includes(id));
+const isOpen = (view: View) => OPEN_VIEWS.some(([id]) => id === view);
+
+/** The menu has one entry per section. Pages in the same section share a row of tabs. */
+const SECTIONS: { name: string; first: View; pages: View[] }[] = [
+  { name: "MEK", first: "mek", pages: ["trana", "prov", "dagens", "skapa"] },
+  { name: "Ord", first: "ord", pages: ["ord", "ordlista"] },
+  { name: "Statistik", first: "framsteg", pages: [] },
+];
 
 const viewFromHash = (): View => {
   const name = location.hash.slice(1);
@@ -109,6 +118,8 @@ export function App() {
   }, [exam, setExam, setProgress]);
 
   const tries = firstTries(progress);
+  const level = tries.total >= ENOUGH ? decimal(estimate(tries.right, tries.total).score) : null;
+  const section = SECTIONS.find(({ first, pages }) => first === view || pages.includes(view));
   const [sound, toggleSound] = useSound();
   const allItems = useMemo(() => [...BANK, ...progress.mine], [progress.mine]);
   const best = (n: number) => Math.max(-1, ...progress.exams.filter((entry) => entry.exam === n).map((entry) => entry.score));
@@ -124,20 +135,37 @@ export function App() {
         </button>
       </header>
       <nav className="dock" aria-label="Huvudmeny">
-        {MENU.map(([id, name]) => (
-          <a key={id} href={`#${id}`} aria-current={view === id ? "page" : undefined}>{name}</a>
+        {SECTIONS.map((entry) => (
+          <a key={entry.first} href={`#${entry.first}`} aria-current={view === entry.first ? "page" : entry === section ? "true" : undefined}>{entry.name}</a>
         ))}
       </nav>
+      {section?.pages.includes(view) && (
+        <nav className="tabs" aria-label={section.name}>
+          {section.pages.filter(isOpen).map((id) => (
+            <a key={id} href={`#${id}`} aria-current={view === id ? "page" : undefined}>{VIEWS[id]}</a>
+          ))}
+        </nav>
+      )}
       <main key={view}>
         {view === "start" && <Home bank={BANK} cards={CARDS} exams={EXAMS.length} onAnswer={answered} />}
         {view === "dagens" && <section className="page"><Daily bank={BANK} onAnswer={answered} /></section>}
+        {view === "mek" && (
+          <Mek
+            level={level}
+            dailyDone={dailyDone()}
+            ongoing={exam && !exam.finishedAt ? (exam.exam ?? null) : null}
+            canCreate={CAN_CREATE}
+            exams={EXAMS.length}
+          />
+        )}
+        {view === "ordlista" && <WordList cards={CARDS} />}
         {view === "ord" && <Cards cards={CARDS} />}
         {view === "trana" && practice && (
           <section className="page">
             <div className="heading">
-              <h1>Träna</h1>
-              {tries.total >= ENOUGH && (
-                <a className="streak" href="#framsteg">Din nivå <b>ca {decimal(estimate(tries.right, tries.total).score)}</b></a>
+              <h1>Öva i lugn och ro</h1>
+              {level && (
+                <a className="streak" href="#framsteg">Din nivå <b>ca {level}</b></a>
               )}
               <div className="filters">
                 <label>
@@ -212,6 +240,7 @@ export function App() {
           <Stats
             progress={progress}
             items={allItems}
+            wordCount={CARDS.length}
             practise={practise}
             reset={() => setProgress((before) => ({ ...emptyProgress, mine: before.mine }))}
           />
@@ -220,7 +249,7 @@ export function App() {
         {view === "om" && (
           <section className="page about">
             <h1>Om Luckan</h1>
-            <p className="lead">Luckan är en fri övningssida för MEK, delprovet där man fyller luckor i korta texter. Den har {BANK.length} uppgifter och {EXAMS.length} provpass{CAN_CREATE && ", och kan skapa fler"}.</p>
+            <p className="lead">Luckan är en fri övningssida för högskoleprovet. Du övar på MEK, där man fyller luckor i korta texter, och på svåra ord. Den har {BANK.length} uppgifter och {EXAMS.length} provpass och {CARDS.length} ord{CAN_CREATE && ", och kan skapa fler uppgifter"}.</p>
             <h2>Texterna är nyskrivna</h2>
             <p>Uppgifterna är skrivna av AI i provets stil. Inga meningar kommer från tidningsartiklar eller gamla högskoleprov, eftersom de texterna kan vara skyddade av upphovsrätt.</p>
             {CAN_CREATE && (
@@ -240,11 +269,12 @@ export function App() {
         )}
       </main>
       <footer className="foot">
-        <a className="sign" href="#trana" aria-label="Börja träna">Luck<i>an</i></a>
+        <a className="sign" href="#start" aria-label="Till startsidan">Luck<i>an</i></a>
         <div>
-          <p>Ett projekt av Adrian Larsson, utan koppling till UHR. Texterna är nyskrivna av AI.</p>
+          <p>Ett projekt av Adrian Larsson, utan koppling till UHR.</p>
           <nav aria-label="Sidfot">
-            <a href="#dagens">Dagens lucka</a>
+            <a href="#mek">Öva MEK</a>
+            <a href="#ord">Öva ord</a>
             <a href="#om">Om Luckan</a>
             <a href="https://www.studera.nu/hogskoleprov/">Högskoleprovet på studera.nu</a>
           </nav>

@@ -143,6 +143,34 @@ button:disabled { cursor: default; }
 .after { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; border-top: 1.5px solid var(--hair); padding-top: 22px; }
 .after p:last-child:empty { display: none; }
 
+/* Sections: tabs, and the choices under MEK */
+.tabs { width: 100%; max-width: calc(1160px + 2 * var(--gutter)); margin: 0 auto; padding: 8px var(--gutter) 0; display: flex; gap: clamp(18px, 3vw, 34px); overflow-x: auto; scrollbar-width: none; }
+.tabs a { flex: none; display: grid; align-items: center; min-height: 44px; text-decoration: none; font-weight: 600; color: var(--soft); box-shadow: inset 0 -3px 0 transparent; }
+.tabs a:hover { color: var(--ink); }
+.tabs a[aria-current] { color: var(--ink); box-shadow: inset 0 -4px 0 var(--sun); }
+.tabs + main .page { padding-top: clamp(20px, 3vw, 36px); }
+.choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px; }
+.choice-card { display: grid; align-content: start; gap: 12px; padding: clamp(20px, 3vw, 36px); border-radius: 28px; text-decoration: none; transition: transform 0.35s var(--spring); }
+.choice-card:hover { transform: translateY(-5px) rotate(-0.4deg); }
+.choice-card h2 { font-size: clamp(28px, 3.4vw, 42px); letter-spacing: -0.035em; }
+.choice-card p { font-size: 18px; max-width: 34em; }
+.choice-card b { justify-self: start; margin-top: 8px; min-height: 48px; padding: 10px 24px; border-radius: 24px; }
+.calm { background: var(--sun); color: var(--on-sun); }
+.calm b { background: var(--on-sun); color: #fff; }
+.race-card { background: var(--blue); color: #fff; }
+.race-card b { background: var(--sun); color: var(--on-sun); }
+.art { height: clamp(90px, 13vw, 170px); display: flex; align-items: center; gap: 12px; font: 700 clamp(84px, 13vw, 168px)/1 var(--head); letter-spacing: -0.06em; font-variant-numeric: tabular-nums; }
+.art i { font-style: normal; height: 26px; flex: 1; border-radius: 8px; background: #e9bd0f; }
+.art .fill { flex: none; height: auto; padding: 4px 24px 14px; border-radius: 16px; background: var(--blue); color: #fff; font-size: clamp(40px, 5.6vw, 72px); letter-spacing: -0.04em; transform: rotate(-3deg); transition: transform 0.35s var(--spring); }
+.choice-card:hover .fill { transform: translateY(6px) rotate(0); }
+.more { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 0 20px; }
+.more a { display: grid; gap: 2px; padding: 18px 4px; border-top: 1.5px solid var(--hair); text-decoration: none; }
+.more strong { font: 700 22px/1.3 var(--head); }
+.more a:hover strong { text-decoration: underline; text-decoration-color: var(--sun); text-decoration-thickness: 4px; }
+.more span { color: var(--soft); }
+.search { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: end; }
+.search label { flex: 1 1 260px; }
+
 /* Scaled score */
 .level { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 40px; background: var(--sun); color: var(--on-sun); border-radius: 28px; padding: clamp(22px, 3.4vw, 44px); }
 .level strong, .points strong { font: 700 clamp(72px, 12vw, 150px)/0.85 var(--head); letter-spacing: -0.06em; font-variant-numeric: tabular-nums; }

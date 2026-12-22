@@ -108,8 +108,8 @@ function Hero({ cards }: { cards: Card[] }) {
             {message ? <><b>{message.lead}</b> {message.text}</> : "Dra rätt ord till luckan, eller tryck på det."}
           </p>
           <div className="go">
-            <a className="main sun" href="#trana">Börja träna gratis</a>
-            <a className="quiet" href="#prov">Gör ett provpass</a>
+            <a className="main sun" href="#mek">Öva MEK</a>
+            <a className="quiet" href="#ord">Öva ord</a>
           </div>
         </div>
         <WordPile tiles={tiles} label="Ord att lägga i luckan" hidden={pile.current ? placed : null} pressed={placed} pile={pile} onPick={pick} onRelease={release} />

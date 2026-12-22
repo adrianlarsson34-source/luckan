@@ -1,22 +1,25 @@
 import { gapCount } from "../core/exam.ts";
 import type { MekItem } from "../core/types.ts";
+import { knownCount, type Deck } from "../core/cards.ts";
 import { decimal, estimate, VERBAL } from "../core/scale.ts";
 import { range, Scale } from "./Scale.tsx";
-import { firstTries, type Progress } from "./store.ts";
+import { firstTries, useStored, type Progress } from "./store.ts";
 
 /** Fewer answers than this say too little to be turned into a score. */
 export const ENOUGH = 10;
 
 const percent = (part: number, whole: number) => (whole ? Math.round((100 * part) / whole) : 0);
 
-export function Stats({ progress, items, practise, reset }: {
+export function Stats({ progress, items, wordCount, practise, reset }: {
   progress: Progress;
   items: MekItem[];
+  wordCount: number;
   practise(items: MekItem[]): void;
   reset(): void;
 }) {
   const seen = items.filter((item) => progress.answers[item.id]);
   const missed = seen.filter((item) => !progress.answers[item.id]!.last);
+  const [deck] = useStored<Deck>("luckan.words", {});
   const tries = firstTries(progress);
   const guess = estimate(tries.right, tries.total || 1);
   const words = missed.flatMap((item) => item.glossary);
@@ -34,7 +37,7 @@ export function Stats({ progress, items, practise, reset }: {
       <section className="page">
         <h1>Din statistik</h1>
         <p className="lead">Här ser du hur det går, vilka ord du behöver öva på och resultaten från dina provpass. Svara på en första uppgift så börjar det fyllas på.</p>
-        <a className="main" href="#trana">Börja träna</a>
+        <a className="main" href="#mek">Öva MEK</a>
         <Scale />
       </section>
     );
@@ -66,6 +69,8 @@ export function Stats({ progress, items, practise, reset }: {
           ))}
         </div>
         <div className="paper">
+          <h2>Ord</h2>
+          <p><b>{knownCount(deck)} av {wordCount} ord sitter.</b> {Object.keys(deck).length ? "Ett ord sitter när du har kunnat det tre gånger, med några dagars mellanrum." : "Du har inte övat med ordkorten än."} <a href="#ord">Öva ord</a></p>
           <h2>Provpass</h2>
           {progress.exams.length ? (
             <ul className="exams">
@@ -85,7 +90,7 @@ export function Stats({ progress, items, practise, reset }: {
       {missed.length > 0 && (
         <>
           <div className="heading">
-            <h2>Ord att öva på</h2>
+            <h2>Ord från uppgifter du missade</h2>
             <button type="button" className="main" onClick={() => practise(missed)}>Gör om {missed.length} missade</button>
           </div>
           <dl className="glossary wide">
