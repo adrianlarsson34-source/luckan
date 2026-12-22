@@ -4,6 +4,7 @@ import type { Card } from "../core/words.ts";
 import { Example } from "./Example.tsx";
 import { Synonyms } from "./Synonyms.tsx";
 import { STATUS_NAMES } from "./Wall.tsx";
+import { useParts } from "./words.tsx";
 import { isDeck, MEMORY_KEY, useStored } from "./store.ts";
 
 const FILTERS = { all: "Alla", ...STATUS_NAMES } as const;
@@ -19,12 +20,13 @@ export function WordList({ cards }: { cards: Card[] }) {
   const wanted = query.trim().toLocaleLowerCase("sv");
   const shown = sorted.filter(({ word, meaning, synonyms }) =>
     (filter === "all" || statusOf(deck[word]) === filter) && [word, meaning, ...(synonyms ?? [])].join(" ").toLocaleLowerCase("sv").includes(wanted));
+  const { limit, more } = useParts(shown.length, `${filter} ${wanted}`);
   return (
     <section className="page">
       <h1>Ordlista</h1>
       <div className="search">
         <label>
-          Sök bland {cards.length} ord
+          Sök bland {cards.length.toLocaleString("sv-SE")} ord
           <input id="word-search" type="search" value={query} onChange={(event) => setQuery(event.target.value)} />
         </label>
         <div className="chips" role="group" aria-label="Visa">
@@ -34,8 +36,9 @@ export function WordList({ cards }: { cards: Card[] }) {
         </div>
       </div>
       {shown.length ? (
+        <>
         <dl className="glossary wide">
-          {shown.map(({ word, meaning, synonyms, example, exam }) => (
+          {shown.slice(0, limit).map(({ word, meaning, synonyms, example, exam }) => (
             <div key={word}>
               <dt>{word}</dt>
               <dd>{meaning}</dd>
@@ -46,6 +49,8 @@ export function WordList({ cards }: { cards: Card[] }) {
             </div>
           ))}
         </dl>
+        {more}
+        </>
       ) : (
         <p role="status">{wanted ? "Inget ord matchar sökningen." : filter === "new" ? "Du har börjat öva på alla ord." : "Inga ord här än. Öva med ordkorten så fylls listan på."}</p>
       )}

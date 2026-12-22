@@ -1,6 +1,7 @@
 import { lazy, StrictMode, Suspense } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./ui/App.tsx";
+import { loadWords } from "./ui/words.tsx";
 import "./ui/style.css";
 
 /** Colour proposals, only in the copy that is not public. */
@@ -12,3 +13,6 @@ createRoot(document.getElementById("root")!).render(
     {Looks && <Suspense><Looks /></Suspense>}
   </StrictMode>,
 );
+
+// Fetched while the visitor looks around, so that the word pages open at once.
+setTimeout(loadWords, 1500);

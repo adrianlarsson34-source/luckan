@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { Card } from "../core/words.ts";
+import { cards, fromExams, total } from "virtual:front";
 import { PARTS, PER_PART } from "../core/reading.ts";
 import { GAP, type MekItem } from "../core/types.ts";
 import { calm, clamp, useScroll } from "./motion.ts";
@@ -65,7 +65,6 @@ const SENTENCES: { before: string; after: string; choices: { word: string; why: 
     ],
   },
 ];
-const EXTRA = ["tradera", "koncis", "drakonisk", "vederlägga", "godtycklig", "blidka", "nitisk", "avhängig", "sirlig", "försaka"];
 const PLACES = [0, 2, 1, 3, 2, 1];
 const ROUNDS = SENTENCES.map(({ choices: [answer, ...others], ...sentence }, i) => {
   const right = PLACES[i]!;
@@ -76,7 +75,7 @@ const PAUSE = 2600;
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 const smooth = (t: number) => t * t * (3 - 2 * t);
 
-function Hero({ cards, resume }: { cards: Card[]; resume: { href: string; text: string } | null }) {
+function Hero({ resume }: { resume: { href: string; text: string } | null }) {
   const gap = useRef<HTMLSpanElement>(null);
   const pile = useRef<Pile | null>(null);
   const busy = useRef(false);
@@ -85,10 +84,7 @@ function Hero({ cards, resume }: { cards: Card[]; resume: { href: string; text: 
   const [placed, setPlaced] = useState<number | null>(null);
   const [message, setMessage] = useState<{ lead: string; text: string } | null>(null);
 
-  const words = useMemo(() => {
-    const extra = EXTRA.flatMap((word) => cards.find((card) => card.word === word) ?? []);
-    return extra.slice(0, innerWidth >= 640 ? EXTRA.length : innerHeight >= 760 ? 5 : innerHeight >= 620 ? 2 : 0);
-  }, [cards]);
+  const words = useMemo(() => cards.slice(0, innerWidth >= 640 ? cards.length : innerHeight >= 760 ? 5 : innerHeight >= 620 ? 2 : 0), []);
   const tiles = useMemo<Tile[]>(
     () => [...choices.map(({ word }) => ({ word, kind: "choice" as const })), ...words.map(({ word }) => ({ word }))],
     [words, choices],
@@ -247,18 +243,17 @@ function Solve({ item }: { item: MekItem }) {
   );
 }
 
-const SHOWN = ["tradera", "godtycklig", "avhängig"];
+const SHOWN = cards.filter(({ word }) => ["tradera", "godtycklig", "avhängig"].includes(word));
 /** How long the front, the back and the chosen answer are shown. */
 const TURNS = [2200, 3200, 1500];
 const TOLD = ["Säg först vad ordet betyder.", "Vänd kortet och se om du hade rätt.", "Du mindes ordet, så det dröjer längre till nästa gång."];
 
 /** Word cards that turn by themselves while they are in view. */
-function Learn({ words }: { words: Card[] }) {
+function Learn() {
   const section = useRef<HTMLElement>(null);
-  const cards = useMemo(() => SHOWN.flatMap((word) => words.find((card) => card.word === word) ?? []), [words]);
   const [at, setAt] = useState(() => (calm() ? 1 : 0));
   const [seen, setSeen] = useState(false);
-  const card = cards[Math.floor(at / TURNS.length) % cards.length]!;
+  const card = SHOWN[Math.floor(at / TURNS.length) % SHOWN.length]!;
   const turn = at % TURNS.length;
   useEffect(() => {
     const observer = new IntersectionObserver(([entry]) => setSeen(entry!.isIntersecting), { threshold: 0.4 });
@@ -274,7 +269,7 @@ function Learn({ words }: { words: Card[] }) {
     <section className="band learn" ref={section}>
       <div className="tell">
         <h2>Lär dig svåra ord</h2>
-        <p className="big">{words.length.toLocaleString("sv-SE")} ord. {words.filter(({ exam }) => exam).length.toLocaleString("sv-SE")} av dem har kommit på riktiga prov.</p>
+        <p className="big">{total.toLocaleString("sv-SE")} ord. {fromExams.toLocaleString("sv-SE")} av dem har kommit på riktiga prov.</p>
         <p className="said" key={turn}>{TOLD[turn]}</p>
         <div className="go"><a className="main" href="#ordkort">Öva med ordkort</a><a className="quiet" href="#ordtest">Gör ett ordtest</a></div>
       </div>
@@ -351,13 +346,13 @@ function Compete() {
   );
 }
 
-export function Home({ bank, words, resume }: { bank: MekItem[]; words: Card[]; resume: { href: string; text: string } | null }) {
+export function Home({ bank, resume }: { bank: MekItem[]; resume: { href: string; text: string } | null }) {
   return (
     <>
-      <Hero cards={words} resume={resume} />
+      <Hero resume={resume} />
       <Opening />
       <Solve item={bank.find((item) => item.text.includes(CLUE))!} />
-      <Learn words={words} />
+      <Learn />
       <WholeTest />
       <Compete />
     </>

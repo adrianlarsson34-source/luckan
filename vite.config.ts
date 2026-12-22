@@ -1,4 +1,5 @@
 import react from "@vitejs/plugin-react";
+import { readFileSync } from "node:fs";
 import { defineConfig, type Plugin } from "vite";
 import { viteSingleFile } from "vite-plugin-singlefile";
 
@@ -17,10 +18,30 @@ const version: Plugin = {
   },
 };
 
+/** Words on the start page. */
+const FRONT = ["tradera", "koncis", "drakonisk", "vederlägga", "godtycklig", "blidka", "nitisk", "avhängig", "sirlig", "försaka"];
+/** The start page needs ten words and two numbers, so it does not have to wait for the whole list. */
+const front: Plugin = {
+  name: "front",
+  resolveId: (id) => (id === "virtual:front" ? "\0front" : null),
+  load(id) {
+    if (id !== "\0front") return null;
+    const path = new URL("src/data/words.json", import.meta.url).pathname;
+    this.addWatchFile(path);
+    const words: { word: string; meaning: string; exam?: string }[] = JSON.parse(readFileSync(path, "utf8"));
+    const cards = FRONT.map((name) => {
+      const found = words.find(({ word }) => word === name);
+      if (!found) throw new Error(`The start page needs the word "${name}".`);
+      return { word: found.word, meaning: found.meaning };
+    });
+    return `export const total = ${words.length}; export const fromExams = ${words.filter(({ exam }) => exam).length}; export const cards = ${JSON.stringify(cards)};`;
+  },
+};
+
 // `--mode single` bundles everything into one HTML file that can be opened or shared as is.
 export default defineConfig(({ mode }) => ({
   base: "./",
   define: { "import.meta.env.VITE_BUILD": JSON.stringify(mode === "production" ? BUILD : "") },
-  plugins: mode === "single" ? [react(), viteSingleFile()] : [react(), withoutSearchText, version],
+  plugins: mode === "single" ? [react(), front, viteSingleFile()] : [react(), front, withoutSearchText, version],
   build: { outDir: mode === "single" ? "dist-single" : "dist" },
 }));

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { comesBackSoon, statusOf, strength, waits, type Deck, type Memory, type Status } from "../core/memory.ts";
 import type { Card } from "../core/words.ts";
 import { calm } from "./motion.ts";
+import { useParts } from "./words.tsx";
 import { STATUS_NAMES } from "./Wall.tsx";
 
 /** "seen" is every word that has been practised and is waiting to come back. */
@@ -27,15 +28,18 @@ export function WordQueue({ deck, words, start, word, close }: { deck: Deck; wor
   const listed = words
     .filter((card) => (shown === "seen" ? deck[card.word] : statusOf(deck[card.word]) === shown))
     .sort((a, b) => (deck[a.word]?.due ?? 0) - (deck[b.word]?.due ?? 0));
+  const { limit, more } = useParts(listed.length, shown, word ? listed.findIndex((card) => card.word === word) : 0);
   const groupOf = (memory: Memory | undefined) => {
     if (!memory) return "Inte sedda än";
     if (comesBackSoon(memory, now)) return "Dags nu";
     return `${upper(waits(memory, now))}${memory.scheduled_days >= 1 ? `|${dayOf(memory.due)}` : ""}`;
   };
   const groups = new Map<string, Card[]>();
-  for (const card of listed) {
+  for (const card of listed.slice(0, limit)) {
     const group = groupOf(deck[card.word]);
-    groups.set(group, [...(groups.get(group) ?? []), card]);
+    const list = groups.get(group);
+    if (list) list.push(card);
+    else groups.set(group, [card]);
   }
 
   const shut = async () => {
@@ -82,6 +86,7 @@ export function WordQueue({ deck, words, start, word, close }: { deck: Deck; wor
               </section>
             );
           })}
+          {more}
         </div>
       </div>
     </dialog>

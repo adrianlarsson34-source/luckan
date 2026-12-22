@@ -5,9 +5,8 @@ import { buildExams, gapCount } from "../core/exam.ts";
 import { dueWords, type Deck } from "../core/memory.ts";
 import { shuffle } from "../core/random.ts";
 import type { MekItem } from "../core/types.ts";
-import type { Word, WordResults } from "../core/words.ts";
+import type { WordResults } from "../core/words.ts";
 import rawBank from "../data/bank.json";
-import rawWords from "../data/words.json";
 import { Cards } from "./Cards.tsx";
 import { Create } from "./Create.tsx";
 import { Daily, dailyDone } from "./Daily.tsx";
@@ -23,11 +22,12 @@ import { firstReadingTries, isRunning, isSavedRun, PASS_KEY, READING_RESULTS_KEY
 import { useSound } from "./sound.ts";
 import { Stats } from "./Stats.tsx";
 import { WordList } from "./WordList.tsx";
+import { WithWords } from "./words.tsx";
+import { fromExams, total } from "virtual:front";
 import { bestScore, isFilter, isProgress, type Filter, load, emptyProgress, ENOUGH, firstTries, firstWordTries, isDeck, MEMORY_KEY, recordAnswer, useStored, WORD_RESULTS_KEY, type Progress, type Tries } from "./store.ts";
 
 const BANK = rawBank as MekItem[];
 const EXAMS = buildExams(BANK);
-const WORDS: Word[] = rawWords;
 const ROUND = 10;
 /** A new version of the site may have replaced the file while the page was open. */
 const Reading = lazy(() => import("./Reading.tsx").catch(() => ({ default: () => <p className="page">Sidan kunde inte öppnas. Ladda om och försök igen.</p> })));
@@ -93,7 +93,7 @@ function WordHub() {
   return (
     <Hub
       title="Ord"
-      lead={`${WORDS.length} svåra ord. Hur vill du öva?`}
+      lead={`${total.toLocaleString("sv-SE")} svåra ord. Hur vill du öva?`}
       level={levelOf(firstWordTries(results))}
       main={[
         {
@@ -272,7 +272,7 @@ export function App() {
         </nav>
       )}
       <main key={`${view} ${challenge} ${day}`} tabIndex={-1}>
-        {view === "start" && <Home bank={BANK} words={WORDS} resume={resume(exam, practice)} />}
+        {view === "start" && <Home bank={BANK} resume={resume(exam, practice)} />}
         {view === "dagens" && <section className="page"><Daily bank={BANK} onAnswer={answered} /></section>}
         {view === "mek" && (
           <Hub
@@ -303,21 +303,23 @@ export function App() {
             ]}
           />
         )}
-        {view === "tavla" && (
+        <Suspense>
+        {view === "tavla" && <WithWords>{(words) => (
           <Duel
             code={challenge}
-            words={WORDS}
+            words={words}
             bank={BANK}
             seen={(id) => id in progress.answers || id in load<WordResults>(WORD_RESULTS_KEY, {}) || id in load<Deck>(MEMORY_KEY, {}, isDeck)}
             onAnswers={(answers) => setProgress((before) => answers.reduce((all, { item, right }) => recordAnswer(all, item.id, right), before))}
           />
-        )}
+        )}</WithWords>}
         {view === "lasa" && <ReadingHub />}
-        {(view === "las" || view === "elf" || view === "helprov") && <Suspense><Reading key={view} view={view} words={WORDS} mekTests={EXAMS} /></Suspense>}
-        {view === "ordlista" && <WordList cards={WORDS} />}
+        {(view === "las" || view === "elf" || view === "helprov") && <WithWords>{(words) => <Reading key={view} view={view} words={words} mekTests={EXAMS} />}</WithWords>}
+        {view === "ordlista" && <WithWords>{(words) => <WordList cards={words} />}</WithWords>}
         {view === "ord" && <WordHub />}
-        {view === "ordkort" && <Cards cards={WORDS} />}
-        {view === "ordtest" && <OrdTest words={WORDS} />}
+        {view === "ordkort" && <WithWords>{(words) => <Cards cards={words} />}</WithWords>}
+        {view === "ordtest" && <WithWords>{(words) => <OrdTest words={words} />}</WithWords>}
+        </Suspense>
         {view === "trana" && practice && (
           <section className="page">
             <div className="heading">
@@ -396,23 +398,23 @@ export function App() {
           />
         )}
 
-        {view === "framsteg" && (
+        {view === "framsteg" && <Suspense><WithWords>{(words) => (
           <Stats
             progress={progress}
             items={allItems}
-            words={WORDS}
+            words={words}
             practise={practise}
             reset={() => setProgress((before) => ({ ...emptyProgress, mine: before.mine }))}
           />
-        )}
+        )}</WithWords></Suspense>}
 
         {view === "om" && (
           <section className="page about">
             <h1>Om Luckan</h1>
-            <p className="lead">Luckan är en fri övningssida för högskoleprovet. Du övar på hela den verbala delen: svåra ord, läsförståelse på svenska och engelska, och MEK, där man fyller luckor i korta texter. Den har {BANK.length} MEK-uppgifter, 42 texter att läsa och {WORDS.length.toLocaleString("sv-SE")} ord{CAN_CREATE && ", och kan skapa fler uppgifter"}.</p>
+            <p className="lead">Luckan är en fri övningssida för högskoleprovet. Du övar på hela den verbala delen: svåra ord, läsförståelse på svenska och engelska, och MEK, där man fyller luckor i korta texter. Den har {BANK.length} MEK-uppgifter, 42 texter att läsa och {total.toLocaleString("sv-SE")} ord{CAN_CREATE && ", och kan skapa fler uppgifter"}.</p>
             <h2>Texterna är nyskrivna</h2>
-            <p>Alla MEK-uppgifter och alla texter med frågor är skrivna av AI i provets stil. Inga meningar kommer från tidningsartiklar eller gamla högskoleprov, eftersom de texterna kan vara skyddade av upphovsrätt. Exempelmeningarna, synonymerna och {WORDS.filter(({ exam }) => !exam).length} av orden är också skrivna av AI.</p>
-            <h2>{WORDS.filter(({ exam }) => exam).length} ord har kommit på riktiga prov</h2>
+            <p>Alla MEK-uppgifter och alla texter med frågor är skrivna av AI i provets stil. Inga meningar kommer från tidningsartiklar eller gamla högskoleprov, eftersom de texterna kan vara skyddade av upphovsrätt. Exempelmeningarna, synonymerna och {(total - fromExams).toLocaleString("sv-SE")} av orden är också skrivna av AI.</p>
+            <h2>{fromExams.toLocaleString("sv-SE")} ord har kommit på riktiga prov</h2>
             <p>De är märkta med vilket prov de kom på. De flesta har kvar provets egna svarsalternativ. Orden och alternativen kommer från tidigare högskoleprov (UHR, <a href="https://www.studera.nu/hogskoleprov/om/forbereda/tidigare/">studera.nu</a>), delvis via SweSAT Synonyms av Yvonne Adesam och Lars Borin, Språkbanken Text, Göteborgs universitet, <a href="https://creativecommons.org/licenses/by/4.0/deed.sv">CC BY 4.0</a>. Urvalet är bearbetat.</p>
             {CAN_CREATE && (
               <>

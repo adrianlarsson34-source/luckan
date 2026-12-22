@@ -228,17 +228,34 @@ function Result({ challenge, players, me }: { challenge: Challenge; players: Pla
     ? { title: `${points(players[0]!)} av ${QUESTIONS} rätt`, text: "Skicka utmaningen till en kompis. Ni får samma frågor, och kompisen ser inte ditt resultat förrän efteråt." }
     : verdict(players, names, me);
   const link = linkOf(challenge.key, players);
+  /** The friend who answers has one thing left to do, and the challenger sees nothing until it is done. */
+  const answering = me !== undefined && !alone && !challenger;
+  const to = players[0]!.name || "din kompis";
   const send = async () =>
     setTold(await share(
-      alone || challenger ? "Jag utmanar dig! Först 10 ord och sedan 10 MEK, samma frågor för oss båda. Vem får flest rätt?" : "Jag har svarat på utmaningen. Här ser du vem som vann:",
+      alone || challenger ? "Jag utmanar dig! Först 10 ord och sedan 10 MEK, samma frågor för oss båda. Skicka tillbaka länken du får på slutet, så ser jag hur det gick." : "Jag har svarat på utmaningen. Här ser du vem som vann:",
       link,
     ));
+  const sent = (
+    <>
+      <p role="status">{told}</p>
+      {told.endsWith(":") && <input readOnly aria-label="Länken" value={link} onFocus={(event) => event.target.select()} />}
+    </>
+  );
   const again = <a className="quiet" href="#tavla">Ny utmaning</a>;
   return (
     <>
       <section className="duel-result" aria-label="Resultat">
         <h1 role="status">{title}</h1>
         <p>{text}</p>
+        {answering && (
+          <div className="duel-back">
+            <h2>Ett steg kvar</h2>
+            <p>{players[0]!.name || "Din kompis"} får inte veta hur det gick förrän du skickar tillbaka resultatet.</p>
+            <button type="button" className="main" onClick={send}>Skicka resultatet till {to}</button>
+            {sent}
+          </div>
+        )}
         <ol className="duel-board">
           {ranking(players).map((player) => {
             const i = players.indexOf(player);
@@ -253,18 +270,18 @@ function Result({ challenge, players, me }: { challenge: Challenge; players: Pla
             );
           })}
         </ol>
-        {me && (
+        {me && !answering ? (
           <>
             <div className="go">
-              <button type="button" className="main sun" onClick={send}>{alone ? "Skicka utmaningen" : challenger ? "Utmana en till" : "Skicka tillbaka resultatet"}</button>
+              <button type="button" className="main sun" onClick={send}>{alone ? "Skicka utmaningen" : "Utmana en till"}</button>
               {again}
             </div>
-            {!alone && !challenger && <p>{names[0]} ser inte vem som vann förrän du skickar tillbaka resultatet.</p>}
-            <p role="status">{told}</p>
-            {told.endsWith(":") && <input readOnly aria-label="Länken" value={link} onFocus={(event) => event.target.select()} />}
+            {alone && <p>När kompisen har spelat får du en länk tillbaka. Öppna den, så ser du vem som vann. Får du ingen, be om den.</p>}
+            {sent}
           </>
+        ) : (
+          <div className="go">{again}</div>
         )}
-        {!me && <div className="go">{again}</div>}
       </section>
       <Answers challenge={challenge} players={players} names={names} missed={me !== undefined} />
     </>
@@ -322,7 +339,7 @@ function History({ played, words, bank }: { played: Played[]; words: Word[]; ban
           return (
             <li key={key}>
               <a href={linkOf(key, players).slice(ADDRESS.length)}>
-                <strong>{others.length ? verdict(players, namesOf(players, me), me).title : "Väntar på svar"}</strong>
+                <strong>{others.length ? verdict(players, namesOf(players, me), me).title : "Väntar på kompisens länk"}</strong>
                 <span>
                   {others.length ? `Du ${points(me)}, ${names.map((name, i) => `${name} ${points(others[i]!)}`).join(", ")}` : `Du fick ${points(me)} av ${QUESTIONS}`}
                   {" · "}{new Date(at).toLocaleDateString("sv-SE", { day: "numeric", month: "long" })}

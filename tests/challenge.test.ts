@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { answersOf, cleanName, itemCode, join, newKey, points, questionsOf, ranking, readChallenge, wordCode, writeChallenge, type Player } from "../src/core/challenge.ts";
+import { answersOf, cleanName, itemCode, join, newKey, points, questionsOf, ranking, readChallenge, writeChallenge, type Player } from "../src/core/challenge.ts";
 import { EXAM_PATTERN, gapCount } from "../src/core/exam.ts";
 import { seeded } from "../src/core/random.ts";
 import type { MekItem } from "../src/core/types.ts";
@@ -13,8 +13,15 @@ const player = (name: string, right: number, seconds: number): Player => ({ name
 const key = newKey(words, bank, () => false, seeded(1));
 
 describe("challenge", () => {
-  it("names every word and question differently", () => {
-    expect(new Set(words.map(({ word }) => wordCode(word))).size).toBe(words.length);
+  it("still finds the right words when two in the list share a code", () => {
+    const long = [...words, ...Array.from({ length: 9000 }, (_, i) => ({ ...words[i % words.length]!, word: `påhitt ${i}`, meaning: `betydelse ${i}` }))];
+    for (let i = 0; i < 200; i++) {
+      const asked = questionsOf(newKey(long, bank, () => false, seeded(i)), long, bank)!.words;
+      expect(new Set(asked.map(({ word }) => word)).size).toBe(10);
+    }
+  });
+
+  it("names every question differently", () => {
     expect(new Set(bank.map(itemCode)).size).toBe(bank.length);
   });
 

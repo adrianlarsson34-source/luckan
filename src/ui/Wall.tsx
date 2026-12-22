@@ -5,6 +5,8 @@ import { Synonyms } from "./Synonyms.tsx";
 import { WordQueue, type Shown } from "./WordQueue.tsx";
 
 export const STATUS_NAMES: Record<Status, string> = { new: "Nya", learning: "Övar", known: "Kan", learned: "Sitter" };
+/** More squares than this would make the page very long. Every word that has been practised is always shown. */
+const MOST = 1500;
 const STATUSES: Status[] = ["new", "learning", "known", "learned"];
 
 /** The word behind a pressed square, and where the square is within the wall. */
@@ -28,7 +30,7 @@ export function Wall({ deck, words, latest }: { deck: Deck; words: readonly Card
   const [open, setOpen] = useState<{ start: Shown; word?: string } | null>(null);
   const count = countStatuses(words, deck);
   const seen = words.filter(({ word }) => deck[word]).sort((a, b) => deck[a.word]!.added - deck[b.word]!.added);
-  const order = [...seen, ...words.filter(({ word }) => !deck[word])];
+  const order = [...seen, ...words.filter(({ word }) => !deck[word])].slice(0, Math.max(MOST, seen.length + 300));
 
   useEffect(() => {
     if (!peek) return;
@@ -49,7 +51,7 @@ export function Wall({ deck, words, latest }: { deck: Deck; words: readonly Card
       <div className="counts">
         {STATUSES.map((status) => (
           <button key={status} type="button" className={status} onClick={() => setOpen({ start: status })}>
-            <b>{count[status]}</b> <span>{status === "new" ? "Nya kvar" : STATUS_NAMES[status]}</span>
+            <b>{count[status].toLocaleString("sv-SE")}</b> <span>{status === "new" ? "Nya kvar" : STATUS_NAMES[status]}</span>
           </button>
         ))}
       </div>
@@ -87,6 +89,7 @@ export function Wall({ deck, words, latest }: { deck: Deck; words: readonly Card
           )}
         </div>
       </div>
+      {order.length < words.length && <p>Och {(words.length - order.length).toLocaleString("sv-SE")} nya ord till.</p>}
       <button type="button" className="main sun" onClick={() => setOpen({ start: "seen" })}>Se när orden kommer tillbaka</button>
       <p>Varje ruta är ett ord, tryck på en så ser du vilket. Den fylls när du minns ordet flera gånger med längre och längre mellanrum, och blir gul när det sitter i minst tre veckor. <a href="#om/repetition">Så fungerar repetitionen</a></p>
       {open && <WordQueue deck={deck} words={words} start={open.start} word={open.word} close={() => setOpen(null)} />}

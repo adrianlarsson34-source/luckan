@@ -48,6 +48,16 @@ const pieces = (text: string, width: number) => text.match(new RegExp(`.{${width
 
 /** Names a word by its spelling, so that a link still works when words are added to the list. */
 export const wordCode = (word: string) => short(hash(word), WORD_WIDTH);
+const byCode = new WeakMap<readonly Word[], Map<string, Word>>();
+/** The words by code. In a long list two words can share a code. The first one keeps it, so that old links stay the same. */
+function codesOf(words: readonly Word[]): Map<string, Word> {
+  let codes = byCode.get(words);
+  if (!codes) {
+    codes = new Map(words.toReversed().map((word) => [wordCode(word.word), word]));
+    byCode.set(words, codes);
+  }
+  return codes;
+}
 export const itemCode = ({ id }: MekItem) => short(Number(id.slice(1)), ITEM_WIDTH);
 
 /** Invisible characters and line breaks are left out, since the name is shown to other people. */
@@ -97,7 +107,8 @@ export function readChallenge(code: string, words: readonly Word[], bank: readon
 /** Finds the questions, or null if one of them no longer exists. */
 export function questionsOf(key: string, words: readonly Word[], bank: readonly MekItem[]): Omit<Challenge, "players"> | null {
   const split = WORDS * WORD_WIDTH;
-  const asked = pieces(key.slice(0, split), WORD_WIDTH).flatMap((code) => words.find(({ word }) => wordCode(word) === code) ?? []);
+  const codes = codesOf(words);
+  const asked = pieces(key.slice(0, split), WORD_WIDTH).flatMap((code) => codes.get(code) ?? []);
   const items = pieces(key.slice(split), ITEM_WIDTH).flatMap((code) => bank.find((item) => itemCode(item) === code) ?? []);
   return asked.length === WORDS && items.length === QUESTIONS - WORDS ? { key, words: asked, items } : null;
 }
@@ -106,7 +117,7 @@ export function questionsOf(key: string, words: readonly Word[], bank: readonly 
 export function newKey(words: readonly Word[], bank: readonly MekItem[], seen: (id: string) => boolean, random: Random = Math.random): string {
   const freshFirst = <T>(list: readonly T[], id: (one: T) => string) =>
     shuffle(list, random).sort((a, b) => Number(seen(id(a))) - Number(seen(id(b))));
-  const asked = freshFirst(words, ({ word }) => word).slice(0, WORDS);
+  const asked = freshFirst([...codesOf(words).values()], ({ word }) => word).slice(0, WORDS);
   const left = freshFirst(bank, ({ id }) => id);
   const items = EXAM_PATTERN.map((gaps) => left.splice(left.findIndex((item) => gapCount(item) === gaps), 1)[0]!);
   return asked.map(({ word }) => wordCode(word)).join("") + items.map(itemCode).join("");

@@ -560,6 +560,8 @@ details p + p { margin-top: 10px; }
 .duel-result p { max-width: 46ch; font-size: 18px; }
 .duel-result input { max-width: 560px; color: var(--ink); }
 .duel-result [role="status"]:empty { display: none; }
+.duel-back { display: grid; justify-items: start; gap: 12px; width: 100%; max-width: 620px; padding: clamp(18px, 3vw, 28px); border-radius: 20px; background: var(--sun); color: var(--ink); }
+.duel-back h2 { margin: 0; }
 .duel-board { display: grid; gap: 22px; width: 100%; margin: 10px 0; }
 .duel-board li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 6px 20px; }
 .duel-board b { font: 700 26px/1.1 var(--head); overflow-wrap: anywhere; }
