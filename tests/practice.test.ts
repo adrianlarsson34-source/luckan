@@ -40,7 +40,7 @@ describe("daily question", () => {
 
 describe("word test", () => {
   it("has five different meanings for every word", () => {
-    expect(words.length).toBeGreaterThanOrEqual(4343);
+    expect(words.length).toBeGreaterThanOrEqual(5440);
     expect(new Set(words.map(({ word }) => word)).size).toBe(words.length);
     for (const { meaning, wrong } of words) expect(new Set([meaning, ...wrong]).size).toBe(5);
   });
