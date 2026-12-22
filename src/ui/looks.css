@@ -36,8 +36,44 @@
   --ground: light-dark(#faf6f3, #1c121b); --card: light-dark(#fff, #2a1c28); --ink: light-dark(#331a2f, #f7f0f2); --soft: light-dark(#6d5868, #c5b3bf);
   --hair: light-dark(#ebe2de, #47333f); --groove: light-dark(#e7ddd8, #3a2736);
 }
-.looks { position: fixed; z-index: 30; left: 50%; bottom: 14px; translate: -50%; display: flex; gap: 4px; padding: 6px; border-radius: 24px; background: #fff; color: #222; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.1), 0 12px 30px -8px rgb(0 0 0 / 0.4); }
+:root[data-look="hav"] {
+  --blue: #0f5663; --sun: #ffc98a; --sun-wide: #fce5cb; --on-sun: #0c2f37;
+  --ground: light-dark(#f5f7f5, #0b1c20); --card: light-dark(#fff, #142b31); --ink: light-dark(#0c2f37, #f3f3f1); --soft: light-dark(#50666b, #b9bcc0);
+  --hair: light-dark(#dde4e2, #43474d); --groove: light-dark(#d5dedc, #34383e);
+}
+:root[data-look="tegel"] {
+  --blue: #9a3f2b; --sun: #f5cf8e; --sun-wide: #f8e6c6; --on-sun: #3a1a12;
+  --ground: light-dark(#fbf7f1, #1e1310); --card: light-dark(#fff, #2d1d18); --ink: light-dark(#3a1a12, #f3f3f1); --soft: light-dark(#735a52, #b9bcc0);
+  --hair: light-dark(#ebe2d8, #43474d); --groove: light-dark(#e5dacd, #34383e);
+}
+:root[data-look="natt"] {
+  --blue: #191c26; --sun: #c9e265; --sun-wide: #e9f2c4; --on-sun: #191c26;
+  --ground: light-dark(#f6f6f3, #0e1016); --card: light-dark(#fff, #1c1f29); --ink: light-dark(#191c26, #f3f3f1); --soft: light-dark(#5b5e69, #b9bcc0);
+  --hair: light-dark(#e2e2dc, #43474d); --groove: light-dark(#d9d9d2, #34383e);
+}
+:root[data-look="himmel"] {
+  --blue: #d6e5f4; --blue-deep: color-mix(in oklab, #d6e5f4, #000 13%); --on-blue: #14283d; --on-blue-soft: #54647a; --line: color-mix(in oklab, #d6e5f4, #000 38%); --tile: color-mix(in oklab, #d6e5f4, #fff 60%); --tile-over: #fff; --half: color-mix(in oklab, #d6e5f4, #000 32%);
+  --sun: #ffa65c; --sun-wide: #ffe0c4; --on-sun: #14283d;
+  --ground: light-dark(#f7f9fb, #101820); --card: light-dark(#fff, #1b2631); --ink: light-dark(#14283d, #f3f3f1); --soft: light-dark(#54647a, #b9bcc0);
+  --hair: light-dark(#dde5ec, #43474d); --groove: light-dark(#d3dde6, #34383e);
+  --act: light-dark(#14283d, #ffa65c); --on-act: light-dark(#fff, #14283d); --tint: light-dark(color-mix(in oklab, #d6e5f4, #fff 45%), #3a3f48); --chosen: light-dark(color-mix(in oklab, #d6e5f4, #fff 70%), #30353d);
+}
+:root[data-look="salvia"] {
+  --blue: #d8e2d0; --blue-deep: color-mix(in oklab, #d8e2d0, #000 13%); --on-blue: #1f2d22; --on-blue-soft: #57655a; --line: color-mix(in oklab, #d8e2d0, #000 38%); --tile: color-mix(in oklab, #d8e2d0, #fff 60%); --tile-over: #fff; --half: color-mix(in oklab, #d8e2d0, #000 32%);
+  --sun: #eeae4e; --sun-wide: #f6e1b8; --on-sun: #1f2d22;
+  --ground: light-dark(#f8f9f5, #131a15); --card: light-dark(#fff, #202a22); --ink: light-dark(#1f2d22, #f3f3f1); --soft: light-dark(#57655a, #b9bcc0);
+  --hair: light-dark(#e0e5da, #43474d); --groove: light-dark(#d5dcce, #34383e);
+  --act: light-dark(#1f2d22, #eeae4e); --on-act: light-dark(#fff, #1f2d22); --tint: light-dark(color-mix(in oklab, #d8e2d0, #fff 45%), #3a3f48); --chosen: light-dark(color-mix(in oklab, #d8e2d0, #fff 70%), #30353d);
+}
+:root[data-look="lavendel"] {
+  --blue: #dfdaf2; --blue-deep: color-mix(in oklab, #dfdaf2, #000 13%); --on-blue: #28214a; --on-blue-soft: #615b7d; --line: color-mix(in oklab, #dfdaf2, #000 38%); --tile: color-mix(in oklab, #dfdaf2, #fff 60%); --tile-over: #fff; --half: color-mix(in oklab, #dfdaf2, #000 32%);
+  --sun: #ffc95e; --sun-wide: #ffeabf; --on-sun: #28214a;
+  --ground: light-dark(#f9f8fc, #151223); --card: light-dark(#fff, #231e38); --ink: light-dark(#28214a, #f3f3f1); --soft: light-dark(#615b7d, #b9bcc0);
+  --hair: light-dark(#e5e2ef, #43474d); --groove: light-dark(#dcd8ea, #34383e);
+  --act: light-dark(#28214a, #ffc95e); --on-act: light-dark(#fff, #28214a); --tint: light-dark(color-mix(in oklab, #dfdaf2, #fff 45%), #3a3f48); --chosen: light-dark(color-mix(in oklab, #dfdaf2, #fff 70%), #30353d);
+}
+.looks { position: fixed; z-index: 30; left: 50%; bottom: 14px; translate: -50%; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; width: max-content; max-width: calc(100vw - 24px); padding: 6px; border-radius: 26px; background: #fff; color: #222; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.1), 0 12px 30px -8px rgb(0 0 0 / 0.4); }
 .looks button { display: flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 14px 0 9px; border: 0; border-radius: 20px; background: none; font-weight: 600; font-size: 14px; }
 .looks button[aria-pressed="true"] { background: #e8e8e8; }
 .looks i { width: 20px; height: 20px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12); }
-@media (max-width: 760px) { .looks { bottom: 84px; } .looks button { padding: 0 8px; font-size: 13px; } .looks i { display: none; } }
+@media (max-width: 760px) { .looks { bottom: 84px; } .looks { flex-wrap: nowrap; justify-content: start; overflow-x: auto; } .looks button { flex: none; } }
