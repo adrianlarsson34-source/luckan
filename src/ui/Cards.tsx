@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { comesBack, comesBackSoon, finishedToday, NEW_PER_DAY, newToday, Rating, review, session, type Deck, type Grade, type Memory } from "../core/memory.ts";
+import { comesBack, comesBackSoon, dueWords, finishedToday, NEW_PER_DAY, newToday, Rating, review, session, type Deck, type Grade, type Memory } from "../core/memory.ts";
 import { afterAnswer, LAP, stillWaiting } from "../core/queue.ts";
 import type { MekItem } from "../core/types.ts";
 import type { Card } from "../core/words.ts";
@@ -156,6 +156,14 @@ export function Cards({ cards, items, answers }: { cards: Card[]; /** The MEK qu
     setTurn((n) => n + 1);
   };
 
+  /** The next lap. Words that were missed an hour ago go first. */
+  const nextLap = (most: number) => {
+    const back = dueWords(deck, Date.now()).filter((word) => byWord.has(word) && !queue.includes(word));
+    const next = [...back, ...queue];
+    setQueue(next);
+    startLap(next.slice(0, most));
+  };
+
   const startLap = (words: string[]) => {
     setLap(words);
     setRecalled({});
@@ -296,11 +304,11 @@ export function Cards({ cards, items, answers }: { cards: Card[]; /** The MEK qu
       ) : queue.length ? (
         <div className="paper">
           <h2 className="big">{lapDone.length} ord klara</h2>
-          <p>{right === lapDone.length ? "Du mindes alla direkt." : right ? `Du mindes ${right} direkt. De andra kommer tillbaka tätare.` : "De kommer tillbaka snart, så att de fastnar."}</p>
+          <p>{right === lapDone.length ? "Du mindes alla direkt." : right ? `Du mindes ${right} direkt. De andra kommer tillbaka om ungefär en timme.` : "De kommer tillbaka om ungefär en timme, så att de fastnar."}</p>
           <p>{queue.length} ord till väntar i dag. Du kan ta dem nu eller senare.</p>
           <div className="go">
-            <button type="button" className="main" ref={onward} onClick={() => startLap(queue.slice(0, LAP))}>Ta {Math.min(LAP, queue.length)} till</button>
-            {queue.length > LAP && <button type="button" className="quiet" onClick={() => startLap(queue)}>Ta alla {queue.length}</button>}
+            <button type="button" className="main" ref={onward} onClick={() => nextLap(LAP)}>Ta {Math.min(LAP, queue.length)} till</button>
+            {queue.length > LAP && <button type="button" className="quiet" onClick={() => nextLap(Infinity)}>Ta alla {queue.length}</button>}
             <a className="quiet" href="#start">Klar för nu</a>
           </div>
           <ComingBack deck={deck} words={lapDone} />

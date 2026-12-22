@@ -46,7 +46,7 @@ const eachValue = <T>(record: Record<string, T>, valid: (value: T) => boolean) =
 
 /** Whether a saved value can be used. These see whatever is in the browser or in a backup file, not only what the types promise. */
 export const isDeck = (deck: Deck) =>
-  eachValue(deck, (memory) => areNumbers(memory?.due, memory?.last_review, memory?.stability, memory?.difficulty, memory?.scheduled_days, memory?.learning_steps, memory?.reps, memory?.lapses, memory?.state, memory?.added));
+  eachValue(deck, (memory) => areNumbers(memory?.due, memory?.last_review, memory?.stability, memory?.difficulty, memory?.scheduled_days, memory?.learning_steps, memory?.reps, memory?.lapses, memory?.state, memory?.added) && (memory.missed === undefined || areNumbers(memory.missed)));
 export const isWordResults = (results: WordResults) => eachValue(results, (result) => typeof result?.first === "boolean" && typeof result.last === "boolean");
 export const isWordRound = ({ words, options, picks }: WordRound) =>
   areTexts(words) && [options, picks].every((list) => Array.isArray(list) && list.length === words.length) &&

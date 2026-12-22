@@ -27,6 +27,8 @@ export interface Memory {
   state: State;
   /** When the word was seen for the first time. */
   added: number;
+  /** When it was last missed, until it has been remembered again after a real pause. */
+  missed?: number;
 }
 export type Deck = Record<string, Memory>;
 
@@ -34,6 +36,10 @@ const MINUTE = 60 * 1000;
 const DAY = 24 * 60 * MINUTE;
 export const MEMORY_DAY = DAY;
 const SOON = 20 * MINUTE;
+/** How long a word waits after a miss, once it has been answered right. */
+const PAUSE = 60 * MINUTE;
+/** The least time since a miss for a right answer to say anything about memory. */
+const FRESH = 30 * MINUTE;
 export const NEW_PER_DAY = 10;
 /** A word is learned when it is expected to last this many days. */
 export const LEARNED_DAYS = 21;
@@ -67,6 +73,12 @@ export const replan = (deck: Deck, now: number, exam: number | null): Deck =>
 
 export function review(deck: Deck, word: string, grade: Grade, now: number, exam: number | null = null): Deck {
   const before = deck[word];
+  // Right after a miss the answer has just been read, so knowing it proves nothing. Such an answer leaves the memory
+  // as it was, and the word comes back in an hour. Remembered then, it comes back tomorrow, and after that as usual.
+  const missedToday = grade !== Rating.Again && before?.missed !== undefined && startOfDay(before.missed) === startOfDay(now);
+  if (missedToday && now - before.missed! < FRESH) {
+    return { ...deck, [word]: { ...before, due: now + PAUSE, last_review: now, scheduled_days: 0, reps: before.reps + 1 } };
+  }
   const current = before
     ? { ...before, due: toLocal(before.due), last_review: toLocal(before.last_review), elapsed_days: 0 }
     : createEmptyCard(toLocal(now));
@@ -77,16 +89,17 @@ export function review(deck: Deck, word: string, grade: Grade, now: number, exam
   return {
     ...deck,
     [word]: {
-      due: beforeExam(fromLocal(card.due), word, now, exam),
+      due: missedToday ? now + DAY : beforeExam(fromLocal(card.due), word, now, exam),
       last_review: now,
       stability: card.stability,
       difficulty: firstDay ? Math.min(before.difficulty, card.difficulty) : card.difficulty,
-      scheduled_days: card.scheduled_days,
-      learning_steps: card.learning_steps,
+      scheduled_days: missedToday ? 1 : card.scheduled_days,
+      learning_steps: missedToday ? 0 : card.learning_steps,
       reps: card.reps,
       lapses: card.lapses,
-      state: card.state,
+      state: missedToday ? State.Review : card.state,
       added: before?.added ?? now,
+      ...(grade === Rating.Again && { missed: now }),
     },
   };
 }
@@ -111,6 +124,7 @@ export const comesBackSoon = (memory: Memory, now: number) =>
 /** How long it is until the word comes back, such as "om 2 dagar". */
 export function waits(memory: Memory, now: number): string {
   if (comesBackSoon(memory, now)) return "nu";
+  if (memory.due - now <= PAUSE) return "om ungefär en timme";
   const days = daysUntil(memory.due, now);
   if (days <= 1) return days ? "i morgon" : "senare i dag";
   if (days < 14) return `om ${days} dagar`;
@@ -120,6 +134,7 @@ export function waits(memory: Memory, now: number): string {
 /** When the word comes back, as the end of a sentence. */
 export function comesBack(memory: Memory, now: number): string {
   if (comesBackSoon(memory, now)) return "om en stund";
+  if (memory.due - now <= PAUSE) return "om ungefär en timme";
   const days = daysUntil(memory.due, now);
   if (days <= 1) return days ? "i morgon" : "senare i dag";
   if (days < 7) return `på ${new Date(memory.due).toLocaleDateString("sv-SE", { weekday: "long" })}`;

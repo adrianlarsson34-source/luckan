@@ -115,6 +115,28 @@ describe("spaced repetition", () => {
     expect(review(once.deck, "koncis", Again, once.now).koncis!.difficulty).toBeGreaterThan(once.deck.koncis!.difficulty + 1);
   });
 
+  it("does not believe a right answer straight after a miss", () => {
+    const { Again, Easy, Good } = Rating;
+    const HOUR = 60 * 60_000;
+    const missed = review({}, "koncis", Again, start);
+    const read = review(missed, "koncis", Easy, start + 10_000);
+    expect(comesBack(read.koncis!, start + 10_000)).toBe("om ungefär en timme");
+    expect(finishedToday(read, start + 10_000)).toEqual(["koncis"]);
+    expect(statusOf(read.koncis)).toBe("learning");
+    expect(read.koncis!.stability).toBe(missed.koncis!.stability);
+    expect(dueWords(read, start + HOUR)).toEqual(["koncis"]);
+    const later = review(read, "koncis", Easy, start + HOUR);
+    expect(comesBack(later.koncis!, start + HOUR)).toBe("i morgon");
+    // The next day it is an ordinary word again.
+    const next = review(later, "koncis", Good, start + DAY);
+    expect(next.koncis!.missed).toBeUndefined();
+    expect(next.koncis!.scheduled_days).toBeGreaterThan(1);
+    // A learned word that slips is treated the same way.
+    const { deck, now } = waits([Good, Good, Good, Good]);
+    const slipped = review(review(deck, "koncis", Again, now), "koncis", Easy, now + 10_000);
+    expect(slipped.koncis!.due - now).toBeLessThanOrEqual(HOUR + 10_000);
+  });
+
   it("shows progress from the first answer", () => {
     const easy = review({}, "koncis", Rating.Easy, start);
     expect(statusOf(easy.koncis)).toBe("known");

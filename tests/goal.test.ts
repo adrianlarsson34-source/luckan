@@ -30,6 +30,7 @@ describe("the examples on the about page", () => {
   const { Again, Good } = Rating;
   it("follow the schedule", () => {
     expect(days([Good, Good, Good, Good])).toEqual([0, 2, 11, 46]);
-    expect(days([Again, Good, Good, Again, Good, Good, Good, Good]).slice(4)).toEqual([1, 2, 3, 6]);
+    // After a miss: an hour, a day, and then longer and longer.
+    expect(days([Again, Good, Good, Again, Good, Good, Good, Good]).slice(4)).toEqual([0, 1, 2, 3]);
   });
 });
