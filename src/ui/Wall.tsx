@@ -44,7 +44,7 @@ export function Wall({ deck, words, latest }: { deck: Deck; words: readonly Card
   const memory = peek ? deck[peek.card.word] : undefined;
   return (
     <section className="wall">
-      <h2>Dina {words.length} ord</h2>
+      <h2>Dina {words.length.toLocaleString("sv-SE")} ord</h2>
       <div className="counts">
         {STATUSES.map((status) => (
           <button key={status} type="button" className={status} onClick={() => setOpen({ start: status })}>

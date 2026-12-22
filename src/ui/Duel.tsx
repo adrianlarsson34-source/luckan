@@ -100,7 +100,7 @@ function Clock({ until, onEnd }: { until: number; onEnd(): void }) {
 function WordQuestion({ word, meanings, chosen, pick }: { word: Word; meanings: string[]; chosen: number | null; pick(i: number): void }) {
   return (
     <>
-      <p className="asked">{word.word}</p>
+      <p className={word.word.length > 14 ? "asked long" : "asked"}>{word.word}</p>
       <ol className="options five">
         {meanings.map((meaning, i) => (
           <li key={meaning}>

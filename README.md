@@ -22,7 +22,7 @@ Allt utgår från luckan. Orden är fysiska brickor: rätt ord sitter, fel ord f
 
 ## Ord och repetition
 
-`src/data/words.json` har 533 ord med en rätt och fyra felaktiga betydelser, som i delprovet ORD. Repetitionen (`src/core/memory.ts`) bygger på FSRS genom paketet `ts-fsrs`: varje ord visas igen när chansen att minnas det har sjunkit till 90 procent.
+`src/data/words.json` har 1 524 ord med en rätt och fyra felaktiga betydelser, som i delprovet ORD. Ord med fältet `exam` har kommit på ett riktigt prov. 991 av dem har provets egna alternativ, från UHR:s provhäften och SweSAT Synonyms 1.1 (Yvonne Adesam och Lars Borin, Språkbanken Text, CC BY 4.0, urvalet är bearbetat). Repetitionen (`src/core/memory.ts`) bygger på FSRS genom paketet `ts-fsrs`: varje ord visas igen när chansen att minnas det har sjunkit till 90 procent.
 
 ## Normerad poäng
 

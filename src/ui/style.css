@@ -136,6 +136,19 @@ button:disabled { cursor: default; }
 .solve .gap { background: var(--sun-deep); box-shadow: none; }
 .solve .gap.filled { background: var(--main); color: var(--on-main); animation: land 0.5s var(--spring); }
 .solve mark { color: inherit; background: linear-gradient(currentColor, currentColor) 0 96% / 100% 0.055em no-repeat; }
+.learn { background: var(--ground); color: var(--ink); }
+.learn .main { background: var(--act); color: var(--on-act); }
+.learn .stack { display: block; margin: 0; height: clamp(340px, 46svh, 400px); color: inherit; text-align: center; text-decoration: none; }
+.learn .stack span { font-style: normal; }
+.learn .grades span { display: grid; place-content: center; min-height: 68px; border-radius: 16px; background: #fff; color: var(--on-sun); font: inherit; transition: background-color 0.2s, color 0.2s; }
+.learn .grades .picked { background: var(--main); color: var(--on-main); }
+@media (min-width: 1000px) {
+  .how { display: grid; grid-template-columns: 1fr 1fr; }
+  .how .solve { padding-inline: clamp(28px, 4vw, 72px); }
+  .how .solve:first-child { padding-left: var(--gutter); }
+  .how .solve:last-child { padding-right: var(--gutter); }
+  .how .passage { font-size: clamp(24px, 2.3vw, 38px); }
+}
 .falling { display: flex; flex-wrap: wrap; gap: 10px; }
 .falling li { background: #fff; border-radius: 12px; padding: 11px 22px 14px; font: 600 clamp(19px, 2vw, 27px) var(--head); transition: transform 0.9s cubic-bezier(0.5, 0, 0.9, 0.6), opacity 0.3s 0.6s; }
 .falling .gone { transform: translateY(75vh) rotate(38deg); opacity: 0; }
@@ -225,6 +238,8 @@ a.streak { text-decoration: none; margin-right: auto; }
 
 /* Word test and word cards */
 .asked { font: 700 clamp(44px, 9vw, 112px)/1.02 var(--head); letter-spacing: -0.045em; overflow-wrap: anywhere; }
+.asked.long { font-size: clamp(34px, 6vw, 68px); }
+.from { display: block; margin-top: 6px; font: 500 15px/1.4 var(--sans); color: inherit; opacity: 0.75; }
 .options.five li:last-child { grid-column: 1; }
 .verdict { min-height: 1.6em; font-size: 18px; }
 .cards .paper .go { margin-top: 0; }
@@ -257,6 +272,10 @@ a.streak { text-decoration: none; margin-right: auto; }
 @keyframes split { from { gap: 0; opacity: 0; } }
 .grades button { display: grid; align-content: center; justify-items: center; min-height: 68px; padding: 0 4px; border-radius: 16px; border: 0; background: #fff; color: var(--on-sun); transition: transform 0.15s, background-color 0.12s, color 0.12s; }
 .grades b { font-size: 17px; line-height: 1.25; }
+kbd { display: none; }
+/* Shown to those who are likely to have a keyboard. */
+@media (hover: hover) and (pointer: fine) and (min-width: 700px) { kbd { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 7px; border-radius: 6px; background: color-mix(in oklab, var(--main), #fff 85%); font: 600 14px/1 var(--sans); } }
+.grades button:active kbd { color: var(--on-sun); }
 .grades small { color: #56665f; font-size: 14px; transition: color 0.12s; }
 .grades button:active { background: var(--main); color: var(--on-main); }
 .grades button:active small { color: #fff; }
@@ -271,8 +290,8 @@ a.streak { text-decoration: none; margin-right: auto; }
 /* One small gap per word */
 .wall { width: 100%; display: grid; gap: 22px; padding: clamp(20px, 3vw, 36px); border-radius: 28px; background: var(--main); color: var(--on-main); text-align: left; }
 .wall h2 { font-size: 28px; }
-.gaps { display: grid; grid-template-columns: repeat(25, minmax(0, 1fr)); gap: 6px; }
-.gaps i { display: flex; align-items: end; height: 24px; border-radius: 6px; overflow: hidden; background: var(--main-deep); }
+.gaps { display: grid; grid-template-columns: repeat(50, minmax(0, 1fr)); gap: 4px; }
+.gaps i { display: flex; align-items: end; height: 12px; border-radius: 3px; overflow: hidden; background: var(--main-deep); }
 .gaps b { flex: 1; background: var(--half); transition: height 0.5s ease; }
 .gaps .learned b { background: var(--sun); }
 .gaps .latest { animation: ring 1.4s ease both; }
@@ -444,8 +463,8 @@ summary { min-height: 32px; cursor: pointer; }
   .grades { grid-template-columns: repeat(2, minmax(0, 1fr)); inset: auto 12px 12px; }
   .grades button { min-height: 60px; }
   .reveal { inset: auto 12px 12px; }
-  .gaps { grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 3px; }
-  .gaps i { height: 14px; border-radius: 4px; }
+  .gaps { grid-template-columns: repeat(34, minmax(0, 1fr)); gap: 2px; }
+  .gaps i { height: 9px; border-radius: 2px; }
   .coming div { grid-template-columns: minmax(0, 1fr); }
   .narrow { display: inline-grid; }
   .folded { display: none; }

@@ -38,6 +38,7 @@ Texten
 
 Svarsförslagen
 - Fyra förslag med ett ord eller fast uttryck för varje lucka.
+- Samma ord får inte stå i två svarsförslag för samma lucka.
 - Alla ord för samma lucka har samma ordklass och böjning och passar grammatiskt.
 - Exakt ett förslag passar i hela texten. De andra ska locka men falla på betydelsen.
 - I uppgifter med flera luckor får enstaka ord i ett felaktigt förslag passa, men aldrig alla.

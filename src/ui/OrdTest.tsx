@@ -85,7 +85,7 @@ export function OrdTest({ words }: { words: Word[] }) {
         </div>
         <article className="paper" key={item.word} ref={page} tabIndex={-1} aria-label={`Ord ${at + 1}`}>
           <header><h2>{at + 1} av {asked.length}</h2></header>
-          <p className="asked">{item.word}</p>
+          <p className={item.word.length > 14 ? "asked long" : "asked"}>{item.word}</p>
           <ol className="options five">
             {round.options[at]!.map((meaning, slot) => {
               const state = chosen === null ? "" : meaning === item.meaning ? " right" : meaning === chosen ? " wrong" : " out";
@@ -100,6 +100,7 @@ export function OrdTest({ words }: { words: Word[] }) {
           </ol>
           <p className="verdict" role="status">
             {chosen !== null && (right(at) ? "Rätt." : <><b>{item.word}</b> betyder {item.meaning}. Ordet ligger nu bland dina repetitioner.</>)}
+            {chosen !== null && item.exam && <span className="from">Kom på provet {item.exam}</span>}
             {chosen !== null && item.example && <Example text={item.example} />}
           </p>
           <footer>

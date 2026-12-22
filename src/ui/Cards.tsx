@@ -171,7 +171,7 @@ export function Cards({ cards }: { cards: Card[] }) {
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.ctrlKey || event.metaKey || event.altKey || event.repeat || !card) return;
+      if (event.ctrlKey || event.metaKey || event.altKey || event.repeat || !card || (event.target as HTMLElement).closest("select, dialog")) return;
       const picked = GRADES[Number(event.key) - 1];
       if (picked) void answer(picked.grade);
       else if (event.key === "ArrowRight") void answer(Rating.Good);
@@ -250,14 +250,15 @@ export function Cards({ cards }: { cards: Card[] }) {
                   <span>{card.word}</span>
                   <b>{card.meaning}</b>
                   {card.example && <Example text={card.example} />}
+                  {card.exam && <small className="from">Kom på provet {card.exam}</small>}
                 </span>
               </span>
             </button>
             {open && (
               <div className="grades" role="group" aria-label="Hur gick det?">
-                {GRADES.map(({ grade, name, hint }) => (
+                {GRADES.map(({ grade, name, hint }, i) => (
                   <button key={name} type="button" onClick={() => void answer(grade)}>
-                    <b>{name}</b>
+                    <b><kbd aria-hidden="true">{i + 1}</kbd>{name}</b>
                     <small>{hint}</small>
                   </button>
                 ))}

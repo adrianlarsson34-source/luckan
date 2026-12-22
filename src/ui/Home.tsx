@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { Card } from "../core/words.ts";
 import { GAP, type MekItem } from "../core/types.ts";
 import { calm, clamp, useScroll } from "./motion.ts";
+import { Example } from "./Example.tsx";
 import type { Pile } from "./pile.ts";
 import { play } from "./sound.ts";
 import { WordPile, type Tile } from "./WordPile.tsx";
@@ -222,7 +223,7 @@ function Solve({ item }: { item: MekItem }) {
     : item.options[done ? item.answer : wrong[step - 1]!]!.why;
   return (
     <section className="solve" ref={section}>
-        <h2>Så löser du en uppgift</h2>
+        <h2>Så löser du en MEK-uppgift</h2>
         <p className="passage">
           {start}
           <span className={done ? "gap filled" : "gap"}>{done && item.options[item.answer]!.words[0]}</span>
@@ -245,12 +246,62 @@ function Solve({ item }: { item: MekItem }) {
   );
 }
 
+const SHOWN = ["tradera", "godtycklig", "avhängig"];
+/** How long the front, the back and the chosen answer are shown. */
+const TURNS = [2200, 3200, 1500];
+const TOLD = ["Säg först vad ordet betyder.", "Vänd kortet och se om du hade rätt.", "Du mindes ordet, så det dröjer längre till nästa gång."];
+
+/** Word cards that turn by themselves while they are in view. */
+function Learn({ words }: { words: Card[] }) {
+  const section = useRef<HTMLElement>(null);
+  const cards = useMemo(() => SHOWN.flatMap((word) => words.find((card) => card.word === word) ?? []), [words]);
+  const [at, setAt] = useState(() => (calm() ? 1 : 0));
+  const [seen, setSeen] = useState(false);
+  const card = cards[Math.floor(at / TURNS.length) % cards.length]!;
+  const turn = at % TURNS.length;
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => setSeen(entry!.isIntersecting), { threshold: 0.4 });
+    observer.observe(section.current!);
+    return () => observer.disconnect();
+  }, []);
+  useEffect(() => {
+    if (!seen || calm()) return;
+    const timer = setTimeout(() => setAt(at + 1), TURNS[turn]);
+    return () => clearTimeout(timer);
+  }, [seen, at, turn]);
+  return (
+    <section className="solve learn" ref={section}>
+      <h2>Så lär du dig nya ord</h2>
+      <a className="stack" href="#ordkort" aria-label="Öva med ordkort">
+        <span className="sheet" style={{ rotate: "4deg" }} />
+        <span className="sheet" style={{ rotate: "2deg" }} />
+        <span key={card.word} className={turn ? "flip open" : "flip"}>
+          <span className="inner">
+            <span className="front"><b>{card.word}</b><span className="blank" /><span className="reveal">Visa svaret</span></span>
+            <span className="back"><span>{card.word}</span><b>{card.meaning}</b>{card.example && <Example text={card.example} />}</span>
+          </span>
+          {turn > 0 && (
+            <span className="grades">
+              {["Minns inte", "Svårt", "Minns", "Lätt"].map((name) => <span key={name} className={turn === 2 && name === "Minns" ? "picked" : undefined}><b>{name}</b></span>)}
+            </span>
+          )}
+        </span>
+      </a>
+      <p className="said" key={turn}>{TOLD[turn]}</p>
+      <div className="go"><a className="main" href="#ordkort">Öva med ordkort</a></div>
+    </section>
+  );
+}
+
 export function Home({ bank, words, resume }: { bank: MekItem[]; words: Card[]; resume: { href: string; text: string } | null }) {
   return (
     <>
       <Hero cards={words} resume={resume} />
       <Opening />
-      <Solve item={bank.find((item) => item.text.includes(CLUE))!} />
+      <div className="how">
+        <Solve item={bank.find((item) => item.text.includes(CLUE))!} />
+        <Learn words={words} />
+      </div>
     </>
   );
 }

@@ -368,9 +368,11 @@ export function App() {
         {view === "om" && (
           <section className="page about">
             <h1>Om Luckan</h1>
-            <p className="lead">Luckan är en fri övningssida för högskoleprovet. Du övar på MEK, där man fyller luckor i korta texter, och på svåra ord. Den har {BANK.length} uppgifter och {EXAMS.length} provpass och {WORDS.length} ord{CAN_CREATE && ", och kan skapa fler uppgifter"}.</p>
-            <h2>Texterna är nyskrivna</h2>
-            <p>Uppgifterna och ordfrågorna är skrivna av AI i provets stil. Inga meningar kommer från tidningsartiklar eller gamla högskoleprov, eftersom de texterna kan vara skyddade av upphovsrätt.</p>
+            <p className="lead">Luckan är en fri övningssida för högskoleprovet. Du övar på MEK, där man fyller luckor i korta texter, och på svåra ord. Den har {BANK.length} uppgifter och {EXAMS.length} provpass och {WORDS.length.toLocaleString("sv-SE")} ord{CAN_CREATE && ", och kan skapa fler uppgifter"}.</p>
+            <h2>MEK-texterna är nyskrivna</h2>
+            <p>Alla MEK-uppgifter är skrivna av AI i provets stil. Inga meningar kommer från tidningsartiklar eller gamla högskoleprov, eftersom de texterna kan vara skyddade av upphovsrätt. Exempelmeningarna och {WORDS.filter(({ exam }) => !exam).length} av orden är också skrivna av AI.</p>
+            <h2>{WORDS.filter(({ exam }) => exam).length} ord har kommit på riktiga prov</h2>
+            <p>De är märkta med vilket prov de kom på. De flesta har kvar provets egna svarsalternativ. Orden och alternativen kommer från tidigare högskoleprov (UHR, <a href="https://www.studera.nu/hogskoleprov/om/forbereda/tidigare/">studera.nu</a>), delvis via SweSAT Synonyms av Yvonne Adesam och Lars Borin, Språkbanken Text, Göteborgs universitet, <a href="https://creativecommons.org/licenses/by/4.0/deed.sv">CC BY 4.0</a>. Urvalet är bearbetat.</p>
             {CAN_CREATE && (
               <>
                 <h2>Så kontrolleras nya uppgifter</h2>

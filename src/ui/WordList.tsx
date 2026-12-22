@@ -34,11 +34,12 @@ export function WordList({ cards }: { cards: Card[] }) {
       </div>
       {shown.length ? (
         <dl className="glossary wide">
-          {shown.map(({ word, meaning, example }) => (
+          {shown.map(({ word, meaning, example, exam }) => (
             <div key={word}>
               <dt>{word}</dt>
               <dd>{meaning}</dd>
               {example && <dd><Example text={example} /></dd>}
+              {exam && <dd className="from">Kom på provet {exam}</dd>}
               {deck[word] && <dd className="next">{comesBackSoon(deck[word], now) ? "Dags att repetera" : `Kommer tillbaka ${comesBack(deck[word], now)}`}</dd>}
             </div>
           ))}

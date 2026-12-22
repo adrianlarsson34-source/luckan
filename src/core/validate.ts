@@ -33,7 +33,7 @@ export function validateDraft(
   if (!Array.isArray(draft.options) || draft.options.length !== 4) {
     return fail("Det måste finnas fyra svarsförslag.");
   }
-  const options = [];
+  const options: MekItem["options"] = [];
   for (const raw of draft.options) {
     if (!isRecord(raw) || !Array.isArray(raw.words)) return fail("Ett svarsförslag gick inte att läsa.");
     const words = raw.words.map(cleanText);
@@ -52,6 +52,10 @@ export function validateDraft(
   }
   if (new Set(options.map((option) => normalise(option.words.join("|")))).size !== 4) {
     return fail("Två svarsförslag är likadana.");
+  }
+  // A repeated word gives away which gap to look at.
+  if (options[0]!.words.some((_, gap) => new Set(options.map(({ words }) => normalise(words[gap]!))).size !== 4)) {
+    return fail("Samma ord står i två svarsförslag.");
   }
   const key = options[answer]!;
   if (key.words.some((word) => word.length > 4 && containsWord(text, word))) {
