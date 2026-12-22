@@ -70,8 +70,8 @@ const ROUNDS = SENTENCES.map(({ choices: [answer, ...others], ...sentence }, i) 
   const right = PLACES[i]!;
   return { ...sentence, right, choices: others.toSpliced(right, 0, answer!) };
 });
-/** Time to read why the answer is right before the next sentence. */
-const PAUSE = 2600;
+/** Just long enough to see the word land in the gap before the next sentence. */
+const PAUSE = 450;
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 const smooth = (t: number) => t * t * (3 - 2 * t);
 
@@ -156,7 +156,7 @@ function Hero({ resume }: { resume: { href: string; text: string } | null }) {
             </span>
           </h1>
           <p className="answer" role="status">
-            {message ? <><b>{message.lead}</b> {message.text}</> : round ? "Vilket ord passar nu?" : resume ? <a className="resume" href={resume.href}>{resume.text}</a> : "Öva gratis till högskoleprovet. Dra rätt ord till luckan eller börja här:"}
+            {message ? <><b>{message.lead}</b> {message.text}</> : round ? <><b>Rätt.</b> Vilket ord passar nu?</> : resume ? <a className="resume" href={resume.href}>{resume.text}</a> : "Öva gratis till högskoleprovet. Dra rätt ord till luckan eller börja här:"}
           </p>
           <div className="go">
             <a className="start sun" href="#mek"><b>Öva MEK</b><small>Fyll luckor i texter</small></a>

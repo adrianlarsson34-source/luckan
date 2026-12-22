@@ -178,7 +178,7 @@ export function createPile(stage: HTMLElement, tiles: HTMLElement[], { onLand, o
       const to = `translate(${centre.x - w / 2}px, ${centre.y - h / 2}px) rotate(0rad) scale(${scale})`;
       Body.setPosition(bodies[i]!, centre);
       tile.classList.add("flying");
-      await tile.animate([{ transform: from }, { transform: to }], { duration: 420, easing: "cubic-bezier(0.3, 1.25, 0.5, 1)" })
+      await tile.animate([{ transform: from }, { transform: to }], { duration: 300, easing: "cubic-bezier(0.3, 1.25, 0.5, 1)" })
         .finished.catch(() => {});
       tile.style.transform = to;
     },
