@@ -182,7 +182,6 @@ function Player({ run, tasks, exam, set, answer, finish, leave, result }: {
             </div>
           </div>
         )}
-        {!exam && <Stopwatch round={`${run.name} ${run.startedAt}`} minutes={minutesFor(tasks)} done={!open} />}
         <div className="numbers" role="group" aria-label="Uppgifter">
           {tasks.map((other, at) => {
             if (other.part !== task.part) return null;
@@ -195,7 +194,8 @@ function Player({ run, tasks, exam, set, answer, finish, leave, result }: {
       </div>
       <article className="paper" key={task.reading?.text.id ?? task.id} ref={page} tabIndex={-1} aria-label={`Uppgift ${i + 1}`}>
         <header>
-          <h2>{exam ? `Uppgift ${i + 1}` : `Fråga ${i + 1} av ${tasks.length}`}</h2>
+          <h2 className={exam ? undefined : "sr"}>{exam ? `Uppgift ${i + 1}` : `Fråga ${i + 1} av ${tasks.length}`}</h2>
+          {!exam && <Stopwatch round={`${run.name} ${run.startedAt}`} minutes={minutesFor(tasks)} done={!open} />}
           <span>{exam && !done ? `${part.name}: ungefär ${part.minutes} min` : task.mek?.topic ?? (task.reading ? `${task.reading.text.topic} · ${LEVEL_NAMES[levelOf(task) - 1]}` : part.name)}</span>
         </header>
         <Body key={task.id} task={task} tasks={tasks} run={run} revealed={revealed} title={exam || tasks.some(({ reading }) => reading?.text !== task.reading?.text)} pick={pick} />
@@ -298,7 +298,7 @@ export default function Reading({ view, words, mekTests }: { view: "las" | "elf"
     const tasks = run.ids.map((id) => byId.get(id)!);
     const right = tasks.filter((task, i) => run.picks[i] === task.answer).length;
     return (
-      <section className="page">
+      <section className="page at-work">
         <h1>{exam ? `Helt provpass ${run.name}` : unit!.title}</h1>
         <Player
           run={run} tasks={tasks} exam={exam} set={setRun} answer={answer} finish={finish} leave={leave}

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { cards, fromExams, total } from "virtual:front";
+import { lapName } from "../core/queue.ts";
 import { PARTS, PER_PART } from "../core/reading.ts";
 import { GAP, type MekItem } from "../core/types.ts";
 import { calm, clamp, useScroll } from "./motion.ts";
@@ -76,7 +77,7 @@ const PAUSE = 450;
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 const smooth = (t: number) => t * t * (3 - 2 * t);
 
-function Hero({ resume }: { resume: { href: string; text: string } | null }) {
+function Hero({ resume, due }: { resume: { href: string; text: string } | null; due: number }) {
   const gap = useRef<HTMLSpanElement>(null);
   const pile = useRef<Pile | null>(null);
   const busy = useRef(false);
@@ -157,11 +158,12 @@ function Hero({ resume }: { resume: { href: string; text: string } | null }) {
             </span>
           </h1>
           <p className="answer" role="status">
-            {message ? <><b>{message.lead}</b> {message.text}</> : round ? <><b>Rätt.</b> Vilket ord passar nu?</> : resume ? <a className="resume" href={resume.href}>{resume.text}</a> : "Öva gratis till högskoleprovet. Tryck på ordet som passar i luckan, eller börja här:"}
+            {message ? <><b>{message.lead}</b> {message.text}</> : round ? <><b>Rätt.</b> Vilket ord passar nu?</> : resume ? <a className="resume" href={resume.href}>{resume.text}</a> : due ? "Välkommen tillbaka. Tryck på ordet som passar i luckan, eller fortsätt här:" : "Öva gratis till högskoleprovet. Tryck på ordet som passar i luckan, eller börja här:"}
           </p>
           <div className="go">
-            <a className="start sun" href="#trana"><b>Öva MEK</b><small>Fyll luckor i texter</small></a>
-            <a className="start" href="#ordkort"><b>Öva ord</b><small>Lär dig svåra ord</small></a>
+            {due > 0 && <a className="start sun" href="#ordkort"><b>{lapName(due)}</b><small>Repetera det du har lärt dig</small></a>}
+            <a className={due ? "start" : "start sun"} href="#trana"><b>Öva MEK</b><small>Fyll luckor i texter</small></a>
+            {!due && <a className="start" href="#ordkort"><b>Öva ord</b><small>Lär dig svåra ord</small></a>}
           </div>
         </div>
         <WordPile key={round} tiles={tiles} label="Ord att lägga i luckan" hidden={pile.current ? placed : null} pressed={placed} pile={pile} onPick={pick} onRelease={release} />
@@ -347,10 +349,10 @@ function Compete() {
   );
 }
 
-export function Home({ bank, resume }: { bank: MekItem[]; resume: { href: string; text: string } | null }) {
+export function Home({ bank, resume, due }: { bank: MekItem[]; resume: { href: string; text: string } | null; /** Words to repeat today. */ due: number }) {
   return (
     <>
-      <Hero resume={resume} />
+      <Hero resume={resume} due={due} />
       <Opening />
       <Solve item={bank.find((item) => item.text.includes(CLUE))!} />
       <Learn />

@@ -7,7 +7,7 @@ import { Repeated } from "./words.tsx";
 /** A full stop or comma after a gap must not end up alone on the next line. */
 const MARKS = /^[.,;:!?)”]+/;
 
-function Passage({ item, pick, revealed }: { item: MekItem; pick: number | null; revealed: boolean }) {
+export function Passage({ item, pick, revealed }: { item: MekItem; pick: number | null; revealed: boolean }) {
   const shown = revealed ? item.answer : pick;
   const parts = item.text.split(GAP);
   return (

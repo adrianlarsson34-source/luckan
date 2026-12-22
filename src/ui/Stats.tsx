@@ -11,6 +11,7 @@ import { firstReadingTries, isPassResults, PASS_RESULTS_KEY, READING_RESULTS_KEY
 import { backup, ENOUGH, firstTries, firstWordTries, forget, isDeck, MEMORY_KEY, restore, useStored, WORD_RESULTS_KEY, WORD_ROUND_KEY, type Progress, type Tries } from "./store.ts";
 import { SYNC, useAccount } from "./sync.ts";
 import { Wall } from "./Wall.tsx";
+import { Missed } from "./Missed.tsx";
 import { Why } from "./Why.tsx";
 
 const PARTS: { id: Part; name: string }[] = [
@@ -268,7 +269,7 @@ function MekStats({ progress, items, practise }: { progress: Progress; items: Me
           </div>
           <dl className="glossary wide">
             {glossaryOf(missed).map((entry) => (
-              <div key={entry.word}><dt>{entry.word}</dt><dd>{entry.meaning}</dd></div>
+              <div key={entry.word}><dt>{entry.word}</dt><dd>{entry.meaning} <Missed word={entry.word} items={missed} answers={progress.answers} short /></dd></div>
             ))}
           </dl>
         </>

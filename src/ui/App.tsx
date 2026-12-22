@@ -3,6 +3,7 @@ import { flushSync } from "react-dom";
 import { decimal, estimate } from "../core/scale.ts";
 import { buildExams, gapCount } from "../core/exam.ts";
 import { dueWords, type Deck } from "../core/memory.ts";
+import { lapName } from "../core/queue.ts";
 import { shuffle } from "../core/random.ts";
 import type { MekItem } from "../core/types.ts";
 import type { WordResults } from "../core/words.ts";
@@ -83,8 +84,6 @@ function resume(exam: Session | null, practice: Session | null) {
   if (isRunning(whole)) return { href: "#helprov", text: `Fortsätt helt provpass ${whole.name}` };
   if (exam && !exam.finishedAt && secondsLeft(exam, Date.now()) > 0) return { href: "#prov", text: `Fortsätt provpass ${exam.exam}` };
   if (runningDuel()) return { href: "#tavla", text: "Fortsätt tävlingen" };
-  const due = dueWords(load<Deck>(MEMORY_KEY, {}, isDeck), Date.now()).length;
-  if (due) return { href: "#ordkort", text: `Du har ${due} ord att repetera i dag` };
   const answered = practice?.picks.filter((pick) => pick !== null).length ?? 0;
   if (practice && answered && answered < practice.items.length) {
     return { href: "#trana", text: `Fortsätt din omgång, ${answered} av ${practice.items.length} klara` };
@@ -106,7 +105,7 @@ function WordHub() {
           href: "#ordkort",
           title: "Repetera ord",
           text: "Vänd kort i din egen takt. Varje ord kommer tillbaka precis innan du är på väg att glömma det. Börja här om du vill lära dig.",
-          action: due ? `Repetera ${due} ord` : "Börja repetera",
+          action: due ? lapName(due) : "Börja repetera",
           art: <><i /><i className="fill">nitisk</i><i /></>,
         },
         {
@@ -318,7 +317,7 @@ export function App() {
         </nav>
       )}
       <main key={`${view} ${challenge} ${day}`} tabIndex={-1}>
-        {view === "start" && <Home bank={BANK} resume={resume(exam, practice)} />}
+        {view === "start" && <Home bank={BANK} resume={resume(exam, practice)} due={dueWords(load<Deck>(MEMORY_KEY, {}, isDeck), Date.now()).length} />}
         {view === "dagens" && <section className="page"><Daily bank={BANK} onAnswer={answered} /></section>}
         {view === "mek" && (
           <Hub
@@ -367,11 +366,11 @@ export function App() {
         {(view === "las" || view === "elf" || view === "helprov") && <WithWords>{(words) => <Reading key={view} view={view} words={words} mekTests={EXAMS} />}</WithWords>}
         {view === "ordlista" && <WithWords>{(words) => <WordList cards={words} />}</WithWords>}
         {view === "ord" && <WordHub />}
-        {view === "ordkort" && <WithWords>{(words) => <Cards cards={words} />}</WithWords>}
+        {view === "ordkort" && <WithWords>{(words) => <Cards cards={words} items={allItems} answers={progress.answers} />}</WithWords>}
         {view === "ordtest" && <WithWords>{(words) => <OrdTest words={words} />}</WithWords>}
         </Suspense>
         {view === "trana" && practice && (
-          <section className="page">
+          <section className="page at-work">
             <div className="heading">
               <h1>Öva i lugn och ro</h1>
               {level && (
@@ -405,7 +404,7 @@ export function App() {
         )}
 
         {view === "prov" && (
-          <section className="page">
+          <section className={exam ? "page at-work" : "page"}>
             {exam ? (
               <>
                 <h1>Provpass {exam.exam}</h1>
