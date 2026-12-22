@@ -40,8 +40,8 @@ describe("daily question", () => {
 
 describe("word test", () => {
   it("has five different meanings for every word", () => {
-    expect(words).toHaveLength(1524);
-    expect(new Set(words.map(({ word }) => word)).size).toBe(1524);
+    expect(words.length).toBeGreaterThanOrEqual(2469);
+    expect(new Set(words.map(({ word }) => word)).size).toBe(words.length);
     for (const { meaning, wrong } of words) expect(new Set([meaning, ...wrong]).size).toBe(5);
   });
 
@@ -86,7 +86,7 @@ describe("spaced repetition", () => {
     expect(days[0]).toBeLessThan(0.02);
     for (let i = 1; i < days.length; i++) expect(days[i]!).toBeGreaterThan(days[i - 1]!);
     expect(statusOf(deck.koncis)).toBe("learned");
-    expect(countStatuses(words, deck)).toEqual({ new: 1523, learning: 0, known: 0, learned: 1 });
+    expect(countStatuses(words, deck)).toEqual({ new: words.length - 1, learning: 0, known: 0, learned: 1 });
     expect(strength(deck.koncis)).toBe(1);
   });
 
