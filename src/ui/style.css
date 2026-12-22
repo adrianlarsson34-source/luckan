@@ -866,3 +866,6 @@ body:has(.timed) .dock { display: none; }
 .facts { display: flex; flex-wrap: wrap; gap: 8px 28px; }
 .facts b { font: 700 26px/1.1 var(--head); }
 .week span { white-space: nowrap; font-size: 13px; }
+/* Changing tab there should be calm: nothing slides in, and the page never gets so short that it jumps. */
+.stats { align-content: start; min-height: calc(100svh + 200px); }
+.stats .paper { animation: none; }

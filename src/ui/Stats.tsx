@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { gapCount } from "../core/exam.ts";
 import type { Deck } from "../core/memory.ts";
 import { decimal, estimate, estimateTogether, VERBAL } from "../core/scale.ts";
 import type { MekItem } from "../core/types.ts";
 import { glossaryOf, type Word, type WordResults } from "../core/words.ts";
+import { Bars } from "./Bars.tsx";
 import { Confirm } from "./Confirm.tsx";
 import { Compared, PractiseDays } from "./Overview.tsx";
 import { range, Scale, type Part } from "./Scale.tsx";
@@ -14,6 +15,9 @@ import { Missed } from "./Missed.tsx";
 import { Why } from "./Why.tsx";
 import { WordStats } from "./WordStats.tsx";
 
+const loadReading = () => import("./ReadingStats.tsx").catch(() => ({ default: () => <></> }));
+const ReadingStats = lazy(loadReading);
+
 const PARTS: { id: Part; name: string }[] = [
   { id: "hela", name: "Alla" },
   { id: "ord", name: "Ord" },
@@ -22,21 +26,10 @@ const PARTS: { id: Part; name: string }[] = [
   { id: "elf", name: "ELF" },
 ];
 const list = new Intl.ListFormat("sv");
-const percent = (part: number, whole: number) => (whole ? Math.round((100 * part) / whole) : 0);
 const enough = ({ total }: Tries) => total >= ENOUGH;
 
-function Bars({ rows }: { rows: { name: string; right: number; total: number }[] }) {
-  return rows.map(({ name, right, total }) => (
-    <div className="bar" key={name}>
-      <span>{name}</span>
-      <i><b style={{ width: `${percent(right, total)}%` }} /></i>
-      <span>{total ? `${right} av ${total}` : "Ej provat"}</span>
-    </div>
-  ));
-}
-
 /** The estimated scaled score for one subtest, or what is missing before it can be shown. */
-function Level({ name, tries, unit, one, href }: { name: string; tries: Tries; unit: string; one: string; href: string }) {
+function Level({ name, tries, unit, one, href, start }: { name: string; tries: Tries; unit: string; one: string; href: string; /** What the button says. */ start: string }) {
   const guess = enough(tries) ? estimate(tries.right, tries.total) : null;
   return (
     <div className="level">
@@ -48,7 +41,7 @@ function Level({ name, tries, unit, one, href }: { name: string; tries: Tries; u
       ) : (
         <>
           <p><b>Svara på {ENOUGH - tries.total} {ENOUGH - tries.total === 1 ? one : unit} till</b> så visas din nivå på {name} i normerad poäng.</p>
-          <a className="main" href={href}>Fortsätt</a>
+          <a className="main" href={href}>{start}</a>
         </>
       )}
     </div>
@@ -118,12 +111,14 @@ export function Stats({ progress, items, words, practise, reset }: {
   const [deck, setDeck] = useStored<Deck>(MEMORY_KEY, {}, isDeck);
   const [results, setResults] = useStored<WordResults>(WORD_RESULTS_KEY, {});
   const [reading, setReading] = useStored<WordResults>(READING_RESULTS_KEY, {});
+  // Fetched ahead, so that the tabs with texts open at once.
+  useEffect(() => void loadReading(), []);
   const las = firstReadingTries(reading, "las");
   const elf = firstReadingTries(reading, "elf");
   const mek = firstTries(progress);
   const ord = firstWordTries(results);
   return (
-    <section className="page">
+    <section className="page stats">
       <h1>Din statistik</h1>
       <div className="switch" role="group" aria-label="Vad vill du se?">
         {PARTS.map(({ id, name }) => (
@@ -133,18 +128,19 @@ export function Stats({ progress, items, words, practise, reset }: {
       {part === "hela" && <Whole ord={ord} las={las} mek={mek} elf={elf} times={[...Object.values(deck).flatMap(({ added, last_review }) => [added, last_review]), ...progress.exams.map(({ at }) => at)]} show={setPart} />}
       {part === "ord" && (
         <>
-          <Level name="ord" tries={ord} unit="ord i ordtestet" one="ord i ordtestet" href="#ordtest" />
+          <Level name="ord" tries={ord} unit="ord i ordtestet" one="ord i ordtestet" href="#ordtest" start="Gör ett ordtest" />
           <WordStats deck={deck} words={words} />
         </>
       )}
       {part === "mek" && (
         <>
-          <Level name="MEK" tries={mek} unit="MEK-uppgifter" one="MEK-uppgift" href="#mek" />
+          <Level name="MEK" tries={mek} unit="MEK-uppgifter" one="MEK-uppgift" href="#mek" start="Öva MEK" />
           <MekStats progress={progress} items={items} practise={practise} />
         </>
       )}
-      {part === "las" && <Level name="läsförståelse" tries={las} unit="frågor" one="fråga" href="#las" />}
-      {part === "elf" && <Level name="ELF" tries={elf} unit="frågor" one="fråga" href="#elf" />}
+      {part === "las" && <Level name="svensk läsförståelse" tries={las} unit="frågor" one="fråga" href="#las" start="Läs en svensk text" />}
+      {part === "elf" && <Level name="engelsk läsförståelse" tries={elf} unit="frågor" one="fråga" href="#elf" start="Läs en engelsk text" />}
+      {(part === "las" || part === "elf") && <Suspense><ReadingStats part={part} results={reading} /></Suspense>}
       {part === "hela" && <Scale />}
       {part === "hela" && <Why title="Varför räknas bara ditt första svar?" part="poang">Annars skulle nivån stiga när du gör om samma uppgifter. Nu visar den hur du klarar uppgifter du inte har sett förut, som på provet.</Why>}
       {part === "ord" && ord.total + Object.keys(deck).length > 0 && (
