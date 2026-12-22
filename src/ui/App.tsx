@@ -179,7 +179,12 @@ export function App() {
   const [exam, setExam] = useStored<Session | null>("luckan.exam", null, isSession);
 
   useEffect(() => {
+    let shown = -Infinity;
+    let moving: ViewTransition | null = null;
+    /** The animation a press landed on. */
+    let pressed: ViewTransition | null = null;
     const show = () => {
+      shown = performance.now();
       flushSync(() => {
         setView(viewFromHash());
         setChallenge(duelCode());
@@ -191,10 +196,35 @@ export function App() {
     const onHash = () => {
       if (!document.startViewTransition || calm()) return show();
       // A new change of page cuts the animation short, which is not an error.
-      document.startViewTransition(show).ready.catch(() => {});
+      const opening = document.startViewTransition(show);
+      moving = opening;
+      opening.ready.catch(() => {});
+      void opening.finished.finally(() => { if (moving === opening) moving = null; });
     };
+    // A click that was meant for the old page is left out: before anyone can have seen the new one, or the second half
+    // of a double click. Any other click works while the page opens. The browser gives those to the document itself,
+    // since the animation lies on top, so they are passed on to what is under the pointer.
+    const onClick = (event: MouseEvent) => {
+      const since = event.timeStamp - shown;
+      if (event.detail > 0 && since < (event.detail > 1 ? 600 : 150)) {
+        event.preventDefault();
+        event.stopPropagation();
+      } else if (pressed && event.target === document.documentElement) {
+        const { clientX, clientY } = event;
+        pressed.skipTransition();
+        void pressed.finished.then(() => document.elementFromPoint(clientX, clientY)?.closest<HTMLElement>("a, button, label, summary")?.click());
+      }
+      pressed = null;
+    };
+    const onPress = () => { pressed = moving; };
     window.addEventListener("hashchange", onHash);
-    return () => window.removeEventListener("hashchange", onHash);
+    window.addEventListener("pointerdown", onPress, true);
+    window.addEventListener("click", onClick, true);
+    return () => {
+      window.removeEventListener("hashchange", onHash);
+      window.removeEventListener("pointerdown", onPress, true);
+      window.removeEventListener("click", onClick, true);
+    };
   }, []);
 
   useEffect(() => {

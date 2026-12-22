@@ -35,6 +35,7 @@ describe("first tries", () => {
     progress = recordAnswer(progress, "a", true);
     progress = recordAnswer(progress, "b", true);
     expect(firstTries(progress)).toEqual({ right: 1, total: 2 });
+    expect(firstTries(progress, [{ id: "a" }, { id: "never seen" }])).toEqual({ right: 0, total: 1 });
   });
 
   it("reads results saved before first tries were stored", () => {

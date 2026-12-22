@@ -78,6 +78,8 @@ export function ExamDay({ words }: { words: readonly Card[] }) {
   const share = Math.min(100, (100 * known) / target);
   const left = Math.max(0, target - (words.length - statuses.new));
   const last = now + Math.ceil(left / pace) * MEMORY_DAY;
+  // Seeing every word at all, on any day before the exam. With the last lap kept for repetition it takes more a day.
+  const least = time ? Math.ceil(left / Math.max(1, daysTo(time, now))) : 0;
   const needed = time ? Math.ceil(left / Math.max(1, daysTo(time, now) - LAST_LAP)) : 0;
   const change = (next: string) => {
     choose(next);
@@ -134,7 +136,7 @@ export function ExamDay({ words }: { words: readonly Card[] }) {
                 ? `Ta ${pace} nya ord om dagen, så har du gått igenom alla den ${written(last)}. Sedan hinner varje ord komma tillbaka en sista gång före provet.`
                 : left <= pace * daysTo(time, now)
                   ? `Med ${pace} nya ord om dagen hinner du precis gå igenom alla ${count(left)} som är kvar, men de sista hinner inte repeteras ordentligt före provet. Ta ${needed} om dagen om du orkar.`
-                : `Med ${pace} nya ord om dagen hinner du gå igenom ${count(Math.min(left, pace * daysTo(time, now)))} av de ${count(left)} som är kvar före provet. För att hinna alla behövs ${count(needed)} om dagen${needed > PACES.at(-1)! ? ", och det är mer än de flesta orkar" : ""}. Orden från riktiga prov kommer först.`}
+                : `Med ${pace} nya ord om dagen hinner du gå igenom ${count(Math.min(left, pace * daysTo(time, now)))} av de ${count(left)} som är kvar före provet. För att hinna alla behövs ${count(least)} om dagen${least > PACES.at(-1)! ? ", och det är mer än de flesta orkar" : ""}. Orden från riktiga prov kommer först.`}
           {" "}<button type="button" onClick={() => setEditing(true)}>Ändra målet {decimal(level)}</button>
         </p>
       )}

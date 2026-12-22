@@ -233,10 +233,7 @@ function WordStats({ deck, words }: { deck: Deck; words: Word[] }) {
 function MekStats({ progress, items, practise }: { progress: Progress; items: MekItem[]; practise(items: MekItem[]): void }) {
   const seen = items.filter((item) => progress.answers[item.id]);
   const missed = seen.filter((item) => !progress.answers[item.id]!.last);
-  const row = (name: string, list: MekItem[]) => {
-    const right = list.reduce((sum, item) => sum + progress.answers[item.id]!.right, 0);
-    return { name, right, total: right + list.reduce((sum, item) => sum + progress.answers[item.id]!.wrong, 0) };
-  };
+  const row = (name: string, list: MekItem[]) => ({ name, ...firstTries(progress, list) });
   return (
     <>
       <div className="split">

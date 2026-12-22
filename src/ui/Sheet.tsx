@@ -145,7 +145,7 @@ export function Sheet(props: {
         />
       )}
       {practice && <Steps session={session} go={go} />}
-      <article className="paper" key={item.id} ref={page} tabIndex={-1} aria-label={`Uppgift ${i + 1}`}>
+      <article className="paper" key={item.id} ref={page} tabIndex={-1} aria-label={`Uppgift ${practice ? i + 1 : FIRST_QUESTION + i}`}>
         <header>
           <h2>{practice ? `${i + 1} av ${session.items.length}` : `Uppgift ${FIRST_QUESTION + i}`}</h2>
           <span>{item.topic}</span>

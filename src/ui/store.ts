@@ -223,9 +223,9 @@ export function bestScore({ exams }: Progress, test: MekItem[]): number {
   return Math.max(-1, ...exams.filter(({ items }) => items?.join() === ids).map(({ score }) => score));
 }
 
-/** Results the first time each question was seen. Repeats would make the visitor look better than they are. */
-export function firstTries(progress: Progress): Tries {
-  const answers = Object.values(progress.answers);
+/** Results the first time each question was seen, for all questions or some of them. Repeats would make the visitor look better than they are. */
+export function firstTries(progress: Progress, among?: readonly { id: string }[]): Tries {
+  const answers = among ? among.flatMap(({ id }) => progress.answers[id] ?? []) : Object.values(progress.answers);
   return { right: answers.filter(({ first, wrong }) => first ?? wrong === 0).length, total: answers.length };
 }
 
