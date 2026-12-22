@@ -270,8 +270,13 @@ function Learn({ words }: { words: Card[] }) {
     return () => clearTimeout(timer);
   }, [seen, at, turn]);
   return (
-    <section className="solve learn" ref={section}>
-      <h2>Så lär du dig nya ord</h2>
+    <section className="band learn" ref={section}>
+      <div className="tell">
+        <h2>Lär dig svåra ord</h2>
+        <p className="big">{words.length.toLocaleString("sv-SE")} ord. {words.filter(({ exam }) => exam).length.toLocaleString("sv-SE")} av dem har kommit på riktiga prov.</p>
+        <p className="said" key={turn}>{TOLD[turn]}</p>
+        <div className="go"><a className="main" href="#ordkort">Öva med ordkort</a><a className="quiet" href="#ordtest">Gör ett ordtest</a></div>
+      </div>
       <a className="stack" href="#ordkort" aria-label="Öva med ordkort">
         <span className="sheet" style={{ rotate: "4deg" }} />
         <span className="sheet" style={{ rotate: "2deg" }} />
@@ -287,8 +292,41 @@ function Learn({ words }: { words: Card[] }) {
           )}
         </span>
       </a>
-      <p className="said" key={turn}>{TOLD[turn]}</p>
-      <div className="go"><a className="main" href="#ordkort">Öva med ordkort</a></div>
+    </section>
+  );
+}
+
+/** An example of how a match can end: which of the twenty questions each player got right. */
+const MATCH = [
+  { name: "Du", right: [1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1] },
+  { name: "Kompis", right: [1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1] },
+];
+
+/** The challenge between friends. The squares fill in once, when the section comes into view. */
+function Compete() {
+  const section = useRef<HTMLElement>(null);
+  const [seen, setSeen] = useState(calm);
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => entry!.isIntersecting && setSeen(true), { threshold: 0.4 });
+    observer.observe(section.current!);
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <section className={seen ? "band compete seen" : "band compete"} ref={section}>
+      <div className="tell">
+        <h2>Tävla mot en kompis</h2>
+        <p className="big">Tio ord och tio MEK. Samma frågor och samma tid.</p>
+        <p className="said">Spela först själv och skicka sedan länken. Ingen behöver logga in.</p>
+        <div className="go"><a className="main sun" href="#tavla">Skapa en utmaning</a></div>
+      </div>
+      <div className="match" role="img" aria-label="Exempel: du får 16 rätt och din kompis 15 av 20">
+        {MATCH.map(({ name, right }) => (
+          <div key={name}>
+            <p><span>{name}</span> <b>{right.filter(Boolean).length}</b></p>
+            <div>{right.map((ok, i) => <i key={i} className={ok ? "ok" : ""} style={{ transitionDelay: `${i * 70}ms` }} />)}</div>
+          </div>
+        ))}
+      </div>
     </section>
   );
 }
@@ -298,10 +336,9 @@ export function Home({ bank, words, resume }: { bank: MekItem[]; words: Card[]; 
     <>
       <Hero cards={words} resume={resume} />
       <Opening />
-      <div className="how">
-        <Solve item={bank.find((item) => item.text.includes(CLUE))!} />
-        <Learn words={words} />
-      </div>
+      <Solve item={bank.find((item) => item.text.includes(CLUE))!} />
+      <Learn words={words} />
+      <Compete />
     </>
   );
 }

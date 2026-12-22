@@ -37,9 +37,10 @@ const OPEN_VIEWS = Object.entries(VIEWS).filter(([id]) => id !== "skapa" || CAN_
 const isOpen = (view: View) => OPEN_VIEWS.some(([id]) => id === view);
 
 /** The menu has one entry per section. Pages in the same section share a row of tabs. */
-const SECTIONS: { name: string; first: View; pages: View[] }[] = [
-  { name: "Öva MEK", first: "mek", pages: ["trana", "prov", "dagens", "skapa"] },
-  { name: "Öva ord", first: "ord", pages: ["ordkort", "ordtest", "ordlista"] },
+/** The short name is used in the menu on phones. */
+const SECTIONS: { name: string; short?: string; first: View; pages: View[] }[] = [
+  { name: "Öva MEK", short: "MEK", first: "mek", pages: ["trana", "prov", "dagens", "skapa"] },
+  { name: "Öva ord", short: "Ord", first: "ord", pages: ["ordkort", "ordtest", "ordlista"] },
   { name: "Tävla", first: "tavla", pages: [] },
   { name: "Statistik", first: "framsteg", pages: [] },
 ];
@@ -222,8 +223,11 @@ export function App() {
         </button>
       </header>
       <nav className="dock" aria-label="Huvudmeny">
+        <a href="#start" aria-current={view === "start" ? "page" : undefined}>Start</a>
         {SECTIONS.map((entry) => (
-          <a key={entry.first} href={`#${entry.first}`} aria-current={view === entry.first ? "page" : entry === section ? "true" : undefined}>{entry.name}</a>
+          <a key={entry.first} href={`#${entry.first}`} aria-current={view === entry.first ? "page" : entry === section ? "true" : undefined}>
+            {entry.short ? <><span className="long">{entry.name}</span><span className="short">{entry.short}</span></> : entry.name}
+          </a>
         ))}
       </nav>
       {section?.pages.includes(view) && (
@@ -388,7 +392,7 @@ export function App() {
             <h2>Så räknas den normerade poängen</h2>
             <p>Vi tar din andel rätt, räknar om den till antal rätt av 80 och läser av UHR:s tabell för verbala delen från senaste provet. Det finns ingen officiell tabell för bara ord eller bara MEK, så poängen är en uppskattning. Bara första gången du ser en uppgift eller ett ord i ordtestet räknas i din nivå.</p>
             <h2>Dina svar stannar hos dig</h2>
-            <p>Resultaten sparas bara i din webbläsare. Safari kan ta bort dem om du inte öppnar sidan på en vecka. Lägg därför sidan på hemskärmen, eller spara en kopia under <a href="#framsteg">Statistik</a>.{CAN_CREATE && " När du skapar uppgifter skickas ämnet du skriver till en AI-tjänst."}</p>
+            <p>Resultaten sparas bara i din webbläsare. Safari kan ta bort dem om du inte öppnar sidan på en vecka. Under <a href="#framsteg">Statistik</a> kan du spara en kopia.{CAN_CREATE && " När du skapar uppgifter skickas ämnet du skriver till en AI-tjänst."}</p>
             <p>När du tävlar mot en kompis finns frågorna, resultaten och namnet du skrev i själva länken. Inget skickas till oss, men den som får länken kan se det.</p>
             <p>Luckan är ett fristående projekt utan koppling till UHR. Riktiga prov finns på <a href="https://www.studera.nu/hogskoleprov/om/forbereda/tidigare/">studera.nu</a>.</p>
           </section>

@@ -295,8 +295,8 @@ export function Cards({ cards }: { cards: Card[] }) {
         )}
       </p>
       {left > started && <PacePicker unseen={left} change={changePace} />}
+      <ExamDay words={cards} />
       <Wall deck={deck} words={cards} latest={last?.word} />
-      <ExamDay unseen={unseen} />
     </section>
   );
 }

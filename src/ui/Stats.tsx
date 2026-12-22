@@ -165,7 +165,7 @@ function WordStats({ deck, words }: { deck: Deck; words: Word[] }) {
   const due = dueWords(deck, now).length;
   return (
     <>
-      <ExamDay unseen={words.length - Object.keys(deck).length} />
+      <ExamDay words={words} />
       <Wall deck={deck} words={words} />
       <div className="paper">
         <h2>Ord att repetera de närmaste dagarna</h2>
