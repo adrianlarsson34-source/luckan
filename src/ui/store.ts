@@ -1,13 +1,13 @@
 import { useCallback, useSyncExternalStore } from "react";
+import type { DailyAnswer } from "../core/daily.ts";
 import type { Deck } from "../core/memory.ts";
 import type { MekItem } from "../core/types.ts";
-import type { WordResults } from "../core/words.ts";
+import type { WordResults, WordRound } from "../core/words.ts";
+import { isItem, isSession } from "./session.ts";
 
 export const MEMORY_KEY = "luckan.memory";
 export const WORD_RESULTS_KEY = "luckan.ordresults";
 export const WORD_ROUND_KEY = "luckan.ordround";
-/** Whether a saved deck can be used. */
-export const isDeck = (deck: Deck) => Object.values(deck).every((memory) => typeof memory?.due === "number" && typeof memory.stability === "number");
 /** Fewer answers than this say too little to be turned into a score. */
 export const ENOUGH = 10;
 
@@ -19,18 +19,68 @@ export interface Tries {
 export interface Progress {
   /** Latest result and totals per question. */
   answers: Record<string, { right: number; wrong: number; last: boolean; first?: boolean }>;
-  exams: { exam: number; score: number; seconds: number; at: number }[];
+  exams: { exam: number; score: number; seconds: number; at: number; /** Ids of the questions. Missing in old results. */ items?: string[] }[];
   /** Questions the visitor has generated. */
   mine: MekItem[];
 }
 
 export const emptyProgress: Progress = { answers: {}, exams: [], mine: [] };
 
+/** Which questions to practise. Zero means all. */
+export interface Filter {
+  gaps: number;
+  level: number;
+}
+
 /** What was last read or written per key. `raw` is undefined for a value that could not be saved. */
 const cache = new Map<string, { raw: string | null | undefined; value: unknown }>();
 const listeners = new Set<() => void>();
 const isObject = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !Array.isArray(value);
 const kind = (value: unknown) => (Array.isArray(value) ? "array" : value === null ? "null" : typeof value);
+
+const areNumbers = (...values: unknown[]) => values.every((value) => typeof value === "number");
+const areTexts = (value: unknown) => Array.isArray(value) && value.every((text) => typeof text === "string");
+const eachValue = <T>(record: Record<string, T>, valid: (value: T) => boolean) => isObject(record) && Object.values(record).every(valid);
+
+/** Whether a saved value can be used. These see whatever is in the browser or in a backup file, not only what the types promise. */
+export const isDeck = (deck: Deck) =>
+  eachValue(deck, (memory) => areNumbers(memory?.due, memory?.last_review, memory?.stability, memory?.difficulty, memory?.scheduled_days, memory?.learning_steps, memory?.reps, memory?.lapses, memory?.state, memory?.added));
+export const isWordResults = (results: WordResults) => eachValue(results, (result) => typeof result?.first === "boolean" && typeof result.last === "boolean");
+export const isWordRound = ({ words, options, picks }: WordRound) =>
+  areTexts(words) && [options, picks].every((list) => Array.isArray(list) && list.length === words.length) &&
+  options.every(areTexts) && picks.every((pick) => pick === null || typeof pick === "string");
+export const isDaily = (answers: Record<string, DailyAnswer>) =>
+  eachValue(answers, (answer) => typeof answer === "number" || (typeof answer?.id === "string" && typeof answer.option === "number"));
+export const isFilter = ({ gaps, level }: Filter) => [gaps, level].every((value) => [0, 1, 2, 3].includes(value));
+export const isProgress = ({ answers, exams, mine }: Progress) =>
+  eachValue(answers, (answer) => areNumbers(answer?.right, answer?.wrong)) &&
+  Array.isArray(exams) && exams.every((entry) => areNumbers(entry?.exam, entry?.score, entry?.seconds, entry?.at) && (entry.items === undefined || areTexts(entry.items))) &&
+  Array.isArray(mine) && mine.every(isItem);
+
+/** What a backup may hold. A key that is missing here is not read back. */
+const KNOWN: Record<string, (value: never) => boolean> = {
+  "luckan.progress": isProgress,
+  "luckan.filter": isFilter,
+  "luckan.practice": isSession,
+  "luckan.exam": isSession,
+  "luckan.daily": isDaily,
+  "luckan.extra": ({ day, words }: { day: number; words: number }) => areNumbers(day, words),
+  "luckan.part": (part: string) => typeof part === "string",
+  [MEMORY_KEY]: isDeck,
+  [WORD_RESULTS_KEY]: isWordResults,
+  [WORD_ROUND_KEY]: isWordRound,
+};
+
+function fits(key: string, text: unknown): text is string {
+  if (typeof text !== "string") return false;
+  // The only value that is not saved as JSON.
+  if (key === "luckan.sound") return text === "on" || text === "off";
+  try {
+    return KNOWN[key]?.(JSON.parse(text) as never) ?? false;
+  } catch {
+    return false;
+  }
+}
 
 /** The saved value if it still has the expected form. Missing or odd fields get their value from the fallback. */
 function repair<T>(saved: unknown, fallback: T): T {
@@ -112,7 +162,7 @@ export function backup(): string {
   return JSON.stringify(Object.fromEntries(names.map((name) => [name, localStorage.getItem(name)])));
 }
 
-/** Puts a backup back. Returns false, and changes nothing, if the text is not one. */
+/** Puts back what can be used in a backup. Returns false, and changes nothing, if that is nothing at all. */
 export function restore(text: string): boolean {
   let saved: unknown;
   try {
@@ -121,7 +171,7 @@ export function restore(text: string): boolean {
     return false;
   }
   if (!isObject(saved)) return false;
-  const entries = Object.entries(saved).filter((entry): entry is [string, string] => entry[0].startsWith("luckan.") && typeof entry[1] === "string");
+  const entries = Object.entries(saved).filter((entry): entry is [string, string] => fits(...entry));
   if (!entries.length) return false;
   for (const [name, value] of entries) localStorage.setItem(name, value);
   cache.clear();
@@ -133,6 +183,12 @@ export function recordAnswer(progress: Progress, id: string, right: boolean): Pr
   const before = progress.answers[id] ?? { right: 0, wrong: 0, last: false, first: right };
   const after = { ...before, right: before.right + (right ? 1 : 0), wrong: before.wrong + (right ? 0 : 1), last: right };
   return { ...progress, answers: { ...progress.answers, [id]: after } };
+}
+
+/** The best result on a test, or -1. A result counts only for the very same questions, since the tests change when the bank grows. */
+export function bestScore({ exams }: Progress, test: MekItem[]): number {
+  const ids = test.map(({ id }) => id).join();
+  return Math.max(-1, ...exams.filter(({ items }) => items?.join() === ids).map(({ score }) => score));
 }
 
 /** Results the first time each question was seen. Repeats would make the visitor look better than they are. */

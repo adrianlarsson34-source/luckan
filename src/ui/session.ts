@@ -46,8 +46,23 @@ export const secondsUsed = (session: Session) =>
 
 export const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 
+const isPlace = (place: unknown, list: unknown[]) => Number.isInteger(place) && (place as number) in list;
+
+/** Whether a saved question has everything that is shown. */
+export const isItem = (item: MekItem) =>
+  [item?.id, item?.topic, item?.text].every((text) => typeof text === "string") &&
+  Array.isArray(item.options) &&
+  item.options.every((option) => typeof option?.why === "string" && Array.isArray(option.words) && option.words.every((word) => typeof word === "string")) &&
+  isPlace(item.answer, item.options) &&
+  Array.isArray(item.glossary) && item.glossary.every((entry) => typeof entry?.word === "string" && typeof entry.meaning === "string");
+
 /** Whether a saved round can be shown. */
-export const isSession = (session: Session | null) =>
-  session === null ||
-  (Array.isArray(session.items) && session.items.length > 0 && session.items.every((item) => typeof item?.text === "string" && Array.isArray(item.options)) &&
-    session.orders?.length === session.items.length && session.picks?.length === session.items.length && session.current in session.items);
+export const isSession = (session: Session | null) => {
+  if (session === null) return true;
+  const { title, items, orders, picks, current, startedAt } = session;
+  return typeof title === "string" && typeof startedAt === "number" &&
+    [items, orders, picks].every((list) => Array.isArray(list) && list.length === items.length) &&
+    items.every(isItem) && isPlace(current, items) &&
+    orders.every((order, i) => Array.isArray(order) && order.length === items[i]!.options.length && order.every((option) => isPlace(option, items[i]!.options))) &&
+    picks.every((pick, i) => pick === null || isPlace(pick, items[i]!.options));
+};

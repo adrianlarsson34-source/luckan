@@ -465,3 +465,51 @@ summary { min-height: 32px; cursor: pointer; }
   .hero .pile { position: static; margin-top: 30px; }
   .falling .gone { transform: none !important; opacity: 0.35; text-decoration: line-through; }
 }
+
+/* The words that wait, over the page */
+.counts { display: flex; flex-wrap: wrap; gap: 6px clamp(10px, 3.4vw, 44px); margin-inline: -12px; }
+.counts button { display: grid; justify-items: start; padding: 8px 12px; border: 0; border-radius: 16px; background: none; text-align: left; }
+.counts button:hover { background: var(--blue-deep); }
+.counts b { font: 700 clamp(34px, 5vw, 60px)/1 var(--head); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.counts span { color: #dfe4ff; text-decoration: underline; text-decoration-color: rgb(223 228 255 / 0.4); text-underline-offset: 4px; }
+.counts .learned b { color: var(--sun); }
+button.gaps { width: 100%; padding: 0; border: 0; background: none; border-radius: 8px; }
+.gaps i { transition: transform 0.15s; }
+.gaps i:hover { transform: scale(1.25); }
+.exam-day { width: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px 28px; padding: 22px clamp(20px, 3vw, 36px); border-radius: 24px; background: var(--card); box-shadow: var(--lift); text-align: left; }
+.exam-day .days b { font: 700 44px/1 var(--head); letter-spacing: -0.03em; }
+.exam-day label { display: grid; gap: 4px; font-size: 14px; color: var(--soft); }
+.exam-day select { min-height: 44px; padding: 0 12px; border: 1.5px solid var(--hair); border-radius: 14px; background: var(--ground); color: var(--ink); font-size: 16px; }
+.queue { width: min(720px, 100vw); max-width: none; height: min(860px, 92dvh); max-height: none; margin: auto; padding: 0; border: 0; border-radius: 28px; background: var(--ground); color: var(--ink); overflow: hidden; }
+.queue::backdrop { background: rgb(13 16 48 / 0.55); }
+.queue[open] { animation: rise 0.32s var(--spring); }
+@keyframes rise { from { translate: 0 60px; opacity: 0; } }
+html:has(.queue[open]) { overflow: hidden; }
+.queue > div { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr); }
+.queue header { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 22px clamp(18px, 4vw, 32px) 14px; }
+.queue h2 { font-size: 28px; }
+.queue header .quiet { min-height: 44px; padding: 0 20px; }
+.queue .chips { grid-column: 1 / -1; }
+.queue .chips small { opacity: 0.7; }
+.waiting { overflow-y: auto; overscroll-behavior: contain; padding: 0 clamp(18px, 4vw, 32px) 40px; }
+.waiting h3 { position: sticky; top: 0; z-index: 1; padding: 14px 0 8px; background: var(--ground); font-size: 20px; }
+.waiting h3 small { font: 400 15px/1 var(--sans); letter-spacing: 0; color: var(--soft); }
+.waiting ul { border-radius: 20px; background: var(--card); box-shadow: var(--lift); padding: 4px 18px; }
+.waiting li { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 11px 0; border-top: 1.5px solid var(--hair); }
+.waiting li:first-child { border: 0; }
+.waiting li span { color: var(--soft); }
+.waiting li span b { font: 600 18px/1.3 var(--serif); color: var(--ink); margin-right: 4px; }
+.waiting li small { color: var(--soft); }
+.waiting li i { display: flex; align-items: end; height: 24px; border-radius: 5px; overflow: hidden; background: var(--hair); }
+.waiting li i b { flex: 1; background: var(--act); }
+.waiting li i.learned b { background: var(--sun); }
+.waiting .picked { background: color-mix(in srgb, var(--sun) 28%, transparent); margin-inline: -18px; padding-inline: 18px; }
+@media (max-width: 700px) {
+  .counts { justify-content: space-between; gap: 4px; flex-wrap: nowrap; margin-inline: -6px; }
+  .counts button { padding: 6px; }
+  .counts b { font-size: 32px; }
+  .counts span { font-size: 14px; }
+  .exam-day { grid-template-columns: minmax(0, 1fr) auto; }
+  .exam-day > p:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
+  .queue { width: 100vw; height: 94dvh; margin: auto 0 0; border-radius: 28px 28px 0 0; }
+}
