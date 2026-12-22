@@ -745,3 +745,4 @@ body:has(.timed) .dock { display: none; }
   .page:has(> .desk.solo) { padding-top: 14px; gap: 14px; }
   .page:has(> .desk.solo) h1 { font-size: 32px; }
 }
+@media (max-width: 820px) { .desk.pass > article { scroll-margin-top: 16px; } .desk.pass > .timed ~ article { scroll-margin-top: 136px; } .desk.pass > .paper { min-height: calc(100svh - 136px); } }

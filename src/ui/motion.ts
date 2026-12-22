@@ -51,6 +51,12 @@ export function isOnward(event: KeyboardEvent) {
   return event.key === "Enter" && !event.repeat && (!pressed || pressed.matches('.option[aria-pressed="true"]'));
 }
 
+/** Moves the page to the start of an element, unless all of it can be seen below whatever is fixed at the top. */
+export function bringUp(element: Element) {
+  const { top, bottom } = element.getBoundingClientRect();
+  if (top < parseFloat(getComputedStyle(element).scrollMarginTop) - 1 || bottom > innerHeight) element.scrollIntoView({ block: "start", behavior: "instant" });
+}
+
 /** Shows the top of a question when the visitor goes to another one, and moves the keyboard there. */
 export function useStep<T extends HTMLElement>(step: number) {
   const element = useRef<T>(null);
@@ -59,9 +65,7 @@ export function useStep<T extends HTMLElement>(step: number) {
     if (before.current === step) return;
     before.current = step;
     element.current?.focus({ preventScroll: true });
-    const box = element.current?.getBoundingClientRect();
-    // The buttons follow along at the bottom, so there is less room than the window.
-    if (box && (box.top < 0 || box.bottom > innerHeight)) element.current!.scrollIntoView({ block: "start", behavior: "instant" });
+    if (element.current) bringUp(element.current);
   }, [step]);
   return element;
 }

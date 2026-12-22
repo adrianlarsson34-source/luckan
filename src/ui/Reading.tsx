@@ -7,7 +7,7 @@ import { WORD_LETTERS, type Word, type WordResults } from "../core/words.ts";
 import rawTexts from "../data/reading.json";
 import { Confirm } from "./Confirm.tsx";
 import { Example } from "./Example.tsx";
-import { calm } from "./motion.ts";
+import { bringUp, calm, isOnward, slotOf } from "./motion.ts";
 import { Question } from "./Question.tsx";
 import { isPassResults, isSavedRun, newRun, PASS_KEY, PASS_RESULTS_KEY, passSecondsLeft, READING_KEY, READING_RESULTS_KEY, sum, type PassResult, type Run } from "./run.ts";
 import { range } from "./Scale.tsx";
@@ -157,16 +157,18 @@ function Player({ run, tasks, exam, set, answer, finish, leave, result }: {
     element.focus({ preventScroll: true });
     // The next question to the same text starts at the question, so that the visitor need not pass the text again.
     const same = before.reading && before.reading.text === task.reading?.text;
-    const target = same ? element.querySelector(".ask")! : element;
-    const { top } = target.getBoundingClientRect();
-    if (top < 60 || top > innerHeight * 0.6) target.scrollIntoView({ block: "start", behavior: "instant" });
+    bringUp(same ? element.querySelector(".ask")! : element);
   }, [task, done]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.ctrlKey || event.metaKey || event.altKey || (event.target as HTMLElement).closest("input, select")) return;
-      const option = event.key.length === 1 ? run.orders[i]!["abcde".indexOf(event.key.toLowerCase())] : undefined;
+      const option = run.orders[i]![slotOf(event)];
       if (option !== undefined) pick(option);
+      else if (isOnward(event) && run.picks[i] !== null && !last) {
+        event.preventDefault();
+        go(i + 1);
+      }
       else if (event.key === "ArrowRight" && !last) go(i + 1);
       else if (event.key === "ArrowLeft" && i > 0) go(i - 1);
     };
@@ -209,7 +211,7 @@ function Player({ run, tasks, exam, set, answer, finish, leave, result }: {
         <footer>
           <button type="button" className="quiet" disabled={i === 0} onClick={() => go(i - 1)}>Föregående</button>
           {!last ? (
-            <button type="button" className="main" onClick={() => go(i + 1)}>Nästa</button>
+            <button type="button" className="main" onClick={() => go(i + 1)}>Nästa{run.picks[i] !== null && <kbd aria-hidden="true">Enter</kbd>}</button>
           ) : exam && !done ? (
             <span className="hand-in"><Confirm className="main" label="Lämna in" {...handIn} /></span>
           ) : !exam && open > 0 ? (
