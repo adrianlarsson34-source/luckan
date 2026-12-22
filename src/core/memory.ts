@@ -36,6 +36,8 @@ const MINUTE = 60 * 1000;
 const DAY = 24 * 60 * MINUTE;
 export const MEMORY_DAY = DAY;
 const SOON = 20 * MINUTE;
+/** On a scale from 1 to 10. A new word that is missed starts just above this. */
+const HARD = 6;
 /** How long a word waits after a miss, once it has been answered right. */
 const PAUSE = 60 * MINUTE;
 /** The least time since a miss for a right answer to say anything about memory. */
@@ -218,3 +220,19 @@ export function forecast(deck: Deck, now: number, days = 7): number[] {
   }
   return counts;
 }
+
+/** How many of the practised words are likely to be remembered at a time, if nothing is repeated until then. */
+export function remembered(deck: Deck, at: number): number {
+  const sum = Object.values(deck).reduce((total, { missed, stability, last_review }) => {
+    if (missed !== undefined) return total;
+    return total + scheduler.forgetting_curve(Math.max(0, (at - last_review) / DAY), stability);
+  }, 0);
+  return Math.round(sum);
+}
+
+/** The words that have been hardest, among those that have been missed. */
+export const hardest = (deck: Deck, count: number) =>
+  Object.keys(deck)
+    .filter((word) => deck[word]!.lapses > 0 || deck[word]!.missed !== undefined || deck[word]!.difficulty > HARD)
+    .sort((a, b) => deck[b]!.lapses - deck[a]!.lapses || deck[b]!.difficulty - deck[a]!.difficulty)
+    .slice(0, count);

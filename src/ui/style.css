@@ -724,7 +724,6 @@ body:has(.timed) .dock { display: none; }
 .texts strong { font: 700 23px/1.2 var(--head); text-wrap: balance; }
 .texts span { color: var(--soft); }
 .texts b { margin-top: 4px; padding: 3px 12px; border-radius: 12px; background: var(--tint); font-size: 15px; }
-.split.four { grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
 @media (min-width: 900px) { .split.four { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .four .part { padding: clamp(18px, 2.4vw, 32px); }
 .four strong { font-size: clamp(48px, 6vw, 80px); }
@@ -850,3 +849,20 @@ body:has(.timed) .dock { display: none; }
   .back .example { font-size: 15.5px; line-height: 1.3; }
   .back .from { margin-top: 0; font-size: 13.5px; }
 }
+
+/* The overview in the statistics. */
+.compared ul { display: grid; gap: 2px; }
+.compared .bar { width: 100%; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; grid-template-columns: 3.4em minmax(0, 1fr) 5.6em; }
+.compared .bar > span:first-child { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.compared .weakest i b { background: var(--sun); }
+.practised { gap: 18px; }
+.calendar { display: grid; grid-template-columns: repeat(7, minmax(0, 44px)); gap: 6px; }
+.calendar small { text-align: center; color: var(--soft); }
+.calendar i { height: 26px; border-radius: 7px; background: var(--hair); }
+.calendar .some { background: color-mix(in oklab, var(--act) 45%, var(--card)); }
+.calendar .more { background: color-mix(in oklab, var(--act) 75%, var(--card)); }
+.calendar .most { background: var(--act); }
+.calendar .later { background: none; box-shadow: inset 0 0 0 1.5px var(--hair); }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.facts b { font: 700 26px/1.1 var(--head); }
+.week span { white-space: nowrap; font-size: 13px; }

@@ -8,6 +8,7 @@ import { play } from "./sound.ts";
 import { isDeck, MEMORY_KEY, useStored, type Progress } from "./store.ts";
 import { ExamDay, PacePicker, useExam, usePace } from "./ExamDay.tsx";
 import { Example } from "./Example.tsx";
+import { countAnswers } from "./days.ts";
 import { Missed } from "./Missed.tsx";
 import { Synonyms } from "./Synonyms.tsx";
 import { Wall } from "./Wall.tsx";
@@ -133,6 +134,7 @@ export function Cards({ cards, items, answers }: { cards: Card[]; /** The MEK qu
     const gone = leave(again);
     // Saved at once, in case the visitor leaves while the card is still moving.
     setDeck((before) => review(before, card.word, grade, now, exam));
+    countAnswers();
     await gone;
     play(grade === Rating.Again ? "wrong" : "right");
     const first = !(card.word in recalled);

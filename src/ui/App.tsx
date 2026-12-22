@@ -3,6 +3,7 @@ import { flushSync } from "react-dom";
 import { decimal, estimate } from "../core/scale.ts";
 import { buildExams, gapCount } from "../core/exam.ts";
 import { dueWords, type Deck } from "../core/memory.ts";
+import { countAnswers } from "./days.ts";
 import { lapName } from "../core/queue.ts";
 import { shuffle } from "../core/random.ts";
 import type { MekItem } from "../core/types.ts";
@@ -246,6 +247,7 @@ export function App() {
   }, [practice, filter, newRound]);
 
   const answered = (item: MekItem, right: boolean) => {
+    countAnswers();
     setProgress((before) => recordAnswer(before, item.id, right));
     if (!right) void repeatWordsFrom([item]);
   };
@@ -270,6 +272,7 @@ export function App() {
     if (running.picks.every((pick) => pick === null)) return setExam(null);
     const done = { ...running, finishedAt: Date.now(), current: 0 };
     setExam(done);
+    countAnswers(done.picks.filter((pick) => pick !== null).length);
     void repeatWordsFrom(done.items.filter((item, i) => done.picks[i] !== null && done.picks[i] !== item.answer));
     setProgress((before) => {
       const results = done.items.reduce(
@@ -357,6 +360,7 @@ export function App() {
             bank={BANK}
             seen={(id) => id in progress.answers || id in load<WordResults>(WORD_RESULTS_KEY, {}) || id in load<Deck>(MEMORY_KEY, {}, isDeck)}
             onAnswers={(answers) => {
+              countAnswers(answers.length);
               setProgress((before) => answers.reduce((all, { item, right }) => recordAnswer(all, item.id, right), before));
               void repeatWordsFrom(answers.filter(({ right }) => !right).map(({ item }) => item));
             }}

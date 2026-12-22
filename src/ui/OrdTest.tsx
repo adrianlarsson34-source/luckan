@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Rating, review, type Deck } from "../core/memory.ts";
+import { countAnswers } from "./days.ts";
 import { newWordRound, pickWords, WORD_LETTERS, type Word, type WordResults, type WordRound } from "../core/words.ts";
 import { calm, isOnward, slotOf, useStep } from "./motion.ts";
 import { Example } from "./Example.tsx";
@@ -38,6 +39,7 @@ export function OrdTest({ words }: { words: Word[] }) {
     const correct = meaning === item.meaning;
     play(correct ? "right" : "wrong");
     setRound({ ...round, picks: round.picks.with(at, meaning) });
+    countAnswers();
     setResults((before) => ({ ...before, [item.word]: { first: before[item.word]?.first ?? correct, last: correct } }));
     // A missed word goes straight into the repetition.
     if (!correct) setDeck((before) => review(before, item.word, Rating.Again, Date.now()));

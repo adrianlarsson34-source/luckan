@@ -1,4 +1,5 @@
 import type { DailyAnswer } from "./daily.ts";
+import type { Days } from "./days.ts";
 import type { Deck } from "./memory.ts";
 import type { WordResults } from "./words.ts";
 
@@ -8,6 +9,7 @@ export const SYNCED = [
   "luckan.memory",
   "luckan.ordresults",
   "luckan.daily",
+  "luckan.dagar",
   "luckan.duels",
   "luckan.filter",
   "luckan.extra",
@@ -107,6 +109,10 @@ export function merge(key: SyncedKey, ours: unknown, theirs: unknown): unknown {
     case "luckan.ordresults":
     case "luckan.lasresultat":
       return { ...(theirs as WordResults), ...(ours as WordResults) };
+    case "luckan.dagar": {
+      const [a, b] = [ours as Days, theirs as Days];
+      return Object.fromEntries([...new Set([...Object.keys(a), ...Object.keys(b)])].map((day) => [day, Math.max(a[day] ?? 0, b[day] ?? 0)]));
+    }
     case "luckan.daily":
       return { ...(ours as Record<string, DailyAnswer>), ...(theirs as Record<string, DailyAnswer>) };
     case "luckan.duels": {

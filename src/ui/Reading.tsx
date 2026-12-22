@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useMemo, useRef, type ReactNode } from "react";
 import { Rating, review, type Deck } from "../core/memory.ts";
+import { countAnswers } from "./days.ts";
 import { buildPasses, buildUnits, mekTask, PARTS, PASS_SECONDS, PER_PART, readingTasks, wordTask, type PartId, type ReadingText, type Task } from "../core/reading.ts";
 import { decimal, estimate, VERBAL } from "../core/scale.ts";
 import type { MekItem } from "../core/types.ts";
@@ -256,6 +257,7 @@ export default function Reading({ view, words, mekTests }: { view: "las" | "elf"
 
   const answer = (task: Task, option: number) => {
     const right = option === task.answer;
+    countAnswers();
     const mark = (before: WordResults, name: string) => ({ ...before, [name]: { first: before[name]?.first ?? right, last: right } });
     if (task.mek) {
       setProgress((before) => recordAnswer(before, task.mek!.id, right));

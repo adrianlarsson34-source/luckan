@@ -1,5 +1,6 @@
 import { useCallback, useSyncExternalStore } from "react";
 import type { DailyAnswer } from "../core/daily.ts";
+import type { Days } from "../core/days.ts";
 import type { Deck } from "../core/memory.ts";
 import type { MekItem } from "../core/types.ts";
 import type { WordResults, WordRound } from "../core/words.ts";
@@ -8,6 +9,7 @@ import { isPassResults, isSavedRun, PASS_KEY, PASS_RESULTS_KEY, READING_KEY, REA
 import { isItem, isSession } from "./session.ts";
 
 export const MEMORY_KEY = "luckan.memory";
+export const DAYS_KEY = "luckan.dagar";
 export const WORD_RESULTS_KEY = "luckan.ordresults";
 export const WORD_ROUND_KEY = "luckan.ordround";
 /** Fewer answers than this say too little to be turned into a score. */
@@ -51,6 +53,7 @@ export const isWordResults = (results: WordResults) => eachValue(results, (resul
 export const isWordRound = ({ words, options, picks }: WordRound) =>
   areTexts(words) && [options, picks].every((list) => Array.isArray(list) && list.length === words.length) &&
   options.every(areTexts) && picks.every((pick) => pick === null || typeof pick === "string");
+export const isDays = (days: Days) => eachValue(days, (count) => typeof count === "number");
 export const isDaily = (answers: Record<string, DailyAnswer>) =>
   eachValue(answers, (answer) => typeof answer === "number" || (typeof answer?.id === "string" && typeof answer.option === "number"));
 export const isFilter = ({ gaps, level }: Filter) => [gaps, level].every((value) => [0, 1, 2, 3].includes(value));
@@ -66,6 +69,7 @@ export const KNOWN: Record<string, (value: never) => boolean> = {
   "luckan.practice": isSession,
   "luckan.exam": isSession,
   "luckan.daily": isDaily,
+  [DAYS_KEY]: isDays,
   "luckan.extra": ({ day, words }: { day: number; words: number }) => areNumbers(day, words),
   "luckan.part": (part: string) => typeof part === "string",
   "luckan.name": (name: string) => typeof name === "string",

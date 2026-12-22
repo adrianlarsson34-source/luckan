@@ -1,18 +1,18 @@
 import { useState } from "react";
 import { gapCount } from "../core/exam.ts";
-import { dueWords, forecast, type Deck } from "../core/memory.ts";
+import type { Deck } from "../core/memory.ts";
 import { decimal, estimate, estimateTogether, VERBAL } from "../core/scale.ts";
 import type { MekItem } from "../core/types.ts";
 import { glossaryOf, type Word, type WordResults } from "../core/words.ts";
 import { Confirm } from "./Confirm.tsx";
-import { ExamDay } from "./ExamDay.tsx";
+import { Compared, PractiseDays } from "./Overview.tsx";
 import { range, Scale, type Part } from "./Scale.tsx";
 import { firstReadingTries, isPassResults, PASS_RESULTS_KEY, READING_RESULTS_KEY, sum, type PassResult } from "./run.ts";
 import { backup, ENOUGH, firstTries, firstWordTries, forget, isDeck, MEMORY_KEY, restore, useStored, WORD_RESULTS_KEY, WORD_ROUND_KEY, type Progress, type Tries } from "./store.ts";
 import { SYNC, useAccount } from "./sync.ts";
-import { Wall } from "./Wall.tsx";
 import { Missed } from "./Missed.tsx";
 import { Why } from "./Why.tsx";
+import { WordStats } from "./WordStats.tsx";
 
 const PARTS: { id: Part; name: string }[] = [
   { id: "hela", name: "Alla" },
@@ -130,7 +130,7 @@ export function Stats({ progress, items, words, practise, reset }: {
           <button key={id} type="button" aria-pressed={part === id} onClick={() => setPart(id)}>{name}</button>
         ))}
       </div>
-      {part === "hela" && <Whole ord={ord} las={las} mek={mek} elf={elf} show={setPart} />}
+      {part === "hela" && <Whole ord={ord} las={las} mek={mek} elf={elf} times={[...Object.values(deck).flatMap(({ added, last_review }) => [added, last_review]), ...progress.exams.map(({ at }) => at)]} show={setPart} />}
       {part === "ord" && (
         <>
           <Level name="ord" tries={ord} unit="ord i ordtestet" one="ord i ordtestet" href="#ordtest" />
@@ -146,7 +146,7 @@ export function Stats({ progress, items, words, practise, reset }: {
       {part === "las" && <Level name="läsförståelse" tries={las} unit="frågor" one="fråga" href="#las" />}
       {part === "elf" && <Level name="ELF" tries={elf} unit="frågor" one="fråga" href="#elf" />}
       <Scale key={part} part={part} />
-      <Why title="Varför räknas bara ditt första svar?" part="poang">Annars skulle nivån stiga när du gör om samma uppgifter. Nu visar den hur du klarar uppgifter du inte har sett förut, som på provet.</Why>
+      {part === "hela" && <Why title="Varför räknas bara ditt första svar?" part="poang">Annars skulle nivån stiga när du gör om samma uppgifter. Nu visar den hur du klarar uppgifter du inte har sett förut, som på provet.</Why>}
       {part === "ord" && ord.total + Object.keys(deck).length > 0 && (
         <Reset key="ord" what="ordstatistiken" onReset={() => { setDeck({}); setResults({}); forget(WORD_ROUND_KEY); }} />
       )}
@@ -154,24 +154,17 @@ export function Stats({ progress, items, words, practise, reset }: {
       {(part === "las" || part === "elf") && { las, elf }[part].total > 0 && (
         <Reset key={part} what={part === "las" ? "läsförståelsen" : "ELF"} onReset={() => setReading((before) => Object.fromEntries(Object.entries(before).filter(([id]) => !id.startsWith(part[0]!))))} />
       )}
-      {SYNC ? <Kept /> : <Copy />}
+      {part === "hela" && (SYNC ? <Kept /> : <Copy />)}
     </section>
   );
 }
 
-function Whole({ ord, las, mek, elf, show }: { ord: Tries; las: Tries; mek: Tries; elf: Tries; show(part: Part): void }) {
+function Whole({ ord, las, mek, elf, times, show }: { ord: Tries; las: Tries; mek: Tries; elf: Tries; /** When the visitor is known to have practised. */ times: number[]; show(part: Part): void }) {
   const [passes] = useStored<PassResult[]>(PASS_RESULTS_KEY, [], isPassResults);
   const parts = [{ name: "ord", tries: ord }, { name: "läs", tries: las }, { name: "MEK", tries: mek }, { name: "ELF", tries: elf }];
   const counted = parts.filter(({ tries }) => enough(tries));
   const missing = parts.filter(({ tries }) => !enough(tries)).map(({ name }) => name);
   const guess = counted.length > 1 ? estimateTogether(counted.map(({ tries }) => tries)) : null;
-  const card = (id: Part, name: string, tries: Tries, unit: string, one: string) => (
-    <button type="button" className="paper part" onClick={() => show(id)}>
-      <span>{name}</span>
-      <strong>{enough(tries) ? <><small>ca </small>{decimal(estimate(tries.right, tries.total).score)}</> : "–"}</strong>
-      <span>{enough(tries) ? `${tries.right} av ${tries.total} rätt` : `${ENOUGH - tries.total} ${ENOUGH - tries.total === 1 ? one : unit} till behövs`}</span>
-    </button>
-  );
   return (
     <>
       <div className="level">
@@ -184,12 +177,16 @@ function Whole({ ord, las, mek, elf, show }: { ord: Tries; las: Tries; mek: Trie
           <p><b>Här visas din nivå på hela verbala delen</b> när du har svarat på minst {ENOUGH} frågor i två av delproven.</p>
         )}
       </div>
-      <div className="split four">
-        {card("ord", "Ord", ord, "ord", "ord")}
-        {card("las", "Läs", las, "frågor", "fråga")}
-        {card("mek", "MEK", mek, "uppgifter", "uppgift")}
-        {card("elf", "ELF", elf, "frågor", "fråga")}
-      </div>
+      <Compared
+        parts={[
+          { id: "ord", name: "Ord", tries: ord, href: "#ord" },
+          { id: "las", name: "Läs", tries: las, href: "#las" },
+          { id: "mek", name: "MEK", tries: mek, href: "#mek" },
+          { id: "elf", name: "ELF", tries: elf, href: "#elf" },
+        ]}
+        show={show}
+      />
+      <PractiseDays times={times} />
       <div className="paper">
         <h2>Hela provpass</h2>
         {passes.length ? (
@@ -203,29 +200,6 @@ function Whole({ ord, las, mek, elf, show }: { ord: Tries; las: Tries; mek: Trie
           </ul>
         ) : <p>Du har inte gjort något helt provpass än.</p>}
         <a className="main" href="#helprov">Gör ett helt provpass</a>
-      </div>
-    </>
-  );
-}
-
-function WordStats({ deck, words }: { deck: Deck; words: Word[] }) {
-  const now = Date.now();
-  const coming = forecast(deck, now);
-  const most = Math.max(1, ...coming);
-  const day = (i: number) => (i === 0 ? "I dag" : new Date(now + i * 86400000).toLocaleDateString("sv-SE", { weekday: "short" }));
-  const due = dueWords(deck, now).length;
-  return (
-    <>
-      <ExamDay words={words} />
-      <Wall deck={deck} words={words} />
-      <div className="paper">
-        <h2>Ord att repetera de närmaste dagarna</h2>
-        <ol className="week">
-          {coming.map((number, i) => (
-            <li key={i}><b>{number}</b><i style={{ height: `${(number / most) * 84}px` }} /><span>{day(i)}</span></li>
-          ))}
-        </ol>
-        <a className="main" href="#ordkort">{due ? `Repetera ${due} ord` : "Lär dig nya ord"}</a>
       </div>
     </>
   );
