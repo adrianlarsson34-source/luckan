@@ -6,6 +6,7 @@ import {
 import { Rating, review, type Deck } from "../core/memory.ts";
 import { GAP, type MekItem } from "../core/types.ts";
 import { WORD_LETTERS, type Word, type WordResults } from "../core/words.ts";
+import { isPlayed, isRun, PLAYED_KEY, RUN_KEY, type Played, type Run } from "./duels.ts";
 import { useStep } from "./motion.ts";
 import { Question } from "./Question.tsx";
 import { clock } from "./session.ts";
@@ -13,43 +14,9 @@ import { ADDRESS, share } from "./share.ts";
 import { play } from "./sound.ts";
 import { isDeck, load, MEMORY_KEY, useStored, WORD_RESULTS_KEY } from "./store.ts";
 
-/** A challenge that is being played. */
-export interface Run {
-  key: string;
-  name: string;
-  /** Results that were in the link. */
-  from: Player[];
-  /** For a word the place among the meanings, for MEK the option. */
-  picks: (number | null)[];
-  part: 0 | 1;
-  /** When this part began, or null before it has. */
-  started: number | null;
-  /** Seconds used in the part before. */
-  used: number;
-}
-interface Played {
-  key: string;
-  me: Player;
-  players: Player[];
-  at: number;
-}
-
-const RUN_KEY = "luckan.duel";
-const PLAYED_KEY = "luckan.duels";
 const MOST_KEPT = 30;
 /** Time to see the word land in the gap before the next question. */
 const ONWARD = 750;
-
-const isPlayer = (player: Player) =>
-  typeof player?.name === "string" && typeof player.seconds === "number" && Array.isArray(player.right) && player.right.length === QUESTIONS;
-const isRun = (run: Run | null) =>
-  run === null ||
-  (typeof run.key === "string" && typeof run.name === "string" && typeof run.used === "number" && (run.part === 0 || run.part === 1) &&
-    (run.started === null || typeof run.started === "number") &&
-    Array.isArray(run.picks) && run.picks.length === QUESTIONS && run.picks.every((pick) => pick === null || typeof pick === "number") &&
-    Array.isArray(run.from) && run.from.every(isPlayer));
-const isPlayed = (list: Played[]) =>
-  list.every((one) => typeof one?.key === "string" && typeof one.at === "number" && isPlayer(one.me) && Array.isArray(one.players) && one.players.every(isPlayer));
 
 /** The challenge that is being played in this browser, if any. */
 export const runningDuel = () => load<Run | null>(RUN_KEY, null, isRun);

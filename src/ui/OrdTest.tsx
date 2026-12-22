@@ -5,18 +5,18 @@ import { calm, useStep } from "./motion.ts";
 import { Example } from "./Example.tsx";
 import { Score } from "./Score.tsx";
 import { play } from "./sound.ts";
-import { isDeck, MEMORY_KEY, useStored, WORD_RESULTS_KEY, WORD_ROUND_KEY } from "./store.ts";
+import { isDeck, isWordResults, isWordRound, MEMORY_KEY, useStored, WORD_RESULTS_KEY, WORD_ROUND_KEY } from "./store.ts";
 
 const ROUND = 10;
 
 /** Ten words with five meanings each, as in the word test of the exam. */
 export function OrdTest({ words }: { words: Word[] }) {
-  const [results, setResults] = useStored<WordResults>(WORD_RESULTS_KEY, {});
+  const [results, setResults] = useStored<WordResults>(WORD_RESULTS_KEY, {}, isWordResults);
   const [, setDeck] = useStored<Deck>(MEMORY_KEY, {}, isDeck);
   const make = () => newWordRound(pickWords(words, results, ROUND));
   /** The list may have changed since the round was saved. */
   const usable = (saved: WordRound) =>
-    saved.words.length > 0 && saved.picks.length === saved.words.length &&
+    isWordRound(saved) && saved.words.length > 0 &&
     saved.words.every((name, i) => saved.options[i]?.includes(words.find(({ word }) => word === name)?.meaning ?? ""));
   const [round, setRound] = useStored<WordRound>(WORD_ROUND_KEY, make, usable);
   const [at, setAt] = useState(() => Math.max(0, round.picks.indexOf(null)));
@@ -43,7 +43,7 @@ export function OrdTest({ words }: { words: Word[] }) {
   };
   const next = () => {
     if (!last) setAt(at + 1);
-    else if (complete) result.current?.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "center" });
+    else if (complete) result.current?.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "start" });
     else setAt(round.picks.indexOf(null));
   };
   const again = () => {

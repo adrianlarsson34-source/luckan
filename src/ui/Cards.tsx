@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { comesBack, comesBackSoon, finishedToday, NEW_PER_DAY, newToday, Rating, review, session, type Deck, type Grade, type Memory } from "../core/memory.ts";
+import { comesBack, comesBackSoon, finishedToday, NEW_PER_DAY, newPerDay, newToday, Rating, review, session, type Deck, type Grade, type Memory } from "../core/memory.ts";
+import { stillWaiting } from "../core/queue.ts";
 import type { Card } from "../core/words.ts";
 import { calm } from "./motion.ts";
 import { play } from "./sound.ts";
 import { isDeck, MEMORY_KEY, useStored } from "./store.ts";
+import { ExamDay, useExam } from "./ExamDay.tsx";
 import { Example } from "./Example.tsx";
 import { Wall } from "./Wall.tsx";
 
@@ -61,13 +63,16 @@ export function Cards({ cards }: { cards: Card[] }) {
   const today = new Date().setHours(0, 0, 0, 0);
   /** New words the visitor has asked for on top of the daily ones. */
   const [extra, setExtra] = useStored("luckan.extra", { day: 0, words: 0 });
-  const newLeft = NEW_PER_DAY + (extra.day === today ? extra.words : 0) - newToday(deck, Date.now());
+  const { time: exam } = useExam();
+  const started = newToday(deck, Date.now());
+  const pace = newPerDay(cards.length - Object.keys(deck).length + started, today, exam);
+  const newLeft = pace + (extra.day === today ? extra.words : 0) - started;
   const [queue, setQueue] = useState(() => session(cards, deck, Date.now(), newLeft));
   /** Counts the cards shown, so that each one is dealt anew. */
   const [turn, setTurn] = useState(0);
   const [open, setOpen] = useState(false);
   /** The latest answer, and how things were before it. */
-  const [last, setLast] = useState<{ word: string; memory: Memory | undefined; queue: string[] } | null>(null);
+  const [last, setLast] = useState<{ word: string; memory: Memory | undefined } | null>(null);
   const page = useRef<HTMLElement>(null);
   const top = useRef<HTMLDivElement>(null);
   const face = useRef<HTMLButtonElement>(null);
@@ -112,15 +117,15 @@ export function Cards({ cards }: { cards: Card[] }) {
     if (!card || !open || leaving.current || (!swipe && performance.now() - changedAt.current < SLIP)) return;
     leaving.current = true;
     const now = Date.now();
-    const next = review(deck, card.word, grade, now)[card.word]!;
+    const next = review(deck, card.word, grade, now, exam)[card.word]!;
     const again = comesBackSoon(next, now);
     const gone = leave(again);
     // Saved at once, in case the visitor leaves while the card is still moving.
-    setDeck((before) => review(before, card.word, grade, now));
+    setDeck((before) => review(before, card.word, grade, now, exam));
     await gone;
     play(grade === Rating.Again ? "wrong" : "right");
     const rest = queue.slice(1);
-    setLast({ word: card.word, memory: deck[card.word], queue });
+    setLast({ word: card.word, memory: deck[card.word] });
     // A word that needs another look comes back after a few others.
     setQueue(again ? rest.toSpliced(grade === Rating.Again ? 3 : 7, 0, card.word) : rest);
     setOpen(false);
@@ -132,7 +137,7 @@ export function Cards({ cards }: { cards: Card[] }) {
   const undo = () => {
     if (!last || leaving.current) return;
     setDeck(({ [last.word]: _, ...others }) => (last.memory ? { ...others, [last.word]: last.memory } : others));
-    setQueue(last.queue);
+    setQueue([last.word, ...queue.filter((word) => word !== last.word)]);
     setLast(null);
     setOpen(true);
     setTurn((n) => n + 1);
@@ -143,6 +148,13 @@ export function Cards({ cards }: { cards: Card[] }) {
     setExtra({ day: today, words });
     setQueue(session(cards, deck, Date.now(), NEW_PER_DAY));
   };
+
+  // Another tab may have finished some of the words. The card that is being answered stays.
+  useEffect(() => {
+    if (open || leaving.current) return;
+    const left = stillWaiting(queue, deck, Date.now(), newLeft);
+    if (left.length !== queue.length) setQueue(left);
+  }, [deck, open, queue, newLeft]);
 
   // The buttons vanish with the card, so the keyboard moves to the next one.
   useEffect(() => {
@@ -195,7 +207,7 @@ export function Cards({ cards }: { cards: Card[] }) {
               onClick={() => (swiped.current ? (swiped.current = false) : flip())}
               onPointerDown={(event) => {
                 swiped.current = false;
-                if (!open) return;
+                if (!open || leaving.current) return;
                 drag.current = { x: event.clientX, dx: 0 };
                 event.currentTarget.setPointerCapture(event.pointerId);
               }}
@@ -274,6 +286,7 @@ export function Cards({ cards }: { cards: Card[] }) {
         )}
       </p>
       <Wall deck={deck} words={cards} latest={last?.word} />
+      <ExamDay unseen={unseen} />
     </section>
   );
 }

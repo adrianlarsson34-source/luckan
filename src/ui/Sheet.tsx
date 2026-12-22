@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { FIRST_QUESTION } from "../core/exam.ts";
 import { LETTERS } from "../core/types.ts";
 import { glossaryOf } from "../core/words.ts";
+import { Confirm } from "./Confirm.tsx";
 import { calm, useStep } from "./motion.ts";
 import { Question } from "./Question.tsx";
 import { Score } from "./Score.tsx";
@@ -104,7 +105,13 @@ export function Sheet(props: {
   const result = useRef<HTMLDivElement>(null);
   const page = useStep<HTMLElement>(i);
   const onward = useRef<HTMLButtonElement>(null);
-  const [leaving, setLeaving] = useState(false);
+  const open = session.items.length - answered;
+  const handIn = {
+    needed: open > 0,
+    question: `${open} ${open === 1 ? "uppgift" : "uppgifter"} saknar svar.`,
+    sure: "Lämna in ändå",
+    onConfirm: finish,
+  };
   // The options are locked once answered, so the keyboard moves on to the next step.
   const answeredHere = useRef(revealed);
   const shown = useRef(i);
@@ -113,7 +120,7 @@ export function Sheet(props: {
     shown.current = i;
     answeredHere.current = revealed;
   }, [i, revealed, session.mode]);
-  const showResult = () => result.current?.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "center" });
+  const showResult = () => result.current?.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "start" });
 
   const next = () => {
     if (!last) go(i + 1);
@@ -158,9 +165,7 @@ export function Sheet(props: {
             Föregående
           </button>
           {session.mode === "exam" && !complete && last ? (
-            <button type="button" className="main" onClick={finish}>
-              Lämna in
-            </button>
+            <span className="hand-in"><Confirm className="main" label="Lämna in" {...handIn} /></span>
           ) : complete && last ? (
             <button type="button" className="main" ref={onward} onClick={practice ? showResult : again}>
               {practice ? "Se resultatet" : againLabel}
@@ -184,12 +189,8 @@ export function Sheet(props: {
             <p>
               {answered} av {session.items.length} besvarade
             </p>
-            <button type="button" className="quiet" onClick={finish}>
-              Lämna in nu
-            </button>
-            <button type="button" className="plain" onClick={() => (leaving ? leave?.() : setLeaving(true))}>
-              {leaving ? "Ja, avbryt utan resultat" : "Avbryt passet"}
-            </button>
+            <Confirm className="quiet" label="Lämna in nu" {...handIn} />
+            <Confirm className="plain" label="Avbryt passet" sure="Ja, avbryt utan resultat" onConfirm={() => leave?.()} />
           </div>
         )}
       </aside>}

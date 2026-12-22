@@ -8,6 +8,8 @@ import type { Card } from "./words.ts";
  */
 const RETENTION = 0.9;
 const scheduler = fsrs({ request_retention: RETENTION, maximum_interval: 365, enable_fuzz: false });
+/** Every word is seen once more during this many days before the exam. */
+export const LAST_LAP = 14;
 
 export { Rating, type Grade };
 
@@ -30,6 +32,7 @@ export type Deck = Record<string, Memory>;
 
 const MINUTE = 60 * 1000;
 const DAY = 24 * 60 * MINUTE;
+export const MEMORY_DAY = DAY;
 const SOON = 20 * MINUTE;
 export const NEW_PER_DAY = 10;
 /** A word is learned when it is expected to last this many days. */
@@ -40,7 +43,29 @@ const offset = (time: number) => new Date(time).getTimezoneOffset() * MINUTE;
 const toLocal = (time: number) => new Date(time - offset(time));
 const fromLocal = (date: Date) => date.getTime() + offset(date.getTime());
 
-export function review(deck: Deck, word: string, grade: Grade, now: number): Deck {
+/**
+ * Without an exam a word can be put off for months. With one, a word that would come back after
+ * the exam is seen during the last two weeks instead. The words are spread out over those days.
+ */
+export function beforeExam(due: number, word: string, now: number, exam: number | null): number {
+  if (!exam || due < exam || exam <= now) return due;
+  const spread = [...word].reduce((sum, letter) => (sum * 31 + letter.charCodeAt(0)) % 9973, 7) % LAST_LAP;
+  const day = startOfDay(exam) - (1 + spread) * DAY + 12 * 60 * MINUTE;
+  // Seen again too early it does little good, so a word from the last days is left as it is.
+  return day - now >= DAY ? day : due;
+}
+
+/** Plans the whole deck anew after a change of exam. */
+export const replan = (deck: Deck, now: number, exam: number | null): Deck =>
+  Object.fromEntries(
+    Object.entries(deck).map(([word, memory]) =>
+      memory.scheduled_days >= 1
+        ? [word, { ...memory, due: beforeExam(memory.last_review + memory.scheduled_days * DAY, word, now, exam) }]
+        : [word, memory],
+    ),
+  );
+
+export function review(deck: Deck, word: string, grade: Grade, now: number, exam: number | null = null): Deck {
   const before = deck[word];
   const current = before
     ? { ...before, due: toLocal(before.due), last_review: toLocal(before.last_review), elapsed_days: 0 }
@@ -49,7 +74,7 @@ export function review(deck: Deck, word: string, grade: Grade, now: number): Dec
   return {
     ...deck,
     [word]: {
-      due: fromLocal(card.due),
+      due: beforeExam(fromLocal(card.due), word, now, exam),
       last_review: now,
       stability: card.stability,
       difficulty: card.difficulty,
@@ -73,6 +98,15 @@ const daysUntil = (due: number, now: number) => Math.max(0, Math.round((startOfD
 export const comesBackSoon = (memory: Memory, now: number) =>
   memory.scheduled_days >= 1 ? startOfDay(memory.due) <= now && memory.last_review < startOfDay(now) : memory.due - now <= SOON;
 
+/** How long it is until the word comes back, such as "om 2 dagar". */
+export function waits(memory: Memory, now: number): string {
+  if (comesBackSoon(memory, now)) return "nu";
+  const days = daysUntil(memory.due, now);
+  if (days <= 1) return days ? "i morgon" : "senare i dag";
+  if (days < 14) return `om ${days} dagar`;
+  return days < 60 ? `om ${Math.round(days / 7)} veckor` : `om ${Math.round(days / 30)} månader`;
+}
+
 /** When the word comes back, as the end of a sentence. */
 export function comesBack(memory: Memory, now: number): string {
   if (comesBackSoon(memory, now)) return "om en stund";
@@ -87,6 +121,17 @@ export const dueWords = (deck: Deck, now: number) =>
 
 export const newToday = (deck: Deck, now: number) =>
   Object.values(deck).filter(({ added }) => added >= startOfDay(now)).length;
+
+export const daysTo = (day: number, now: number) => daysUntil(day, now);
+
+/**
+ * New words a day, so that all have been seen before the last lap. Ten is a sensible pace.
+ * More than 25 would give too many repetitions later on.
+ */
+export function newPerDay(unseen: number, now: number, exam: number | null): number {
+  const days = exam && exam > now ? daysUntil(exam, now) - LAST_LAP : 0;
+  return days > 0 ? Math.min(25, Math.max(NEW_PER_DAY, Math.ceil(unseen / days))) : NEW_PER_DAY;
+}
 
 /** Words to go through now: everything that is due, then new words up to the limit. */
 export function session(cards: readonly Card[], deck: Deck, now: number, newLimit: number, random: Random = Math.random): string[] {

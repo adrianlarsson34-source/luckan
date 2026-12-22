@@ -1,16 +1,16 @@
 import { useMemo, useState } from "react";
-import { dailyItem, dayNumber, streak } from "../core/daily.ts";
+import { dailyState, dayNumber, streak, type DailyAnswer } from "../core/daily.ts";
 import { seeded, shuffle } from "../core/random.ts";
 import type { MekItem } from "../core/types.ts";
 import { Question } from "./Question.tsx";
 import { ADDRESS, share } from "./share.ts";
-import { load, useStored } from "./store.ts";
+import { isDaily, load, useStored } from "./store.ts";
 
 const days = (n: number) => (n === 1 ? "1 dag" : `${n} dagar`);
 
 /** Whether today's question has been answered in this browser. */
 export function dailyDone(): boolean {
-  return dayNumber(new Date()) in load<Record<string, number>>("luckan.daily", {});
+  return dayNumber(new Date()) in load<Record<string, DailyAnswer>>("luckan.daily", {}, isDaily);
 }
 
 /** One question a day, the same for everyone. */
@@ -20,17 +20,16 @@ export function Daily({ bank, onAnswer, as: Title = "h1" }: {
   as?: "h1" | "h2";
 }) {
   const [today] = useState(() => dayNumber(new Date()));
-  const [answers, setAnswers] = useStored<Record<string, number>>("luckan.daily", {});
+  const [answers, setAnswers] = useStored<Record<string, DailyAnswer>>("luckan.daily", {}, isDaily);
   const [shared, setShared] = useState("");
-  const item = useMemo(() => dailyItem(bank, today), [bank, today]);
+  const { item, chosen } = useMemo(() => dailyState(bank, today, answers[today]), [bank, today, answers]);
   const order = useMemo(() => shuffle(item.options.map((_, i) => i), seeded(today + 90)), [item, today]);
-  const chosen = answers[today] ?? null;
   const right = chosen === item.answer;
   const row = streak(answers, today);
 
   const pick = (option: number) => {
     if (chosen !== null) return;
-    setAnswers((before) => ({ ...before, [today]: option }));
+    setAnswers((before) => ({ ...before, [today]: { id: item.id, option } }));
     onAnswer(item, option === item.answer);
   };
 

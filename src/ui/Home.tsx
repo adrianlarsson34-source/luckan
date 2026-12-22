@@ -158,13 +158,12 @@ function Hero({ cards, resume }: { cards: Card[]; resume: { href: string; text: 
             </span>
           </h1>
           <p className="answer" role="status">
-            {message ? <><b>{message.lead}</b> {message.text}</> : round ? "Vilket ord passar nu?" : "Öva gratis till högskoleprovet. Dra rätt ord till luckan eller börja här:"}
+            {message ? <><b>{message.lead}</b> {message.text}</> : round ? "Vilket ord passar nu?" : resume ? <a className="resume" href={resume.href}>{resume.text}</a> : "Öva gratis till högskoleprovet. Dra rätt ord till luckan eller börja här:"}
           </p>
           <div className="go">
             <a className="start sun" href="#mek"><b>Öva MEK</b><small>Fyll luckor i texter</small></a>
             <a className="start" href="#ord"><b>Öva ord</b><small>Lär dig svåra ord</small></a>
           </div>
-          {resume && <a className="resume" href={resume.href}>{resume.text}</a>}
         </div>
         <WordPile key={round} tiles={tiles} label="Ord att lägga i luckan" hidden={pile.current ? placed : null} pressed={placed} pile={pile} onPick={pick} onRelease={release} />
       </div>

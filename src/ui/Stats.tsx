@@ -4,6 +4,8 @@ import { dueWords, forecast, type Deck } from "../core/memory.ts";
 import { decimal, estimate, estimateTogether, VERBAL } from "../core/scale.ts";
 import type { MekItem } from "../core/types.ts";
 import { glossaryOf, type Word, type WordResults } from "../core/words.ts";
+import { Confirm } from "./Confirm.tsx";
+import { ExamDay } from "./ExamDay.tsx";
 import { range, Scale, type Part } from "./Scale.tsx";
 import { backup, ENOUGH, firstTries, firstWordTries, forget, isDeck, MEMORY_KEY, restore, useStored, WORD_RESULTS_KEY, WORD_ROUND_KEY, type Progress, type Tries } from "./store.ts";
 import { Wall } from "./Wall.tsx";
@@ -47,17 +49,9 @@ function Level({ name, tries, unit, one, href }: { name: string; tries: Tries; u
 }
 
 /** Asks once more before anything is deleted. */
-function Reset({ what, onReset }: { what: string; onReset(): void }) {
-  const [sure, setSure] = useState(false);
-  return (
-    <div className="go">
-      <button type="button" className="quiet" onClick={() => { if (sure) onReset(); setSure(!sure); }}>
-        {sure ? `Ja, radera ${what}` : `Nollställ ${what}`}
-      </button>
-      {sure && <button type="button" className="main" onClick={() => setSure(false)}>Behåll</button>}
-    </div>
-  );
-}
+const Reset = ({ what, onReset }: { what: string; onReset(): void }) => (
+  <div className="go"><Confirm className="quiet" label={`Nollställ ${what}`} sure={`Ja, radera ${what}`} keep="Behåll" onConfirm={onReset} /></div>
+);
 
 /** Everything is kept in this browser only, so the visitor can take a copy along. */
 function Copy() {
@@ -171,6 +165,7 @@ function WordStats({ deck, words }: { deck: Deck; words: Word[] }) {
   const due = dueWords(deck, now).length;
   return (
     <>
+      <ExamDay unseen={words.length - Object.keys(deck).length} />
       <Wall deck={deck} words={words} />
       <div className="paper">
         <h2>Ord att repetera de närmaste dagarna</h2>

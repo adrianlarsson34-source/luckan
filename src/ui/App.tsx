@@ -22,7 +22,7 @@ import { Sheet } from "./Sheet.tsx";
 import { useSound } from "./sound.ts";
 import { Stats } from "./Stats.tsx";
 import { WordList } from "./WordList.tsx";
-import { load, emptyProgress, ENOUGH, firstTries, firstWordTries, isDeck, MEMORY_KEY, recordAnswer, useStored, WORD_RESULTS_KEY, type Progress, type Tries } from "./store.ts";
+import { bestScore, isFilter, isProgress, type Filter, load, emptyProgress, ENOUGH, firstTries, firstWordTries, isDeck, MEMORY_KEY, recordAnswer, useStored, WORD_RESULTS_KEY, type Progress, type Tries } from "./store.ts";
 
 const BANK = rawBank as MekItem[];
 const EXAMS = buildExams(BANK);
@@ -49,11 +49,6 @@ const viewFromHash = (): View => {
   const name = location.hash.slice(1).split("/")[0];
   return OPEN_VIEWS.some(([id]) => id === name) ? (name as View) : "start";
 };
-
-interface Filter {
-  gaps: number;
-  level: number;
-}
 
 /** Ten questions for a round: unseen ones first, then missed ones, then the rest. */
 function pickRound(progress: Progress, filter: Filter): MekItem[] {
@@ -135,8 +130,8 @@ export function App() {
   const [challenge, setChallenge] = useState(duelCode);
   const day = useSyncExternalStore(onNewDay, today);
   const [filtering, setFiltering] = useState(false);
-  const [progress, setProgress] = useStored("luckan.progress", emptyProgress);
-  const [filter, setFilter] = useStored<Filter>("luckan.filter", { gaps: 0, level: 0 });
+  const [progress, setProgress] = useStored("luckan.progress", emptyProgress, isProgress);
+  const [filter, setFilter] = useStored<Filter>("luckan.filter", { gaps: 0, level: 0 }, isFilter);
   const [practice, setPractice] = useStored<Session | null>("luckan.practice", null, isSession);
   const [exam, setExam] = useStored<Session | null>("luckan.exam", null, isSession);
 
@@ -161,10 +156,15 @@ export function App() {
 
   useEffect(() => {
     document.title = view === "start" ? "Luckan, träna inför högskoleprovet" : `${VIEWS[view]} | Luckan`;
-    // A finished test is shown until the visitor leaves it.
-    if (view !== "prov") setExam((before) => (before?.finishedAt ? null : before));
+  }, [view]);
+  useEffect(() => {
+    if (view !== "prov") return;
+    // A finished test is shown until the visitor leaves it. Another open tab must not take it away.
+    return () => setExam((before) => (before?.finishedAt ? null : before));
   }, [view, setExam]);
 
+  const best = (test: MekItem[]) => bestScore(progress, test);
+  const examRuns = exam && !exam.finishedAt && secondsLeft(exam, Date.now()) > 0;
   const newRound = useCallback(
     (wanted: Filter) => setPractice(practiceRound(pickRound(progress, wanted), "Övning")),
     [progress, setPractice],
@@ -200,7 +200,7 @@ export function App() {
         (all, item, i) => (done.picks[i] === null ? all : recordAnswer(all, item.id, done.picks[i] === item.answer)),
         before,
       );
-      const entry = { exam: done.exam ?? 0, score: score(done), seconds: secondsUsed(done), at: done.finishedAt };
+      const entry = { exam: done.exam ?? 0, score: score(done), seconds: secondsUsed(done), at: done.finishedAt, items: done.items.map(({ id }) => id) };
       return { ...results, exams: [...results.exams, entry] };
     });
   }, [setExam, setProgress]);
@@ -210,7 +210,6 @@ export function App() {
   const section = SECTIONS.find(({ first, pages }) => first === view || pages.includes(view));
   const [sound, toggleSound] = useSound();
   const allItems = useMemo(() => [...BANK, ...progress.mine], [progress.mine]);
-  const best = (n: number) => Math.max(-1, ...progress.exams.filter((entry) => entry.exam === n).map((entry) => entry.score));
 
   return (
     <>
@@ -254,7 +253,7 @@ export function App() {
                 href: "#prov",
                 title: "Gör ett provpass",
                 text: `Tio uppgifter på åtta minuter, som på riktiga provet. Du får svaren när du har lämnat in. ${EXAMS.length} pass att välja på.`,
-                action: exam && !exam.finishedAt ? `Fortsätt provpass ${exam.exam}` : "Välj provpass",
+                action: examRuns ? `Fortsätt provpass ${exam.exam}` : "Välj provpass",
                 art: "8:00",
               },
             ]}
@@ -306,7 +305,7 @@ export function App() {
               go={(current) => setPractice({ ...practice, current })}
               pick={pickPractice}
               finish={() => {}}
-              again={() => newRound(filter)}
+              again={() => { newRound(filter); toTop(); }}
               againLabel="Ny omgång"
             />
           </section>
@@ -322,7 +321,7 @@ export function App() {
                   go={(current) => setExam({ ...exam, current })}
                   pick={(i, option) => setExam((before) => (before && !before.finishedAt ? { ...before, current: i, picks: before.picks.with(i, option) } : before))}
                   finish={finishExam}
-                  leave={() => setExam(null)}
+                  leave={() => { setExam(null); toTop(); }}
                   again={() => { setExam(null); toTop(); }}
                   againLabel="Välj nytt provpass"
                 />
@@ -337,7 +336,7 @@ export function App() {
                       <button type="button" onClick={() => { setExam(newSession({ mode: "exam", title: "Svarsformulär", exam: i + 1, items })); toTop(); }}>
                         <b aria-hidden="true">{i + 1}</b>
                         <strong>Provpass {i + 1}</strong>
-                        <span>{best(i + 1) >= 0 ? `Bäst: ${best(i + 1)} av 10` : "Inte gjort"}</span>
+                        <span>{best(items) >= 0 ? `Bäst: ${best(items)} av 10` : "Inte gjort"}</span>
                       </button>
                     </li>
                   ))}
@@ -382,8 +381,8 @@ export function App() {
             <p>Uppgifterna är inte utprövade på provdeltagare. Nivåerna lätt, medel och svår är en bedömning, så de kan vara lättare eller svårare än de riktiga. Hittar du ett fel har du troligen rätt.</p>
             <h2>Så fungerar repetitionen</h2>
             <p>Två saker har starkt stöd i forskningen om inlärning: att försöka minnas svaret innan man ser det, och att sprida ut repetitionen över tid. En genomgång finns <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10950551">här</a>. Därför ska du först säga vad ordet betyder och sedan vända kortet.</p>
-            <p>När ordet kommer tillbaka avgörs av FSRS, en öppen modell för hur vi glömmer. Den uppskattar hur väl du minns varje ord och visar det igen när chansen att du minns har sjunkit till 90 procent. I en <a href="https://expertium.github.io/Benchmark.html">jämförelse på 350 miljoner repetitioner</a> gissade den bättre än den äldre metoden SM-2 för nästan alla användare. Jämförelsen är delvis gjord av den som skapade FSRS.</p>
-            <p>Ett ord går från Ny till Övar när du sett det, till Kan när det dröjer minst en dag till nästa gång och till Sitter när du väntas minnas det i minst tre veckor. Därför kan inget ord sitta första dagen, hur lätt det än känns. Glömmer du ordet går det tillbaka till Övar.</p>
+            <p>När ordet kommer tillbaka avgörs av FSRS, en öppen modell för hur vi glömmer. Den uppskattar hur väl du minns varje ord och visar det igen när chansen att du minns har sjunkit till 90 procent. Väljer du en provdag kommer varje ord dessutom tillbaka en sista gång under de två veckorna före provet. I en <a href="https://expertium.github.io/Benchmark.html">jämförelse på 350 miljoner repetitioner</a> gissade den bättre än den äldre metoden SM-2 för nästan alla användare. Jämförelsen är delvis gjord av den som skapade FSRS.</p>
+            <p>Ett ord går från Ny till Övar när du sett det, till Kan när det dröjer minst en dag till nästa gång och till Sitter när du väntas minnas det i minst tre veckor. Därför kan inget ord sitta första dagen, hur lätt det än känns. Glömmer du ordet går det tillbaka till Övar. Tryck på rutorna för att se när varje ord kommer tillbaka.</p>
             <h2>Så räknas den normerade poängen</h2>
             <p>Vi tar din andel rätt, räknar om den till antal rätt av 80 och läser av UHR:s tabell för verbala delen från senaste provet. Det finns ingen officiell tabell för bara ord eller bara MEK, så poängen är en uppskattning. Bara första gången du ser en uppgift eller ett ord i ordtestet räknas i din nivå.</p>
             <h2>Dina svar stannar hos dig</h2>
