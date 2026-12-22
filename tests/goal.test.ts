@@ -1,14 +1,18 @@
 import { describe, expect, it } from "vitest";
 import { Rating, review, type Deck, type Grade } from "../src/core/memory.ts";
-import { LEVELS, wordsFor } from "../src/core/goal.ts";
+import { wordsFor } from "../src/core/goal.ts";
 
 describe("goal", () => {
-  it("suggests more words for a higher score", () => {
-    const advice = LEVELS.map((level) => wordsFor(level, 10_000));
-    expect(advice).toEqual([900, 1050, 1200, 1350, 1400]);
+  const levels = Array.from({ length: 16 }, (_, i) => (i + 5) / 10);
+  it("takes every word for the top score, however long the list is", () => {
+    for (const available of [533, 2469, 10_000]) expect(wordsFor(2, available)).toBe(available);
   });
-  it("never suggests more words than there are", () => {
-    expect(wordsFor(2, 533)).toBe(533);
+  it("rises all the way, and fastest near the top", () => {
+    const advice = levels.map((level) => wordsFor(level, 10_000));
+    const steps = advice.slice(1).map((words, i) => words - advice[i]!);
+    expect(Math.min(...steps)).toBeGreaterThan(0);
+    expect(steps.at(-1)).toBeGreaterThan(3 * steps[0]!);
+    expect([1, 1.5, 1.8, 1.9].map((level) => wordsFor(level, 2469))).toEqual([450, 1200, 1900, 2150]);
   });
 });
 

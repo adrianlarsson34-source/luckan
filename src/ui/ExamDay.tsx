@@ -1,7 +1,7 @@
 import { useId, useState } from "react";
-import { LEVELS, shareFor, STEP, wordsFor } from "../core/goal.ts";
+import { EVERY_WORD, HIGHEST, isLevel, LOWEST, neededFor, STEP, wordsFor } from "../core/goal.ts";
 import { countStatuses, daysTo, LAST_LAP, MEMORY_DAY, newPerDay, newToday, replan, type Deck } from "../core/memory.ts";
-import { decimal } from "../core/scale.ts";
+import { decimal, VERBAL } from "../core/scale.ts";
 import type { Card } from "../core/words.ts";
 import { isDeck, MEMORY_KEY, useStored } from "./store.ts";
 
@@ -24,13 +24,13 @@ export function useExam() {
 /** What the visitor aims for. Zero means not chosen: no score, or as many words as we suggest. */
 interface Goal { level: number; words: number }
 export const GOAL_KEY = "luckan.mal";
-export const isGoal = (goal: Goal) => typeof goal?.level === "number" && (goal.level === 0 || LEVELS.includes(goal.level as (typeof LEVELS)[number])) && typeof goal.words === "number" && goal.words >= 0;
+export const isGoal = (goal: Goal) => typeof goal?.level === "number" && (goal.level === 0 || isLevel(goal.level)) && typeof goal.words === "number" && goal.words >= 0;
 const DEFAULT_LEVEL = 1.5;
 
 function useGoal(available: number) {
   const [goal, setGoal] = useStored<Goal>(GOAL_KEY, { level: 0, words: 0 }, isGoal);
   const suggested = wordsFor(goal.level || DEFAULT_LEVEL, available);
-  return { level: goal.level, suggested, target: Math.min(available, goal.words || suggested), setGoal };
+  return { level: goal.level, aim: goal.level || DEFAULT_LEVEL, suggested, target: Math.min(available, goal.words || suggested), setGoal };
 }
 
 /** New words a day. The visitor may set their own number, otherwise it follows from the goal and the exam day. */
@@ -70,7 +70,7 @@ export function ExamDay({ words }: { words: readonly Card[] }) {
   const [deck, setDeck] = useStored<Deck>(MEMORY_KEY, {}, isDeck);
   const { day, time, coming, choose } = useExam();
   const { pace } = usePace(words, deck);
-  const { level, suggested, target, setGoal } = useGoal(words.length);
+  const { level, aim, suggested, target, setGoal } = useGoal(words.length);
   const [editing, setEditing] = useState(false);
   const now = Date.now();
   const statuses = countStatuses(words, deck);
@@ -78,11 +78,18 @@ export function ExamDay({ words }: { words: readonly Card[] }) {
   const share = Math.min(100, (100 * known) / target);
   const left = Math.max(0, target - (words.length - statuses.new));
   const last = now + Math.ceil(left / pace) * MEMORY_DAY;
+  const needed = time ? Math.ceil(left / Math.max(1, daysTo(time, now) - LAST_LAP)) : 0;
   const change = (next: string) => {
     choose(next);
     setDeck((before) => replan(before, now, next ? midnight(next) : null));
   };
   const open = editing || !level;
+  const most = Math.ceil(words.length / STEP);
+  const aimFor = (goal: Goal) => {
+    setGoal(goal);
+    // Stays open while the visitor is still trying things out.
+    setEditing(true);
+  };
   return (
     <div className="exam-day">
       {time ? <p className="days"><b>{daysTo(time, now)}</b> <span>dagar till provet</span></p> : <p className="days"><span>Inget prov valt</span></p>}
@@ -101,22 +108,20 @@ export function ExamDay({ words }: { words: readonly Card[] }) {
       )}
       {open && (
         <div className="aim">
-          <h2>Vilken normerad poäng siktar du på?</h2>
-          <div className="chips" role="group" aria-label="Normerad poäng">
-            {LEVELS.map((option) => (
-              <button key={option} type="button" aria-pressed={level === option} onClick={() => { setGoal({ level: option, words: 0 }); setEditing(true); }}>{decimal(option)}</button>
-            ))}
-          </div>
-          {level > 0 && (
-            <>
-              <p>För {decimal(level)} behöver du ungefär {Math.round(shareFor(level) * 100)} % rätt på verbala delen. Vi föreslår därför {count(suggested)} ord. Det är vår uppskattning, inget löfte.</p>
-              <label>
-                <span>Mitt mål: <b>{count(target)} ord</b></span>
-                <input type="range" min={STEP} max={Math.floor(words.length / STEP) * STEP} step={STEP} value={target} onChange={(event) => setGoal({ level, words: Number(event.target.value) })} />
-              </label>
-              <button type="button" className="main" onClick={() => setEditing(false)}>Klar</button>
-            </>
-          )}
+          <label>
+            <span>Vilken normerad poäng siktar du på? <b>{decimal(aim)}</b></span>
+            <input type="range" min={LOWEST} max={HIGHEST} step={0.1} value={aim} onChange={(event) => aimFor({ level: Math.round(Number(event.target.value) * 10) / 10, words: 0 })} />
+          </label>
+          <label>
+            <span>Hur många ord vill du lära dig? <b>{target === words.length ? `alla ${count(target)}` : count(target)}</b></span>
+            <input type="range" min={1} max={most} value={Math.ceil(target / STEP)} aria-valuetext={`${target} ord`} onChange={(event) => aimFor({ level: aim, words: Number(event.target.value) === most ? EVERY_WORD : Number(event.target.value) * STEP })} />
+          </label>
+          <p>
+            {decimal(aim)} krävde minst {neededFor(aim)} rätt av {VERBAL.questions} på verbala delen {VERBAL.name}.{" "}
+            {suggested === words.length ? "Då har du råd med högst några få fel, så vi föreslår alla ord." : `Vi föreslår ${count(suggested)} ord.`}{" "}
+            Det är vår uppskattning och inget löfte. Orden som har kommit på riktiga prov kommer först.
+          </p>
+          <button type="button" className="main" onClick={() => { setGoal((before) => ({ ...before, level: aim })); setEditing(false); }}>{level ? "Klar" : "Sätt målet"}</button>
         </div>
       )}
       {level > 0 && !open && (
@@ -127,7 +132,9 @@ export function ExamDay({ words }: { words: readonly Card[] }) {
               ? `Med ${pace} nya ord om dagen har du gått igenom alla den ${written(last)}.`
               : last < time - LAST_LAP * MEMORY_DAY
                 ? `Ta ${pace} nya ord om dagen, så har du gått igenom alla den ${written(last)}. Sedan hinner varje ord komma tillbaka en sista gång före provet.`
-                : `Med ${pace} nya ord om dagen hinner du gå igenom ${count(Math.min(left, pace * daysTo(time, now)))} av de ${count(left)} som är kvar före provet.`}
+                : left <= pace * daysTo(time, now)
+                  ? `Med ${pace} nya ord om dagen hinner du precis gå igenom alla ${count(left)} som är kvar, men de sista hinner inte repeteras ordentligt före provet. Ta ${needed} om dagen om du orkar.`
+                : `Med ${pace} nya ord om dagen hinner du gå igenom ${count(Math.min(left, pace * daysTo(time, now)))} av de ${count(left)} som är kvar före provet. För att hinna alla behövs ${count(needed)} om dagen${needed > PACES.at(-1)! ? ", och det är mer än de flesta orkar" : ""}. Orden från riktiga prov kommer först.`}
           {" "}<button type="button" onClick={() => setEditing(true)}>Ändra målet {decimal(level)}</button>
         </p>
       )}

@@ -24,7 +24,7 @@ Allt utgår från luckan. Orden är fysiska brickor: rätt ord sitter, fel ord f
 
 `src/data/words.json` har 2 469 ord med en rätt och fyra felaktiga betydelser, som i delprovet ORD. Ord med fältet `exam` har kommit på ett riktigt prov. 991 av dem har provets egna alternativ, från UHR:s provhäften och SweSAT Synonyms 1.1 (Yvonne Adesam och Lars Borin, Språkbanken Text, CC BY 4.0, urvalet är bearbetat). Repetitionen (`src/core/memory.ts`) bygger på FSRS genom paketet `ts-fsrs`: varje ord visas igen när chansen att minnas det har sjunkit till 90 procent.
 
-Målet (`src/core/goal.ts`) är ett antal ord som besökaren väljer själv. Förslaget är samma andel av 1 500 ord som den önskade poängen kräver av frågorna. Det är vår uppskattning, eftersom det inte finns någon statistik som kopplar antal ord till poäng.
+Målet (`src/core/goal.ts`) är ett antal ord som besökaren väljer själv. Förslaget är alla ord för 2,0, eftersom den poängen bara tål några få fel, och sjunker sedan snabbt för lägre poäng. Det är vår uppskattning, eftersom det inte finns någon statistik som kopplar antal ord till poäng.
 
 ## Läsförståelse och hela provpass
 
