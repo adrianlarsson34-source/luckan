@@ -3,9 +3,9 @@ import { dailyItem, dayNumber, streak } from "../core/daily.ts";
 import { seeded, shuffle } from "../core/random.ts";
 import type { MekItem } from "../core/types.ts";
 import { Question } from "./Question.tsx";
+import { ADDRESS, share } from "./share.ts";
 import { load, useStored } from "./store.ts";
 
-const ADDRESS = "https://adrianlarsson34-source.github.io/luckan/#dagens";
 const days = (n: number) => (n === 1 ? "1 dag" : `${n} dagar`);
 
 /** Whether today's question has been answered in this browser. */
@@ -34,15 +34,9 @@ export function Daily({ bank, onAnswer, as: Title = "h1" }: {
     onAnswer(item, option === item.answer);
   };
 
-  const share = async () => {
+  const tell = async () => {
     const text = `Dagens lucka nr ${today}: ${right ? "jag satte den" : "jag föll på den"}. ${days(row)} i rad. Klarar du den?`;
-    try {
-      if (navigator.share) return await navigator.share({ text, url: ADDRESS });
-      await navigator.clipboard.writeText(`${text} ${ADDRESS}`);
-      setShared("Kopierat. Klistra in det där du vill dela.");
-    } catch (error) {
-      if ((error as Error).name !== "AbortError") setShared(`Det gick inte att dela. Länken är ${ADDRESS}`);
-    }
+    setShared(await share(text, `${ADDRESS}#dagens`));
   };
 
   return (
@@ -61,8 +55,8 @@ export function Daily({ bank, onAnswer, as: Title = "h1" }: {
         {chosen !== null && (
           <div className="after">
             <p><b>{right ? "Rätt ord sitter." : "Den föll."}</b> Nästa lucka kommer vid midnatt.</p>
-            <button type="button" className="main" onClick={share}>Dela resultatet</button>
-            <p role="status">{shared}</p>
+            <button type="button" className="main" onClick={tell}>Dela resultatet</button>
+            <p role="status">{shared} {shared.endsWith(":") && `${ADDRESS}#dagens`}</p>
           </div>
         )}
       </div>

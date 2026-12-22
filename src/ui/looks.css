@@ -1,0 +1,43 @@
+/* Colour proposals. Only part of the private preview. */
+:root[data-look] {
+  --blue-deep: color-mix(in oklab, var(--blue), #000 24%);
+  --on-blue: #fff;
+  --on-blue-soft: color-mix(in oklab, var(--blue), #fff 84%);
+  --line: color-mix(in oklab, var(--blue), #fff 48%);
+  --tile: color-mix(in oklab, var(--blue), #fff 13%);
+  --tile-over: color-mix(in oklab, var(--blue), #fff 22%);
+  --half: color-mix(in oklab, var(--blue), #fff 50%);
+  --sun-deep: color-mix(in oklab, var(--sun), #000 12%);
+  --act: light-dark(var(--blue), var(--sun));
+  --on-act: light-dark(#fff, var(--on-sun));
+  --tint: light-dark(color-mix(in oklab, var(--blue), #fff 88%), color-mix(in oklab, var(--card), #fff 12%));
+  --chosen: light-dark(color-mix(in oklab, var(--blue), #fff 93%), color-mix(in oklab, var(--card), #fff 8%));
+  --empty: light-dark(color-mix(in oklab, var(--sun), #fff 62%), color-mix(in oklab, var(--card), var(--sun) 18%));
+}
+:root[data-look="mjuk"] {
+  --blue: #3b4c94; --sun: #f3d97c; --sun-wide: #f8ebbd; --on-sun: #1d2342;
+  --ground: light-dark(#f8f7f3, #14172b); --card: light-dark(#fff, #1f243f); --ink: light-dark(#1d2342, #f2f2f8); --soft: light-dark(#5c6079, #b5b8cc);
+  --hair: light-dark(#e6e4dc, #363c5c); --groove: light-dark(#e3e0d7, #2b3152);
+}
+:root[data-look="skog"] {
+  --blue: #1f4d40; --sun: #f0c36d; --sun-wide: #f3e3c0; --on-sun: #16302a;
+  --ground: light-dark(#f7f5ee, #0f1d19); --card: light-dark(#fff, #182b26); --ink: light-dark(#16302a, #f0f4ee); --soft: light-dark(#56665f, #aebfb6);
+  --hair: light-dark(#e4e1d5, #2f463f); --groove: light-dark(#e0ddcf, #243b34);
+}
+:root[data-look="papper"] {
+  --blue: #ebe5d8; --blue-deep: #d8d0bf; --on-blue: #1f1d1a; --on-blue-soft: #57524a; --line: #a79d8a; --tile: #fbf8f1; --tile-over: #fff; --half: #b9ae99;
+  --sun: #f28c6a; --sun-wide: #f6d9cb; --sun-deep: #e7b39d; --on-sun: #1f1d1a;
+  --ground: light-dark(#faf8f3, #1b1a18); --card: light-dark(#fff, #282623); --ink: light-dark(#1f1d1a, #f5f2ea); --soft: light-dark(#635e55, #bdb7ab);
+  --hair: light-dark(#e6e1d6, #3d3a35); --groove: light-dark(#e2dccf, #35322d);
+  --act: light-dark(#1f1d1a, #f28c6a); --on-act: light-dark(#fff, #1f1d1a); --tint: light-dark(#efeae0, #38352f); --chosen: light-dark(#f7f3ea, #322f2a);
+}
+:root[data-look="plommon"] {
+  --blue: #56304f; --sun: #f3b79f; --sun-wide: #f8dfd3; --on-sun: #331a2f;
+  --ground: light-dark(#faf6f3, #1c121b); --card: light-dark(#fff, #2a1c28); --ink: light-dark(#331a2f, #f7f0f2); --soft: light-dark(#6d5868, #c5b3bf);
+  --hair: light-dark(#ebe2de, #47333f); --groove: light-dark(#e7ddd8, #3a2736);
+}
+.looks { position: fixed; z-index: 30; left: 50%; bottom: 14px; translate: -50%; display: flex; gap: 4px; padding: 6px; border-radius: 24px; background: #fff; color: #222; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.1), 0 12px 30px -8px rgb(0 0 0 / 0.4); }
+.looks button { display: flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 14px 0 9px; border: 0; border-radius: 20px; background: none; font-weight: 600; font-size: 14px; }
+.looks button[aria-pressed="true"] { background: #e8e8e8; }
+.looks i { width: 20px; height: 20px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12); }
+@media (max-width: 760px) { .looks { bottom: 84px; } .looks button { padding: 0 8px; font-size: 13px; } .looks i { display: none; } }

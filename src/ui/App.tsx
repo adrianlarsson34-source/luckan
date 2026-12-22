@@ -11,6 +11,8 @@ import rawWords from "../data/words.json";
 import { Cards } from "./Cards.tsx";
 import { Create } from "./Create.tsx";
 import { Daily, dailyDone } from "./Daily.tsx";
+import { Duel, duelCode, runningDuel } from "./Duel.tsx";
+import { Fresh } from "./Fresh.tsx";
 import { Home } from "./Home.tsx";
 import { calm } from "./motion.ts";
 import { Hub } from "./Hub.tsx";
@@ -26,7 +28,7 @@ const BANK = rawBank as MekItem[];
 const EXAMS = buildExams(BANK);
 const WORDS: Word[] = rawWords;
 const ROUND = 10;
-const VIEWS = { start: "Start", mek: "MEK", trana: "Öva", prov: "Provpass", dagens: "Dagens lucka", skapa: "Skapa", ord: "Ord", ordkort: "Repetera", ordtest: "Ordtest", ordlista: "Ordlista", framsteg: "Statistik", om: "Om" } as const;
+const VIEWS = { start: "Start", mek: "MEK", trana: "Öva", prov: "Provpass", dagens: "Dagens lucka", skapa: "Skapa", ord: "Ord", ordkort: "Repetera", ordtest: "Ordtest", ordlista: "Ordlista", tavla: "Tävla", framsteg: "Statistik", om: "Om" } as const;
 type View = keyof typeof VIEWS;
 
 /** The generator needs either our server or a host page that provides a model. */
@@ -38,11 +40,13 @@ const isOpen = (view: View) => OPEN_VIEWS.some(([id]) => id === view);
 const SECTIONS: { name: string; first: View; pages: View[] }[] = [
   { name: "Öva MEK", first: "mek", pages: ["trana", "prov", "dagens", "skapa"] },
   { name: "Öva ord", first: "ord", pages: ["ordkort", "ordtest", "ordlista"] },
+  { name: "Tävla", first: "tavla", pages: [] },
   { name: "Statistik", first: "framsteg", pages: [] },
 ];
 
 const viewFromHash = (): View => {
-  const name = location.hash.slice(1);
+  // A challenge from a friend follows after a slash.
+  const name = location.hash.slice(1).split("/")[0];
   return OPEN_VIEWS.some(([id]) => id === name) ? (name as View) : "start";
 };
 
@@ -70,6 +74,7 @@ const levelOf = (tries: Tries) => (tries.total >= ENOUGH ? decimal(estimate(trie
 /** A shortcut on the start page for someone who has been here before. */
 function resume(exam: Session | null, practice: Session | null) {
   if (exam && !exam.finishedAt && secondsLeft(exam, Date.now()) > 0) return { href: "#prov", text: `Fortsätt provpass ${exam.exam}` };
+  if (runningDuel()) return { href: "#tavla", text: "Fortsätt tävlingen" };
   const due = dueWords(load<Deck>(MEMORY_KEY, {}, isDeck), Date.now()).length;
   if (due) return { href: "#ordkort", text: `Du har ${due} ord att repetera i dag` };
   const answered = practice?.picks.filter((pick) => pick !== null).length ?? 0;
@@ -104,7 +109,10 @@ function WordHub() {
           art: "A–E",
         },
       ]}
-      more={[{ href: "#ordlista", title: "Ordlista", text: "Slå upp och läs igenom alla ord." }]}
+      more={[
+        { href: "#ordlista", title: "Ordlista", text: "Slå upp och läs igenom alla ord." },
+        { href: "#tavla", title: "Tävla mot en kompis", text: "Tio ord och tio MEK, samma frågor för er båda." },
+      ]}
     />
   );
 }
@@ -124,6 +132,7 @@ const toTop = () => window.scrollTo({ top: 0, behavior: "instant" });
 
 export function App() {
   const [view, setView] = useState(viewFromHash);
+  const [challenge, setChallenge] = useState(duelCode);
   const day = useSyncExternalStore(onNewDay, today);
   const [filtering, setFiltering] = useState(false);
   const [progress, setProgress] = useStored("luckan.progress", emptyProgress);
@@ -133,7 +142,10 @@ export function App() {
 
   useEffect(() => {
     const show = () => {
-      flushSync(() => setView(viewFromHash()));
+      flushSync(() => {
+        setView(viewFromHash());
+        setChallenge(duelCode());
+      });
       toTop();
       document.querySelector("main")?.focus({ preventScroll: true });
     };
@@ -222,7 +234,7 @@ export function App() {
           ))}
         </nav>
       )}
-      <main key={`${view} ${day}`} tabIndex={-1}>
+      <main key={`${view} ${challenge} ${day}`} tabIndex={-1}>
         {view === "start" && <Home bank={BANK} words={WORDS} resume={resume(exam, practice)} />}
         {view === "dagens" && <section className="page"><Daily bank={BANK} onAnswer={answered} /></section>}
         {view === "mek" && (
@@ -248,8 +260,18 @@ export function App() {
             ]}
             more={[
               { href: "#dagens", title: "Dagens lucka", text: dailyDone() ? "Klar för i dag. En ny kommer vid midnatt." : "En uppgift om dagen, samma för alla." },
+              { href: "#tavla", title: "Tävla mot en kompis", text: "Tio ord och tio MEK, samma frågor för er båda." },
               ...(CAN_CREATE ? [{ href: "#skapa", title: "Skapa egna uppgifter", text: "Välj ett ämne, så skriver AI nya uppgifter åt dig." }] : []),
             ]}
+          />
+        )}
+        {view === "tavla" && (
+          <Duel
+            code={challenge}
+            words={WORDS}
+            bank={BANK}
+            seen={(id) => id in progress.answers || id in load<WordResults>(WORD_RESULTS_KEY, {}) || id in load<Deck>(MEMORY_KEY, {}, isDeck)}
+            onAnswers={(answers) => setProgress((before) => answers.reduce((all, { item, right }) => recordAnswer(all, item.id, right), before))}
           />
         )}
         {view === "ordlista" && <WordList cards={WORDS} />}
@@ -366,16 +388,19 @@ export function App() {
             <p>Vi tar din andel rätt, räknar om den till antal rätt av 80 och läser av UHR:s tabell för verbala delen från senaste provet. Det finns ingen officiell tabell för bara ord eller bara MEK, så poängen är en uppskattning. Bara första gången du ser en uppgift eller ett ord i ordtestet räknas i din nivå.</p>
             <h2>Dina svar stannar hos dig</h2>
             <p>Resultaten sparas bara i din webbläsare. Safari kan ta bort dem om du inte öppnar sidan på en vecka. Lägg därför sidan på hemskärmen, eller spara en kopia under <a href="#framsteg">Statistik</a>.{CAN_CREATE && " När du skapar uppgifter skickas ämnet du skriver till en AI-tjänst."}</p>
+            <p>När du tävlar mot en kompis finns frågorna, resultaten och namnet du skrev i själva länken. Inget skickas till oss, men den som får länken kan se det.</p>
             <p>Luckan är ett fristående projekt utan koppling till UHR. Riktiga prov finns på <a href="https://www.studera.nu/hogskoleprov/om/forbereda/tidigare/">studera.nu</a>.</p>
           </section>
         )}
       </main>
+      <Fresh />
       <footer className="foot">
         {view === "start" && <a className="sign" href="#mek" aria-label="Börja öva">Luck<i>an</i></a>}
         <div>
           <nav aria-label="Sidfot">
             <a href="#mek">Öva MEK</a>
             <a href="#ord">Öva ord</a>
+            <a href="#tavla">Tävla mot en kompis</a>
             <a href="#om">Om Luckan</a>
             <a href="https://www.studera.nu/hogskoleprov/">Högskoleprovet på studera.nu</a>
           </nav>
