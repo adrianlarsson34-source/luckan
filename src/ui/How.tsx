@@ -105,7 +105,7 @@ export function How() {
           {RARE.map(([name, share]) => <li key={name}><span>{name}</span><i style={{ width: `${(100 * share) / 43}%` }} /><b>{share} %</b></li>)}
         </ul>
         <p>När vi väljer nya ord börjar vi där provorden är flest och tar det som liknar dem mest. Namn, vardagsord och smala facktermer väljs bort. Därför är det inte ord på måfå, utan ord av samma slag som på provet.</p>
-        <p><b>Ingen kan veta vilka ord som kommer.</b> Gamla ord kommer sällan tillbaka: av 440 ord på prov från 2016 och framåt hade bara 11 varit med på ett tidigare prov sedan 2006. Därför räcker det inte att plugga gamla provord. Du behöver ett stort ordförråd av rätt sort.</p>
+        <p><b>Ingen kan veta vilka ord som kommer.</b> Därför övar du både på ord som har varit med förut och på nya ord av samma slag.</p>
       </Part>
 
       <Part id="repetition" title="Varför kommer orden tillbaka?">
