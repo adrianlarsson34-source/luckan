@@ -409,7 +409,7 @@ export function App() {
         {view === "om" && (
           <section className="page about">
             <h1>Om Luckan</h1>
-            <p className="lead">Luckan är en fri övningssida för högskoleprovet. Du övar på hela den verbala delen: svåra ord, läsförståelse på svenska och engelska, och MEK, där man fyller luckor i korta texter. Den har {BANK.length} MEK-uppgifter, 30 texter att läsa och {WORDS.length.toLocaleString("sv-SE")} ord{CAN_CREATE && ", och kan skapa fler uppgifter"}.</p>
+            <p className="lead">Luckan är en fri övningssida för högskoleprovet. Du övar på hela den verbala delen: svåra ord, läsförståelse på svenska och engelska, och MEK, där man fyller luckor i korta texter. Den har {BANK.length} MEK-uppgifter, 42 texter att läsa och {WORDS.length.toLocaleString("sv-SE")} ord{CAN_CREATE && ", och kan skapa fler uppgifter"}.</p>
             <h2>Texterna är nyskrivna</h2>
             <p>Alla MEK-uppgifter och alla texter med frågor är skrivna av AI i provets stil. Inga meningar kommer från tidningsartiklar eller gamla högskoleprov, eftersom de texterna kan vara skyddade av upphovsrätt. Exempelmeningarna, synonymerna och {WORDS.filter(({ exam }) => !exam).length} av orden är också skrivna av AI.</p>
             <h2>{WORDS.filter(({ exam }) => exam).length} ord har kommit på riktiga prov</h2>
