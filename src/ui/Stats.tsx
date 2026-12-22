@@ -5,7 +5,7 @@ import { decimal, estimate, estimateTogether, VERBAL } from "../core/scale.ts";
 import type { MekItem } from "../core/types.ts";
 import { glossaryOf, type Word, type WordResults } from "../core/words.ts";
 import { range, Scale, type Part } from "./Scale.tsx";
-import { ENOUGH, firstTries, firstWordTries, MEMORY_KEY, useStored, WORD_RESULTS_KEY, type Progress, type Tries } from "./store.ts";
+import { backup, ENOUGH, firstTries, firstWordTries, forget, isDeck, MEMORY_KEY, restore, useStored, WORD_RESULTS_KEY, WORD_ROUND_KEY, type Progress, type Tries } from "./store.ts";
 import { Wall } from "./Wall.tsx";
 
 const PARTS: { id: Part; name: string }[] = [
@@ -27,7 +27,7 @@ function Bars({ rows }: { rows: { name: string; right: number; total: number }[]
 }
 
 /** The estimated scaled score for one subtest, or what is missing before it can be shown. */
-function Level({ name, tries, unit, href }: { name: string; tries: Tries; unit: string; href: string }) {
+function Level({ name, tries, unit, one, href }: { name: string; tries: Tries; unit: string; one: string; href: string }) {
   const guess = enough(tries) ? estimate(tries.right, tries.total) : null;
   return (
     <div className="level">
@@ -38,7 +38,7 @@ function Level({ name, tries, unit, href }: { name: string; tries: Tries; unit: 
         </>
       ) : (
         <>
-          <p><b>Svara på {ENOUGH - tries.total} {unit} till</b> så visas din nivå på {name} i normerad poäng.</p>
+          <p><b>Svara på {ENOUGH - tries.total} {ENOUGH - tries.total === 1 ? one : unit} till</b> så visas din nivå på {name} i normerad poäng.</p>
           <a className="main" href={href}>Fortsätt</a>
         </>
       )}
@@ -59,6 +59,37 @@ function Reset({ what, onReset }: { what: string; onReset(): void }) {
   );
 }
 
+/** Everything is kept in this browser only, so the visitor can take a copy along. */
+function Copy() {
+  const [told, setTold] = useState("");
+  const keep = () => {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([backup()], { type: "application/json" }));
+    link.download = "luckan.json";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 10_000);
+    setTold("Kopian är sparad som luckan.json.");
+  };
+  return (
+    <div className="copy">
+      <h2>Flytta eller spara din statistik</h2>
+      <p>Den finns bara i den här webbläsaren. Spara en kopia om du ska byta telefon eller dator, och läs in den där.</p>
+      <div className="go">
+        <button type="button" className="quiet" onClick={keep}>Spara en kopia</button>
+        <label className="quiet">
+          Läs in en kopia
+          <input type="file" accept=".json,application/json" className="sr" onChange={async (event) => {
+            const file = event.target.files?.[0];
+            event.target.value = "";
+            if (file) setTold(restore(await file.text()) ? "Kopian är inläst." : "Filen är inte en kopia från Luckan.");
+          }} />
+        </label>
+      </div>
+      <p role="status">{told}</p>
+    </div>
+  );
+}
+
 export function Stats({ progress, items, words, practise, reset }: {
   progress: Progress;
   items: MekItem[];
@@ -66,8 +97,8 @@ export function Stats({ progress, items, words, practise, reset }: {
   practise(items: MekItem[]): void;
   reset(): void;
 }) {
-  const [part, setPart] = useStored<Part>("luckan.part", "hela");
-  const [deck, setDeck] = useStored<Deck>(MEMORY_KEY, {});
+  const [part, setPart] = useStored<Part>("luckan.part", "hela", (saved) => PARTS.some(({ id }) => id === saved));
+  const [deck, setDeck] = useStored<Deck>(MEMORY_KEY, {}, isDeck);
   const [results, setResults] = useStored<WordResults>(WORD_RESULTS_KEY, {});
   const mek = firstTries(progress);
   const ord = firstWordTries(results);
@@ -82,21 +113,22 @@ export function Stats({ progress, items, words, practise, reset }: {
       {part === "hela" && <Whole ord={ord} mek={mek} show={setPart} />}
       {part === "ord" && (
         <>
-          <Level name="ord" tries={ord} unit="ord i ordtestet" href="#ordtest" />
+          <Level name="ord" tries={ord} unit="ord i ordtestet" one="ord i ordtestet" href="#ordtest" />
           <WordStats deck={deck} words={words} />
         </>
       )}
       {part === "mek" && (
         <>
-          <Level name="MEK" tries={mek} unit="MEK-uppgifter" href="#mek" />
+          <Level name="MEK" tries={mek} unit="MEK-uppgifter" one="MEK-uppgift" href="#mek" />
           <MekStats progress={progress} items={items} practise={practise} />
         </>
       )}
       <Scale part={part} />
       {part === "ord" && ord.total + Object.keys(deck).length > 0 && (
-        <Reset key="ord" what="ordstatistiken" onReset={() => { setDeck({}); setResults({}); }} />
+        <Reset key="ord" what="ordstatistiken" onReset={() => { setDeck({}); setResults({}); forget(WORD_ROUND_KEY); }} />
       )}
       {part === "mek" && mek.total > 0 && <Reset key="mek" what="MEK-statistiken" onReset={reset} />}
+      <Copy />
     </section>
   );
 }
@@ -104,11 +136,11 @@ export function Stats({ progress, items, words, practise, reset }: {
 function Whole({ ord, mek, show }: { ord: Tries; mek: Tries; show(part: Part): void }) {
   const both = enough(ord) && enough(mek);
   const guess = both ? estimateTogether([ord, mek]) : null;
-  const card = (id: Part, name: string, tries: Tries, unit: string) => (
+  const card = (id: Part, name: string, tries: Tries, unit: string, one: string) => (
     <button type="button" className="paper part" onClick={() => show(id)}>
       <span>{name}</span>
       <strong>{enough(tries) ? <><small>ca </small>{decimal(estimate(tries.right, tries.total).score)}</> : "–"}</strong>
-      <span>{enough(tries) ? `${tries.right} av ${tries.total} rätt` : `${ENOUGH - tries.total} ${unit} till behövs`}</span>
+      <span>{enough(tries) ? `${tries.right} av ${tries.total} rätt` : `${ENOUGH - tries.total} ${ENOUGH - tries.total === 1 ? one : unit} till behövs`}</span>
     </button>
   );
   return (
@@ -124,8 +156,8 @@ function Whole({ ord, mek, show }: { ord: Tries; mek: Tries; show(part: Part): v
         )}
       </div>
       <div className="split">
-        {card("ord", "Ord", ord, "ord")}
-        {card("mek", "MEK", mek, "uppgifter")}
+        {card("ord", "Ord", ord, "ord", "ord")}
+        {card("mek", "MEK", mek, "uppgifter", "uppgift")}
       </div>
     </>
   );
@@ -190,7 +222,7 @@ function MekStats({ progress, items, practise }: { progress: Progress; items: Me
         <>
           <div className="heading">
             <h2>Ord från MEK-uppgifter du missade</h2>
-            <button type="button" className="main" onClick={() => practise(missed)}>Gör om {missed.length} missade</button>
+            <button type="button" className="main" onClick={() => practise(missed)}>{missed.length > 10 ? `Gör om 10 av ${missed.length} missade` : `Gör om ${missed.length} missade`}</button>
           </div>
           <dl className="glossary wide">
             {glossaryOf(missed).map((entry) => (

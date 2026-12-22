@@ -48,7 +48,7 @@ describe("validateDraft", () => {
 describe("exams", () => {
   it("fills whole tests with the pattern of the real exam and no repeats", () => {
     const exams = buildExams(bank);
-    expect(exams).toHaveLength(6);
+    expect(exams).toHaveLength(27);
     for (const exam of exams) expect(exam.map(gapCount)).toEqual(EXAM_PATTERN);
     const ids = exams.flat().map((item) => item.id);
     expect(new Set(ids).size).toBe(ids.length);

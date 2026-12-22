@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { FIRST_QUESTION } from "../core/exam.ts";
 import { LETTERS } from "../core/types.ts";
 import { glossaryOf } from "../core/words.ts";
-import { calm } from "./motion.ts";
+import { calm, useStep } from "./motion.ts";
 import { Question } from "./Question.tsx";
 import { Score } from "./Score.tsx";
 import { clock, isComplete, isRevealed, isRight, score, secondsLeft, secondsUsed, type Session } from "./session.ts";
@@ -29,7 +29,7 @@ function AnswerForm({ session, go, pick }: { session: Session; go(i: number): vo
                   aria-label={`Uppgift ${FIRST_QUESTION + i}, svar ${LETTERS[slot]}`}
                   aria-pressed={chosen}
                   disabled={revealed}
-                  onClick={() => (i === session.current ? pick(i, option) : go(i))}
+                  onClick={() => pick(i, option)}
                 >
                   {LETTERS[slot]}
                 </button>
@@ -85,10 +85,12 @@ export function Sheet(props: {
   go(i: number): void;
   pick(i: number, option: number): void;
   finish(): void;
+  /** Stops a test without a result. */
+  leave?(): void;
   again(): void;
   againLabel: string;
 }) {
-  const { session, go, pick, finish, again, againLabel } = props;
+  const { session, go, pick, finish, leave, again, againLabel } = props;
   const i = session.current;
   const item = session.items[i]!;
   const chosen = session.picks[i] ?? null;
@@ -100,6 +102,17 @@ export function Sheet(props: {
 
   const words = useMemo(() => glossaryOf(session.items), [session.items]);
   const result = useRef<HTMLDivElement>(null);
+  const page = useStep<HTMLElement>(i);
+  const onward = useRef<HTMLButtonElement>(null);
+  const [leaving, setLeaving] = useState(false);
+  // The options are locked once answered, so the keyboard moves on to the next step.
+  const answeredHere = useRef(revealed);
+  const shown = useRef(i);
+  useEffect(() => {
+    if (shown.current === i && revealed && !answeredHere.current && session.mode === "practice") onward.current?.focus({ preventScroll: true });
+    shown.current = i;
+    answeredHere.current = revealed;
+  }, [i, revealed, session.mode]);
   const showResult = () => result.current?.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "center" });
 
   const next = () => {
@@ -134,7 +147,7 @@ export function Sheet(props: {
         />
       )}
       {practice && <Steps session={session} go={go} />}
-      <article className="paper" key={item.id}>
+      <article className="paper" key={item.id} ref={page} tabIndex={-1} aria-label={`Uppgift ${i + 1}`}>
         <header>
           <h2>{practice ? `${i + 1} av ${session.items.length}` : `Uppgift ${FIRST_QUESTION + i}`}</h2>
           <span>{item.topic}</span>
@@ -149,18 +162,18 @@ export function Sheet(props: {
               Lämna in
             </button>
           ) : complete && last ? (
-            <button type="button" className="main" onClick={practice ? showResult : again}>
+            <button type="button" className="main" ref={onward} onClick={practice ? showResult : again}>
               {practice ? "Se resultatet" : againLabel}
             </button>
           ) : (
-            <button type="button" className="main" disabled={last && !(firstOpen >= 0 && firstOpen !== i)} onClick={next}>
+            <button type="button" className="main" ref={onward} disabled={last && !(firstOpen >= 0 && firstOpen !== i)} onClick={next}>
               Nästa
             </button>
           )}
         </footer>
       </article>
 
-      {!practice && <aside className="card">
+      {!practice && <aside className={complete ? "card" : "card running"}>
         <header>
           <h2>{session.title}</h2>
           {session.mode === "exam" && !complete && <Countdown session={session} onEnd={finish} />}
@@ -173,6 +186,9 @@ export function Sheet(props: {
             </p>
             <button type="button" className="quiet" onClick={finish}>
               Lämna in nu
+            </button>
+            <button type="button" className="plain" onClick={() => (leaving ? leave?.() : setLeaving(true))}>
+              {leaving ? "Ja, avbryt utan resultat" : "Avbryt passet"}
             </button>
           </div>
         )}

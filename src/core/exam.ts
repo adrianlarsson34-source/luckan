@@ -29,7 +29,8 @@ export function buildExams(bank: readonly MekItem[], seed = 2027): MekItem[][] {
 
 /** Order to show the options in. The answer letters are spread evenly over the questions. */
 export function optionOrders(items: readonly MekItem[], random: Random = Math.random): number[][] {
-  const slots = shuffle(items.map((_, i) => i % 4), random);
+  const letters = shuffle([0, 1, 2, 3], random);
+  const slots = shuffle(items.map((_, i) => letters[i % 4]!), random);
   return items.map((item, i) => {
     const order = shuffle(
       item.options.map((_, index) => index).filter((index) => index !== item.answer),

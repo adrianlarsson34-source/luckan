@@ -3,18 +3,14 @@ import { dailyItem, dayNumber, streak } from "../core/daily.ts";
 import { seeded, shuffle } from "../core/random.ts";
 import type { MekItem } from "../core/types.ts";
 import { Question } from "./Question.tsx";
-import { useStored } from "./store.ts";
+import { load, useStored } from "./store.ts";
 
 const ADDRESS = "https://adrianlarsson34-source.github.io/luckan/#dagens";
 const days = (n: number) => (n === 1 ? "1 dag" : `${n} dagar`);
 
 /** Whether today's question has been answered in this browser. */
 export function dailyDone(): boolean {
-  try {
-    return dayNumber(new Date()) in JSON.parse(localStorage.getItem("luckan.daily") ?? "{}");
-  } catch {
-    return false;
-  }
+  return dayNumber(new Date()) in load<Record<string, number>>("luckan.daily", {});
 }
 
 /** One question a day, the same for everyone. */
@@ -34,7 +30,7 @@ export function Daily({ bank, onAnswer, as: Title = "h1" }: {
 
   const pick = (option: number) => {
     if (chosen !== null) return;
-    setAnswers({ ...answers, [today]: option });
+    setAnswers((before) => ({ ...before, [today]: option }));
     onAnswer(item, option === item.answer);
   };
 

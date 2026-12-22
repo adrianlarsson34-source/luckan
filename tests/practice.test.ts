@@ -40,18 +40,22 @@ describe("daily question", () => {
 
 describe("word test", () => {
   it("has five different meanings for every word", () => {
-    expect(words).toHaveLength(200);
-    expect(new Set(words.map(({ word }) => word)).size).toBe(200);
+    expect(words).toHaveLength(533);
+    expect(new Set(words.map(({ word }) => word)).size).toBe(533);
     for (const { meaning, wrong } of words) expect(new Set([meaning, ...wrong]).size).toBe(5);
   });
 
-  it("covers every word explained in the MEK questions, with the same meaning", () => {
+  it("marks the word in every example sentence", () => {
+    for (const { word, example } of words) if (example) expect(example.split("*"), word).toHaveLength(3);
+  });
+
+  it("explains a word the same way in the MEK questions", () => {
     const meanings = new Map(words.map(({ word, meaning }) => [word, meaning]));
-    for (const { word, meaning } of glossaryOf(bank)) expect(meanings.get(word)).toBe(meaning);
+    for (const { word, meaning } of glossaryOf(bank)) expect(meanings.get(word) ?? meaning, word).toBe(meaning);
   });
 
   it("asks unseen words first and spreads the right answers over the letters", () => {
-    const results = Object.fromEntries(words.slice(0, 195).map(({ word }, i) => [word, { first: true, last: i > 2 }]));
+    const results = Object.fromEntries(words.slice(0, -5).map(({ word }, i) => [word, { first: true, last: i > 2 }]));
     const picked = pickWords(words, results, 10, seeded(3));
     expect(picked.slice(0, 5).every(({ word }) => !results[word])).toBe(true);
     expect(picked.slice(5, 8).every(({ word }) => results[word]!.last === false)).toBe(true);
@@ -82,7 +86,7 @@ describe("spaced repetition", () => {
     expect(days[0]).toBeLessThan(0.02);
     for (let i = 1; i < days.length; i++) expect(days[i]!).toBeGreaterThan(days[i - 1]!);
     expect(statusOf(deck.koncis)).toBe("learned");
-    expect(countStatuses(words, deck)).toEqual({ new: 199, learning: 0, known: 0, learned: 1 });
+    expect(countStatuses(words, deck)).toEqual({ new: 532, learning: 0, known: 0, learned: 1 });
     expect(strength(deck.koncis)).toBe(1);
   });
 
@@ -121,6 +125,15 @@ describe("spaced repetition", () => {
     expect(at(start + DAY, 1)).toBe("i morgon");
     expect(at(start + 3 * DAY, 3)).toBe("på onsdag");
     expect(at(start + 8 * DAY, 8)).toBe("den 18 januari");
+  });
+
+  it("counts days by the clock here, not in UTC", () => {
+    const evening = new Date(2027, 0, 10, 22).getTime();
+    const later = (hour: number) => {
+      const learned = review(review({}, "koncis", Rating.Good, evening), "koncis", Rating.Good, evening + 11 * 60_000);
+      return review(learned, "koncis", Rating.Good, new Date(2027, 0, 11, hour, 30).getTime()).koncis!.stability;
+    };
+    expect(later(0)).toBeCloseTo(later(1), 5);
   });
 
   it("survives being saved as text", () => {

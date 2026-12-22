@@ -6,14 +6,71 @@ import type { Pile } from "./pile.ts";
 import { play } from "./sound.ts";
 import { WordPile, type Tile } from "./WordPile.tsx";
 
-const CHOICES = [
-  { word: "plats", why: "Falla på plats betyder att allt till slut stämmer." },
-  { word: "måfå", why: "På måfå betyder utan plan, men man faller inte på måfå." },
-  { word: "kant", why: "Hamna på kant betyder att bli osams." },
-  { word: "spel", why: "Stå på spel betyder att riskera att gå förlorad." },
+/** Easy sentences to warm up with. The first choice is the right one here, and is moved below. */
+const SENTENCES: { before: string; after: string; choices: { word: string; why: string }[] }[] = [
+  {
+    before: "Med rätt ord faller allt på", after: ".",
+    choices: [
+      { word: "plats", why: "Falla på plats betyder att allt till slut stämmer." },
+      { word: "måfå", why: "På måfå betyder utan plan, men man faller inte på måfå." },
+      { word: "kant", why: "Hamna på kant betyder att bli osams." },
+      { word: "spel", why: "Stå på spel betyder att riskera att gå förlorad." },
+    ],
+  },
+  {
+    before: "Övning ger", after: ".",
+    choices: [
+      { word: "färdighet", why: "Den som övar blir skicklig." },
+      { word: "semester", why: "Ledigt får man av andra skäl." },
+      { word: "kvitto", why: "Det får man i affären." },
+      { word: "regn", why: "Vädret bryr sig inte om hur mycket du övar." },
+    ],
+  },
+  {
+    before: "Borta bra men hemma", after: ".",
+    choices: [
+      { word: "bäst", why: "Det är roligt att resa, men skönast hemma." },
+      { word: "sist", why: "Ordet men visar att hemma ska vinna över borta." },
+      { word: "blött", why: "Då har du nog en vattenläcka." },
+      { word: "dyrt", why: "Ordet men kräver något ännu bättre än bra." },
+    ],
+  },
+  {
+    before: "Ingen rök utan", after: ".",
+    choices: [
+      { word: "eld", why: "Ett rykte har oftast en orsak." },
+      { word: "moln", why: "Moln kan likna rök, men de orsakar den inte." },
+      { word: "skor", why: "Det går utmärkt att röka fisk barfota." },
+      { word: "mjölk", why: "Mjölk och rök hör inte ihop." },
+    ],
+  },
+  {
+    before: "Bättre sent än", after: ".",
+    choices: [
+      { word: "aldrig", why: "Hellre försenat än inte alls." },
+      { word: "gratis", why: "Sent är en tid, gratis är ett pris." },
+      { word: "gult", why: "En tid går inte att jämföra med en färg." },
+      { word: "lagom", why: "Lagom är bra, så det behöver ingen tröst." },
+    ],
+  },
+  {
+    before: "Man lär så länge man", after: ".",
+    choices: [
+      { word: "lever", why: "Man blir aldrig färdiglärd. Nu är du redo för MEK." },
+      { word: "sover", why: "Sömn hjälper minnet, men talesättet är längre än en natt." },
+      { word: "fryser", why: "Kyla gör ingen klokare." },
+      { word: "betalar", why: "Här är det gratis." },
+    ],
+  },
 ];
 const EXTRA = ["tradera", "koncis", "drakonisk", "vederlägga", "godtycklig", "blidka", "nitisk", "avhängig", "sirlig", "försaka"];
-const RIGHT = 0;
+const PLACES = [0, 2, 1, 3, 2, 1];
+const ROUNDS = SENTENCES.map(({ choices: [answer, ...others], ...sentence }, i) => {
+  const right = PLACES[i]!;
+  return { ...sentence, right, choices: others.toSpliced(right, 0, answer!) };
+});
+/** Time to read why the answer is right before the next sentence. */
+const PAUSE = 2600;
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 const smooth = (t: number) => t * t * (3 - 2 * t);
 
@@ -21,6 +78,8 @@ function Hero({ cards, resume }: { cards: Card[]; resume: { href: string; text: 
   const gap = useRef<HTMLSpanElement>(null);
   const pile = useRef<Pile | null>(null);
   const busy = useRef(false);
+  const [round, setRound] = useState(0);
+  const { before, after, choices, right: answer } = ROUNDS[round]!;
   const [placed, setPlaced] = useState<number | null>(null);
   const [message, setMessage] = useState<{ lead: string; text: string } | null>(null);
 
@@ -29,15 +88,15 @@ function Hero({ cards, resume }: { cards: Card[]; resume: { href: string; text: 
     return extra.slice(0, innerWidth >= 640 ? EXTRA.length : innerHeight >= 760 ? 5 : innerHeight >= 620 ? 2 : 0);
   }, [cards]);
   const tiles = useMemo<Tile[]>(
-    () => [...CHOICES.map(({ word }) => ({ word, kind: "choice" as const })), ...words.map(({ word }) => ({ word }))],
-    [words],
+    () => [...choices.map(({ word }) => ({ word, kind: "choice" as const })), ...words.map(({ word }) => ({ word }))],
+    [words, choices],
   );
 
   const attempt = async (i: number) => {
     if (busy.current || placed === i) return;
-    const choice = CHOICES[i];
-    const right = i === RIGHT;
-    const extra = words[i - CHOICES.length];
+    const choice = choices[i];
+    const right = i === answer;
+    const extra = words[i - choices.length];
     const text = choice?.why ?? `Ordet betyder ${extra!.meaning}.`;
     const lead = right ? "Rätt." : choice ? "Inte riktigt." : "Passar inte här.";
     const moving = pile.current;
@@ -63,9 +122,19 @@ function Hero({ cards, resume }: { cards: Card[]; resume: { href: string; text: 
     busy.current = false;
   };
 
+  useEffect(() => {
+    if (placed !== answer) return;
+    const timer = setTimeout(() => {
+      setPlaced(null);
+      setMessage(null);
+      setRound((round + 1) % ROUNDS.length);
+    }, PAUSE);
+    return () => clearTimeout(timer);
+  }, [placed, round, answer]);
+
   const pick = (i: number) => {
-    if (i < CHOICES.length) return void attempt(i);
-    const { word, meaning } = words[i - CHOICES.length]!;
+    if (i < choices.length) return void attempt(i);
+    const { word, meaning } = words[i - choices.length]!;
     setMessage({ lead: `${word}:`, text: meaning });
   };
 
@@ -80,16 +149,16 @@ function Hero({ cards, resume }: { cards: Card[]; resume: { href: string; text: 
       <div className="stage">
         <div className="lines">
           <h1>
-            Med rätt ord faller allt på{" "}
+            {before}{" "}
             <span className="nowrap">
-              <span ref={gap} className={shown ? (placed === RIGHT ? "slot full" : "slot full miss") : "slot"}>
+              <span ref={gap} className={shown ? (placed === answer ? "slot full" : "slot full miss") : "slot"}>
                 {shown ?? <>{"\u200b"}<span className="sr">lucka</span></>}
               </span>
-              .
+              {after}
             </span>
           </h1>
           <p className="answer" role="status">
-            {message ? <><b>{message.lead}</b> {message.text}</> : "Öva gratis till högskoleprovet. Dra rätt ord till luckan eller börja här:"}
+            {message ? <><b>{message.lead}</b> {message.text}</> : round ? "Vilket ord passar nu?" : "Öva gratis till högskoleprovet. Dra rätt ord till luckan eller börja här:"}
           </p>
           <div className="go">
             <a className="start sun" href="#mek"><b>Öva MEK</b><small>Fyll luckor i texter</small></a>
@@ -97,7 +166,7 @@ function Hero({ cards, resume }: { cards: Card[]; resume: { href: string; text: 
           </div>
           {resume && <a className="resume" href={resume.href}>{resume.text}</a>}
         </div>
-        <WordPile tiles={tiles} label="Ord att lägga i luckan" hidden={pile.current ? placed : null} pressed={placed} pile={pile} onPick={pick} onRelease={release} />
+        <WordPile key={round} tiles={tiles} label="Ord att lägga i luckan" hidden={pile.current ? placed : null} pressed={placed} pile={pile} onPick={pick} onRelease={release} />
       </div>
     </section>
   );
@@ -135,7 +204,7 @@ function Solve({ item }: { item: MekItem }) {
   const [step, setStep] = useState(() => (calm() ? LAST_STEP : 0));
   const [seen, setSeen] = useState(false);
   useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => setSeen(entry!.isIntersecting), { threshold: 0.6 });
+    const observer = new IntersectionObserver(([entry]) => setSeen(entry!.isIntersecting), { threshold: 0.4 });
     observer.observe(section.current!);
     return () => observer.disconnect();
   }, []);

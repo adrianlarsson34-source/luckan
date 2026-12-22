@@ -4,6 +4,8 @@ import type { MekItem } from "./types.ts";
 export interface Card {
   word: string;
   meaning: string;
+  /** A sentence with the word between asterisks. */
+  example?: string;
 }
 
 /** A word with four wrong meanings, so that it can be asked as in the word test of the exam. */

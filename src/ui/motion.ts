@@ -41,3 +41,16 @@ export function useScroll(ref: RefObject<HTMLElement | null>, onMove: (progress:
     };
   }, [ref]);
 }
+
+/** Shows the top of a question when the visitor goes to another one, and moves the keyboard there. */
+export function useStep<T extends HTMLElement>(step: number) {
+  const element = useRef<T>(null);
+  const before = useRef(step);
+  useEffect(() => {
+    if (before.current === step) return;
+    before.current = step;
+    element.current?.focus({ preventScroll: true });
+    if (element.current && element.current.getBoundingClientRect().top < 70) element.current.scrollIntoView({ block: "start", behavior: "instant" });
+  }, [step]);
+  return element;
+}

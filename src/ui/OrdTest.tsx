@@ -1,19 +1,24 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Rating, review, type Deck } from "../core/memory.ts";
 import { newWordRound, pickWords, WORD_LETTERS, type Word, type WordResults, type WordRound } from "../core/words.ts";
-import { calm } from "./motion.ts";
+import { calm, useStep } from "./motion.ts";
+import { Example } from "./Example.tsx";
 import { Score } from "./Score.tsx";
 import { play } from "./sound.ts";
-import { MEMORY_KEY, useStored, WORD_RESULTS_KEY } from "./store.ts";
+import { isDeck, MEMORY_KEY, useStored, WORD_RESULTS_KEY, WORD_ROUND_KEY } from "./store.ts";
 
 const ROUND = 10;
 
 /** Ten words with five meanings each, as in the word test of the exam. */
 export function OrdTest({ words }: { words: Word[] }) {
   const [results, setResults] = useStored<WordResults>(WORD_RESULTS_KEY, {});
-  const [, setDeck] = useStored<Deck>(MEMORY_KEY, {});
+  const [, setDeck] = useStored<Deck>(MEMORY_KEY, {}, isDeck);
   const make = () => newWordRound(pickWords(words, results, ROUND));
-  const [round, setRound] = useStored<WordRound>("luckan.ordround", make);
+  /** The list may have changed since the round was saved. */
+  const usable = (saved: WordRound) =>
+    saved.words.length > 0 && saved.picks.length === saved.words.length &&
+    saved.words.every((name, i) => saved.options[i]?.includes(words.find(({ word }) => word === name)?.meaning ?? ""));
+  const [round, setRound] = useStored<WordRound>(WORD_ROUND_KEY, make, usable);
   const [at, setAt] = useState(() => Math.max(0, round.picks.indexOf(null)));
   const result = useRef<HTMLDivElement>(null);
 
@@ -23,6 +28,8 @@ export function OrdTest({ words }: { words: Word[] }) {
   const right = (i: number) => round.picks[i] === asked[i]!.meaning;
   const complete = round.picks.every((pick) => pick !== null);
   const last = at === asked.length - 1;
+  const page = useStep<HTMLElement>(at);
+  const onward = useRef<HTMLButtonElement>(null);
 
   const pick = (meaning: string) => {
     if (chosen !== null) return;
@@ -32,6 +39,7 @@ export function OrdTest({ words }: { words: Word[] }) {
     setResults((before) => ({ ...before, [item.word]: { first: before[item.word]?.first ?? correct, last: correct } }));
     // A missed word goes straight into the repetition.
     if (!correct) setDeck((before) => review(before, item.word, Rating.Again, Date.now()));
+    onward.current?.focus({ preventScroll: true });
   };
   const next = () => {
     if (!last) setAt(at + 1);
@@ -75,7 +83,7 @@ export function OrdTest({ words }: { words: Word[] }) {
             );
           })}
         </div>
-        <article className="paper" key={item.word}>
+        <article className="paper" key={item.word} ref={page} tabIndex={-1} aria-label={`Ord ${at + 1}`}>
           <header><h2>{at + 1} av {asked.length}</h2></header>
           <p className="asked">{item.word}</p>
           <ol className="options five">
@@ -92,10 +100,11 @@ export function OrdTest({ words }: { words: Word[] }) {
           </ol>
           <p className="verdict" role="status">
             {chosen !== null && (right(at) ? "Rätt." : <><b>{item.word}</b> betyder {item.meaning}. Ordet ligger nu bland dina repetitioner.</>)}
+            {chosen !== null && item.example && <Example text={item.example} />}
           </p>
           <footer>
             <button type="button" className="quiet" disabled={at === 0} onClick={() => setAt(at - 1)}>Föregående</button>
-            <button type="button" className="main" onClick={next}>{last && complete ? "Se resultatet" : "Nästa"}</button>
+            <button type="button" className="main" ref={onward} onClick={next}>{last && complete ? "Se resultatet" : "Nästa"}</button>
           </footer>
         </article>
         {complete && (

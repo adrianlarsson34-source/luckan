@@ -35,13 +35,21 @@ export const NEW_PER_DAY = 10;
 /** A word is learned when it is expected to last this many days. */
 export const LEARNED_DAYS = 21;
 
+/** The scheduler counts days in UTC. Local time is passed as if it were UTC, so that a new day starts at midnight here. */
+const offset = (time: number) => new Date(time).getTimezoneOffset() * MINUTE;
+const toLocal = (time: number) => new Date(time - offset(time));
+const fromLocal = (date: Date) => date.getTime() + offset(date.getTime());
+
 export function review(deck: Deck, word: string, grade: Grade, now: number): Deck {
   const before = deck[word];
-  const { card } = scheduler.next(before ? { ...before, elapsed_days: 0 } : createEmptyCard(new Date(now)), new Date(now), grade);
+  const current = before
+    ? { ...before, due: toLocal(before.due), last_review: toLocal(before.last_review), elapsed_days: 0 }
+    : createEmptyCard(toLocal(now));
+  const { card } = scheduler.next(current, toLocal(now), grade);
   return {
     ...deck,
     [word]: {
-      due: card.due.getTime(),
+      due: fromLocal(card.due),
       last_review: now,
       stability: card.stability,
       difficulty: card.difficulty,
@@ -63,7 +71,7 @@ const daysUntil = (due: number, now: number) => Math.max(0, Math.round((startOfD
  * so nobody has to wait for the hour they happened to practise last time.
  */
 export const comesBackSoon = (memory: Memory, now: number) =>
-  memory.scheduled_days >= 1 ? startOfDay(memory.due) <= now : memory.due - now <= SOON;
+  memory.scheduled_days >= 1 ? startOfDay(memory.due) <= now && memory.last_review < startOfDay(now) : memory.due - now <= SOON;
 
 /** When the word comes back, as the end of a sentence. */
 export function comesBack(memory: Memory, now: number): string {
@@ -71,7 +79,7 @@ export function comesBack(memory: Memory, now: number): string {
   const days = daysUntil(memory.due, now);
   if (days <= 1) return days ? "i morgon" : "senare i dag";
   if (days < 7) return `på ${new Date(memory.due).toLocaleDateString("sv-SE", { weekday: "long" })}`;
-  return `den ${new Date(memory.due).toLocaleDateString("sv-SE", { day: "numeric", month: "long" })}`;
+  return `den ${new Date(memory.due).toLocaleDateString("sv-SE", { day: "numeric", month: "long", ...(days > 300 && { year: "numeric" }) })}`;
 }
 
 export const dueWords = (deck: Deck, now: number) =>

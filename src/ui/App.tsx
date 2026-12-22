@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
 import { decimal, estimate } from "../core/scale.ts";
 import { buildExams, gapCount } from "../core/exam.ts";
@@ -15,12 +15,12 @@ import { Home } from "./Home.tsx";
 import { calm } from "./motion.ts";
 import { Hub } from "./Hub.tsx";
 import { OrdTest } from "./OrdTest.tsx";
-import { newSession, score, secondsUsed, type Session } from "./session.ts";
+import { isSession, newSession, score, secondsLeft, secondsUsed, type Session } from "./session.ts";
 import { Sheet } from "./Sheet.tsx";
 import { useSound } from "./sound.ts";
 import { Stats } from "./Stats.tsx";
 import { WordList } from "./WordList.tsx";
-import { load, emptyProgress, ENOUGH, firstTries, firstWordTries, MEMORY_KEY, recordAnswer, useStored, WORD_RESULTS_KEY, type Progress, type Tries } from "./store.ts";
+import { load, emptyProgress, ENOUGH, firstTries, firstWordTries, isDeck, MEMORY_KEY, recordAnswer, useStored, WORD_RESULTS_KEY, type Progress, type Tries } from "./store.ts";
 
 const BANK = rawBank as MekItem[];
 const EXAMS = buildExams(BANK);
@@ -69,8 +69,8 @@ const levelOf = (tries: Tries) => (tries.total >= ENOUGH ? decimal(estimate(trie
 
 /** A shortcut on the start page for someone who has been here before. */
 function resume(exam: Session | null, practice: Session | null) {
-  if (exam && !exam.finishedAt) return { href: "#prov", text: `Fortsätt provpass ${exam.exam}` };
-  const due = dueWords(load<Deck>(MEMORY_KEY, {}), Date.now()).length;
+  if (exam && !exam.finishedAt && secondsLeft(exam, Date.now()) > 0) return { href: "#prov", text: `Fortsätt provpass ${exam.exam}` };
+  const due = dueWords(load<Deck>(MEMORY_KEY, {}, isDeck), Date.now()).length;
   if (due) return { href: "#ordkort", text: `Du har ${due} ord att repetera i dag` };
   const answered = practice?.picks.filter((pick) => pick !== null).length ?? 0;
   if (practice && answered && answered < practice.items.length) {
@@ -80,7 +80,7 @@ function resume(exam: Session | null, practice: Session | null) {
 }
 
 function WordHub() {
-  const [deck] = useStored<Deck>(MEMORY_KEY, {});
+  const [deck] = useStored<Deck>(MEMORY_KEY, {}, isDeck);
   const [results] = useStored<WordResults>(WORD_RESULTS_KEY, {});
   const due = dueWords(deck, Date.now()).length;
   return (
@@ -109,26 +109,49 @@ function WordHub() {
   );
 }
 
+/** The number of the day here, which changes while a page is left open. */
+const today = () => new Date().setHours(0, 0, 0, 0);
+const onNewDay = (check: () => void) => {
+  const timer = setInterval(check, 30_000);
+  document.addEventListener("visibilitychange", check);
+  return () => {
+    clearInterval(timer);
+    document.removeEventListener("visibilitychange", check);
+  };
+};
+
+const toTop = () => window.scrollTo({ top: 0, behavior: "instant" });
+
 export function App() {
   const [view, setView] = useState(viewFromHash);
+  const day = useSyncExternalStore(onNewDay, today);
+  const [filtering, setFiltering] = useState(false);
   const [progress, setProgress] = useStored("luckan.progress", emptyProgress);
   const [filter, setFilter] = useStored<Filter>("luckan.filter", { gaps: 0, level: 0 });
-  const [practice, setPractice] = useStored<Session | null>("luckan.practice", null);
-  const [exam, setExam] = useStored<Session | null>("luckan.exam", null);
+  const [practice, setPractice] = useStored<Session | null>("luckan.practice", null, isSession);
+  const [exam, setExam] = useStored<Session | null>("luckan.exam", null, isSession);
 
   useEffect(() => {
     const show = () => {
       flushSync(() => setView(viewFromHash()));
-      window.scrollTo({ top: 0, behavior: "instant" });
+      toTop();
+      document.querySelector("main")?.focus({ preventScroll: true });
     };
     // The new page opens like a gap in the old one, where the browser can animate it.
     const onHash = () => {
-      if (document.startViewTransition && !calm()) document.startViewTransition(show);
-      else show();
+      if (!document.startViewTransition || calm()) return show();
+      // A new change of page cuts the animation short, which is not an error.
+      document.startViewTransition(show).ready.catch(() => {});
     };
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);
   }, []);
+
+  useEffect(() => {
+    document.title = view === "start" ? "Luckan, träna inför högskoleprovet" : `${VIEWS[view]} | Luckan`;
+    // A finished test is shown until the visitor leaves it.
+    if (view !== "prov") setExam((before) => (before?.finishedAt ? null : before));
+  }, [view, setExam]);
 
   const newRound = useCallback(
     (wanted: Filter) => setPractice(practiceRound(pickRound(progress, wanted), "Övning")),
@@ -153,16 +176,22 @@ export function App() {
   };
 
   const finishExam = useCallback(() => {
-    if (!exam || exam.finishedAt) return;
-    const done = { ...exam, finishedAt: Date.now(), current: 0 };
+    const running = load<Session | null>("luckan.exam", null, isSession);
+    if (!running || running.finishedAt) return;
+    toTop();
+    // A test that was opened and left says nothing about the visitor.
+    if (running.picks.every((pick) => pick === null)) return setExam(null);
+    const done = { ...running, finishedAt: Date.now(), current: 0 };
     setExam(done);
-    window.scrollTo({ top: 0, behavior: "instant" });
     setProgress((before) => {
-      const results = done.items.reduce((all, item, i) => recordAnswer(all, item.id, done.picks[i] === item.answer), before);
+      const results = done.items.reduce(
+        (all, item, i) => (done.picks[i] === null ? all : recordAnswer(all, item.id, done.picks[i] === item.answer)),
+        before,
+      );
       const entry = { exam: done.exam ?? 0, score: score(done), seconds: secondsUsed(done), at: done.finishedAt };
       return { ...results, exams: [...results.exams, entry] };
     });
-  }, [exam, setExam, setProgress]);
+  }, [setExam, setProgress]);
 
   const tries = firstTries(progress);
   const level = levelOf(tries);
@@ -193,7 +222,7 @@ export function App() {
           ))}
         </nav>
       )}
-      <main key={view}>
+      <main key={`${view} ${day}`} tabIndex={-1}>
         {view === "start" && <Home bank={BANK} words={WORDS} resume={resume(exam, practice)} />}
         {view === "dagens" && <section className="page"><Daily bank={BANK} onAnswer={answered} /></section>}
         {view === "mek" && (
@@ -207,7 +236,7 @@ export function App() {
                 title: "Öva i lugn och ro",
                 text: "En uppgift i taget. Du får svaret och förklaringen direkt. Börja här om du vill lära dig.",
                 action: "Börja öva",
-                art: <><i /><i className="fill">ord</i><i /></>,
+                art: <><i /><i className="fill">MEK</i><i /></>,
               },
               {
                 href: "#prov",
@@ -234,9 +263,8 @@ export function App() {
               {level && (
                 <a className="streak" href="#framsteg">Din nivå <b>ca {level}</b></a>
               )}
-              <details className="narrow" open={innerWidth > 760}>
-                <summary>Välj uppgifter</summary>
-                <div className="filters">
+              <button type="button" className="quiet narrow" aria-expanded={filtering} onClick={() => setFiltering(!filtering)}>Välj uppgifter</button>
+              <div className={filtering ? "filters" : "filters folded"}>
                 <label>
                   Luckor
                   <select id="filter-gaps" value={filter.gaps} onChange={(event) => { const next = { ...filter, gaps: Number(event.target.value) }; setFilter(next); newRound(next); }}>
@@ -249,8 +277,7 @@ export function App() {
                     <option value={0}>Alla</option><option value={1}>Lätt</option><option value={2}>Medel</option><option value={3}>Svår</option>
                   </select>
                 </label>
-                </div>
-              </details>
+              </div>
             </div>
             <Sheet
               session={practice}
@@ -271,9 +298,10 @@ export function App() {
                 <Sheet
                   session={exam}
                   go={(current) => setExam({ ...exam, current })}
-                  pick={(i, option) => exam.finishedAt || setExam({ ...exam, picks: exam.picks.with(i, option) })}
+                  pick={(i, option) => setExam((before) => (before && !before.finishedAt ? { ...before, current: i, picks: before.picks.with(i, option) } : before))}
                   finish={finishExam}
-                  again={() => setExam(null)}
+                  leave={() => setExam(null)}
+                  again={() => { setExam(null); toTop(); }}
                   againLabel="Välj nytt provpass"
                 />
               </>
@@ -284,10 +312,10 @@ export function App() {
                 <ul className="tests">
                   {EXAMS.map((items, i) => (
                     <li key={i}>
-                      <button type="button" onClick={() => setExam(newSession({ mode: "exam", title: "Svarsformulär", exam: i + 1, items }))}>
+                      <button type="button" onClick={() => { setExam(newSession({ mode: "exam", title: "Svarsformulär", exam: i + 1, items })); toTop(); }}>
                         <b aria-hidden="true">{i + 1}</b>
                         <strong>Provpass {i + 1}</strong>
-                        <span>{best(i + 1) >= 0 ? `Bäst: ${best(i + 1)} av 10` : "Inte gjort än"}</span>
+                        <span>{best(i + 1) >= 0 ? `Bäst: ${best(i + 1)} av 10` : "Inte gjort"}</span>
                       </button>
                     </li>
                   ))}
@@ -337,7 +365,7 @@ export function App() {
             <h2>Så räknas den normerade poängen</h2>
             <p>Vi tar din andel rätt, räknar om den till antal rätt av 80 och läser av UHR:s tabell för verbala delen från senaste provet. Det finns ingen officiell tabell för bara ord eller bara MEK, så poängen är en uppskattning. Bara första gången du ser en uppgift eller ett ord i ordtestet räknas i din nivå.</p>
             <h2>Dina svar stannar hos dig</h2>
-            <p>Resultaten sparas bara i din webbläsare.{CAN_CREATE && " När du skapar uppgifter skickas ämnet du skriver till en AI-tjänst."}</p>
+            <p>Resultaten sparas bara i din webbläsare. Safari kan ta bort dem om du inte öppnar sidan på en vecka. Lägg därför sidan på hemskärmen, eller spara en kopia under <a href="#framsteg">Statistik</a>.{CAN_CREATE && " När du skapar uppgifter skickas ämnet du skriver till en AI-tjänst."}</p>
             <p>Luckan är ett fristående projekt utan koppling till UHR. Riktiga prov finns på <a href="https://www.studera.nu/hogskoleprov/om/forbereda/tidigare/">studera.nu</a>.</p>
           </section>
         )}

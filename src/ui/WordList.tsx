@@ -1,15 +1,17 @@
 import { useMemo, useState } from "react";
-import { comesBack, statusOf, type Deck } from "../core/memory.ts";
+import { comesBack, comesBackSoon, statusOf, type Deck } from "../core/memory.ts";
 import type { Card } from "../core/words.ts";
+import { Example } from "./Example.tsx";
 import { STATUS_NAMES } from "./Wall.tsx";
-import { MEMORY_KEY, useStored } from "./store.ts";
+import { isDeck, MEMORY_KEY, useStored } from "./store.ts";
 
 const FILTERS = { all: "Alla", ...STATUS_NAMES } as const;
 type Filter = keyof typeof FILTERS;
 
 /** Every word with its meaning, to look up or read through. */
 export function WordList({ cards }: { cards: Card[] }) {
-  const [deck] = useStored<Deck>(MEMORY_KEY, {});
+  const [deck] = useStored<Deck>(MEMORY_KEY, {}, isDeck);
+  const now = Date.now();
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<Filter>("all");
   const sorted = useMemo(() => [...cards].sort((a, b) => a.word.localeCompare(b.word, "sv")), [cards]);
@@ -32,16 +34,17 @@ export function WordList({ cards }: { cards: Card[] }) {
       </div>
       {shown.length ? (
         <dl className="glossary wide">
-          {shown.map(({ word, meaning }) => (
+          {shown.map(({ word, meaning, example }) => (
             <div key={word}>
               <dt>{word}</dt>
               <dd>{meaning}</dd>
-              {deck[word] && <dd className="next">Kommer tillbaka {comesBack(deck[word], Date.now())}</dd>}
+              {example && <dd><Example text={example} /></dd>}
+              {deck[word] && <dd className="next">{comesBackSoon(deck[word], now) ? "Dags att repetera" : `Kommer tillbaka ${comesBack(deck[word], now)}`}</dd>}
             </div>
           ))}
         </dl>
       ) : (
-        <p role="status">{wanted ? "Inget ord matchar sökningen." : "Inga ord här än. Öva med ordkorten så fylls listan på."}</p>
+        <p role="status">{wanted ? "Inget ord matchar sökningen." : filter === "new" ? "Du har börjat öva på alla ord." : "Inga ord här än. Öva med ordkorten så fylls listan på."}</p>
       )}
     </section>
   );

@@ -45,3 +45,9 @@ export const secondsUsed = (session: Session) =>
   Math.min(EXAM_SECONDS, Math.round(((session.finishedAt ?? session.startedAt) - session.startedAt) / 1000));
 
 export const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+
+/** Whether a saved round can be shown. */
+export const isSession = (session: Session | null) =>
+  session === null ||
+  (Array.isArray(session.items) && session.items.length > 0 && session.items.every((item) => typeof item?.text === "string" && Array.isArray(item.options)) &&
+    session.orders?.length === session.items.length && session.picks?.length === session.items.length && session.current in session.items);

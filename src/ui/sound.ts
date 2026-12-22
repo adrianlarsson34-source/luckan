@@ -26,7 +26,8 @@ function tone(frequency: number, start: number, length: number, volume: number, 
 
 export function play(sound: "land" | "right" | "wrong" | "flip", strength = 1) {
   if (!on) return;
-  if (sound === "land") tone(120 + Math.random() * 90, 0, 0.09, 0.12 * Math.min(1, strength), "sine");
+  // Tiles land before the first tap, when browsers still hold all sound back.
+  if (sound === "land" && context?.state === "running") tone(120 + Math.random() * 90, 0, 0.09, 0.12 * Math.min(1, strength), "sine");
   if (sound === "flip") tone(420, 0, 0.06, 0.05);
   if (sound === "right") [523, 659, 784].forEach((frequency, i) => tone(frequency, i * 0.07, 0.35, 0.1));
   if (sound === "wrong") [196, 147].forEach((frequency, i) => tone(frequency, i * 0.11, 0.25, 0.12));

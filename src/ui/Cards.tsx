@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { comesBack, comesBackSoon, finishedToday, NEW_PER_DAY, newToday, Rating, review, session, type Deck, type Grade } from "../core/memory.ts";
+import { comesBack, comesBackSoon, finishedToday, NEW_PER_DAY, newToday, Rating, review, session, type Deck, type Grade, type Memory } from "../core/memory.ts";
 import type { Card } from "../core/words.ts";
 import { calm } from "./motion.ts";
 import { play } from "./sound.ts";
-import { MEMORY_KEY, useStored } from "./store.ts";
+import { isDeck, MEMORY_KEY, useStored } from "./store.ts";
+import { Example } from "./Example.tsx";
 import { Wall } from "./Wall.tsx";
 
 const GRADES: { grade: Grade; name: string; hint: string }[] = [
@@ -12,7 +13,7 @@ const GRADES: { grade: Grade; name: string; hint: string }[] = [
   { grade: Rating.Good, name: "Minns", hint: "rätt" },
   { grade: Rating.Easy, name: "Lätt", hint: "rätt direkt" },
 ];
-/** A second tap this soon after turning the card is a slip, not an answer. */
+/** A second tap this soon after a card was dealt or turned is a slip. */
 const SLIP = 300;
 /** With more words than this, today's row becomes one bar. */
 const MOST_SLOTS = 30;
@@ -56,24 +57,31 @@ function ComingBack({ deck, words }: { deck: Deck; words: string[] }) {
 
 /** Word cards with spaced repetition: each word comes back just before it is likely to be forgotten. */
 export function Cards({ cards }: { cards: Card[] }) {
-  const [deck, setDeck] = useStored<Deck>(MEMORY_KEY, {});
-  const [queue, setQueue] = useState(() => session(cards, deck, Date.now(), NEW_PER_DAY - newToday(deck, Date.now())));
+  const [deck, setDeck] = useStored<Deck>(MEMORY_KEY, {}, isDeck);
+  const today = new Date().setHours(0, 0, 0, 0);
+  /** New words the visitor has asked for on top of the daily ones. */
+  const [extra, setExtra] = useStored("luckan.extra", { day: 0, words: 0 });
+  const newLeft = NEW_PER_DAY + (extra.day === today ? extra.words : 0) - newToday(deck, Date.now());
+  const [queue, setQueue] = useState(() => session(cards, deck, Date.now(), newLeft));
+  /** Counts the cards shown, so that each one is dealt anew. */
+  const [turn, setTurn] = useState(0);
   const [open, setOpen] = useState(false);
   /** The latest answer, and how things were before it. */
-  const [last, setLast] = useState<{ word: string; deck: Deck; queue: string[] } | null>(null);
+  const [last, setLast] = useState<{ word: string; memory: Memory | undefined; queue: string[] } | null>(null);
   const page = useRef<HTMLElement>(null);
   const top = useRef<HTMLDivElement>(null);
+  const face = useRef<HTMLButtonElement>(null);
   const drag = useRef<{ x: number; dx: number } | null>(null);
   const swiped = useRef(false);
   const leaving = useRef(false);
-  const openedAt = useRef(0);
+  const changedAt = useRef(0);
   const byWord = useMemo(() => new Map(cards.map((card) => [card.word, card])), [cards]);
   const card = queue.length ? byWord.get(queue[0]!) : undefined;
 
   const flip = () => {
-    if (leaving.current) return;
+    if (leaving.current || performance.now() - changedAt.current < SLIP) return;
     play("flip");
-    openedAt.current = performance.now();
+    changedAt.current = performance.now();
     setOpen((value) => !value);
   };
 
@@ -100,34 +108,50 @@ export function Cards({ cards }: { cards: Card[] }) {
     await element.animate(steps, { duration: again ? 240 : 420, easing: "ease-in-out", fill: "forwards" }).finished.catch(() => {});
   };
 
-  const answer = async (grade: Grade) => {
-    if (!card || !open || leaving.current || performance.now() - openedAt.current < SLIP) return;
+  const answer = async (grade: Grade, swipe = false) => {
+    if (!card || !open || leaving.current || (!swipe && performance.now() - changedAt.current < SLIP)) return;
     leaving.current = true;
     const now = Date.now();
-    const next = review(deck, card.word, grade, now);
-    const again = comesBackSoon(next[card.word]!, now);
-    await leave(again);
+    const next = review(deck, card.word, grade, now)[card.word]!;
+    const again = comesBackSoon(next, now);
+    const gone = leave(again);
+    // Saved at once, in case the visitor leaves while the card is still moving.
+    setDeck((before) => review(before, card.word, grade, now));
+    await gone;
     play(grade === Rating.Again ? "wrong" : "right");
     const rest = queue.slice(1);
-    setLast({ word: card.word, deck, queue });
-    setDeck(next);
+    setLast({ word: card.word, memory: deck[card.word], queue });
     // A word that needs another look comes back after a few others.
     setQueue(again ? rest.toSpliced(grade === Rating.Again ? 3 : 7, 0, card.word) : rest);
     setOpen(false);
+    setTurn((n) => n + 1);
+    changedAt.current = performance.now();
     leaving.current = false;
   };
 
   const undo = () => {
     if (!last || leaving.current) return;
-    setDeck(last.deck);
+    setDeck(({ [last.word]: _, ...others }) => (last.memory ? { ...others, [last.word]: last.memory } : others));
     setQueue(last.queue);
     setLast(null);
     setOpen(true);
+    setTurn((n) => n + 1);
   };
+
+  const more = () => {
+    const words = (extra.day === today ? extra.words : 0) + NEW_PER_DAY;
+    setExtra({ day: today, words });
+    setQueue(session(cards, deck, Date.now(), NEW_PER_DAY));
+  };
+
+  // The buttons vanish with the card, so the keyboard moves to the next one.
+  useEffect(() => {
+    if (turn) face.current?.focus({ preventScroll: true });
+  }, [turn]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.ctrlKey || event.metaKey || event.altKey || !card) return;
+      if (event.ctrlKey || event.metaKey || event.altKey || event.repeat || !card) return;
       const picked = GRADES[Number(event.key) - 1];
       if (picked) void answer(picked.grade);
       else if (event.key === "ArrowRight") void answer(Rating.Good);
@@ -143,6 +167,7 @@ export function Cards({ cards }: { cards: Card[] }) {
 
   const now = Date.now();
   const finished = finishedToday(deck, now);
+  const waiting = queue.filter((word) => !finished.includes(word));
   const unseen = cards.length - Object.keys(deck).length;
   const settle = (element: HTMLElement) => {
     element.style.translate = element.style.rotate = "";
@@ -151,8 +176,8 @@ export function Cards({ cards }: { cards: Card[] }) {
     <section className="page cards" ref={page}>
       <div className="heading">
         <h1>Repetera ord</h1>
-        {finished.length + queue.length > 0 && (
-          <Today done={finished.length} started={queue.filter((word) => deck[word] && deck[word].last_review >= new Date(now).setHours(0, 0, 0, 0)).length} total={finished.length + queue.length} />
+        {finished.length + waiting.length > 0 && (
+          <Today done={finished.length} started={waiting.filter((word) => (deck[word]?.last_review ?? 0) >= today).length} total={finished.length + waiting.length} />
         )}
       </div>
       {card ? (
@@ -160,11 +185,13 @@ export function Cards({ cards }: { cards: Card[] }) {
           {queue.slice(1, 3).reverse().map((next, i, shown) => (
             <div key={next} className="sheet" style={{ rotate: `${(shown.length - i) * 2.5}deg` }} aria-hidden="true" />
           ))}
-          <div key={`${card.word} ${deck[card.word]?.reps ?? 0}`} ref={top} className={open ? "flip open" : "flip"}>
+          <div key={turn} ref={top} className={open ? "flip open" : "flip"}>
             <button
+              ref={face}
               type="button"
               className="face"
-              aria-label={open ? `${card.word}: ${card.meaning}. Vänd tillbaka.` : `${card.word}. Visa svaret.`}
+              onKeyDown={(event) => event.repeat && event.preventDefault()}
+              aria-label={open ? `${card.word}: ${card.meaning}. ${card.example?.replaceAll("*", "") ?? ""} Vänd tillbaka.` : `${card.word}. Visa svaret.`}
               onClick={() => (swiped.current ? (swiped.current = false) : flip())}
               onPointerDown={(event) => {
                 swiped.current = false;
@@ -185,7 +212,7 @@ export function Cards({ cards }: { cards: Card[] }) {
               onPointerUp={() => {
                 const dx = drag.current?.dx ?? 0;
                 drag.current = null;
-                if (Math.abs(dx) > 110) return void answer(dx > 0 ? Rating.Good : Rating.Again);
+                if (Math.abs(dx) > 110) return void answer(dx > 0 ? Rating.Good : Rating.Again, true);
                 settle(top.current!);
               }}
               onPointerCancel={() => {
@@ -199,7 +226,11 @@ export function Cards({ cards }: { cards: Card[] }) {
                   <span className="blank">{!last && "Säg vad det betyder"}</span>
                   <span className="reveal">Visa svaret</span>
                 </span>
-                <span className="back"><span>{card.word}</span><b>{card.meaning}</b></span>
+                <span className="back">
+                  <span>{card.word}</span>
+                  <b>{card.meaning}</b>
+                  {card.example && <Example text={card.example} />}
+                </span>
               </span>
             </button>
             {open && (
@@ -227,7 +258,7 @@ export function Cards({ cards }: { cards: Card[] }) {
           <div className="go">
             <a className="main" href="#ordtest">Gör ett ordtest</a>
             {unseen > 0 && (
-              <button type="button" className="quiet" onClick={() => setQueue(session(cards, deck, Date.now(), NEW_PER_DAY))}>
+              <button type="button" className="quiet" onClick={more}>
                 Ta {Math.min(NEW_PER_DAY, unseen)} nya ord till
               </button>
             )}

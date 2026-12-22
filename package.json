@@ -14,7 +14,7 @@
     "build:single": "tsc --noEmit && vite build --mode single",
     "preview": "vite preview",
     "test": "vitest run",
-    "generate": "tsx scripts/generate.ts"
+    "generate": "tsx --env-file-if-exists=.env scripts/generate.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.24.0",
