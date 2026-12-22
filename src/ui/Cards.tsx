@@ -1,15 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { comesBackSoon, learnedCount, NEW_PER_DAY, newToday, Rating, review, session, waitText, type Deck, type Grade } from "../core/memory.ts";
+import { comesBackSoon, learnedCount, NEW_PER_DAY, newToday, Rating, review, session, type Deck, type Grade } from "../core/memory.ts";
 import type { Card } from "../core/words.ts";
 import { calm } from "./motion.ts";
 import { play } from "./sound.ts";
 import { MEMORY_KEY, useStored } from "./store.ts";
 
-const GRADES: { grade: Grade; name: string; kind: string }[] = [
-  { grade: Rating.Again, name: "Mindes inte", kind: "again" },
-  { grade: Rating.Hard, name: "Svårt", kind: "hard" },
-  { grade: Rating.Good, name: "Mindes", kind: "good" },
-  { grade: Rating.Easy, name: "Lätt", kind: "easy" },
+const GRADES: { grade: Grade; name: string; hint: string; kind: string }[] = [
+  { grade: Rating.Again, name: "Minns inte", hint: "fel eller nästan", kind: "again" },
+  { grade: Rating.Hard, name: "Svårt", hint: "rätt till slut", kind: "hard" },
+  { grade: Rating.Good, name: "Minns", hint: "rätt", kind: "good" },
+  { grade: Rating.Easy, name: "Lätt", hint: "rätt direkt", kind: "easy" },
 ];
 
 /** Word cards with spaced repetition: each word comes back just before it is likely to be forgotten. */
@@ -72,7 +72,6 @@ export function Cards({ cards }: { cards: Card[] }) {
   });
 
   const unseen = cards.length - Object.keys(deck).length;
-  const now = Date.now();
   return (
     <section className="page cards">
       <div className="heading">
@@ -127,10 +126,10 @@ export function Cards({ cards }: { cards: Card[] }) {
           </div>
           {open ? (
             <div className="grades" role="group" aria-label="Hur gick det?">
-              {GRADES.map(({ grade, name, kind }) => (
+              {GRADES.map(({ grade, name, hint, kind }) => (
                 <button key={kind} type="button" className={kind} onClick={() => void answer(grade)}>
                   <b>{name}</b>
-                  <small>om {waitText(review(deck, card.word, grade, now)[card.word]!, now)}</small>
+                  <small>{hint}</small>
                 </button>
               ))}
             </div>

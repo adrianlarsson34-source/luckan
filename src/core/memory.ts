@@ -58,14 +58,6 @@ export function review(deck: Deck, word: string, grade: Grade, now: number): Dec
 /** Whether a word should come back in the same sitting. */
 export const comesBackSoon = (memory: Memory, now: number) => memory.due - now <= SOON;
 
-export function waitText(memory: Memory, now: number): string {
-  const wait = memory.due - now;
-  if (wait < DAY / 2) return `${Math.max(1, Math.round(wait / MINUTE))} min`;
-  const days = Math.max(1, Math.round(wait / DAY));
-  if (days < 60) return days === 1 ? "1 dag" : `${days} dagar`;
-  return `${Math.round(days / 30)} mån`;
-}
-
 const startOfDay = (now: number) => new Date(now).setHours(0, 0, 0, 0);
 
 export const dueWords = (deck: Deck, now: number) =>

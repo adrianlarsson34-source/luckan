@@ -215,7 +215,7 @@ a.streak { text-decoration: none; margin-right: auto; }
 .grades { width: min(100%, 620px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 .grades button { display: grid; gap: 1px; justify-items: center; min-height: 66px; padding: 9px 4px; border-radius: 16px; border: 2px solid var(--hair); background: var(--card); transition: transform 0.15s; }
 .grades button:hover { transform: translateY(-2px); }
-.grades small { color: var(--soft); font-size: 14px; }
+.grades small { text-align: center; color: var(--soft); font-size: 14px; }
 .grades .good { background: var(--act); border-color: var(--act); color: var(--on-act); }
 .grades .good small { color: inherit; }
 .cards .paper .go { margin-top: 0; }
@@ -379,6 +379,7 @@ summary { min-height: 32px; cursor: pointer; }
   .filters, .switch { width: 100%; }
   .switch button { flex: 1; padding: 6px 8px; font-size: 15px; line-height: 1.15; }
   .grades b { font-size: 14px; }
+  .grades small { font-size: 12.5px; line-height: 1.2; }
   .filters label { flex: 1; }
   .paper, .card, .score { border-radius: 20px; }
 }
