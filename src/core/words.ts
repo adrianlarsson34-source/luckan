@@ -10,6 +10,8 @@ export interface Card {
   example?: string;
   /** The latest exam that asked for the word, such as "hösten 2024". */
   exam?: string;
+  /** Chosen because it resembles the words of recent exams. Asked after the exam words, before the rest. */
+  likely?: boolean;
 }
 
 /** A word with four wrong meanings, so that it can be asked as in the word test of the exam. */
