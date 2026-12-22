@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { dailyState } from "../src/core/daily.ts";
-import { beforeExam, bringBack, dueWords, LAST_LAP, newPerDay, Rating, replan, review, waits, type Deck } from "../src/core/memory.ts";
+import { beforeExam, bringBack, dueWords, LAST_LAP, minutesFor, newPerDay, paceForAll, Rating, replan, review, waits, type Deck } from "../src/core/memory.ts";
 import { stillWaiting } from "../src/core/queue.ts";
 import type { MekItem } from "../src/core/types.ts";
 import rawBank from "../src/data/bank.json";
@@ -48,6 +48,14 @@ describe("exam day", () => {
     expect(newPerDay(533, new Date(2027, 1, 24, 12).getTime(), exam)).toBe(18);
     expect(newPerDay(533, exam - 20 * DAY, exam)).toBe(25);
     expect(newPerDay(533, now, null)).toBe(10);
+    expect(newPerDay(9476, now, exam)).toBe(25);
+  });
+  it("tells what every word before the exam would take", () => {
+    expect(paceForAll(760, now, exam)).toBe(10);
+    expect(paceForAll(9476, now, exam)).toBe(125);
+    expect(paceForAll(9476, now, null)).toBeNull();
+    expect(paceForAll(9476, exam - 5 * DAY, exam)).toBeNull();
+    expect([minutesFor(10), minutesFor(25), minutesFor(100)]).toEqual([10, 25, 90]);
   });
   it("says how long a word waits", () => {
     const deck = review({}, "ord", Rating.Easy, now);

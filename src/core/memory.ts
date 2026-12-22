@@ -134,13 +134,24 @@ export const newToday = (deck: Deck, now: number) =>
 
 export const daysTo = (day: number, now: number) => daysUntil(day, now);
 
+/** New words a day that it takes to see them all before the last lap, however many that is. Null without an exam that far ahead. */
+export function paceForAll(unseen: number, now: number, exam: number | null): number | null {
+  const days = exam && exam > now ? daysUntil(exam, now) - LAST_LAP : 0;
+  return days > 0 ? Math.ceil(unseen / days) : null;
+}
+
+/**
+ * Minutes a day at a steady pace, with the repetitions. A simulation of the time up to an exam gave about nine cards
+ * a day for each new word, and we count on six seconds a card. Nobody has been timed.
+ */
+export const minutesFor = (pace: number) => Math.max(5, 5 * Math.round((pace * 9 * 6) / 60 / 5));
+
 /**
  * New words a day, so that all have been seen before the last lap. Ten is a sensible pace.
  * More than 25 would give too many repetitions later on.
  */
 export function newPerDay(unseen: number, now: number, exam: number | null): number {
-  const days = exam && exam > now ? daysUntil(exam, now) - LAST_LAP : 0;
-  return days > 0 ? Math.min(25, Math.max(NEW_PER_DAY, Math.ceil(unseen / days))) : NEW_PER_DAY;
+  return Math.min(25, Math.max(NEW_PER_DAY, paceForAll(unseen, now, exam) ?? 0));
 }
 
 const turn = ({ exam, likely }: Card) => (exam ? 0 : likely ? 1 : 2);

@@ -628,8 +628,9 @@ button.gaps { width: 100%; padding: 0; border: 0; background: none; border-radiu
 .peek b { font: 700 22px/1.2 var(--head); overflow-wrap: anywhere; }
 .peek small { margin-top: 6px; font-size: 15px; color: var(--soft); }
 .peek button { min-height: 44px; padding: 0; border: 0; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-.pace { display: flex; justify-content: center; white-space: nowrap; align-items: center; gap: 10px; font-weight: 500; }
+.pace { display: flex; flex-wrap: wrap; justify-content: center; white-space: nowrap; align-items: center; gap: 10px; font-weight: 500; }
 .pace > * { flex: none; }
+.pace small { flex: 1 0 100%; white-space: normal; text-align: center; color: var(--soft); }
 .pace select { width: auto; min-height: 44px; padding: 0 10px; border: 1.5px solid var(--hair); border-radius: 14px; background: var(--card); color: var(--ink); font-size: 16px; font-weight: 600; }
 .reach { display: grid; gap: 8px; }
 .meter { height: 14px; border-radius: 7px; overflow: hidden; background: var(--groove); }
