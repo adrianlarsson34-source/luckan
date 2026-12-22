@@ -40,7 +40,7 @@ describe("daily question", () => {
 
 describe("word test", () => {
   it("has five different meanings for every word", () => {
-    expect(words.filter(({ retired }) => !retired).length).toBeGreaterThanOrEqual(7533);
+    expect(words.filter(({ retired }) => !retired).length).toBeGreaterThanOrEqual(9202);
     expect(words.filter(({ retired, exam }) => retired && exam)).toEqual([]);
     expect(new Set(words.map(({ word }) => word)).size).toBe(words.length);
     for (const { meaning, wrong } of words) expect(new Set([meaning, ...wrong]).size).toBe(5);
