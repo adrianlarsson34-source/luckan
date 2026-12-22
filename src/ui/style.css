@@ -68,6 +68,8 @@ button:disabled { cursor: default; }
 .brand i, .sign i { display: inline-block; font-style: normal; background: var(--sun); color: var(--on-sun); padding: 0 0.16em 0.04em; margin-left: 0.05em; border-radius: 0.2em; line-height: 1.15; transition: transform 0.35s var(--spring); }
 .brand:hover i, .sign:hover i { transform: translateY(-0.12em) rotate(-6deg); }
 .sound { min-height: 44px; padding: 0 16px; border: 0; border-radius: 22px; background: none; font-weight: 500; }
+.corner { display: flex; }
+a.sound { display: grid; place-items: center; text-decoration: none; }
 .sound:hover { background: color-mix(in srgb, currentcolor 14%, transparent); }
 .dock { position: fixed; z-index: 20; top: 16px; left: 50%; translate: -50%; display: flex; gap: 2px; padding: 5px; border-radius: 28px; background: var(--card); box-shadow: 0 0 0 1px rgb(18 40 33 / 0.06), 0 10px 30px -8px rgb(10 30 24 / 0.35); view-transition-name: dock; }
 .dock a { display: grid; place-items: center; min-height: 44px; padding: 0 18px; border-radius: 22px; text-decoration: none; font-weight: 600; color: var(--soft); white-space: nowrap; transition: color 0.2s, background-color 0.2s; }
@@ -426,6 +428,10 @@ select, input { min-height: 48px; font-size: 16px; font-weight: 400; width: 100%
 .chips button[aria-pressed="true"] { background: var(--act); border-color: var(--act); color: var(--on-act); }
 .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 12px; }
 form.paper { gap: 16px; }
+.konto form.paper { width: 100%; max-width: 520px; padding: clamp(20px, 3vw, 36px); }
+.konto form.paper input { background: var(--ground); }
+.konto form.paper p { font-size: 16px; color: var(--soft); }
+.konto form.paper [role="alert"] { color: var(--wrong); font-weight: 600; }
 .note { display: grid; gap: 10px; color: var(--soft); }
 .note.bad { color: var(--wrong); }
 summary { min-height: 32px; cursor: pointer; }

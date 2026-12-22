@@ -15,12 +15,14 @@ import { Fresh } from "./Fresh.tsx";
 import { Home } from "./Home.tsx";
 import { calm } from "./motion.ts";
 import { Hub } from "./Hub.tsx";
+import { Konto } from "./Konto.tsx";
 import { OrdTest } from "./OrdTest.tsx";
 import { isSession, newSession, score, secondsLeft, secondsUsed, type Session } from "./session.ts";
 import { Sheet } from "./Sheet.tsx";
 import { firstReadingTries, isRunning, isSavedRun, PASS_KEY, READING_RESULTS_KEY, type Run } from "./run.ts";
 import { useSound } from "./sound.ts";
 import { Stats } from "./Stats.tsx";
+import { SYNC, useAccount } from "./sync.ts";
 import { WordList } from "./WordList.tsx";
 import { WithWords } from "./words.tsx";
 import { fromExams, total } from "virtual:front";
@@ -31,12 +33,12 @@ const EXAMS = buildExams(BANK);
 const ROUND = 10;
 /** A new version of the site may have replaced the file while the page was open. */
 const Reading = lazy(() => import("./Reading.tsx").catch(() => ({ default: () => <p className="page">Sidan kunde inte öppnas. Ladda om och försök igen.</p> })));
-const VIEWS = { start: "Start", mek: "MEK", trana: "Öva", prov: "Provpass", dagens: "Dagens lucka", skapa: "Skapa", ord: "Ord", ordkort: "Repetera", ordtest: "Ordtest", ordlista: "Ordlista", lasa: "Läsförståelse", las: "Svenska", elf: "Engelska", helprov: "Helt provpass", tavla: "Tävla", framsteg: "Statistik", om: "Om" } as const;
+const VIEWS = { start: "Start", mek: "MEK", trana: "Öva", prov: "Provpass", dagens: "Dagens lucka", skapa: "Skapa", ord: "Ord", ordkort: "Repetera", ordtest: "Ordtest", ordlista: "Ordlista", lasa: "Läsförståelse", las: "Svenska", elf: "Engelska", helprov: "Helt provpass", tavla: "Tävla", framsteg: "Statistik", konto: "Konto", om: "Om" } as const;
 type View = keyof typeof VIEWS;
 
 /** The generator needs either our server or a host page that provides a model. */
 const CAN_CREATE = Boolean(import.meta.env.VITE_GENERATOR_API || window.claude?.use);
-const OPEN_VIEWS = Object.entries(VIEWS).filter(([id]) => id !== "skapa" || CAN_CREATE);
+const OPEN_VIEWS = Object.entries(VIEWS).filter(([id]) => (id !== "skapa" || CAN_CREATE) && (id !== "konto" || SYNC));
 const isOpen = (view: View) => OPEN_VIEWS.some(([id]) => id === view);
 
 /** The menu has one entry per section. Pages in the same section share a row of tabs. */
@@ -244,6 +246,7 @@ export function App() {
   const level = levelOf(tries);
   const section = SECTIONS.find(({ first, pages }) => first === view || pages.includes(view));
   const [sound, toggleSound] = useSound();
+  const account = useAccount();
   const allItems = useMemo(() => [...BANK, ...progress.mine], [progress.mine]);
 
   return (
@@ -252,9 +255,12 @@ export function App() {
         <a className="brand" href="#start" aria-label="Luckan, till startsidan">
           Luck<i>an</i>
         </a>
-        <button type="button" className="sound" aria-pressed={sound} onClick={toggleSound}>
-          Ljud {sound ? "på" : "av"}
-        </button>
+        <div className="corner">
+          <button type="button" className="sound" aria-pressed={sound} onClick={toggleSound}>
+            Ljud {sound ? "på" : "av"}
+          </button>
+          {SYNC && <a className="sound" href="#konto" aria-current={view === "konto" ? "page" : undefined}>{account ? "Konto" : "Logga in"}</a>}
+        </div>
       </header>
       <nav className="dock" aria-label="Huvudmeny">
         <a href="#start" aria-current={view === "start" ? "page" : undefined}>Start</a>
@@ -408,6 +414,8 @@ export function App() {
           />
         )}</WithWords></Suspense>}
 
+        {view === "konto" && <Konto />}
+
         {view === "om" && (
           <section className="page about">
             <h1>Om Luckan</h1>
@@ -441,8 +449,19 @@ export function App() {
             </details>
             <h2>Så räknas den normerade poängen</h2>
             <p>Vi tar din andel rätt, räknar om den till antal rätt av 80 och läser av UHR:s tabell för verbala delen från senaste provet. Det finns ingen officiell tabell för bara ord eller bara MEK, så poängen är en uppskattning. Bara första gången du ser en uppgift eller ett ord i ordtestet räknas i din nivå.</p>
-            <h2>Dina svar stannar hos dig</h2>
-            <p>Resultaten sparas bara i din webbläsare. Safari kan ta bort dem om du inte öppnar sidan på en vecka. Under <a href="#framsteg">Statistik</a> kan du spara en kopia.{CAN_CREATE && " När du skapar uppgifter skickas ämnet du skriver till en AI-tjänst."}</p>
+            {SYNC ? (
+              <>
+                <h2>Det här sparar vi om dig</h2>
+                <p>När du börjar öva sparas dina svar, dina resultat och dina inställningar, för att du ska kunna fortsätta där du var. De finns i din webbläsare och på en server inom EU hos Cloudflare, som driver servern åt oss. En kaka som bara används till detta känner igen din webbläsare. Skapar du ett konto sparas också namnet du väljer och en omräknad form av lösenordet, som inte går att läsa.</p>
+                <p>Vi har ingen reklam, spårar dig inte och lämnar inte ut något. Vi räknar hur många som övar varje dag, men inte vilka. Det du inte har använt på två år raderas av sig självt, och du kan radera allt när du vill under <a href="#konto">Konto</a>. Där ser du också om du är inloggad.</p>
+              </>
+            ) : (
+              <>
+                <h2>Dina svar stannar hos dig</h2>
+                <p>Resultaten sparas bara i din webbläsare. Safari kan ta bort dem om du inte öppnar sidan på en vecka. Under <a href="#framsteg">Statistik</a> kan du spara en kopia.{CAN_CREATE && " När du skapar uppgifter skickas ämnet du skriver till en AI-tjänst."}</p>
+              </>
+            )}
+            {SYNC && CAN_CREATE && <p>När du skapar uppgifter skickas ämnet du skriver till en AI-tjänst.</p>}
             <p>När du tävlar mot en kompis finns frågorna, resultaten och namnet du skrev i själva länken. Inget skickas till oss, men den som får länken kan se det.</p>
             <p>Luckan är ett fristående projekt utan koppling till UHR. Riktiga prov finns på <a href="https://www.studera.nu/hogskoleprov/om/forbereda/tidigare/">studera.nu</a>.</p>
           </section>

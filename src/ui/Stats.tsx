@@ -9,6 +9,7 @@ import { ExamDay } from "./ExamDay.tsx";
 import { range, Scale, type Part } from "./Scale.tsx";
 import { firstReadingTries, isPassResults, PASS_RESULTS_KEY, READING_RESULTS_KEY, sum, type PassResult } from "./run.ts";
 import { backup, ENOUGH, firstTries, firstWordTries, forget, isDeck, MEMORY_KEY, restore, useStored, WORD_RESULTS_KEY, WORD_ROUND_KEY, type Progress, type Tries } from "./store.ts";
+import { SYNC, useAccount } from "./sync.ts";
 import { Wall } from "./Wall.tsx";
 
 const PARTS: { id: Part; name: string }[] = [
@@ -88,6 +89,22 @@ function Copy() {
   );
 }
 
+/** Where the statistics are, when they are also kept on the server. */
+function Kept() {
+  const account = useAccount();
+  return (
+    <div className="copy">
+      <h2>Allt sparas automatiskt</h2>
+      {account ? <p>Du är inloggad som {account}, så samma statistik finns på alla enheter där du loggar in.</p> : (
+        <>
+          <p>Du kan stänga sidan och fortsätta en annan dag. Vill du fortsätta på en annan mobil eller dator kan du skapa ett konto.</p>
+          <div className="go"><a className="quiet" href="#konto">Fortsätt på en annan enhet</a></div>
+        </>
+      )}
+    </div>
+  );
+}
+
 export function Stats({ progress, items, words, practise, reset }: {
   progress: Progress;
   items: MekItem[];
@@ -134,7 +151,7 @@ export function Stats({ progress, items, words, practise, reset }: {
       {(part === "las" || part === "elf") && { las, elf }[part].total > 0 && (
         <Reset key={part} what={part === "las" ? "läsförståelsen" : "ELF"} onReset={() => setReading((before) => Object.fromEntries(Object.entries(before).filter(([id]) => !id.startsWith(part[0]!))))} />
       )}
-      <Copy />
+      {SYNC ? <Kept /> : <Copy />}
     </section>
   );
 }

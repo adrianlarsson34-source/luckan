@@ -4,3 +4,4 @@ dist-single
 .env*
 !.env.example
 generated
+.wrangler

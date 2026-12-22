@@ -60,7 +60,7 @@ export const isProgress = ({ answers, exams, mine }: Progress) =>
   Array.isArray(mine) && mine.every(isItem);
 
 /** What a backup may hold. A key that is missing here is not read back. */
-const KNOWN: Record<string, (value: never) => boolean> = {
+export const KNOWN: Record<string, (value: never) => boolean> = {
   "luckan.progress": isProgress,
   "luckan.filter": isFilter,
   "luckan.practice": isSession,
@@ -139,7 +139,7 @@ export function save(key: string, value: unknown) {
   listeners.forEach((listener) => listener());
 }
 
-function subscribe(listener: () => void) {
+export function subscribe(listener: () => void) {
   listeners.add(listener);
   addEventListener("storage", listener);
   return () => {
@@ -189,6 +189,25 @@ export function restore(text: string): boolean {
   for (const [name, value] of entries) localStorage.setItem(name, value);
   cache.clear();
   listeners.forEach((listener) => listener());
+  return true;
+}
+
+/** The saved text, or null if there is none that can be used. Also covers values that only last for this visit. */
+export function readText(key: string): string | null {
+  const kept = cache.get(key);
+  let text: string | null = null;
+  try {
+    text = kept && kept.raw === undefined ? JSON.stringify(kept.value) : localStorage.getItem(key);
+  } catch {
+    // Storage is blocked and nothing has been saved yet.
+  }
+  return fits(key, text) ? text : null;
+}
+
+/** Saves a text that came from somewhere else. Returns false, and changes nothing, if this version of the page can't use it. */
+export function writeText(key: string, text: string): boolean {
+  if (!fits(key, text)) return false;
+  save(key, JSON.parse(text));
   return true;
 }
 

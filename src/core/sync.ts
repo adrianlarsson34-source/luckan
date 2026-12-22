@@ -1,0 +1,121 @@
+import type { DailyAnswer } from "./daily.ts";
+import type { Deck } from "./memory.ts";
+import type { WordResults } from "./words.ts";
+
+/** What is kept on the server. A round that is under way stays in the browser. */
+export const SYNCED = [
+  "luckan.progress",
+  "luckan.memory",
+  "luckan.ordresults",
+  "luckan.daily",
+  "luckan.duels",
+  "luckan.filter",
+  "luckan.extra",
+  "luckan.part",
+  "luckan.name",
+  "luckan.provdag",
+  "luckan.nya-per-dag",
+  "luckan.mal",
+  "luckan.dolj-klocka",
+  "luckan.helprov-resultat",
+  "luckan.lasresultat",
+] as const;
+export type SyncedKey = (typeof SYNCED)[number];
+export const isSynced = (key: string): key is SyncedKey => (SYNCED as readonly string[]).includes(key);
+
+/** Longest text per key as it is sent, which is packed if it is long. */
+export const LONGEST_VALUE = 1_500_000;
+
+const PACKED = "gz:";
+/** Shorter texts are not worth packing. */
+const WORTH_PACKING = 2_000;
+const through = (bytes: Uint8Array<ArrayBuffer>, change: CompressionStream | DecompressionStream) => new Response(new Blob([bytes]).stream().pipeThrough(change)).arrayBuffer();
+
+/** Makes a long text shorter. With all words learned the plan for them is most of a megabyte. */
+export async function pack(text: string): Promise<string> {
+  if (text.length < WORTH_PACKING || typeof CompressionStream === "undefined") return text;
+  const bytes = new Uint8Array(await through(new TextEncoder().encode(text), new CompressionStream("gzip")));
+  let binary = "";
+  for (let i = 0; i < bytes.length; i += 8192) binary += String.fromCharCode(...bytes.subarray(i, i + 8192));
+  return PACKED + btoa(binary);
+}
+
+export async function unpack(value: string): Promise<string> {
+  if (!value.startsWith(PACKED)) return value;
+  const bytes = Uint8Array.from(atob(value.slice(PACKED.length)), (letter) => letter.charCodeAt(0));
+  return new TextDecoder().decode(await through(bytes, new DecompressionStream("gzip")));
+}
+
+export interface Saved {
+  /** Goes up by one each time the value is saved. */
+  rev: number;
+  value: string;
+}
+
+export interface SyncRequest {
+  /** The box this browser last talked to. */
+  box: string | null;
+  /** Whether there is something to save, so that a new visitor should get a box. */
+  create: boolean;
+  /** The version of each value that this browser has. */
+  known: Record<string, number>;
+  /** Values that have changed here, with the version they were made from. */
+  changed: Record<string, Saved>;
+}
+
+export interface SyncAnswer {
+  /** Null for a visitor who has nothing saved. */
+  box: string | null;
+  /** The name to log in with, if there is one. */
+  account: string | null;
+  /** New version numbers of what was saved. */
+  saved: Record<string, number>;
+  /** What the server has that this browser has not seen. */
+  newer: Record<string, Saved>;
+}
+
+type Answers = Record<string, { right: number; wrong: number }>;
+interface ProgressLike {
+  answers: Answers;
+  exams: { at: number }[];
+  mine: { id: string }[];
+}
+
+const union = <T>(ours: T[], theirs: T[], id: (one: T) => unknown) => [...new Map([...theirs, ...ours].map((one) => [id(one), one])).values()];
+
+/**
+ * Joins two versions of the same value, when someone has practised in two places at once.
+ * Nothing that has been done in either place is lost.
+ */
+export function merge(key: SyncedKey, ours: unknown, theirs: unknown): unknown {
+  switch (key) {
+    case "luckan.progress": {
+      const [a, b] = [ours as ProgressLike, theirs as ProgressLike];
+      const answers = { ...b.answers };
+      const tries = (one?: { right: number; wrong: number }) => (one ? one.right + one.wrong : 0);
+      for (const [id, answer] of Object.entries(a.answers)) if (tries(answer) >= tries(answers[id])) answers[id] = answer;
+      return { ...b, ...a, answers, exams: union(a.exams, b.exams, ({ at }) => at).sort((x, y) => x.at - y.at), mine: union(a.mine, b.mine, ({ id }) => id) };
+    }
+    case "luckan.memory": {
+      const deck = { ...(theirs as Deck) };
+      for (const [word, memory] of Object.entries(ours as Deck)) {
+        const other = deck[word];
+        if (!other || memory.last_review >= other.last_review) deck[word] = memory;
+      }
+      return deck;
+    }
+    case "luckan.ordresults":
+    case "luckan.lasresultat":
+      return { ...(theirs as WordResults), ...(ours as WordResults) };
+    case "luckan.daily":
+      return { ...(ours as Record<string, DailyAnswer>), ...(theirs as Record<string, DailyAnswer>) };
+    case "luckan.duels": {
+      type Played = { key: string; at: number };
+      return union(ours as Played[], theirs as Played[], (one) => one.key).sort((x, y) => x.at - y.at);
+    }
+    case "luckan.helprov-resultat":
+      return union(ours as { at: number }[], theirs as { at: number }[], ({ at }) => at).sort((x, y) => x.at - y.at);
+    default:
+      return ours;
+  }
+}

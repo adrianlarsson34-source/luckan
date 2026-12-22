@@ -2,7 +2,7 @@
 
 En fri övningssida för den verbala delen av högskoleprovet: ord, läsförståelse på svenska (LÄS) och engelska (ELF) och meningskomplettering (MEK). Besökaren övar i egen takt med en förklaring till varje svar, gör hela provpass på tid, repeterar ord med kort, tävlar mot en kompis genom en länk och ser sin nivå i normerad poäng. Med en API-nyckel kan AI skapa nya MEK-uppgifter.
 
-Byggd med TypeScript, React och Claude. Inget konto, ingen databas: resultaten sparas i besökarens webbläsare.
+Byggd med TypeScript, React och Claude. Resultaten sparas i webbläsaren och, när sidan ligger på Cloudflare, även på en server. Konto behövs bara för att fortsätta på en annan enhet.
 
 ## Så skapas en uppgift
 
@@ -37,6 +37,18 @@ Målet (`src/core/goal.ts`) är ett antal ord som besökaren väljer själv. Fö
 ## Texter och upphovsrätt
 
 Alla texter är nyskrivna. Meningarna i riktiga MEK-uppgifter är hämtade ur publicerade texter som provet använder med tillstånd, och tidningar förbehåller sig ofta rätten till textutvinning. Därför används varken gamla uppgifter eller artiklar.
+
+## Så sparas framstegen
+
+Webbläsare kan kasta det en sida har sparat, Safari redan efter en vecka. Därför får den som börjar öva en egen låda på servern (`worker/`), och en kaka som servern sätter är nyckeln till den. Sådana kakor omfattas inte av Safaris veckogräns.
+
+- `src/ui/sync.ts` skickar bara det som har ändrats. Har man övat på två ställen samtidigt slås resultaten ihop (`src/core/sync.ts`), så att inget försvinner.
+- Lösenordet räknas om i webbläsaren innan det skickas, och servern sparar bara ett fingeravtryck av det.
+- Allt ligger inom EU och raderas efter två år utan besök. Besökaren kan radera allt själv.
+- Når sidan inte servern fungerar den ändå och skickar det som väntar senare.
+- `/antal` visar hur många webbläsare som har använts för att öva, utan att veta vilka.
+
+`npm run dev:server` kör allt på den egna datorn. På Cloudflare: byggkommando `npm run build:server`, publiceringskommando `npx wrangler deploy`. Utan `VITE_SYNC` byggs sidan som förut, utan server.
 
 ## Kom igång
 
