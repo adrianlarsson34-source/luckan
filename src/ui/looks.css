@@ -1,77 +1,66 @@
 /* Colour proposals. Only part of the private preview. */
-:root[data-look] {
-  --blue-deep: color-mix(in oklab, var(--blue), #000 24%);
-  --on-blue: #fff;
-  --on-blue-soft: color-mix(in oklab, var(--blue), #fff 84%);
-  --line: color-mix(in oklab, var(--blue), #fff 48%);
-  --tile: color-mix(in oklab, var(--blue), #fff 13%);
-  --tile-over: color-mix(in oklab, var(--blue), #fff 22%);
-  --half: color-mix(in oklab, var(--blue), #fff 50%);
-  --sun-deep: color-mix(in oklab, var(--sun), #000 12%);
-  --act: light-dark(var(--blue), var(--sun));
-  --on-act: light-dark(#fff, var(--on-sun));
-  --tint: light-dark(color-mix(in oklab, var(--blue), #fff 88%), color-mix(in oklab, var(--card), #fff 12%));
-  --chosen: light-dark(color-mix(in oklab, var(--blue), #fff 93%), color-mix(in oklab, var(--card), #fff 8%));
-  --empty: light-dark(color-mix(in oklab, var(--sun), #fff 62%), color-mix(in oklab, var(--card), var(--sun) 18%));
+:root[data-look="korall"] {
+  --main: #c4452f; --sun: #ffe08a; --sun-wide: #fff0c2; --on-sun: #3b120b;
+  --ground: light-dark(#fdf8f4, #1d100d); --card: light-dark(#fff, #2d1a16); --ink: light-dark(#3b120b, #f5f4f6); --soft: light-dark(#735750, #bcbac2);
+  --hair: light-dark(#efe3db, #46434d); --groove: light-dark(#e8d8ce, #38353f);
 }
-:root[data-look="skog"] {
-  --blue: #1f4d40; --sun: #f0c36d; --sun-wide: #f3e3c0; --on-sun: #16302a;
-  --ground: light-dark(#f7f5ee, #0f1d19); --card: light-dark(#fff, #182b26); --ink: light-dark(#16302a, #f0f4ee); --soft: light-dark(#56665f, #aebfb6);
-  --hair: light-dark(#e4e1d5, #2f463f); --groove: light-dark(#e0ddcf, #243b34);
+:root[data-look="turkos"] {
+  --main: #0b7480; --sun: #ffe27a; --sun-wide: #fff3c4; --on-sun: #08333a;
+  --ground: light-dark(#f4f9f9, #091c1f); --card: light-dark(#fff, #122c30); --ink: light-dark(#08333a, #f5f4f6); --soft: light-dark(#4d676c, #bcbac2);
+  --hair: light-dark(#dbe7e7, #46434d); --groove: light-dark(#d0dfdf, #38353f);
 }
-:root[data-look="mossa"] {
-  --blue: #4a5a32; --sun: #f0d28c; --sun-wide: #f4e8c8; --on-sun: #262e19;
-  --ground: light-dark(#f7f6ee, #151a0e); --card: light-dark(#fff, #222818); --ink: light-dark(#262e19, #f3f4f0); --soft: light-dark(#5f6652, #b9beb9);
-  --hair: light-dark(#e4e3d5, #424944); --groove: light-dark(#dcdcca, #353c37);
+:root[data-look="lila"] {
+  --main: #5a3da6; --sun: #ffc9dd; --sun-wide: #ffe6ef; --on-sun: #26164f;
+  --ground: light-dark(#faf8fd, #150f24); --card: light-dark(#fff, #221a37); --ink: light-dark(#26164f, #f5f4f6); --soft: light-dark(#625a7a, #bcbac2);
+  --hair: light-dark(#e7e2ef, #46434d); --groove: light-dark(#ddd6ea, #38353f);
 }
-:root[data-look="gran"] {
-  --blue: #16382f; --sun: #eba27c; --sun-wide: #f8dccd; --on-sun: #14302a;
-  --ground: light-dark(#f8f6f2, #0c1916); --card: light-dark(#fff, #172723); --ink: light-dark(#14302a, #f3f4f0); --soft: light-dark(#56665f, #b9beb9);
-  --hair: light-dark(#e6e2da, #424944); --groove: light-dark(#dfdad0, #353c37);
+:root[data-look="cerise"] {
+  --main: #ad1f5c; --sun: #ffd9a0; --sun-wide: #ffeed4; --on-sun: #3c0a20;
+  --ground: light-dark(#fdf7f9, #1e0c14); --card: light-dark(#fff, #2f1620); --ink: light-dark(#3c0a20, #f5f4f6); --soft: light-dark(#725361, #bcbac2);
+  --hair: light-dark(#eee0e5, #46434d); --groove: light-dark(#e6d4db, #38353f);
 }
-:root[data-look="smaragd"] {
-  --blue: #0f6b4f; --sun: #ffd98f; --sun-wide: #fdecc6; --on-sun: #0b3528;
-  --ground: light-dark(#f6f8f4, #0b1c16); --card: light-dark(#fff, #152b23); --ink: light-dark(#0b3528, #f3f4f0); --soft: light-dark(#4f675f, #b9beb9);
-  --hair: light-dark(#dfe5de, #424944); --groove: light-dark(#d6dfd6, #353c37);
+:root[data-look="svart"] {
+  --main: #17181c; --sun: #ff8f66; --sun-wide: #ffe0d3; --on-sun: #17181c;
+  --ground: light-dark(#f7f7f7, #0c0d0f); --card: light-dark(#fff, #1b1c20); --ink: light-dark(#17181c, #f5f4f6); --soft: light-dark(#5c5d64, #bcbac2);
+  --hair: light-dark(#e3e3e4, #46434d); --groove: light-dark(#d9d9da, #38353f);
 }
-:root[data-look="eukalyptus"] {
-  --blue: #47705f; --sun: #fbdca4; --sun-wide: #fbecd0; --on-sun: #1c352c;
-  --ground: light-dark(#f8f8f3, #121c18); --card: light-dark(#fff, #1e2c26); --ink: light-dark(#1c352c, #f3f4f0); --soft: light-dark(#56685f, #b9beb9);
-  --hair: light-dark(#e2e6dd, #424944); --groove: light-dark(#d8dfd5, #353c37);
+:root[data-look="himmelsblå"] {
+  --main: #2563c4; --sun: #ffd2ae; --sun-wide: #ffeadb; --on-sun: #0e2447;
+  --ground: light-dark(#f6f9fd, #0d1523); --card: light-dark(#fff, #182336); --ink: light-dark(#0e2447, #f5f4f6); --soft: light-dark(#53627a, #bcbac2);
+  --hair: light-dark(#dfe6ef, #46434d); --groove: light-dark(#d4dde9, #38353f);
 }
-:root[data-look="björk"] {
-  --blue: #e4eadb; --sun: #9cc487; --sun-wide: #d8e8cb; --on-sun: #1b3326;
-  --ground: light-dark(#fafbf7, #111914); --card: light-dark(#fff, #1d2921); --ink: light-dark(#1b3326, #f3f4f0); --soft: light-dark(#55675a, #b9beb9);
-  --hair: light-dark(#e2e6db, #424944); --groove: light-dark(#d8dece, #353c37);
-  --blue-deep: color-mix(in oklab, #e4eadb, #000 13%); --on-blue: #1b3326; --on-blue-soft: #55675a; --line: color-mix(in oklab, #e4eadb, #000 38%); --tile: color-mix(in oklab, #e4eadb, #fff 60%); --tile-over: #fff; --half: color-mix(in oklab, #e4eadb, #000 32%);
-  --act: light-dark(#1b3326, #9cc487); --on-act: light-dark(#fff, #1b3326); --tint: light-dark(color-mix(in oklab, #e4eadb, #fff 45%), #3a403c); --chosen: light-dark(color-mix(in oklab, #e4eadb, #fff 70%), #303632);
+:root[data-look="rosa"] {
+  --main: #f9d5dc; --sun: #ee8399; --sun-wide: #fbe4e8; --on-sun: #3d1421;
+  --ground: light-dark(#fefafa, #1d1115); --card: light-dark(#fff, #2c1c21); --ink: light-dark(#3d1421, #f5f4f6); --soft: light-dark(#755560, #bcbac2);
+  --hair: light-dark(#f0e3e5, #46434d); --groove: light-dark(#ead8dc, #38353f);
+  --main-deep: color-mix(in oklab, #f9d5dc, #000 13%); --on-main: #3d1421; --on-main-soft: #755560; --line: color-mix(in oklab, #f9d5dc, #000 38%); --tile: color-mix(in oklab, #f9d5dc, #fff 60%); --tile-over: #fff; --half: color-mix(in oklab, #f9d5dc, #000 32%);
+  --act: light-dark(#3d1421, #ee8399); --on-act: light-dark(#fff, #3d1421); --tint: light-dark(color-mix(in oklab, #f9d5dc, #fff 45%), #3d3a45); --chosen: light-dark(color-mix(in oklab, #f9d5dc, #fff 70%), #33303a);
 }
-:root[data-look="fjäll"] {
-  --blue: #3d5266; --sun: #f2c48d; --sun-wide: #f8e5cd; --on-sun: #1c2935;
-  --ground: light-dark(#f7f8f8, #11181e); --card: light-dark(#fff, #1d2730); --ink: light-dark(#1c2935, #f3f4f0); --soft: light-dark(#566372, #b9beb9);
-  --hair: light-dark(#e0e4e7, #424944); --groove: light-dark(#d7dde1, #353c37);
+:root[data-look="mint"] {
+  --main: #c8ecdd; --sun: #ff9c78; --sun-wide: #ffe1d5; --on-sun: #0f3329;
+  --ground: light-dark(#f8fcfa, #0e1a16); --card: light-dark(#fff, #192924); --ink: light-dark(#0f3329, #f5f4f6); --soft: light-dark(#4b675d, #bcbac2);
+  --hair: light-dark(#dcebe4, #46434d); --groove: light-dark(#cfe3d9, #38353f);
+  --main-deep: color-mix(in oklab, #c8ecdd, #000 13%); --on-main: #0f3329; --on-main-soft: #4b675d; --line: color-mix(in oklab, #c8ecdd, #000 38%); --tile: color-mix(in oklab, #c8ecdd, #fff 60%); --tile-over: #fff; --half: color-mix(in oklab, #c8ecdd, #000 32%);
+  --act: light-dark(#0f3329, #ff9c78); --on-act: light-dark(#fff, #0f3329); --tint: light-dark(color-mix(in oklab, #c8ecdd, #fff 45%), #3d3a45); --chosen: light-dark(color-mix(in oklab, #c8ecdd, #fff 70%), #33303a);
 }
-:root[data-look="kastanj"] {
-  --blue: #4d2f22; --sun: #eebf7a; --sun-wide: #f6e4c4; --on-sun: #33201a;
-  --ground: light-dark(#faf7f2, #1a120e); --card: light-dark(#fff, #291d18); --ink: light-dark(#33201a, #f3f4f0); --soft: light-dark(#6d5b52, #b9beb9);
-  --hair: light-dark(#e9e1d8, #424944); --groove: light-dark(#e1d7cb, #353c37);
+:root[data-look="citron"] {
+  --main: #fbe88a; --sun: #79b8ea; --sun-wide: #d6eafa; --on-sun: #2a2609;
+  --ground: light-dark(#fefdf6, #191810); --card: light-dark(#fff, #27251a); --ink: light-dark(#2a2609, #f5f4f6); --soft: light-dark(#645f3e, #bcbac2);
+  --hair: light-dark(#ece8d3, #46434d); --groove: light-dark(#e4dfc3, #38353f);
+  --main-deep: color-mix(in oklab, #fbe88a, #000 13%); --on-main: #2a2609; --on-main-soft: #645f3e; --line: color-mix(in oklab, #fbe88a, #000 38%); --tile: color-mix(in oklab, #fbe88a, #fff 60%); --tile-over: #fff; --half: color-mix(in oklab, #fbe88a, #000 32%);
+  --act: light-dark(#2a2609, #79b8ea); --on-act: light-dark(#fff, #2a2609); --tint: light-dark(color-mix(in oklab, #fbe88a, #fff 45%), #3d3a45); --chosen: light-dark(color-mix(in oklab, #fbe88a, #fff 70%), #33303a);
 }
-:root[data-look="lingon"] {
-  --blue: #7c1f2e; --sun: #f4cfa6; --sun-wide: #f9e6d3; --on-sun: #3d131a;
-  --ground: light-dark(#fbf8f5, #1c0f11); --card: light-dark(#fff, #2c1b1e); --ink: light-dark(#3d131a, #f3f4f0); --soft: light-dark(#715a5c, #b9beb9);
-  --hair: light-dark(#ece2dd, #424944); --groove: light-dark(#e4d8d2, #353c37);
-}
-:root[data-look="sand"] {
-  --blue: #ebe0ca; --sun: #86b598; --sun-wide: #d3e6d8; --on-sun: #26352b;
-  --ground: light-dark(#fbf9f4, #181712); --card: light-dark(#fff, #26241d); --ink: light-dark(#26352b, #f3f4f0); --soft: light-dark(#5f6358, #b9beb9);
-  --hair: light-dark(#e8e2d5, #424944); --groove: light-dark(#dfd8c8, #353c37);
-  --blue-deep: color-mix(in oklab, #ebe0ca, #000 13%); --on-blue: #26352b; --on-blue-soft: #5f6358; --line: color-mix(in oklab, #ebe0ca, #000 38%); --tile: color-mix(in oklab, #ebe0ca, #fff 60%); --tile-over: #fff; --half: color-mix(in oklab, #ebe0ca, #000 32%);
-  --act: light-dark(#26352b, #86b598); --on-act: light-dark(#fff, #26352b); --tint: light-dark(color-mix(in oklab, #ebe0ca, #fff 45%), #3a403c); --chosen: light-dark(color-mix(in oklab, #ebe0ca, #fff 70%), #303632);
+:root[data-look="is"] {
+  --main: #d3ebf5; --sun: #f6c945; --sun-wide: #fdefc0; --on-sun: #0d2c3b;
+  --ground: light-dark(#f8fbfd, #0d181e); --card: light-dark(#fff, #18262e); --ink: light-dark(#0d2c3b, #f5f4f6); --soft: light-dark(#4c6470, #bcbac2);
+  --hair: light-dark(#dde8ee, #46434d); --groove: light-dark(#d1e0e7, #38353f);
+  --main-deep: color-mix(in oklab, #d3ebf5, #000 13%); --on-main: #0d2c3b; --on-main-soft: #4c6470; --line: color-mix(in oklab, #d3ebf5, #000 38%); --tile: color-mix(in oklab, #d3ebf5, #fff 60%); --tile-over: #fff; --half: color-mix(in oklab, #d3ebf5, #000 32%);
+  --act: light-dark(#0d2c3b, #f6c945); --on-act: light-dark(#fff, #0d2c3b); --tint: light-dark(color-mix(in oklab, #d3ebf5, #fff 45%), #3d3a45); --chosen: light-dark(color-mix(in oklab, #d3ebf5, #fff 70%), #33303a);
 }
 :root[data-look="skymning"] {
-  --blue: #2a3358; --sun: #f0a987; --sun-wide: #f9ddd0; --on-sun: #1d2340;
-  --ground: light-dark(#f8f7f7, #11142a); --card: light-dark(#fff, #1d2138); --ink: light-dark(#1d2340, #f3f4f0); --soft: light-dark(#5a6079, #b9beb9);
-  --hair: light-dark(#e4e3e8, #424944); --groove: light-dark(#dbdae1, #353c37);
+  --main: #2a3358; --sun: #f0a987; --sun-wide: #f9ddd0; --on-sun: #1d2340;
+  --ground: light-dark(#f8f7f7, #11142a); --card: light-dark(#fff, #1d2138); --ink: light-dark(#1d2340, #f5f4f6); --soft: light-dark(#5a6079, #bcbac2);
+  --hair: light-dark(#e4e3e8, #46434d); --groove: light-dark(#dbdae1, #38353f);
 }
 .looks { position: fixed; z-index: 30; left: 50%; bottom: 14px; translate: -50%; display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; width: max-content; max-width: calc(100vw - 24px); padding: 6px; border-radius: 26px; background: #fff; color: #222; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.1), 0 12px 30px -8px rgb(0 0 0 / 0.4); }
 .looks button { display: flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 14px 0 9px; border: 0; border-radius: 20px; background: none; font-weight: 600; font-size: 14px; }

@@ -32,7 +32,7 @@ describe("exam day", () => {
   });
   it("suggests a pace that is neither slow nor hopeless", () => {
     expect(newPerDay(533, now, exam)).toBe(10);
-    expect(newPerDay(533, exam - 45 * DAY, exam)).toBe(17);
+    expect(newPerDay(533, new Date(2027, 1, 24, 12).getTime(), exam)).toBe(18);
     expect(newPerDay(533, exam - 20 * DAY, exam)).toBe(25);
     expect(newPerDay(533, now, null)).toBe(10);
   });

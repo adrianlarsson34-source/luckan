@@ -1,8 +1,10 @@
+import { useId } from "react";
 import { daysTo, LAST_LAP, MEMORY_DAY, newPerDay, replan, type Deck } from "../core/memory.ts";
 import { isDeck, MEMORY_KEY, useStored } from "./store.ts";
 
 /** Set by UHR: https://www.studera.nu/hogskoleprov/anmalan/forbered/ */
 const EXAMS = ["2027-04-10", "2027-10-24"];
+const PACES = [5, 10, 15, 20, 25, 30, 40, 50];
 export const EXAM_KEY = "luckan.provdag";
 
 const midnight = (day: string) => new Date(`${day}T00:00`).getTime();
@@ -16,12 +18,42 @@ export function useExam() {
   return { day, time: day ? midnight(day) : null, coming, choose };
 }
 
+/** New words a day. The visitor may set their own number, otherwise it follows from the exam day. */
+export function usePace(unseen: number) {
+  const { time } = useExam();
+  const [own, setOwn] = useStored<number>("luckan.nya-per-dag", 0, (saved) => saved === 0 || PACES.includes(saved as number));
+  const suggested = newPerDay(unseen, Date.now(), time);
+  return { pace: own || suggested, own, suggested, setOwn };
+}
+
+export function PacePicker({ unseen, change }: { unseen: number; change(pace: number): void }) {
+  const { own, suggested, setOwn } = usePace(unseen);
+  const id = useId();
+  return (
+    <p className="pace">
+      <label htmlFor={id}>Nya ord per dag</label>
+      <select
+        id={id}
+        value={own}
+        onChange={(event) => {
+          const picked = Number(event.target.value);
+          setOwn(picked);
+          change(picked || suggested);
+        }}
+      >
+        <option value={0}>{suggested} (vårt förslag)</option>
+        {PACES.map((pace) => <option key={pace} value={pace}>{pace}</option>)}
+      </select>
+    </p>
+  );
+}
+
 /** How long it is until the exam, and whether all words will be seen before it. */
 export function ExamDay({ unseen }: { unseen: number }) {
+  const { pace } = usePace(unseen);
   const { day, time, coming, choose } = useExam();
   const [, setDeck] = useStored<Deck>(MEMORY_KEY, {}, isDeck);
   const now = Date.now();
-  const pace = newPerDay(unseen, now, time);
   const last = now + Math.ceil(unseen / pace) * MEMORY_DAY;
   const change = (next: string) => {
     choose(next);

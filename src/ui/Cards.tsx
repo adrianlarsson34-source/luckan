@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { comesBack, comesBackSoon, finishedToday, NEW_PER_DAY, newPerDay, newToday, Rating, review, session, type Deck, type Grade, type Memory } from "../core/memory.ts";
+import { comesBack, comesBackSoon, finishedToday, NEW_PER_DAY, newToday, Rating, review, session, type Deck, type Grade, type Memory } from "../core/memory.ts";
 import { stillWaiting } from "../core/queue.ts";
 import type { Card } from "../core/words.ts";
 import { calm } from "./motion.ts";
 import { play } from "./sound.ts";
 import { isDeck, MEMORY_KEY, useStored } from "./store.ts";
-import { ExamDay, useExam } from "./ExamDay.tsx";
+import { ExamDay, PacePicker, useExam, usePace } from "./ExamDay.tsx";
 import { Example } from "./Example.tsx";
 import { Wall } from "./Wall.tsx";
 
@@ -65,8 +65,9 @@ export function Cards({ cards }: { cards: Card[] }) {
   const [extra, setExtra] = useStored("luckan.extra", { day: 0, words: 0 });
   const { time: exam } = useExam();
   const started = newToday(deck, Date.now());
-  const pace = newPerDay(cards.length - Object.keys(deck).length + started, today, exam);
-  const newLeft = pace + (extra.day === today ? extra.words : 0) - started;
+  const added = extra.day === today ? extra.words : 0;
+  const left = cards.length - Object.keys(deck).length + started;
+  const newLeft = usePace(left).pace + added - started;
   const [queue, setQueue] = useState(() => session(cards, deck, Date.now(), newLeft));
   /** Counts the cards shown, so that each one is dealt anew. */
   const [turn, setTurn] = useState(0);
@@ -144,9 +145,16 @@ export function Cards({ cards }: { cards: Card[] }) {
   };
 
   const more = () => {
-    const words = (extra.day === today ? extra.words : 0) + NEW_PER_DAY;
-    setExtra({ day: today, words });
+    setExtra({ day: today, words: added + NEW_PER_DAY });
     setQueue(session(cards, deck, Date.now(), NEW_PER_DAY));
+  };
+
+  /** A higher number adds words to the pile at once. A lower one is handled where the pile is kept up to date. */
+  const changePace = (pace: number) => {
+    const missing = pace + added - started - queue.filter((word) => !deck[word]).length;
+    if (missing <= 0) return;
+    const free = cards.filter(({ word }) => !deck[word] && !queue.includes(word));
+    setQueue([...queue, ...session(free, {}, Date.now(), missing)]);
   };
 
   // Another tab may have finished some of the words. The card that is being answered stays.
@@ -280,11 +288,12 @@ export function Cards({ cards }: { cards: Card[] }) {
       <p className="told" role="status">
         {last && deck[last.word] && (
           <>
-            <span key={`${last.word} ${deck[last.word]!.reps}`}><b>{last.word}</b> kommer tillbaka {comesBack(deck[last.word]!, now)}</span>
-            <button type="button" onClick={undo}>Ångra</button>
+            <span className="sr">{last.word} kommer tillbaka {comesBack(deck[last.word]!, now)}</span>
+            <button type="button" onClick={undo}>Ångra {last.word}</button>
           </>
         )}
       </p>
+      {left > started && <PacePicker unseen={left} change={changePace} />}
       <Wall deck={deck} words={cards} latest={last?.word} />
       <ExamDay unseen={unseen} />
     </section>
