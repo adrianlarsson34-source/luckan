@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { dailyItem, dayNumber, streak } from "../src/core/daily.ts";
-import { comesBackSoon, forecast, learnedCount, newToday, Rating, review, session, statusOf, type Deck, type Grade } from "../src/core/memory.ts";
+import { comesBack, comesBackSoon, countStatuses, dueWords, finishedToday, forecast, newToday, Rating, review, session, statusOf, strength, type Deck, type Grade } from "../src/core/memory.ts";
 import { seeded } from "../src/core/random.ts";
 import type { MekItem } from "../src/core/types.ts";
 import { glossaryOf, newWordRound, pickWords, type Word } from "../src/core/words.ts";
@@ -82,7 +82,8 @@ describe("spaced repetition", () => {
     expect(days[0]).toBeLessThan(0.02);
     for (let i = 1; i < days.length; i++) expect(days[i]!).toBeGreaterThan(days[i - 1]!);
     expect(statusOf(deck.koncis)).toBe("learned");
-    expect(learnedCount(deck)).toBe(1);
+    expect(countStatuses(words, deck)).toEqual({ new: 199, learning: 0, known: 0, learned: 1 });
+    expect(strength(deck.koncis)).toBe(1);
   });
 
   it("brings a forgotten word back in the same sitting and then waits less than before", () => {
@@ -91,6 +92,35 @@ describe("spaced repetition", () => {
     expect(comesBackSoon(forgotten.koncis!, now)).toBe(true);
     expect(forgotten.koncis!.stability).toBeLessThan(deck.koncis!.stability);
     expect(statusOf(forgotten.koncis)).toBe("learning");
+  });
+
+  it("shows progress from the first answer", () => {
+    const easy = review({}, "koncis", Rating.Easy, start);
+    expect(statusOf(easy.koncis)).toBe("known");
+    expect(finishedToday(easy, start)).toEqual(["koncis"]);
+    const unsure = review({}, "koncis", Rating.Again, start);
+    expect(statusOf(unsure.koncis)).toBe("learning");
+    expect(finishedToday(unsure, start)).toEqual([]);
+    expect(strength(undefined)).toBe(0);
+    expect(strength(unsure.koncis)).toBeLessThan(strength(easy.koncis));
+    expect(strength(easy.koncis)).toBeLessThan(1);
+  });
+
+  it("asks a word from the morning of its day, whatever the hour it was last practised", () => {
+    const { deck, now } = waits([Rating.Good, Rating.Good]);
+    const memory = deck.koncis!;
+    expect(now).toBe(memory.due);
+    const morning = new Date(memory.due).setHours(6, 0, 0, 0);
+    expect(dueWords(deck, morning)).toEqual(["koncis"]);
+    expect(dueWords(deck, morning - 7 * 60 * 60 * 1000)).toEqual([]);
+  });
+
+  it("says when a word comes back", () => {
+    const at = (due: number, days: number) => comesBack({ ...review({}, "koncis", Rating.Easy, start).koncis!, due, scheduled_days: days }, start);
+    expect(at(start + 60_000, 0)).toBe("om en stund");
+    expect(at(start + DAY, 1)).toBe("i morgon");
+    expect(at(start + 3 * DAY, 3)).toBe("på onsdag");
+    expect(at(start + 8 * DAY, 8)).toBe("den 18 januari");
   });
 
   it("survives being saved as text", () => {

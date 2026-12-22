@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { gapCount } from "../core/exam.ts";
-import { dueWords, forecast, statusOf, type Deck } from "../core/memory.ts";
+import { dueWords, forecast, type Deck } from "../core/memory.ts";
 import { decimal, estimate, estimateTogether, VERBAL } from "../core/scale.ts";
 import type { MekItem } from "../core/types.ts";
 import { glossaryOf, type Word, type WordResults } from "../core/words.ts";
 import { range, Scale, type Part } from "./Scale.tsx";
 import { ENOUGH, firstTries, firstWordTries, MEMORY_KEY, useStored, WORD_RESULTS_KEY, type Progress, type Tries } from "./store.ts";
+import { Wall } from "./Wall.tsx";
 
 const PARTS: { id: Part; name: string }[] = [
   { id: "hela", name: "Hela verbala delen" },
@@ -82,7 +83,7 @@ export function Stats({ progress, items, words, practise, reset }: {
       {part === "ord" && (
         <>
           <Level name="ord" tries={ord} unit="ord i ordtestet" href="#ordtest" />
-          <WordStats deck={deck} words={words} tries={ord} />
+          <WordStats deck={deck} words={words} />
         </>
       )}
       {part === "mek" && (
@@ -130,28 +131,17 @@ function Whole({ ord, mek, show }: { ord: Tries; mek: Tries; show(part: Part): v
   );
 }
 
-function WordStats({ deck, words, tries }: { deck: Deck; words: Word[]; tries: Tries }) {
+function WordStats({ deck, words }: { deck: Deck; words: Word[] }) {
   const now = Date.now();
-  const count = { new: 0, learning: 0, learned: 0 };
-  for (const { word } of words) count[statusOf(deck[word])]++;
   const coming = forecast(deck, now);
   const most = Math.max(1, ...coming);
   const day = (i: number) => (i === 0 ? "I dag" : new Date(now + i * 86400000).toLocaleDateString("sv-SE", { weekday: "short" }));
   const due = dueWords(deck, now).length;
   return (
-    <div className="split">
+    <>
+      <Wall deck={deck} words={words} />
       <div className="paper">
-        <h2>Ord: så långt har du kommit</h2>
-        <Bars rows={[
-          { name: "Sitter", right: count.learned, total: words.length },
-          { name: "Lär dig", right: count.learning, total: words.length },
-          { name: "Nya", right: count.new, total: words.length },
-          { name: "Rätt i test", right: tries.right, total: tries.total },
-        ]} />
-        <p>Ett ord sitter när du väntas minnas det i minst tre veckor.</p>
-      </div>
-      <div className="paper">
-        <h2>Ord att repetera</h2>
+        <h2>Ord att repetera de närmaste dagarna</h2>
         <ol className="week">
           {coming.map((number, i) => (
             <li key={i}><b>{number}</b><i style={{ height: `${(number / most) * 84}px` }} /><span>{day(i)}</span></li>
@@ -159,7 +149,7 @@ function WordStats({ deck, words, tries }: { deck: Deck; words: Word[]; tries: T
         </ol>
         <a className="main" href="#ordkort">{due ? `Repetera ${due} ord` : "Lär dig nya ord"}</a>
       </div>
-    </div>
+    </>
   );
 }
 

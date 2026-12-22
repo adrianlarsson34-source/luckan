@@ -1,9 +1,10 @@
 import { useMemo, useState } from "react";
-import { statusOf, type Deck } from "../core/memory.ts";
+import { comesBack, statusOf, type Deck } from "../core/memory.ts";
 import type { Card } from "../core/words.ts";
+import { STATUS_NAMES } from "./Wall.tsx";
 import { MEMORY_KEY, useStored } from "./store.ts";
 
-const FILTERS = { all: "Alla", new: "Nya", learning: "Lär dig", learned: "Sitter" } as const;
+const FILTERS = { all: "Alla", ...STATUS_NAMES } as const;
 type Filter = keyof typeof FILTERS;
 
 /** Every word with its meaning, to look up or read through. */
@@ -32,7 +33,11 @@ export function WordList({ cards }: { cards: Card[] }) {
       {shown.length ? (
         <dl className="glossary wide">
           {shown.map(({ word, meaning }) => (
-            <div key={word}><dt>{word}</dt><dd>{meaning}</dd></div>
+            <div key={word}>
+              <dt>{word}</dt>
+              <dd>{meaning}</dd>
+              {deck[word] && <dd className="next">Kommer tillbaka {comesBack(deck[word], Date.now())}</dd>}
+            </div>
           ))}
         </dl>
       ) : (

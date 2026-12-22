@@ -1,58 +1,128 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { comesBackSoon, learnedCount, NEW_PER_DAY, newToday, Rating, review, session, type Deck, type Grade } from "../core/memory.ts";
+import { comesBack, comesBackSoon, finishedToday, NEW_PER_DAY, newToday, Rating, review, session, type Deck, type Grade } from "../core/memory.ts";
 import type { Card } from "../core/words.ts";
 import { calm } from "./motion.ts";
 import { play } from "./sound.ts";
 import { MEMORY_KEY, useStored } from "./store.ts";
+import { Wall } from "./Wall.tsx";
 
-const GRADES: { grade: Grade; name: string; hint: string; kind: string }[] = [
-  { grade: Rating.Again, name: "Minns inte", hint: "fel eller nästan", kind: "again" },
-  { grade: Rating.Hard, name: "Svårt", hint: "rätt till slut", kind: "hard" },
-  { grade: Rating.Good, name: "Minns", hint: "rätt", kind: "good" },
-  { grade: Rating.Easy, name: "Lätt", hint: "rätt direkt", kind: "easy" },
+const GRADES: { grade: Grade; name: string; hint: string }[] = [
+  { grade: Rating.Again, name: "Minns inte", hint: "fel eller nästan" },
+  { grade: Rating.Hard, name: "Svårt", hint: "rätt till slut" },
+  { grade: Rating.Good, name: "Minns", hint: "rätt" },
+  { grade: Rating.Easy, name: "Lätt", hint: "rätt direkt" },
 ];
+/** A second tap this soon after turning the card is a slip, not an answer. */
+const SLIP = 300;
+/** With more words than this, today's row becomes one bar. */
+const MOST_SLOTS = 30;
+
+/** Today's words: one small gap each, half full while the word is still coming back. */
+function Today({ done, started, total }: { done: number; started: number; total: number }) {
+  return (
+    <div className="today">
+      <p><b>{done}</b> av {total} klara i dag</p>
+      {total > MOST_SLOTS ? (
+        <div className="slots" aria-hidden="true"><i className="bar-slot next"><b style={{ width: `${(100 * done) / total}%` }} /></i></div>
+      ) : (
+        <div className="slots" aria-hidden="true">
+          {Array.from({ length: total }, (_, i) => (
+            <i key={i} className={i < done ? "done" : i === done ? "next" : ""}>
+              <b style={{ width: i < done ? "100%" : i < done + started ? "50%" : 0 }} />
+            </i>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** The words finished today, grouped by the day they come back. */
+function ComingBack({ deck, words }: { deck: Deck; words: string[] }) {
+  const now = Date.now();
+  const groups = new Map<string, string[]>();
+  for (const word of words.toSorted((a, b) => deck[a]!.due - deck[b]!.due)) {
+    const when = comesBack(deck[word]!, now);
+    groups.set(when, [...(groups.get(when) ?? []), word]);
+  }
+  return (
+    <dl className="coming">
+      {[...groups].map(([when, list]) => (
+        <div key={when}><dt>{when}</dt><dd>{list.join(", ")}</dd></div>
+      ))}
+    </dl>
+  );
+}
 
 /** Word cards with spaced repetition: each word comes back just before it is likely to be forgotten. */
 export function Cards({ cards }: { cards: Card[] }) {
   const [deck, setDeck] = useStored<Deck>(MEMORY_KEY, {});
   const [queue, setQueue] = useState(() => session(cards, deck, Date.now(), NEW_PER_DAY - newToday(deck, Date.now())));
   const [open, setOpen] = useState(false);
-  const [done, setDone] = useState(0);
-  const top = useRef<HTMLButtonElement>(null);
+  /** The latest answer, and how things were before it. */
+  const [last, setLast] = useState<{ word: string; deck: Deck; queue: string[] } | null>(null);
+  const page = useRef<HTMLElement>(null);
+  const top = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; dx: number } | null>(null);
   const swiped = useRef(false);
   const leaving = useRef(false);
+  const openedAt = useRef(0);
   const byWord = useMemo(() => new Map(cards.map((card) => [card.word, card])), [cards]);
   const card = queue.length ? byWord.get(queue[0]!) : undefined;
 
   const flip = () => {
+    if (leaving.current) return;
     play("flip");
+    openedAt.current = performance.now();
     setOpen((value) => !value);
   };
 
-  const answer = async (grade: Grade) => {
-    if (!card || !open || leaving.current) return;
-    leaving.current = true;
-    const known = grade !== Rating.Again;
+  /** A word that comes back today goes under the pile. A finished one drops into today's row. */
+  const leave = async (again: boolean) => {
     const element = top.current;
-    if (element && !calm()) {
-      const from = getComputedStyle(element).translate;
-      await element.animate(
-        [{ translate: from === "none" ? "0px 0px" : from }, { translate: `${known ? 130 : -130}% ${known ? -8 : 30}%`, rotate: known ? "14deg" : "-20deg", opacity: 0 }],
-        { duration: 280, easing: "ease-in", fill: "forwards" },
-      ).finished.catch(() => {});
-    }
-    play(known ? "right" : "wrong");
+    if (!element || calm()) return;
+    const { translate } = getComputedStyle(element);
+    const from = { translate: translate === "none" ? "0px 0px" : translate, scale: "1", opacity: 1 };
+    const gap = page.current?.querySelector(".slots .next")?.getBoundingClientRect();
+    const box = element.getBoundingClientRect();
+    const [x, y] = from.translate.split(" ").map(parseFloat) as [number, number?];
+    const steps = again || !gap
+      ? [from, { translate: "0px 34px", scale: "0.9", rotate: "2.5deg", opacity: 0 }]
+      : [
+          from,
+          { translate: "0px 0px", scale: "0.3", rotate: "-6deg", opacity: 1, offset: 0.45 },
+          {
+            translate: `${gap.x + gap.width / 2 - box.x - box.width / 2 + x}px ${gap.y + gap.height / 2 - box.y - box.height / 2 + (y ?? 0)}px`,
+            scale: String(gap.width / box.width),
+            opacity: 1,
+          },
+        ];
+    await element.animate(steps, { duration: again ? 240 : 420, easing: "ease-in-out", fill: "forwards" }).finished.catch(() => {});
+  };
+
+  const answer = async (grade: Grade) => {
+    if (!card || !open || leaving.current || performance.now() - openedAt.current < SLIP) return;
+    leaving.current = true;
     const now = Date.now();
     const next = review(deck, card.word, grade, now);
-    const rest = queue.slice(1);
     const again = comesBackSoon(next[card.word]!, now);
+    await leave(again);
+    play(grade === Rating.Again ? "wrong" : "right");
+    const rest = queue.slice(1);
+    setLast({ word: card.word, deck, queue });
     setDeck(next);
     // A word that needs another look comes back after a few others.
     setQueue(again ? rest.toSpliced(grade === Rating.Again ? 3 : 7, 0, card.word) : rest);
-    if (!again) setDone((n) => n + 1);
     setOpen(false);
     leaving.current = false;
+  };
+
+  const undo = () => {
+    if (!last || leaving.current) return;
+    setDeck(last.deck);
+    setQueue(last.queue);
+    setLast(null);
+    setOpen(true);
   };
 
   useEffect(() => {
@@ -71,25 +141,30 @@ export function Cards({ cards }: { cards: Card[] }) {
     return () => window.removeEventListener("keydown", onKey);
   });
 
+  const now = Date.now();
+  const finished = finishedToday(deck, now);
   const unseen = cards.length - Object.keys(deck).length;
+  const settle = (element: HTMLElement) => {
+    element.style.translate = element.style.rotate = "";
+  };
   return (
-    <section className="page cards">
+    <section className="page cards" ref={page}>
       <div className="heading">
         <h1>Repetera ord</h1>
-        <p className="streak"><b>{learnedCount(deck)}</b> av {cards.length} ord sitter</p>
+        {finished.length + queue.length > 0 && (
+          <Today done={finished.length} started={queue.filter((word) => deck[word] && deck[word].last_review >= new Date(now).setHours(0, 0, 0, 0)).length} total={finished.length + queue.length} />
+        )}
       </div>
       {card ? (
-        <>
-          <div className="stack">
-            {queue.slice(1, 3).reverse().map((next, i, shown) => (
-              <div key={next} className="sheet" style={{ rotate: `${(shown.length - i) * 2.5}deg` }} aria-hidden="true" />
-            ))}
+        <div className="stack">
+          {queue.slice(1, 3).reverse().map((next, i, shown) => (
+            <div key={next} className="sheet" style={{ rotate: `${(shown.length - i) * 2.5}deg` }} aria-hidden="true" />
+          ))}
+          <div key={`${card.word} ${deck[card.word]?.reps ?? 0}`} ref={top} className={open ? "flip open" : "flip"}>
             <button
-              key={`${card.word} ${deck[card.word]?.reps ?? 0}`}
-              ref={top}
               type="button"
-              className={open ? "flip open" : "flip"}
-              aria-label={open ? `${card.word}: ${card.meaning}` : `${card.word}. Vänd kortet.`}
+              className="face"
+              aria-label={open ? `${card.word}: ${card.meaning}. Vänd tillbaka.` : `${card.word}. Visa svaret.`}
               onClick={() => (swiped.current ? (swiped.current = false) : flip())}
               onPointerDown={(event) => {
                 swiped.current = false;
@@ -103,45 +178,52 @@ export function Cards({ cards }: { cards: Card[] }) {
                 drag.current.dx = dx;
                 if (Math.abs(dx) > 8) swiped.current = true;
                 if (swiped.current) {
-                  event.currentTarget.style.translate = `${dx}px 0`;
-                  event.currentTarget.style.rotate = `${dx / 24}deg`;
+                  top.current!.style.translate = `${dx}px 0px`;
+                  top.current!.style.rotate = `${dx / 24}deg`;
                 }
               }}
-              onPointerUp={(event) => {
+              onPointerUp={() => {
                 const dx = drag.current?.dx ?? 0;
                 drag.current = null;
                 if (Math.abs(dx) > 110) return void answer(dx > 0 ? Rating.Good : Rating.Again);
-                event.currentTarget.style.translate = event.currentTarget.style.rotate = "";
+                settle(top.current!);
               }}
-              onPointerCancel={(event) => {
+              onPointerCancel={() => {
                 drag.current = null;
-                event.currentTarget.style.translate = event.currentTarget.style.rotate = "";
+                settle(top.current!);
               }}
             >
               <span className="inner">
-                <span className="front"><b>{card.word}</b><small>Säg vad det betyder, vänd sedan</small></span>
-                <span className="back"><small>{card.word}</small><b>{card.meaning}</b></span>
+                <span className="front">
+                  <b>{card.word}</b>
+                  <span className="blank">{!last && "Säg vad det betyder"}</span>
+                  <span className="reveal">Visa svaret</span>
+                </span>
+                <span className="back"><span>{card.word}</span><b>{card.meaning}</b></span>
               </span>
             </button>
+            {open && (
+              <div className="grades" role="group" aria-label="Hur gick det?">
+                {GRADES.map(({ grade, name, hint }) => (
+                  <button key={name} type="button" onClick={() => void answer(grade)}>
+                    <b>{name}</b>
+                    <small>{hint}</small>
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
-          {open ? (
-            <div className="grades" role="group" aria-label="Hur gick det?">
-              {GRADES.map(({ grade, name, hint, kind }) => (
-                <button key={kind} type="button" className={kind} onClick={() => void answer(grade)}>
-                  <b>{name}</b>
-                  <small>{hint}</small>
-                </button>
-              ))}
-            </div>
-          ) : (
-            <button type="button" className="main reveal" onClick={flip}>Visa svaret</button>
-          )}
-          <p className="lead">{queue.length} kvar just nu. Välj hur det gick, så räknar sidan ut när du behöver se ordet igen. <a href="#om">Så fungerar det</a></p>
-        </>
+        </div>
       ) : (
         <div className="paper">
-          <h2 className="big">{done ? "Klart för i dag" : "Inget att repetera just nu"}</h2>
-          <p>{done ? `Du gick igenom ${done} ord. ` : ""}Orden kommer tillbaka strax innan du riskerar att glömma dem. Kom tillbaka i morgon, det ger mer än att plugga allt på en gång.</p>
+          <h2 className="big">{finished.length ? "Klart för i dag" : "Inget att repetera just nu"}</h2>
+          {finished.length > 0 && (
+            <>
+              <p>Du har gått igenom {finished.length} ord. Här ser du när de kommer tillbaka, strax innan du riskerar att glömma dem:</p>
+              <ComingBack deck={deck} words={finished} />
+            </>
+          )}
+          <p>Kom tillbaka i morgon. Lite varje dag ger mer än att plugga allt på en gång.</p>
           <div className="go">
             <a className="main" href="#ordtest">Gör ett ordtest</a>
             {unseen > 0 && (
@@ -152,6 +234,15 @@ export function Cards({ cards }: { cards: Card[] }) {
           </div>
         </div>
       )}
+      <p className="told" role="status">
+        {last && deck[last.word] && (
+          <>
+            <span key={`${last.word} ${deck[last.word]!.reps}`}><b>{last.word}</b> kommer tillbaka {comesBack(deck[last.word]!, now)}</span>
+            <button type="button" onClick={undo}>Ångra</button>
+          </>
+        )}
+      </p>
+      <Wall deck={deck} words={cards} latest={last?.word} />
     </section>
   );
 }

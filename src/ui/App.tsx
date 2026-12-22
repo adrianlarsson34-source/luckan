@@ -234,7 +234,9 @@ export function App() {
               {level && (
                 <a className="streak" href="#framsteg">Din nivå <b>ca {level}</b></a>
               )}
-              <div className="filters">
+              <details className="narrow" open={innerWidth > 760}>
+                <summary>Välj uppgifter</summary>
+                <div className="filters">
                 <label>
                   Luckor
                   <select id="filter-gaps" value={filter.gaps} onChange={(event) => { const next = { ...filter, gaps: Number(event.target.value) }; setFilter(next); newRound(next); }}>
@@ -247,7 +249,8 @@ export function App() {
                     <option value={0}>Alla</option><option value={1}>Lätt</option><option value={2}>Medel</option><option value={3}>Svår</option>
                   </select>
                 </label>
-              </div>
+                </div>
+              </details>
             </div>
             <Sheet
               session={practice}
@@ -330,6 +333,7 @@ export function App() {
             <h2>Så fungerar repetitionen</h2>
             <p>Två saker har starkt stöd i forskningen om inlärning: att försöka minnas svaret innan man ser det, och att sprida ut repetitionen över tid. En genomgång finns <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10950551">här</a>. Därför ska du först säga vad ordet betyder och sedan vända kortet.</p>
             <p>När ordet kommer tillbaka avgörs av FSRS, en öppen modell för hur vi glömmer. Den uppskattar hur väl du minns varje ord och visar det igen när chansen att du minns har sjunkit till 90 procent. I en <a href="https://expertium.github.io/Benchmark.html">jämförelse på 350 miljoner repetitioner</a> gissade den bättre än den äldre metoden SM-2 för nästan alla användare. Jämförelsen är delvis gjord av den som skapade FSRS.</p>
+            <p>Ett ord går från Ny till Övar när du sett det, till Kan när det dröjer minst en dag till nästa gång och till Sitter när du väntas minnas det i minst tre veckor. Därför kan inget ord sitta första dagen, hur lätt det än känns. Glömmer du ordet går det tillbaka till Övar.</p>
             <h2>Så räknas den normerade poängen</h2>
             <p>Vi tar din andel rätt, räknar om den till antal rätt av 80 och läser av UHR:s tabell för verbala delen från senaste provet. Det finns ingen officiell tabell för bara ord eller bara MEK, så poängen är en uppskattning. Bara första gången du ser en uppgift eller ett ord i ordtestet räknas i din nivå.</p>
             <h2>Dina svar stannar hos dig</h2>

@@ -55,10 +55,24 @@ export function review(deck: Deck, word: string, grade: Grade, now: number): Dec
   };
 }
 
-/** Whether a word should come back in the same sitting. */
-export const comesBackSoon = (memory: Memory, now: number) => memory.due - now <= SOON;
-
 const startOfDay = (now: number) => new Date(now).setHours(0, 0, 0, 0);
+const daysUntil = (due: number, now: number) => Math.max(0, Math.round((startOfDay(due) - startOfDay(now)) / DAY));
+
+/**
+ * Whether a word should be asked now. A word put off by days is ready from the morning of its day,
+ * so nobody has to wait for the hour they happened to practise last time.
+ */
+export const comesBackSoon = (memory: Memory, now: number) =>
+  memory.scheduled_days >= 1 ? startOfDay(memory.due) <= now : memory.due - now <= SOON;
+
+/** When the word comes back, as the end of a sentence. */
+export function comesBack(memory: Memory, now: number): string {
+  if (comesBackSoon(memory, now)) return "om en stund";
+  const days = daysUntil(memory.due, now);
+  if (days <= 1) return days ? "i morgon" : "senare i dag";
+  if (days < 7) return `på ${new Date(memory.due).toLocaleDateString("sv-SE", { weekday: "long" })}`;
+  return `den ${new Date(memory.due).toLocaleDateString("sv-SE", { day: "numeric", month: "long" })}`;
+}
 
 export const dueWords = (deck: Deck, now: number) =>
   Object.keys(deck).filter((word) => comesBackSoon(deck[word]!, now)).sort((a, b) => deck[a]!.due - deck[b]!.due);
@@ -73,17 +87,34 @@ export function session(cards: readonly Card[], deck: Deck, now: number, newLimi
   return [...dueWords(deck, now).filter((word) => known.has(word)), ...fresh.map(({ word }) => word)];
 }
 
-export type Status = "new" | "learning" | "learned";
-export const statusOf = (memory: Memory | undefined): Status =>
-  !memory ? "new" : memory.state === State.Review && memory.stability >= LEARNED_DAYS ? "learned" : "learning";
+/** Words that have been practised today and are finished for the day. */
+export const finishedToday = (deck: Deck, now: number) =>
+  Object.keys(deck).filter((word) => deck[word]!.last_review >= startOfDay(now) && !comesBackSoon(deck[word]!, now));
 
-export const learnedCount = (deck: Deck) => Object.values(deck).filter((memory) => statusOf(memory) === "learned").length;
+/** new: never seen. learning: still asked several times a day. known: put off by days. learned: put off by weeks. */
+export type Status = "new" | "learning" | "known" | "learned";
+export const statusOf = (memory: Memory | undefined): Status =>
+  !memory ? "new" : memory.state !== State.Review ? "learning" : memory.stability >= LEARNED_DAYS ? "learned" : "known";
+
+/** How firmly a word is remembered, from 0 for a new word to 1 for a learned one. */
+export function strength(memory: Memory | undefined): number {
+  const status = statusOf(memory);
+  if (status === "new") return 0;
+  if (status === "learning") return 0.15;
+  return Math.min(1, 0.25 + (0.75 * Math.log(1 + memory!.stability)) / Math.log(1 + LEARNED_DAYS));
+}
+
+export function countStatuses(words: readonly Card[], deck: Deck): Record<Status, number> {
+  const count = { new: 0, learning: 0, known: 0, learned: 0 };
+  for (const { word } of words) count[statusOf(deck[word])]++;
+  return count;
+}
 
 /** How many words are due on each of the coming days. The first number is today, with anything overdue. */
 export function forecast(deck: Deck, now: number, days = 7): number[] {
   const counts = Array.from({ length: days }, () => 0);
   for (const { due } of Object.values(deck)) {
-    const day = Math.max(0, Math.round((startOfDay(due) - startOfDay(now)) / DAY));
+    const day = daysUntil(due, now);
     if (day < days) counts[day]!++;
   }
   return counts;
