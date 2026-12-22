@@ -1,6 +1,6 @@
 # Luckan
 
-En fri övningssida för MEK (meningskomplettering) på högskoleprovet. Besökaren fyller luckor i korta texter, får en förklaring till varje svarsförslag, gör provpass på tid, löser Dagens lucka, övar på ordkort och kan låta AI skapa nya uppgifter.
+En fri övningssida för den verbala delen av högskoleprovet: ord, läsförståelse på svenska (LÄS) och engelska (ELF) och meningskomplettering (MEK). Besökaren övar i egen takt med en förklaring till varje svar, gör hela provpass på tid, repeterar ord med kort, tävlar mot en kompis genom en länk och ser sin nivå i normerad poäng. Med en API-nyckel kan AI skapa nya MEK-uppgifter.
 
 Byggd med TypeScript, React och Claude. Inget konto, ingen databas: resultaten sparas i besökarens webbläsare.
 
@@ -23,6 +23,12 @@ Allt utgår från luckan. Orden är fysiska brickor: rätt ord sitter, fel ord f
 ## Ord och repetition
 
 `src/data/words.json` har 2 469 ord med en rätt och fyra felaktiga betydelser, som i delprovet ORD. Ord med fältet `exam` har kommit på ett riktigt prov. 991 av dem har provets egna alternativ, från UHR:s provhäften och SweSAT Synonyms 1.1 (Yvonne Adesam och Lars Borin, Språkbanken Text, CC BY 4.0, urvalet är bearbetat). Repetitionen (`src/core/memory.ts`) bygger på FSRS genom paketet `ts-fsrs`: varje ord visas igen när chansen att minnas det har sjunkit till 90 procent.
+
+Målet (`src/core/goal.ts`) är ett antal ord som besökaren väljer själv. Förslaget är samma andel av 1 500 ord som den önskade poängen kräver av frågorna. Det är vår uppskattning, eftersom det inte finns någon statistik som kopplar antal ord till poäng.
+
+## Läsförståelse och hela provpass
+
+`src/data/reading.json` har 30 texter med 120 frågor. Varje fråga har ett citat, `quote`, som markeras i texten när besökaren har svarat. `src/core/reading.ts` sätter ihop hela provpass med 10 ord, 10 LÄS, 10 MEK och 10 ELF, i provets ordning. Texterna hämtas först när någon öppnar dem, eftersom de är långa.
 
 ## Normerad poäng
 
