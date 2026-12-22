@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { comesBack, comesBackSoon, dueWords, finishedToday, NEW_PER_DAY, newToday, Rating, review, session, type Deck, type Grade, type Memory } from "../core/memory.ts";
-import { afterAnswer, LAP, stillWaiting } from "../core/queue.ts";
+import { afterAnswer, LAP, lapName, stillWaiting } from "../core/queue.ts";
 import type { MekItem } from "../core/types.ts";
 import type { Card } from "../core/words.ts";
 import { calm } from "./motion.ts";
@@ -197,6 +197,14 @@ export function Cards({ cards, items, answers }: { cards: Card[]; /** The MEK qu
     if (left.length !== queue.length) setQueue(left);
   }, [deck, open, queue, newLeft]);
 
+  // Missed words come back within the hour, also when the page is left open at the end.
+  const [, look] = useState(0);
+  useEffect(() => {
+    if (queue.length) return;
+    const timer = setInterval(() => look((n) => n + 1), 30_000);
+    return () => clearInterval(timer);
+  }, [queue.length]);
+
   // The buttons vanish with the card, so the keyboard moves to the next one.
   useEffect(() => {
     if (turn) (face.current ?? onward.current)?.focus({ preventScroll: true });
@@ -204,7 +212,7 @@ export function Cards({ cards, items, answers }: { cards: Card[]; /** The MEK qu
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.ctrlKey || event.metaKey || event.altKey || event.repeat || !card || (event.target as HTMLElement).closest("select, dialog")) return;
+      if (event.ctrlKey || event.metaKey || event.altKey || event.repeat || !card || (event.target as HTMLElement).closest("input, select, dialog")) return;
       const picked = GRADES[Number(event.key) - 1];
       if (picked) void answer(picked.grade);
       else if (event.key === "ArrowRight") void answer(Rating.Good);
@@ -223,6 +231,9 @@ export function Cards({ cards, items, answers }: { cards: Card[]; /** The MEK qu
   const lapDone = lap.filter((word) => finished.includes(word));
   const lapLeft = lap.filter((word) => queue.includes(word) && !finished.includes(word));
   const right = lapDone.filter((word) => recalled[word]).length;
+  /** Words that have become due again while the last page was shown. */
+  const ready = queue.length ? 0 : dueWords(deck, now).filter((word) => byWord.has(word)).length;
+  const laterToday = finished.some((word) => deck[word]!.scheduled_days < 1);
   const unseen = cards.length - Object.keys(deck).length;
   const settle = (element: HTMLElement) => {
     element.style.translate = element.style.rotate = "";
@@ -317,16 +328,17 @@ export function Cards({ cards, items, answers }: { cards: Card[]; /** The MEK qu
         </div>
       ) : (
         <div className="paper">
-          <h2 className="big">{finished.length ? "Klart för i dag" : "Inget att repetera just nu"}</h2>
+          <h2 className="big">{ready ? "Dags att repetera igen" : finished.length ? (laterToday ? "Klart för nu" : "Klart för i dag") : "Inget att repetera just nu"}</h2>
           {finished.length > 0 && (
             <>
               <p>Du har gått igenom {finished.length} ord. Här ser du när de kommer tillbaka, strax innan du riskerar att glömma dem:</p>
               <ComingBack deck={deck} words={finished} />
             </>
           )}
-          <p>Kom tillbaka i morgon. Lite varje dag ger mer än att plugga allt på en gång.</p>
+          <p>{ready ? "Orden du missade är redo för ett nytt försök." : `Kom tillbaka ${laterToday ? "om en timme eller i morgon" : "i morgon"}. Lite varje dag ger mer än att plugga allt på en gång.`}</p>
           <div className="go">
-            <a className="main" href="#ordtest">Gör ett ordtest</a>
+            {ready > 0 && <button type="button" className="main" onClick={() => nextLap(LAP)}>{lapName(ready)}</button>}
+            <a className={ready ? "quiet" : "main"} href="#ordtest">Gör ett ordtest</a>
             {unseen > 0 && (
               <button type="button" className="quiet" onClick={more}>
                 Ta {Math.min(NEW_PER_DAY, unseen)} nya ord till

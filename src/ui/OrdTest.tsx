@@ -72,7 +72,7 @@ export function OrdTest({ words }: { words: Word[] }) {
   });
 
   return (
-    <section className="page">
+    <section className="page at-work">
       <h1>Ordtest</h1>
       <div className="desk solo">
         <div className="track" role="group" aria-label="Ord i testet">
@@ -122,7 +122,7 @@ export function OrdTest({ words }: { words: Word[] }) {
               right={asked.filter((_, i) => right(i)).length}
               total={asked.length}
               cards={asked}
-              detail="Orden du missade kommer tillbaka när du repeterar."
+              detail={asked.every((_, i) => right(i)) ? "Full pott!" : "Orden du missade kommer tillbaka när du repeterar."}
               again={again}
               againLabel="Nytt ordtest"
             />

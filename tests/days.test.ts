@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addAnswers, calendar, dayKey, daysInRow, withTraces } from "../src/core/days.ts";
+import { addAnswers, dayKey, daysInRow, monthOf, monthsTo, thisWeek, withTraces } from "../src/core/days.ts";
 import { hardest, Rating, remembered, review, type Deck } from "../src/core/memory.ts";
 import { merge } from "../src/core/sync.ts";
 
@@ -15,10 +15,22 @@ describe("the days someone has practised", () => {
     expect(daysInRow(addAnswers(two, now), now)).toBe(3);
     expect(daysInRow(two, now + DAY)).toBe(0);
   });
-  it("shows whole weeks and leaves the days to come open", () => {
-    const weeks = calendar(addAnswers({}, now, 3), now, 2);
-    expect(weeks.map((week) => week[0]!.day)).toEqual(["2027-01-04", "2027-01-11"]);
-    expect(weeks[1]!.map(({ count }) => count)).toEqual([0, 0, 3, null, null, null, null]);
+  it("shows a whole month that starts on the right weekday, and leaves the days to come open", () => {
+    const { before, days } = monthOf(addAnswers({}, now, 3), now, 0);
+    // The first of January 2027 is a Friday.
+    expect(before).toBe(4);
+    expect(days).toHaveLength(31);
+    expect(days.slice(11, 14)).toEqual([{ day: "2027-01-12", count: 0 }, { day: "2027-01-13", count: 3 }, { day: "2027-01-14", count: null }]);
+    expect(monthOf({}, now, -1).days[0]!.day).toBe("2026-12-01");
+    expect(monthOf({}, now, 1).days).toHaveLength(28);
+  });
+  it("counts months across a new year", () => {
+    expect(monthsTo("2027-04-10", now)).toBe(3);
+    expect(monthsTo("2026-12-21", now)).toBe(-1);
+  });
+  it("counts a week from Monday", () => {
+    const days = addAnswers(addAnswers(addAnswers({}, now, 3), now - 2 * DAY, 4), now - 3 * DAY, 50);
+    expect(thisWeek(days, now)).toBe(7);
   });
   it("does not let old traces change what has been counted", () => {
     expect(withTraces({ [dayKey(now)]: 7 }, [now, now - DAY])).toEqual({ [dayKey(now)]: 7, [dayKey(now - DAY)]: 1 });

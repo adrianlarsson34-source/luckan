@@ -16,16 +16,33 @@ export function withTraces(days: Days, times: readonly number[]): Days {
   return all;
 }
 
-/** Whole weeks from Monday to Sunday, the current one last. Days to come are null. */
-export function calendar(days: Days, now: number, weeks: number): { day: string; count: number | null }[][] {
-  const monday = -((new Date(now).getDay() + 6) % 7);
-  return Array.from({ length: weeks }, (_, week) =>
-    Array.from({ length: 7 }, (_, i) => {
-      const at = monday + (week - weeks + 1) * 7 + i;
-      const day = dayKey(shift(now, at));
-      return { day, count: at > 0 ? null : (days[day] ?? 0) };
+/** Every day of a month in order. `offset` counts months from the current one, so -1 is the month before. Days to come are null. */
+export function monthOf(days: Days, now: number, offset: number) {
+  const today = new Date(now);
+  const first = new Date(today.getFullYear(), today.getMonth() + offset, 1, 12);
+  const length = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+  return {
+    first: first.getTime(),
+    /** Empty places before the first day, in weeks that start on Monday. */
+    before: (first.getDay() + 6) % 7,
+    days: Array.from({ length }, (_, i) => {
+      const day = dayKey(shift(first.getTime(), i));
+      return { day, count: day > dayKey(now) ? null : (days[day] ?? 0) };
     }),
-  );
+  };
+}
+
+/** Months from the current one to the one that holds a day, such as "2027-04-10". Earlier months are negative. */
+export function monthsTo(day: string, now: number): number {
+  const [year, month] = day.split("-").map(Number) as [number, number];
+  const today = new Date(now);
+  return (year - today.getFullYear()) * 12 + month - 1 - today.getMonth();
+}
+
+/** Answers from Monday up to now. */
+export function thisWeek(days: Days, now: number): number {
+  const since = (new Date(now).getDay() + 6) % 7;
+  return Array.from({ length: since + 1 }, (_, back) => days[dayKey(shift(now, -back))] ?? 0).reduce((sum, count) => sum + count, 0);
 }
 
 /** Days in a row, up to today, or up to yesterday if today is still open. */

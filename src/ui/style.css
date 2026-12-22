@@ -23,7 +23,7 @@
   --ground: light-dark(#f7f5ee, #0f1d19);
   --card: light-dark(#fff, #182b26);
   --ink: light-dark(#16302a, #f0f4ee);
-  --soft: light-dark(#56665f, #aebfb6);
+  --soft: light-dark(#53635c, #aebfb6);
   --hair: light-dark(#e4e1d5, #2f463f);
   --act: light-dark(var(--main), var(--sun));
   --on-act: light-dark(#fff, var(--on-sun));
@@ -80,7 +80,8 @@ a.sound { display: grid; place-items: center; text-decoration: none; }
 .sign { font: 700 27.5vw/1 var(--head); letter-spacing: -0.055em; text-decoration: none; white-space: nowrap; }
 .sign i { transform-origin: 0 100%; transform: rotate(-3deg); }
 .foot > div { color: var(--on-main-soft); font-size: 15px; }
-.foot nav { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.foot nav { display: flex; flex-wrap: wrap; gap: 0 22px; }
+.foot nav a { padding-block: 5px; }
 
 /* Changing page: the new one opens like a gap in the old one. */
 ::view-transition-old(root) { animation: 0.5s ease both back; }
@@ -683,7 +684,7 @@ html:has(.queue[open]) { overflow: hidden; }
 
 /* Synonyms */
 .synonyms { display: block; font: 500 17px/1.35 var(--sans); }
-.synonyms small { font-size: 14px; opacity: 0.7; margin-right: 4px; }
+.synonyms small { font-size: 14px; opacity: 0.85; margin-right: 4px; }
 .back .synonyms { font: 500 17px/1.35 var(--sans); }
 .peek .synonyms small { margin-top: 0; }
 
@@ -701,7 +702,7 @@ html:has(.queue[open]) { overflow: hidden; }
 .timed + .paper .ask { top: 98px; }
 /* The clock takes the place of the menu, which would only be in the way. */
 body:has(.timed) .dock { display: none; }
-.ask h4 { margin: 0; font: 600 21px/1.35 var(--sans); }
+.ask h3 { margin: 0; font: 600 21px/1.35 var(--sans); }
 .ask .options, .options.one { width: 100%; grid-template-columns: minmax(0, 1fr); gap: 10px; }
 .ask .option { font-size: 17px; line-height: 1.35; min-height: 58px; }
 .pass > article { scroll-margin-top: 90px; }
@@ -856,13 +857,30 @@ body:has(.timed) .dock { display: none; }
 .compared .bar > span:first-child { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .compared .weakest i b { background: var(--sun); }
 .practised { gap: 18px; }
-.calendar { display: grid; grid-template-columns: repeat(7, minmax(0, 44px)); gap: 6px; }
-.calendar small { text-align: center; color: var(--soft); }
-.calendar i { height: 26px; border-radius: 7px; background: var(--hair); }
-.calendar .some { background: color-mix(in oklab, var(--act) 45%, var(--card)); }
-.calendar .more { background: color-mix(in oklab, var(--act) 75%, var(--card)); }
-.calendar .most { background: var(--act); }
-.calendar .later { background: none; box-shadow: inset 0 0 0 1.5px var(--hair); }
+.practised > header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; }
+.month { display: flex; align-items: center; gap: 6px; }
+.month b { min-width: 9.5em; text-align: center; font-size: 17px; }
+.month button { width: 44px; min-height: 44px; padding: 0 0 3px; font-size: 24px; line-height: 1; justify-content: center; }
+.calendar { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.calendar small { text-align: center; color: var(--soft); font-size: 14px; }
+.calendar i { display: flex; flex-direction: column; justify-content: space-between; height: 84px; padding: 8px 11px; border-radius: 12px; background: var(--hair); font-style: normal; line-height: 1.1; }
+.calendar i span { font-size: 14px; }
+.calendar i b { align-self: end; font: 700 24px/1 var(--head); }
+.calendar .n1 { background: color-mix(in oklab, var(--act) 32%, var(--card)); }
+.calendar .n2 { background: color-mix(in oklab, var(--act) 82%, var(--card)); color: var(--on-act); }
+.calendar .n3 { background: var(--act); color: var(--on-act); }
+.calendar .later { background: none; box-shadow: inset 0 0 0 1.5px var(--hair); color: var(--soft); }
+.calendar .is-now { outline: 2.5px solid var(--ink); outline-offset: 2px; }
+.calendar .is-exam { background: var(--sun); box-shadow: none; color: var(--on-sun); }
+@media (max-width: 760px) {
+  .calendar { gap: 5px; }
+  .calendar small { font-size: 12px; }
+  .calendar i { height: 54px; padding: 5px 6px; border-radius: 9px; }
+  .calendar i span { font-size: 12px; }
+  .calendar i b { font-size: 16px; }
+  .calendar i .long { font-size: 13px; margin-inline: -4px; }
+  .month { width: 100%; justify-content: space-between; }
+}
 .facts { display: flex; flex-wrap: wrap; gap: 8px 28px; }
 .facts b { font: 700 26px/1.1 var(--head); }
 .week span { white-space: nowrap; font-size: 13px; }

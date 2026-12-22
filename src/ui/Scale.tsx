@@ -4,6 +4,9 @@ import { decimal, PART_QUESTIONS, scaled, VERBAL, type Estimate } from "../core/
 export type Part = "hela" | "ord" | "las" | "mek" | "elf";
 export const range = ({ low, high }: Estimate) => (low === high ? decimal(low) : `${decimal(low)}–${decimal(high)}`);
 
+/** The range as a sentence of its own. Nothing when both ends round to the same number, since that is no range. */
+export const rangeText = (guess: Estimate, more = "") => (guess.low === guess.high ? "" : ` Spannet är ${range(guess)}${more}.`);
+
 const SUBTESTS = [
   { id: "ord", name: "Ord" },
   { id: "las", name: "Läs" },

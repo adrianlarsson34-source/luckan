@@ -392,10 +392,10 @@ export function Duel({ code, words, bank, seen, onAnswers }: {
     setPlayed((before) => [{ key: now.key, me, players: all, at: Date.now() }, ...before.filter(({ key }) => key !== now.key)].slice(0, MOST_KEPT));
     setRun(null);
 
-    const asked = questions.words.map((word, i) => ({ word: word.word, right: right[i]!, answered: now.picks[i] !== null }));
+    const asked = questions.words.map((word, i) => ({ word: word.word, retired: word.retired, right: right[i]!, answered: now.picks[i] !== null }));
     setResults((before) => asked.reduce((results, one) => (one.answered ? { ...results, [one.word]: { first: results[one.word]?.first ?? one.right, last: one.right } } : results), before));
-    // A missed word goes straight into the repetition.
-    setDeck((before) => asked.reduce((deck, one) => (one.right ? deck : review(deck, one.word, Rating.Again, Date.now())), before));
+    // A missed word goes straight into the repetition, unless it has been taken out of practice since the link was made.
+    setDeck((before) => asked.reduce((deck, one) => (one.right || one.retired ? deck : review(deck, one.word, Rating.Again, Date.now())), before));
     onAnswers(questions.items.flatMap((item, i) => (now.picks[WORDS + i] === null ? [] : [{ item, right: right[WORDS + i]! }])));
     location.hash = linkOf(now.key, all).split("#")[1]!;
   };

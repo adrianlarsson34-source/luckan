@@ -11,7 +11,7 @@ import { Example } from "./Example.tsx";
 import { bringUp, calm, isOnward, slotOf } from "./motion.ts";
 import { Question } from "./Question.tsx";
 import { isPassResults, isSavedRun, newRun, PASS_KEY, PASS_RESULTS_KEY, READING_KEY, READING_RESULTS_KEY, sum, type PassResult, type Run } from "./run.ts";
-import { range } from "./Scale.tsx";
+import { rangeText } from "./Scale.tsx";
 import { clock } from "./session.ts";
 import { play } from "./sound.ts";
 import { emptyProgress, isDeck, isProgress, isWordResults, load, MEMORY_KEY, recordAnswer, useStored, WORD_RESULTS_KEY, type Progress } from "./store.ts";
@@ -99,7 +99,7 @@ function Body({ task, tasks, run, revealed, title, pick }: { task: Task; tasks: 
     <div className="read">
       <Text task={task} tasks={tasks} picks={run.picks} revealed={revealed} title={title} />
       <div className="ask">
-        <h4 lang={question && text.part === "ELF" ? "en" : undefined}>{question || `Vad passar i lucka ${number}?`}</h4>
+        <h3 lang={question && text.part === "ELF" ? "en" : undefined}>{question || `Vad passar i lucka ${number}?`}</h3>
         <Options task={task} order={order} chosen={chosen} revealed={revealed} pick={pick} />
         <button type="button" className="plain" onClick={() => show(revealed ? "mark" : ".text")}>{revealed ? "Visa stället i texten" : "Till början av texten"}</button>
         {status}
@@ -231,7 +231,7 @@ function PassScore({ right, seconds }: { right: number[]; seconds: number }) {
     <div className="level" role="status">
       <strong><small>ca </small>{decimal(guess.score)}</strong>
       <div>
-        <p><b>{total} av {right.length * PER_PART} rätt på {clock(seconds)}.</b> Så mycket motsvarar det i normerad poäng med tabellen från {VERBAL.name}. Spannet är {range(guess)}. På riktiga provet räknas två verbala pass ihop.</p>
+        <p><b>{total} av {right.length * PER_PART} rätt på {clock(seconds)}.</b> Så mycket motsvarar det i normerad poäng med tabellen från {VERBAL.name}.{rangeText(guess)} På riktiga provet räknas två verbala pass ihop.</p>
         <ul className="by-part">{PARTS.map(({ id, name }, i) => <li key={id}><span>{name}</span> <b>{right[i]} av {PER_PART}</b></li>)}</ul>
       </div>
     </div>

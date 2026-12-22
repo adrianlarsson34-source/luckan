@@ -7,7 +7,7 @@ import { glossaryOf, type Word, type WordResults } from "../core/words.ts";
 import { Bars } from "./Bars.tsx";
 import { Confirm } from "./Confirm.tsx";
 import { Compared, PractiseDays } from "./Overview.tsx";
-import { range, Scale, type Part } from "./Scale.tsx";
+import { rangeText, Scale, type Part } from "./Scale.tsx";
 import { firstReadingTries, isPassResults, PASS_RESULTS_KEY, READING_RESULTS_KEY, sum, type PassResult } from "./run.ts";
 import { backup, ENOUGH, firstTries, firstWordTries, forget, isDeck, MEMORY_KEY, restore, useStored, WORD_RESULTS_KEY, WORD_ROUND_KEY, type Progress, type Tries } from "./store.ts";
 import { SYNC, useAccount } from "./sync.ts";
@@ -36,7 +36,7 @@ function Level({ name, tries, unit, one, href, start }: { name: string; tries: T
       {guess ? (
         <>
           <strong><small>ca </small>{decimal(guess.score)}</strong>
-          <p><b>Din nivå på {name}, i normerad poäng.</b> Du hade rätt på {tries.right} av {tries.total} {unit} första gången du såg dem. Spannet är {range(guess)} och krymper ju fler du gör.</p>
+          <p><b>Din nivå på {name}, i normerad poäng.</b> Du hade rätt på {tries.right} av {tries.total} {unit} första gången du såg dem.{rangeText(guess, " och krymper oftast ju fler du gör")}</p>
         </>
       ) : (
         <>
@@ -167,7 +167,7 @@ function Whole({ ord, las, mek, elf, times, show }: { ord: Tries; las: Tries; me
         {guess ? (
           <>
             <strong><small>ca </small>{decimal(guess.score)}</strong>
-            <p><b>Din nivå på verbala delen, i normerad poäng.</b> Räknat på {list.format(counted.map(({ name }) => name))}{missing.length > 0 && `, som om ${missing.join(" och ")} gick lika bra`}. Spannet är {range(guess)}. Tabellen är från {VERBAL.name}.</p>
+            <p><b>Din nivå på verbala delen, i normerad poäng.</b> Räknat på {list.format(counted.map(({ name }) => name))}{missing.length > 0 && `, som om ${missing.join(" och ")} gick lika bra`}.{rangeText(guess)} Tabellen är från {VERBAL.name}.</p>
           </>
         ) : (
           <p><b>Här visas din nivå på hela verbala delen</b> när du har svarat på minst {ENOUGH} frågor i två av delproven.</p>
