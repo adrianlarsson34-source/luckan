@@ -133,10 +133,12 @@ export function newPerDay(unseen: number, now: number, exam: number | null): num
   return days > 0 ? Math.min(25, Math.max(NEW_PER_DAY, Math.ceil(unseen / days))) : NEW_PER_DAY;
 }
 
-/** Words to go through now: everything that is due, then new words up to the limit. */
+/** Words to go through now: everything that is due, then new words up to the limit. Words from real exams come first. */
 export function session(cards: readonly Card[], deck: Deck, now: number, newLimit: number, random: Random = Math.random): string[] {
   const known = new Set(cards.map(({ word }) => word));
-  const fresh = shuffle(cards.filter(({ word }) => !deck[word]), random).slice(0, Math.max(0, newLimit));
+  const fresh = shuffle(cards.filter(({ word }) => !deck[word]), random)
+    .sort((a, b) => Number(!a.exam) - Number(!b.exam))
+    .slice(0, Math.max(0, newLimit));
   return [...dueWords(deck, now).filter((word) => known.has(word)), ...fresh.map(({ word }) => word)];
 }
 

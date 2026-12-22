@@ -67,7 +67,8 @@ export function Cards({ cards }: { cards: Card[] }) {
   const started = newToday(deck, Date.now());
   const added = extra.day === today ? extra.words : 0;
   const left = cards.length - Object.keys(deck).length + started;
-  const newLeft = usePace(left).pace + added - started;
+  const { pace } = usePace(cards, deck);
+  const newLeft = pace + added - started;
   const [queue, setQueue] = useState(() => session(cards, deck, Date.now(), newLeft));
   /** Counts the cards shown, so that each one is dealt anew. */
   const [turn, setTurn] = useState(0);
@@ -150,12 +151,13 @@ export function Cards({ cards }: { cards: Card[] }) {
   };
 
   /** A higher number adds words to the pile at once. A lower one is handled where the pile is kept up to date. */
-  const changePace = (pace: number) => {
+  useEffect(() => {
     const missing = pace + added - started - queue.filter((word) => !deck[word]).length;
     if (missing <= 0) return;
     const free = cards.filter(({ word }) => !deck[word] && !queue.includes(word));
     setQueue([...queue, ...session(free, {}, Date.now(), missing)]);
-  };
+    // Only when the number changes, through the menu below the card or a new goal.
+  }, [pace]);
 
   // Another tab may have finished some of the words. The card that is being answered stays.
   useEffect(() => {
@@ -294,7 +296,7 @@ export function Cards({ cards }: { cards: Card[] }) {
           </>
         )}
       </p>
-      {left > started && <PacePicker unseen={left} change={changePace} />}
+      {left > started && <PacePicker words={cards} deck={deck} />}
       <ExamDay words={cards} />
       <Wall deck={deck} words={cards} latest={last?.word} />
     </section>

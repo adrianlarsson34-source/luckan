@@ -69,6 +69,7 @@ const KNOWN: Record<string, (value: never) => boolean> = {
   "luckan.part": (part: string) => typeof part === "string",
   "luckan.name": (name: string) => typeof name === "string",
   "luckan.nya-per-dag": (pace: number) => typeof pace === "number",
+  "luckan.mal": ({ level, words }: { level: number; words: number }) => areNumbers(level, words),
   "luckan.provdag": (day: string) => typeof day === "string",
   [RUN_KEY]: isRun,
   [PLAYED_KEY]: isPlayed,
