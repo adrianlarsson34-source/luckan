@@ -1,0 +1,366 @@
+import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Rating, review, type Deck } from "../core/memory.ts";
+import { buildPasses, buildUnits, mekTask, PARTS, PASS_SECONDS, PER_PART, readingTasks, wordTask, type PartId, type ReadingText, type Task } from "../core/reading.ts";
+import { decimal, estimate, VERBAL } from "../core/scale.ts";
+import type { MekItem } from "../core/types.ts";
+import { WORD_LETTERS, type Word, type WordResults } from "../core/words.ts";
+import rawTexts from "../data/reading.json";
+import { Confirm } from "./Confirm.tsx";
+import { Example } from "./Example.tsx";
+import { calm } from "./motion.ts";
+import { Question } from "./Question.tsx";
+import { isPassResults, isSavedRun, newRun, PASS_KEY, PASS_RESULTS_KEY, passSecondsLeft, READING_KEY, READING_RESULTS_KEY, sum, type PassResult, type Run } from "./run.ts";
+import { range } from "./Scale.tsx";
+import { clock } from "./session.ts";
+import { play } from "./sound.ts";
+import { emptyProgress, isDeck, isProgress, isWordResults, load, MEMORY_KEY, recordAnswer, useStored, WORD_RESULTS_KEY, type Progress } from "./store.ts";
+import { Synonyms } from "./Synonyms.tsx";
+
+const TEXTS = rawTexts as ReadingText[];
+const UNITS = buildUnits(TEXTS);
+const toTop = () => window.scrollTo({ top: 0, behavior: "instant" });
+const GAPS = /(\[\d\])/;
+
+/** The text, with the deciding place marked once the question is answered. */
+function Text({ task, tasks, picks, revealed, title }: { task: Task; tasks: Task[]; picks: Run["picks"]; revealed: boolean; title: boolean }) {
+  const { text, number } = task.reading!;
+  const quote = revealed ? text.questions[number - 1]!.quote : "";
+  /** Gaps show their number, or the chosen word. */
+  const fill = (part: string) =>
+    part.split(GAPS).map((piece, i) => {
+      if (!GAPS.test(piece)) return <Fragment key={i}>{piece}</Fragment>;
+      const gap = Number(piece[1]);
+      const at = tasks.findIndex(({ id }) => id === `${text.id}-${gap}`);
+      const other = tasks[at];
+      const pick = picks[at] ?? null;
+      const here = gap === number;
+      const shown = !other ? null : here && revealed ? other.options[other.answer] : pick === null ? null : other.options[pick];
+      return <span key={i} className={`hole${here ? " here" : ""}${here && revealed ? " right" : ""}`}><small>{gap}</small>{shown ?? <>{"\u200b"}<span className="sr">lucka</span></>}</span>;
+    });
+  return (
+    <div className="text" lang={text.part === "ELF" ? "en" : undefined}>
+      {title && <h3>{text.title}</h3>}
+      {text.text.split("\n\n").map((paragraph) => {
+        const at = quote ? paragraph.indexOf(quote) : -1;
+        return (
+          <p key={paragraph}>
+            {at < 0 ? fill(paragraph) : <>{fill(paragraph.slice(0, at))}<mark>{fill(quote)}</mark>{fill(paragraph.slice(at + quote.length))}</>}
+          </p>
+        );
+      })}
+    </div>
+  );
+}
+
+function Options({ task, order, chosen, revealed, pick }: { task: Task; order: number[]; chosen: number | null; revealed: boolean; pick(option: number): void }) {
+  const question = task.reading && task.reading.text.questions[task.reading.number - 1]!;
+  return (
+    <ol className={task.part === "ord" ? "options five" : "options one"}>
+      {order.map((option, slot) => {
+        const right = option === task.answer;
+        const state = !revealed ? (option === chosen ? " chosen" : "") : right ? " right" : option === chosen ? " wrong" : " out";
+        return (
+          <li key={option}>
+            <button type="button" className={`option${state}`} disabled={revealed} aria-pressed={option === chosen} onClick={() => pick(option)}>
+              <b>{WORD_LETTERS[slot]}</b><span lang={task.part === "elf" ? "en" : undefined}>{task.options[option]}</span>
+            </button>
+            {revealed && question && <p className="why">{right ? question.why : question.wrong[option]}</p>}
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+function Body({ task, tasks, run, revealed, title, pick }: { task: Task; tasks: Task[]; run: Run; revealed: boolean; /** Whether the text needs its own heading. */ title: boolean; pick(option: number): void }) {
+  const order = run.orders[run.current]!;
+  const chosen = run.picks[run.current]!;
+  if (task.mek) return <Question item={task.mek} order={order} chosen={chosen} revealed={revealed} pick={pick} />;
+  const status = <p className="sr" role="status">{revealed && (chosen === null ? "Obesvarad." : chosen === task.answer ? "Rätt svar." : "Fel svar.")}</p>;
+  if (task.word) {
+    const { word, exam, example, synonyms } = task.word;
+    return (
+      <>
+        <p className={word.length > 14 ? "asked long" : "asked"}>{word}</p>
+        <Options task={task} order={order} chosen={chosen} revealed={revealed} pick={pick} />
+        {revealed && <p className="verdict"><Synonyms of={synonyms} />{exam && <span className="from">Kom på provet {exam}</span>}{example && <Example text={example} />}</p>}
+        {status}
+      </>
+    );
+  }
+  const { text, number } = task.reading!;
+  const { question } = text.questions[number - 1]!;
+  const show = (selector: string) => document.querySelector(`.read ${selector}`)?.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: selector === "mark" ? "center" : "start" });
+  return (
+    <div className="read">
+      <Text task={task} tasks={tasks} picks={run.picks} revealed={revealed} title={title} />
+      <div className="ask">
+        <h4 lang={question && text.part === "ELF" ? "en" : undefined}>{question || `Vad passar i lucka ${number}?`}</h4>
+        <Options task={task} order={order} chosen={chosen} revealed={revealed} pick={pick} />
+        <button type="button" className="plain" onClick={() => show(revealed ? "mark" : ".text")}>{revealed ? "Visa stället i texten" : "Till början av texten"}</button>
+        {status}
+      </div>
+    </div>
+  );
+}
+
+function Clock({ run, onEnd }: { run: Run; onEnd(): void }) {
+  const [now, setNow] = useState(Date.now);
+  const left = passSecondsLeft(run, now);
+  useEffect(() => {
+    const timer = setInterval(() => setNow(Date.now()), 500);
+    return () => clearInterval(timer);
+  }, []);
+  useEffect(() => {
+    if (left === 0) onEnd();
+  }, [left, onEnd]);
+  return <strong className={left < 300 ? "clock low" : "clock"} role="timer">{clock(left)}</strong>;
+}
+
+/** The questions one at a time. A whole test shows the answers when it is handed in, a text shows them at once. */
+function Player({ run, tasks, exam, set, answer, finish, leave, result }: {
+  run: Run;
+  tasks: Task[];
+  exam: boolean;
+  set(run: Run): void;
+  answer(task: Task, option: number): void;
+  finish(): void;
+  leave(): void;
+  result: ReactNode;
+}) {
+  const i = run.current;
+  const task = tasks[i]!;
+  const done = run.finishedAt !== undefined;
+  const revealed = exam ? done : run.picks[i] !== null;
+  const last = i === tasks.length - 1;
+  const open = run.picks.filter((pick) => pick === null).length;
+  const page = useRef<HTMLElement>(null);
+  const shown = useRef(task);
+  const handed = useRef(done);
+  const go = (next: number) => set({ ...run, current: next });
+  const parts = PARTS.filter(({ id }) => tasks.some(({ part }) => part === id));
+  const right = (at: number) => run.picks[at] === tasks[at]!.answer;
+
+  const pick = (option: number) => {
+    if (revealed) return;
+    play(exam ? "flip" : option === task.answer ? "right" : "wrong");
+    set({ ...run, picks: run.picks.with(i, option) });
+    if (!exam) answer(task, option);
+  };
+
+  useEffect(() => {
+    const before = shown.current;
+    shown.current = task;
+    // A test that was just handed in shows the result first.
+    if (before === task || handed.current !== done) return void (handed.current = done);
+    const element = page.current!;
+    element.focus({ preventScroll: true });
+    // The next question to the same text starts at the question, so that the visitor need not pass the text again.
+    const same = before.reading && before.reading.text === task.reading?.text;
+    const target = same ? element.querySelector(".ask")! : element;
+    const { top } = target.getBoundingClientRect();
+    if (top < 60 || top > innerHeight * 0.6) target.scrollIntoView({ block: "start", behavior: "instant" });
+  }, [task, done]);
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.ctrlKey || event.metaKey || event.altKey || (event.target as HTMLElement).closest("input, select")) return;
+      const option = event.key.length === 1 ? run.orders[i]!["abcde".indexOf(event.key.toLowerCase())] : undefined;
+      if (option !== undefined) pick(option);
+      else if (event.key === "ArrowRight" && !last) go(i + 1);
+      else if (event.key === "ArrowLeft" && i > 0) go(i - 1);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
+
+  const handIn = { needed: open > 0, question: `${open} ${open === 1 ? "uppgift" : "uppgifter"} saknar svar.`, sure: "Lämna in ändå", onConfirm: finish };
+  const part = PARTS.find(({ id }) => id === task.part)!;
+  return (
+    <div className="desk solo pass">
+      {exam && done && result}
+      <div className={exam && !done ? "pass-bar timed" : "pass-bar"}>
+        {exam && (
+          <div>
+            {!done && <Clock run={run} onEnd={finish} />}
+            <div className="switch" role="group" aria-label="Delprov">
+              {parts.map(({ id, name }) => (
+                <button key={id} type="button" aria-pressed={id === task.part} onClick={() => go(tasks.findIndex((other) => other.part === id))}>{name}</button>
+              ))}
+            </div>
+          </div>
+        )}
+        <div className="numbers" role="group" aria-label="Uppgifter">
+          {tasks.map((other, at) => {
+            if (other.part !== task.part) return null;
+            const known = exam ? done : run.picks[at] !== null;
+            const state = known ? (right(at) ? "right" : "wrong") : run.picks[at] === null ? "" : "given";
+            const label = { right: "rätt", wrong: run.picks[at] === null ? "obesvarad" : "fel", given: "besvarad", "": "obesvarad" }[state];
+            return <button key={other.id} type="button" className={state} aria-current={at === i ? "step" : undefined} aria-label={`Uppgift ${at + 1}, ${label}`} onClick={() => go(at)}>{at + 1}</button>;
+          })}
+        </div>
+      </div>
+      <article className="paper" key={task.reading?.text.id ?? task.id} ref={page} tabIndex={-1} aria-label={`Uppgift ${i + 1}`}>
+        <header>
+          <h2>{exam ? `Uppgift ${i + 1}` : `Fråga ${i + 1} av ${tasks.length}`}</h2>
+          <span>{exam && !done ? `${part.name}: ungefär ${part.minutes} min` : task.mek?.topic ?? task.reading?.text.topic ?? part.name}</span>
+        </header>
+        <Body key={task.id} task={task} tasks={tasks} run={run} revealed={revealed} title={exam || tasks.some(({ reading }) => reading?.text !== task.reading?.text)} pick={pick} />
+        <footer>
+          <button type="button" className="quiet" disabled={i === 0} onClick={() => go(i - 1)}>Föregående</button>
+          {!last ? (
+            <button type="button" className="main" onClick={() => go(i + 1)}>Nästa</button>
+          ) : exam && !done ? (
+            <span className="hand-in"><Confirm className="main" label="Lämna in" {...handIn} /></span>
+          ) : !exam && open > 0 ? (
+            <button type="button" className="main" disabled={run.picks[i] === null && open === 1} onClick={() => go(run.picks.indexOf(null))}>Nästa</button>
+          ) : (
+            <button type="button" className="main" onClick={leave}>{exam ? "Välj nytt provpass" : "Välj nästa text"}</button>
+          )}
+        </footer>
+      </article>
+      {!exam && !open && result}
+      {!done && (
+        <div className="go">
+          {exam && <Confirm className="quiet" label="Lämna in nu" {...handIn} />}
+          {exam ? <Confirm className="plain" label="Avbryt passet" sure="Ja, avbryt utan resultat" onConfirm={leave} /> : open > 0 && <button type="button" className="plain" onClick={leave}>Välj en annan text</button>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function PassScore({ right, seconds }: { right: number[]; seconds: number }) {
+  const total = sum(right);
+  const guess = estimate(total, right.length * PER_PART);
+  return (
+    <div className="level" role="status">
+      <strong><small>ca </small>{decimal(guess.score)}</strong>
+      <div>
+        <p><b>{total} av {right.length * PER_PART} rätt på {clock(seconds)}.</b> Så mycket motsvarar det i normerad poäng med tabellen från {VERBAL.name}. Spannet är {range(guess)}. På riktiga provet räknas två verbala pass ihop.</p>
+        <ul className="by-part">{PARTS.map(({ id, name }, i) => <li key={id}><span>{name}</span> <b>{right[i]} av {PER_PART}</b></li>)}</ul>
+      </div>
+    </div>
+  );
+}
+
+/** Reading practice and whole tests. Loaded when it is first opened, since the texts are long. */
+export default function Reading({ view, words, mekTests }: { view: "las" | "elf" | "helprov"; words: Word[]; mekTests: MekItem[][] }) {
+  const passes = useMemo(() => buildPasses(words, mekTests, TEXTS), [words, mekTests]);
+  const byId = useMemo(
+    () => new Map([...words.map(wordTask), ...mekTests.flat().map(mekTask), ...TEXTS.flatMap(readingTasks)].map((task) => [task.id, task])),
+    [words, mekTests],
+  );
+  /** The questions may have changed since the run was saved. */
+  const usable = (run: Run | null) => isSavedRun(run) && (run?.ids.every((id, i) => byId.get(id)?.options.length === run.orders[i]!.length) ?? true);
+  const exam = view === "helprov";
+  const [run, setRun] = useStored<Run | null>(exam ? PASS_KEY : READING_KEY, null, usable);
+  const [results, setResults] = useStored<PassResult[]>(PASS_RESULTS_KEY, [], isPassResults);
+  const [reading, setReading] = useStored<WordResults>(READING_RESULTS_KEY, {}, isWordResults);
+  const [, setWords] = useStored<WordResults>(WORD_RESULTS_KEY, {}, isWordResults);
+  const [, setDeck] = useStored<Deck>(MEMORY_KEY, {}, isDeck);
+  const [, setProgress] = useStored<Progress>("luckan.progress", emptyProgress, isProgress);
+
+  const answer = (task: Task, option: number) => {
+    const right = option === task.answer;
+    const mark = (before: WordResults, name: string) => ({ ...before, [name]: { first: before[name]?.first ?? right, last: right } });
+    if (task.mek) setProgress((before) => recordAnswer(before, task.mek!.id, right));
+    else if (task.word) {
+      setWords((before) => mark(before, task.word!.word));
+      // A missed word goes straight into the repetition.
+      if (!right) setDeck((before) => review(before, task.word!.word, Rating.Again, Date.now()));
+    } else setReading((before) => mark(before, task.id));
+  };
+  const start = (name: Run["name"], tasks: Task[]) => {
+    setRun(newRun(name, tasks));
+    toTop();
+  };
+  const leave = () => {
+    setRun(null);
+    toTop();
+  };
+  const finish = () => {
+    const running = load<Run | null>(PASS_KEY, null, usable);
+    if (!running || running.finishedAt) return;
+    toTop();
+    // A test that was opened and left says nothing about the visitor.
+    if (running.picks.every((pick) => pick === null)) return setRun(null);
+    const at = Date.now();
+    const tasks = running.ids.map((id) => byId.get(id)!);
+    setRun({ ...running, finishedAt: at, current: 0 });
+    tasks.forEach((task, i) => running.picks[i] !== null && answer(task, running.picks[i]!));
+    setResults((before) => [...before, { pass: running.name as number, ids: running.ids, right: rightByPart(tasks, running), seconds: secondsOf(running, at), at }]);
+  };
+  // A finished test is shown until the visitor leaves it.
+  useEffect(() => {
+    if (!exam) return;
+    return () => setRun((before) => (before?.finishedAt ? null : before));
+  }, [exam]);
+
+  const units = UNITS.filter(({ part }) => part === view);
+  const unit = units.find(({ id }) => id === run?.name);
+  if (run && (exam || unit)) {
+    const tasks = run.ids.map((id) => byId.get(id)!);
+    const right = tasks.filter((task, i) => run.picks[i] === task.answer).length;
+    return (
+      <section className="page">
+        <h1>{exam ? `Helt provpass ${run.name}` : unit!.title}</h1>
+        <Player
+          run={run} tasks={tasks} exam={exam} set={setRun} answer={answer} finish={finish} leave={leave}
+          result={exam ? <PassScore right={rightByPart(tasks, run)} seconds={secondsOf(run, run.finishedAt ?? 0)} /> : <p className="verdict" role="status"><b>{right} av {tasks.length} rätt.</b> Tryck på en siffra ovanför texten för att läsa förklaringen igen.</p>}
+        />
+      </section>
+    );
+  }
+
+  if (exam) {
+    return (
+      <section className="page">
+        <h1>Helt provpass</h1>
+        <p className="lead">40 uppgifter på 55 minuter, i samma ordning som på riktiga provet: ord, läsförståelse, MEK och engelska. Svaren visas när du har lämnat in. Texterna är samma som under <a href="#lasa">Öva läsning</a>, så gör provpassen först om du vill veta din riktiga nivå.</p>
+        <ul className="tests">
+          {passes.map((tasks, i) => {
+            const ids = tasks.map(({ id }) => id).join();
+            const best = Math.max(-1, ...results.filter((result) => result.ids.join() === ids).map((result) => sum(result.right)));
+            return (
+              <li key={i}>
+                <button type="button" onClick={() => start(i + 1, tasks)}>
+                  <b aria-hidden="true">{i + 1}</b>
+                  <strong>Provpass {i + 1}</strong>
+                  <span>{best >= 0 ? `Bäst: ${best} av 40` : "Inte gjort"}</span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    );
+  }
+
+  const minutes = (tasks: Task[]) => Math.round((tasks.length * PARTS.find(({ id }) => id === view)!.minutes) / PER_PART);
+  return (
+    <section className="page">
+      <h1>{view === "las" ? "Läsförståelse på svenska" : "Läsförståelse på engelska"}</h1>
+      <p className="lead">Välj en text och ta den tid du behöver. När du har svarat ser du varför, och var i texten det står.</p>
+      <ul className="texts">
+        {units.map(({ id, title, topic, tasks }) => {
+          const answered = tasks.filter((task) => reading[task.id]);
+          const right = answered.filter((task) => reading[task.id]!.last).length;
+          return (
+            <li key={id}>
+              <button type="button" onClick={() => start(id, tasks)}>
+                <strong lang={view === "elf" && !id.endsWith("korta") ? "en" : undefined}>{title}</strong>
+                <span>{topic}. {tasks.length} frågor, ungefär {minutes(tasks)} minuter.</span>
+                <b>{answered.length ? `${right} av ${tasks.length} rätt` : "Ny"}</b>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
+const rightByPart = (tasks: Task[], run: Run) =>
+  PARTS.map(({ id }: { id: PartId }) => tasks.filter((task, i) => task.part === id && run.picks[i] === task.answer).length);
+const secondsOf = (run: Run, end: number) => Math.min(PASS_SECONDS, Math.round((end - run.startedAt) / 1000));

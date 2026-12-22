@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Card } from "../core/words.ts";
+import { PARTS, PER_PART } from "../core/reading.ts";
 import { GAP, type MekItem } from "../core/types.ts";
 import { calm, clamp, useScroll } from "./motion.ts";
 import { Example } from "./Example.tsx";
@@ -296,6 +297,25 @@ function Learn({ words }: { words: Card[] }) {
   );
 }
 
+/** What a whole test holds, in the order of the exam. */
+function WholeTest() {
+  return (
+    <section className="band whole">
+      <div className="tell">
+        <h2>Gör ett helt provpass</h2>
+        <p className="big">40 uppgifter på 55 minuter, i samma ordning som på riktiga provet.</p>
+        <p className="said">Efteråt ser du vad det motsvarar i normerad poäng, och varför varje svar är rätt.</p>
+        <div className="go"><a className="main" href="#helprov">Välj ett provpass</a><a className="quiet" href="#lasa">Öva bara läsning</a></div>
+      </div>
+      <ol className="plan-parts">
+        {PARTS.map(({ id, name, minutes }) => (
+          <li key={id} style={{ flexGrow: minutes }}><b>{name}</b><span>{PER_PART} uppgifter, {minutes} min</span></li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
 /** An example of how a match can end: which of the twenty questions each player got right. */
 const MATCH = [
   { name: "Du", right: [1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1] },
@@ -338,6 +358,7 @@ export function Home({ bank, words, resume }: { bank: MekItem[]; words: Card[]; 
       <Opening />
       <Solve item={bank.find((item) => item.text.includes(CLUE))!} />
       <Learn words={words} />
+      <WholeTest />
       <Compete />
     </>
   );

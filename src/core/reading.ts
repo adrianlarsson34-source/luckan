@@ -1,0 +1,128 @@
+import { seeded, shuffle, type Random } from "./random.ts";
+import type { MekItem } from "./types.ts";
+import type { Word } from "./words.ts";
+
+export interface ReadingQuestion {
+  /** Empty for a gap in a cloze text. */
+  question: string;
+  options: string[];
+  answer: number;
+  why: string;
+  /** Why each option is wrong, empty for the right one. */
+  wrong: string[];
+  /** The place in the text that decides the answer, word for word. */
+  quote: string;
+}
+
+/** A text to read, in Swedish (LÄS) or English (ELF). Paragraphs are separated by an empty line. */
+export interface ReadingText {
+  id: string;
+  part: "LÄS" | "ELF";
+  /** A cloze text has numbered gaps, written [1] to [5]. */
+  kind: "short" | "long" | "cloze";
+  title: string;
+  topic: string;
+  text: string;
+  questions: ReadingQuestion[];
+}
+
+/** The four verbal subtests in the order of the exam, with the time UHR recommends for each. */
+export const PARTS = [
+  { id: "ord", name: "Ord", minutes: 3 },
+  { id: "las", name: "Läs", minutes: 22 },
+  { id: "mek", name: "MEK", minutes: 8 },
+  { id: "elf", name: "ELF", minutes: 22 },
+] as const;
+export type PartId = (typeof PARTS)[number]["id"];
+/** Questions per subtest in one verbal test. */
+export const PER_PART = 10;
+export const PASS_SECONDS = 55 * 60;
+
+/** One question of any kind. */
+export interface Task {
+  id: string;
+  part: PartId;
+  options: string[];
+  answer: number;
+  word?: Word;
+  mek?: MekItem;
+  reading?: { text: ReadingText; number: number };
+}
+
+export const wordTask = (word: Word): Task => ({ id: `ord:${word.word}`, part: "ord", options: [word.meaning, ...word.wrong], answer: 0, word });
+export const mekTask = (mek: MekItem): Task => ({ id: `mek:${mek.id}`, part: "mek", options: mek.options.map(({ words }) => words.join(" – ")), answer: mek.answer, mek });
+export const readingTasks = (text: ReadingText): Task[] =>
+  text.questions.map(({ options, answer }, i) => ({ id: `${text.id}-${i + 1}`, part: text.part === "LÄS" ? "las" : "elf", options, answer, reading: { text, number: i + 1 } }));
+
+/** Texts to practise together: the short English ones have a single question each, so they come in a group. */
+export interface Unit {
+  id: string;
+  part: PartId;
+  title: string;
+  topic: string;
+  tasks: Task[];
+}
+
+export function buildUnits(texts: readonly ReadingText[]): Unit[] {
+  const units: Unit[] = [];
+  const grouped = new Map<string, Unit>();
+  for (const text of texts) {
+    const tasks = readingTasks(text);
+    const part = tasks[0]!.part;
+    if (text.part === "LÄS" || text.kind !== "short") {
+      units.push({ id: text.id, part, title: text.title, topic: text.kind === "cloze" ? `${text.topic}, lucktext` : text.topic, tasks });
+      continue;
+    }
+    const set = text.id.slice(0, -1);
+    const group = grouped.get(set);
+    if (group) group.tasks.push(...tasks);
+    else {
+      const made: Unit = { id: `${set}-korta`, part, title: "", topic: "Korta texter", tasks };
+      grouped.set(set, made);
+      units.push(made);
+    }
+  }
+  [...grouped.values()].forEach((unit, i) => (unit.title = `Fem korta texter, del ${i + 1}`));
+  return units;
+}
+
+/**
+ * Whole verbal tests: ten questions from each subtest, in the order of the exam.
+ * Only words that have been in real exams are used.
+ */
+export function buildPasses(words: readonly Word[], mekTests: readonly MekItem[][], texts: readonly ReadingText[], seed = 2027): Task[][] {
+  /** Texts written for the same test share the first part of the id. */
+  const sets = (part: ReadingText["part"]) => {
+    const all = new Map<string, Task[]>();
+    for (const text of texts.filter((other) => other.part === part)) {
+      const set = text.id.slice(0, -1);
+      all.set(set, [...(all.get(set) ?? []), ...readingTasks(text)]);
+    }
+    return [...all.values()];
+  };
+  const las = sets("LÄS");
+  const elf = sets("ELF");
+  const ord = shuffle(words.filter(({ exam }) => exam), seeded(seed));
+  // Taken from the end, since visitors start with the first MEK tests.
+  const mek = mekTests.toReversed();
+  const count = Math.min(las.length, elf.length, mek.length, Math.floor(ord.length / PER_PART));
+  return Array.from({ length: count }, (_, i) => [
+    ...ord.slice(i * PER_PART, (i + 1) * PER_PART).map(wordTask),
+    ...las[i]!,
+    ...mek[i]!.map(mekTask),
+    ...elf[i]!,
+  ]);
+}
+
+/** Order to show the options in, with the right letters spread evenly within each subtest. */
+export function taskOrders(tasks: readonly Task[], random: Random = Math.random): number[][] {
+  const slots = new Map<string, number>();
+  for (const { id } of PARTS) {
+    const own = tasks.filter(({ part }) => part === id);
+    const letters = shuffle(own[0]?.options.map((_, i) => i) ?? [], random);
+    const spread = shuffle(own.map((_, i) => letters[i % letters.length]!), random);
+    own.forEach((task, i) => slots.set(task.id, spread[i]!));
+  }
+  return tasks.map(({ id, options, answer }) =>
+    shuffle(options.map((_, i) => i).filter((i) => i !== answer), random).toSpliced(slots.get(id)!, 0, answer));
+}

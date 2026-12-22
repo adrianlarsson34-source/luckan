@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
 import { decimal, estimate } from "../core/scale.ts";
 import { buildExams, gapCount } from "../core/exam.ts";
@@ -19,6 +19,7 @@ import { Hub } from "./Hub.tsx";
 import { OrdTest } from "./OrdTest.tsx";
 import { isSession, newSession, score, secondsLeft, secondsUsed, type Session } from "./session.ts";
 import { Sheet } from "./Sheet.tsx";
+import { firstReadingTries, isRunning, isSavedRun, PASS_KEY, READING_RESULTS_KEY, type Run } from "./run.ts";
 import { useSound } from "./sound.ts";
 import { Stats } from "./Stats.tsx";
 import { WordList } from "./WordList.tsx";
@@ -28,7 +29,9 @@ const BANK = rawBank as MekItem[];
 const EXAMS = buildExams(BANK);
 const WORDS: Word[] = rawWords;
 const ROUND = 10;
-const VIEWS = { start: "Start", mek: "MEK", trana: "Öva", prov: "Provpass", dagens: "Dagens lucka", skapa: "Skapa", ord: "Ord", ordkort: "Repetera", ordtest: "Ordtest", ordlista: "Ordlista", tavla: "Tävla", framsteg: "Statistik", om: "Om" } as const;
+/** A new version of the site may have replaced the file while the page was open. */
+const Reading = lazy(() => import("./Reading.tsx").catch(() => ({ default: () => <p className="page">Sidan kunde inte öppnas. Ladda om och försök igen.</p> })));
+const VIEWS = { start: "Start", mek: "MEK", trana: "Öva", prov: "Provpass", dagens: "Dagens lucka", skapa: "Skapa", ord: "Ord", ordkort: "Repetera", ordtest: "Ordtest", ordlista: "Ordlista", lasa: "Läsförståelse", las: "Svenska", elf: "Engelska", helprov: "Helt provpass", tavla: "Tävla", framsteg: "Statistik", om: "Om" } as const;
 type View = keyof typeof VIEWS;
 
 /** The generator needs either our server or a host page that provides a model. */
@@ -41,6 +44,7 @@ const isOpen = (view: View) => OPEN_VIEWS.some(([id]) => id === view);
 const SECTIONS: { name: string; short?: string; first: View; pages: View[] }[] = [
   { name: "Öva MEK", short: "MEK", first: "mek", pages: ["trana", "prov", "dagens", "skapa"] },
   { name: "Öva ord", short: "Ord", first: "ord", pages: ["ordkort", "ordtest", "ordlista"] },
+  { name: "Öva läsning", short: "Läs", first: "lasa", pages: ["las", "elf"] },
   { name: "Tävla", first: "tavla", pages: [] },
   { name: "Statistik", first: "framsteg", pages: [] },
 ];
@@ -69,6 +73,8 @@ const levelOf = (tries: Tries) => (tries.total >= ENOUGH ? decimal(estimate(trie
 
 /** A shortcut on the start page for someone who has been here before. */
 function resume(exam: Session | null, practice: Session | null) {
+  const whole = load<Run | null>(PASS_KEY, null, isSavedRun);
+  if (isRunning(whole)) return { href: "#helprov", text: `Fortsätt helt provpass ${whole.name}` };
   if (exam && !exam.finishedAt && secondsLeft(exam, Date.now()) > 0) return { href: "#prov", text: `Fortsätt provpass ${exam.exam}` };
   if (runningDuel()) return { href: "#tavla", text: "Fortsätt tävlingen" };
   const due = dueWords(load<Deck>(MEMORY_KEY, {}, isDeck), Date.now()).length;
@@ -106,9 +112,31 @@ function WordHub() {
         },
       ]}
       more={[
+        WHOLE,
         { href: "#ordlista", title: "Ordlista", text: "Slå upp och läs igenom alla ord." },
         { href: "#tavla", title: "Tävla mot en kompis", text: "Tio ord och tio MEK, samma frågor för er båda." },
       ]}
+    />
+  );
+}
+
+/** Shown in every section, since a whole test has all of them. */
+const WHOLE = { href: "#helprov", title: "Gör ett helt provpass", text: "Ord, läsförståelse, MEK och engelska. 40 uppgifter på 55 minuter." };
+
+function ReadingHub() {
+  const [results] = useStored<WordResults>(READING_RESULTS_KEY, {});
+  const swedish = firstReadingTries(results, "las");
+  const english = firstReadingTries(results, "elf");
+  return (
+    <Hub
+      title="Läsförståelse"
+      lead="Läs en text och svara på frågor om den. Vilket språk vill du öva?"
+      level={levelOf({ right: swedish.right + english.right, total: swedish.total + english.total })}
+      main={[
+        { href: "#las", title: "Svenska texter", text: "Delprovet Läs. Korta och långa texter om samhälle, kultur och vetenskap, med två eller fyra frågor.", action: "Välj en text", art: "Läs" },
+        { href: "#elf", title: "Engelska texter", text: "Delprovet ELF. Långa texter, korta texter och texter med luckor.", action: "Välj en text", art: "ELF" },
+      ]}
+      more={[WHOLE]}
     />
   );
 }
@@ -268,6 +296,7 @@ export function App() {
               },
             ]}
             more={[
+              WHOLE,
               { href: "#dagens", title: "Dagens lucka", text: dailyDone() ? "Klar för i dag. En ny kommer vid midnatt." : "En uppgift om dagen, samma för alla." },
               { href: "#tavla", title: "Tävla mot en kompis", text: "Tio ord och tio MEK, samma frågor för er båda." },
               ...(CAN_CREATE ? [{ href: "#skapa", title: "Skapa egna uppgifter", text: "Välj ett ämne, så skriver AI nya uppgifter åt dig." }] : []),
@@ -283,6 +312,8 @@ export function App() {
             onAnswers={(answers) => setProgress((before) => answers.reduce((all, { item, right }) => recordAnswer(all, item.id, right), before))}
           />
         )}
+        {view === "lasa" && <ReadingHub />}
+        {(view === "las" || view === "elf" || view === "helprov") && <Suspense><Reading key={view} view={view} words={WORDS} mekTests={EXAMS} /></Suspense>}
         {view === "ordlista" && <WordList cards={WORDS} />}
         {view === "ord" && <WordHub />}
         {view === "ordkort" && <Cards cards={WORDS} />}
@@ -378,9 +409,9 @@ export function App() {
         {view === "om" && (
           <section className="page about">
             <h1>Om Luckan</h1>
-            <p className="lead">Luckan är en fri övningssida för högskoleprovet. Du övar på MEK, där man fyller luckor i korta texter, och på svåra ord. Den har {BANK.length} uppgifter och {EXAMS.length} provpass och {WORDS.length.toLocaleString("sv-SE")} ord{CAN_CREATE && ", och kan skapa fler uppgifter"}.</p>
-            <h2>MEK-texterna är nyskrivna</h2>
-            <p>Alla MEK-uppgifter är skrivna av AI i provets stil. Inga meningar kommer från tidningsartiklar eller gamla högskoleprov, eftersom de texterna kan vara skyddade av upphovsrätt. Exempelmeningarna och {WORDS.filter(({ exam }) => !exam).length} av orden är också skrivna av AI.</p>
+            <p className="lead">Luckan är en fri övningssida för högskoleprovet. Du övar på hela den verbala delen: svåra ord, läsförståelse på svenska och engelska, och MEK, där man fyller luckor i korta texter. Den har {BANK.length} MEK-uppgifter, 30 texter att läsa och {WORDS.length.toLocaleString("sv-SE")} ord{CAN_CREATE && ", och kan skapa fler uppgifter"}.</p>
+            <h2>Texterna är nyskrivna</h2>
+            <p>Alla MEK-uppgifter och alla texter med frågor är skrivna av AI i provets stil. Inga meningar kommer från tidningsartiklar eller gamla högskoleprov, eftersom de texterna kan vara skyddade av upphovsrätt. Exempelmeningarna, synonymerna och {WORDS.filter(({ exam }) => !exam).length} av orden är också skrivna av AI.</p>
             <h2>{WORDS.filter(({ exam }) => exam).length} ord har kommit på riktiga prov</h2>
             <p>De är märkta med vilket prov de kom på. De flesta har kvar provets egna svarsalternativ. Orden och alternativen kommer från tidigare högskoleprov (UHR, <a href="https://www.studera.nu/hogskoleprov/om/forbereda/tidigare/">studera.nu</a>), delvis via SweSAT Synonyms av Yvonne Adesam och Lars Borin, Språkbanken Text, Göteborgs universitet, <a href="https://creativecommons.org/licenses/by/4.0/deed.sv">CC BY 4.0</a>. Urvalet är bearbetat.</p>
             {CAN_CREATE && (
@@ -422,6 +453,8 @@ export function App() {
           <nav aria-label="Sidfot">
             <a href="#mek">Öva MEK</a>
             <a href="#ord">Öva ord</a>
+            <a href="#lasa">Öva läsning</a>
+            <a href="#helprov">Helt provpass</a>
             <a href="#tavla">Tävla mot en kompis</a>
             <a href="#om">Om Luckan</a>
             <a href="https://www.studera.nu/hogskoleprov/">Högskoleprovet på studera.nu</a>

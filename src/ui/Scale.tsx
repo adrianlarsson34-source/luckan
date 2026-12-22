@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { decimal, estimate, PART_QUESTIONS, scaled, VERBAL, type Estimate } from "../core/scale.ts";
 
-export type Part = "hela" | "ord" | "mek";
+export type Part = "hela" | "ord" | "las" | "mek" | "elf";
 export const range = ({ low, high }: Estimate) => (low === high ? decimal(low) : `${decimal(low)}–${decimal(high)}`);
 
 const SUBTESTS = [
@@ -23,7 +23,7 @@ export function Scale({ part }: { part: Part }) {
     <div className="scale">
       <div>
         <h2>Räkna ut normerad poäng</h2>
-        <p>{whole ? "Fyll i hur många rätt du hade på varje delprov." : `Dra i reglaget för antal rätt på ${part === "ord" ? "ord" : "MEK"}.`}</p>
+        <p>{whole ? "Fyll i hur många rätt du hade på varje delprov." : `Dra i reglaget för antal rätt på ${sliders[0]!.name === "Ord" ? "ord" : sliders[0]!.name}.`}</p>
         {sliders.map(({ id, name }) => (
           <label key={id}>
             <span>{name}: <b>{right[id]} av {PART_QUESTIONS}</b></span>

@@ -7,14 +7,18 @@ import { glossaryOf, type Word, type WordResults } from "../core/words.ts";
 import { Confirm } from "./Confirm.tsx";
 import { ExamDay } from "./ExamDay.tsx";
 import { range, Scale, type Part } from "./Scale.tsx";
+import { firstReadingTries, isPassResults, PASS_RESULTS_KEY, READING_RESULTS_KEY, sum, type PassResult } from "./run.ts";
 import { backup, ENOUGH, firstTries, firstWordTries, forget, isDeck, MEMORY_KEY, restore, useStored, WORD_RESULTS_KEY, WORD_ROUND_KEY, type Progress, type Tries } from "./store.ts";
 import { Wall } from "./Wall.tsx";
 
 const PARTS: { id: Part; name: string }[] = [
-  { id: "hela", name: "Hela verbala delen" },
+  { id: "hela", name: "Alla" },
   { id: "ord", name: "Ord" },
+  { id: "las", name: "Läs" },
   { id: "mek", name: "MEK" },
+  { id: "elf", name: "ELF" },
 ];
+const list = new Intl.ListFormat("sv");
 const percent = (part: number, whole: number) => (whole ? Math.round((100 * part) / whole) : 0);
 const enough = ({ total }: Tries) => total >= ENOUGH;
 
@@ -94,6 +98,9 @@ export function Stats({ progress, items, words, practise, reset }: {
   const [part, setPart] = useStored<Part>("luckan.part", "hela", (saved) => PARTS.some(({ id }) => id === saved));
   const [deck, setDeck] = useStored<Deck>(MEMORY_KEY, {}, isDeck);
   const [results, setResults] = useStored<WordResults>(WORD_RESULTS_KEY, {});
+  const [reading, setReading] = useStored<WordResults>(READING_RESULTS_KEY, {});
+  const las = firstReadingTries(reading, "las");
+  const elf = firstReadingTries(reading, "elf");
   const mek = firstTries(progress);
   const ord = firstWordTries(results);
   return (
@@ -104,7 +111,7 @@ export function Stats({ progress, items, words, practise, reset }: {
           <button key={id} type="button" aria-pressed={part === id} onClick={() => setPart(id)}>{name}</button>
         ))}
       </div>
-      {part === "hela" && <Whole ord={ord} mek={mek} show={setPart} />}
+      {part === "hela" && <Whole ord={ord} las={las} mek={mek} elf={elf} show={setPart} />}
       {part === "ord" && (
         <>
           <Level name="ord" tries={ord} unit="ord i ordtestet" one="ord i ordtestet" href="#ordtest" />
@@ -117,19 +124,27 @@ export function Stats({ progress, items, words, practise, reset }: {
           <MekStats progress={progress} items={items} practise={practise} />
         </>
       )}
-      <Scale part={part} />
+      {part === "las" && <Level name="läsförståelse" tries={las} unit="frågor" one="fråga" href="#las" />}
+      {part === "elf" && <Level name="ELF" tries={elf} unit="frågor" one="fråga" href="#elf" />}
+      <Scale key={part} part={part} />
       {part === "ord" && ord.total + Object.keys(deck).length > 0 && (
         <Reset key="ord" what="ordstatistiken" onReset={() => { setDeck({}); setResults({}); forget(WORD_ROUND_KEY); }} />
       )}
       {part === "mek" && mek.total > 0 && <Reset key="mek" what="MEK-statistiken" onReset={reset} />}
+      {(part === "las" || part === "elf") && { las, elf }[part].total > 0 && (
+        <Reset key={part} what={part === "las" ? "läsförståelsen" : "ELF"} onReset={() => setReading((before) => Object.fromEntries(Object.entries(before).filter(([id]) => !id.startsWith(part[0]!))))} />
+      )}
       <Copy />
     </section>
   );
 }
 
-function Whole({ ord, mek, show }: { ord: Tries; mek: Tries; show(part: Part): void }) {
-  const both = enough(ord) && enough(mek);
-  const guess = both ? estimateTogether([ord, mek]) : null;
+function Whole({ ord, las, mek, elf, show }: { ord: Tries; las: Tries; mek: Tries; elf: Tries; show(part: Part): void }) {
+  const [passes] = useStored<PassResult[]>(PASS_RESULTS_KEY, [], isPassResults);
+  const parts = [{ name: "ord", tries: ord }, { name: "läs", tries: las }, { name: "MEK", tries: mek }, { name: "ELF", tries: elf }];
+  const counted = parts.filter(({ tries }) => enough(tries));
+  const missing = parts.filter(({ tries }) => !enough(tries)).map(({ name }) => name);
+  const guess = counted.length > 1 ? estimateTogether(counted.map(({ tries }) => tries)) : null;
   const card = (id: Part, name: string, tries: Tries, unit: string, one: string) => (
     <button type="button" className="paper part" onClick={() => show(id)}>
       <span>{name}</span>
@@ -143,15 +158,31 @@ function Whole({ ord, mek, show }: { ord: Tries; mek: Tries; show(part: Part): v
         {guess ? (
           <>
             <strong><small>ca </small>{decimal(guess.score)}</strong>
-            <p><b>Din nivå på verbala delen, i normerad poäng.</b> Räknat på ord och MEK tillsammans, som om läs och ELF gick lika bra. Spannet är {range(guess)}. Tabellen är från {VERBAL.name}.</p>
+            <p><b>Din nivå på verbala delen, i normerad poäng.</b> Räknat på {list.format(counted.map(({ name }) => name))}{missing.length > 0 && `, som om ${missing.join(" och ")} gick lika bra`}. Spannet är {range(guess)}. Tabellen är från {VERBAL.name}.</p>
           </>
         ) : (
-          <p><b>Här visas din nivå på hela verbala delen</b> när du har svarat på minst {ENOUGH} ord och {ENOUGH} MEK-uppgifter.</p>
+          <p><b>Här visas din nivå på hela verbala delen</b> när du har svarat på minst {ENOUGH} frågor i två av delproven.</p>
         )}
       </div>
-      <div className="split">
+      <div className="split four">
         {card("ord", "Ord", ord, "ord", "ord")}
+        {card("las", "Läs", las, "frågor", "fråga")}
         {card("mek", "MEK", mek, "uppgifter", "uppgift")}
+        {card("elf", "ELF", elf, "frågor", "fråga")}
+      </div>
+      <div className="paper">
+        <h2>Hela provpass</h2>
+        {passes.length ? (
+          <ul className="exams">
+            {passes.slice(-8).reverse().map(({ pass, right, at }) => (
+              <li key={at}>
+                <span>Provpass {pass}, {new Date(at).toLocaleDateString("sv-SE", { day: "numeric", month: "short" })}</span>
+                <strong>{sum(right)} av 40</strong>
+              </li>
+            ))}
+          </ul>
+        ) : <p>Du har inte gjort något helt provpass än.</p>}
+        <a className="main" href="#helprov">Gör ett helt provpass</a>
       </div>
     </>
   );

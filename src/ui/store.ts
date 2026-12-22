@@ -4,6 +4,7 @@ import type { Deck } from "../core/memory.ts";
 import type { MekItem } from "../core/types.ts";
 import type { WordResults, WordRound } from "../core/words.ts";
 import { isPlayed, isRun, PLAYED_KEY, RUN_KEY } from "./duels.ts";
+import { isPassResults, isSavedRun, PASS_KEY, PASS_RESULTS_KEY, READING_KEY, READING_RESULTS_KEY } from "./run.ts";
 import { isItem, isSession } from "./session.ts";
 
 export const MEMORY_KEY = "luckan.memory";
@@ -76,6 +77,10 @@ const KNOWN: Record<string, (value: never) => boolean> = {
   [MEMORY_KEY]: isDeck,
   [WORD_RESULTS_KEY]: isWordResults,
   [WORD_ROUND_KEY]: isWordRound,
+  [PASS_KEY]: isSavedRun,
+  [PASS_RESULTS_KEY]: isPassResults,
+  [READING_KEY]: isSavedRun,
+  [READING_RESULTS_KEY]: isWordResults,
 };
 
 function fits(key: string, text: unknown): text is string {
