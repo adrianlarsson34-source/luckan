@@ -71,13 +71,16 @@ export function review(deck: Deck, word: string, grade: Grade, now: number, exam
     ? { ...before, due: toLocal(before.due), last_review: toLocal(before.last_review), elapsed_days: 0 }
     : createEmptyCard(toLocal(now));
   const { card } = scheduler.next(current, toLocal(now), grade);
+  // On its first day a word is new, and missing it a few times is part of learning it. Only the first answer
+  // that day says how hard the word is. Otherwise it would come back every few days for weeks.
+  const firstDay = before && startOfDay(before.added) === startOfDay(now);
   return {
     ...deck,
     [word]: {
       due: beforeExam(fromLocal(card.due), word, now, exam),
       last_review: now,
       stability: card.stability,
-      difficulty: card.difficulty,
+      difficulty: firstDay ? Math.min(before.difficulty, card.difficulty) : card.difficulty,
       scheduled_days: card.scheduled_days,
       learning_steps: card.learning_steps,
       reps: card.reps,

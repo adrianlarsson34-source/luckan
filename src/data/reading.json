@@ -327,7 +327,7 @@
     "options": [
      "Föremål bryts ned snabbare i magasin än i en utställning.",
      "Föremål som bara finns som kopior lämnar besökarna oberörda.",
-     "De som ger pengar till vården måste ha sett något som har gripit dem.",
+     "De som beviljar pengar till museerna måste ha sett något som har gripit dem.",
      "Den som visar för mycket kan alltid ändra sig och släcka lampan."
     ],
     "answer": 2,
@@ -933,7 +933,7 @@
     "question": "Vad av följande sammanfattar bäst vad texten kommer fram till?",
     "options": [
      "Den som vill förstå det som sägs bör lämna datorn hemma och anteckna för hand.",
-     "Det avgörande är att välja ut det viktiga och vad anteckningarna ska användas till.",
+     "Det avgörande är om man väljer ut det viktiga och vad anteckningarna ska användas till.",
      "Datorn är att föredra, eftersom den som skriver fort kan få med allt som sägs.",
      "Försöken är så motstridiga att de inte säger något om hur man bör anteckna."
     ],
@@ -2390,11 +2390,11 @@
   "questions": [
    {
     "rev": 2,
-    "question": "What is said about people who are often bored?",
+    "question": "What does the writer say about people who are often bored?",
     "options": [
      "They find it easier than others to be alone.",
      "They are better than others at finding new ideas.",
-     "They have usually themselves to blame for it.",
+     "They usually have themselves to blame for it.",
      "They are more likely than others to drink and gamble."
     ],
     "answer": 3,

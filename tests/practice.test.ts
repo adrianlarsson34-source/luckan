@@ -104,6 +104,16 @@ describe("spaced repetition", () => {
     expect(statusOf(forgotten.koncis)).toBe("learning");
   });
 
+  it("does not call a word hard for being missed several times on its first day", () => {
+    const { Again, Good } = Rating;
+    const once = waits([Again, Good, Good, Good, Good]);
+    const often = waits([Again, Again, Again, Again, Good, Good, Good, Good]);
+    expect(often.deck.koncis!.difficulty).toBeCloseTo(once.deck.koncis!.difficulty, 0);
+    expect(often.days.at(-1)!).toBeLessThan(once.days.at(-1)!);
+    // A miss on a later day still counts.
+    expect(review(once.deck, "koncis", Again, once.now).koncis!.difficulty).toBeGreaterThan(once.deck.koncis!.difficulty + 1);
+  });
+
   it("shows progress from the first answer", () => {
     const easy = review({}, "koncis", Rating.Easy, start);
     expect(statusOf(easy.koncis)).toBe("known");
