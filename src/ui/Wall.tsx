@@ -1,6 +1,7 @@
 import { useEffect, useState, type CSSProperties } from "react";
 import { countStatuses, statusOf, strength, waits, type Deck, type Status } from "../core/memory.ts";
 import type { Card } from "../core/words.ts";
+import { Synonyms } from "./Synonyms.tsx";
 import { WordQueue, type Shown } from "./WordQueue.tsx";
 
 export const STATUS_NAMES: Record<Status, string> = { new: "Nya", learning: "Övar", known: "Kan", learned: "Sitter" };
@@ -79,6 +80,7 @@ export function Wall({ deck, words, latest }: { deck: Deck; words: readonly Card
             <div key={peek.card.word} className="peek" style={{ "--x": `${peek.x}px`, "--y": `${peek.y}px` } as CSSProperties}>
               <b>{peek.card.word}</b>
               <span>{peek.card.meaning}</span>
+              <Synonyms of={peek.card.synonyms} />
               <small>{!memory ? "Du har inte övat på ordet än" : waits(memory, Date.now()) === "nu" ? "Dags att repetera nu" : `Kommer tillbaka ${waits(memory, Date.now())}`}</small>
               {memory && <button type="button" onClick={() => { setPeek(null); setOpen({ start: "seen", word: peek.card.word }); }}>Visa i listan</button>}
             </div>

@@ -7,6 +7,7 @@ import { play } from "./sound.ts";
 import { isDeck, MEMORY_KEY, useStored } from "./store.ts";
 import { ExamDay, PacePicker, useExam, usePace } from "./ExamDay.tsx";
 import { Example } from "./Example.tsx";
+import { Synonyms } from "./Synonyms.tsx";
 import { Wall } from "./Wall.tsx";
 
 const GRADES: { grade: Grade; name: string; hint: string }[] = [
@@ -251,6 +252,7 @@ export function Cards({ cards }: { cards: Card[] }) {
                 <span className="back">
                   <span>{card.word}</span>
                   <b>{card.meaning}</b>
+                  <Synonyms of={card.synonyms} />
                   {card.example && <Example text={card.example} />}
                   {card.exam && <small className="from">Kom på provet {card.exam}</small>}
                 </span>

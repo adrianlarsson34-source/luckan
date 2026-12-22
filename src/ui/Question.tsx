@@ -3,6 +3,9 @@ import { GAP, LETTERS, type MekItem } from "../core/types.ts";
 import { calm } from "./motion.ts";
 import { play } from "./sound.ts";
 
+/** A full stop or comma after a gap must not end up alone on the next line. */
+const MARKS = /^[.,;:!?)”]+/;
+
 function Passage({ item, pick, revealed }: { item: MekItem; pick: number | null; revealed: boolean }) {
   const shown = revealed ? item.answer : pick;
   const parts = item.text.split(GAP);
@@ -10,13 +13,17 @@ function Passage({ item, pick, revealed }: { item: MekItem; pick: number | null;
     <p className={item.text.length > 260 ? "passage long" : "passage"}>
       {parts.map((part, i) => (
         <Fragment key={i}>
-          {part}
-          {i < parts.length - 1 &&
-            (shown === null ? (
-              <span className="gap" role="img" aria-label="lucka" />
-            ) : (
-              <span className={revealed ? "gap filled right" : "gap filled"}>{item.options[shown]!.words[i]}</span>
-            ))}
+          {i ? part.replace(MARKS, "") : part}
+          {i < parts.length - 1 && (
+            <span className="nowrap">
+              {shown === null ? (
+                <span className="gap" role="img" aria-label="lucka" />
+              ) : (
+                <span className={revealed ? "gap filled right" : "gap filled"}>{item.options[shown]!.words[i]}</span>
+              )}
+              {MARKS.exec(parts[i + 1]!)?.[0]}
+            </span>
+          )}
         </Fragment>
       ))}
     </p>

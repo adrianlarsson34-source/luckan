@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { comesBack, comesBackSoon, statusOf, type Deck } from "../core/memory.ts";
 import type { Card } from "../core/words.ts";
 import { Example } from "./Example.tsx";
+import { Synonyms } from "./Synonyms.tsx";
 import { STATUS_NAMES } from "./Wall.tsx";
 import { isDeck, MEMORY_KEY, useStored } from "./store.ts";
 
@@ -16,8 +17,8 @@ export function WordList({ cards }: { cards: Card[] }) {
   const [filter, setFilter] = useState<Filter>("all");
   const sorted = useMemo(() => [...cards].sort((a, b) => a.word.localeCompare(b.word, "sv")), [cards]);
   const wanted = query.trim().toLocaleLowerCase("sv");
-  const shown = sorted.filter(({ word, meaning }) =>
-    (filter === "all" || statusOf(deck[word]) === filter) && `${word} ${meaning}`.toLocaleLowerCase("sv").includes(wanted));
+  const shown = sorted.filter(({ word, meaning, synonyms }) =>
+    (filter === "all" || statusOf(deck[word]) === filter) && [word, meaning, ...(synonyms ?? [])].join(" ").toLocaleLowerCase("sv").includes(wanted));
   return (
     <section className="page">
       <h1>Ordlista</h1>
@@ -34,10 +35,11 @@ export function WordList({ cards }: { cards: Card[] }) {
       </div>
       {shown.length ? (
         <dl className="glossary wide">
-          {shown.map(({ word, meaning, example, exam }) => (
+          {shown.map(({ word, meaning, synonyms, example, exam }) => (
             <div key={word}>
               <dt>{word}</dt>
               <dd>{meaning}</dd>
+              {synonyms && <dd><Synonyms of={synonyms} /></dd>}
               {example && <dd><Example text={example} /></dd>}
               {exam && <dd className="from">Kom på provet {exam}</dd>}
               {deck[word] && <dd className="next">{comesBackSoon(deck[word], now) ? "Dags att repetera" : `Kommer tillbaka ${comesBack(deck[word], now)}`}</dd>}

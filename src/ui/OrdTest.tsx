@@ -5,6 +5,7 @@ import { calm, useStep } from "./motion.ts";
 import { Example } from "./Example.tsx";
 import { Score } from "./Score.tsx";
 import { play } from "./sound.ts";
+import { Synonyms } from "./Synonyms.tsx";
 import { isDeck, isWordResults, isWordRound, MEMORY_KEY, useStored, WORD_RESULTS_KEY, WORD_ROUND_KEY } from "./store.ts";
 
 const ROUND = 10;
@@ -100,6 +101,7 @@ export function OrdTest({ words }: { words: Word[] }) {
           </ol>
           <p className="verdict" role="status">
             {chosen !== null && (right(at) ? "Rätt." : <><b>{item.word}</b> betyder {item.meaning}. Ordet ligger nu bland dina repetitioner.</>)}
+            {chosen !== null && <Synonyms of={item.synonyms} />}
             {chosen !== null && item.exam && <span className="from">Kom på provet {item.exam}</span>}
             {chosen !== null && item.example && <Example text={item.example} />}
           </p>
