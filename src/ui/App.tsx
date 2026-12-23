@@ -18,6 +18,7 @@ import { Daily, dailyDone } from "./Daily.tsx";
 import { Duel, duelCode, runningDuel } from "./Duel.tsx";
 import { Fresh } from "./Fresh.tsx";
 import { COUNT, Setup } from "./Setup.tsx";
+import { CONTACT } from "./share.ts";
 import { Solving, Studying, Timing } from "./Advice.tsx";
 import { Guide } from "./Guide.tsx";
 import { Leave, LEAVE_PLACE } from "./Leave.tsx";
@@ -610,6 +611,7 @@ export function App() {
                 <h2>Det här sparar vi om dig</h2>
                 <p>När du börjar öva sparas dina svar, dina resultat och dina inställningar, för att du ska kunna fortsätta där du var. De finns i din webbläsare och på en server inom EU hos Cloudflare, som driver servern åt oss. En kaka som bara används till detta känner igen din webbläsare. Skapar du ett konto sparas också namnet du väljer och en omräknad form av lösenordet, som inte går att läsa. Är du med på topplistan sparas och visas ditt användarnamn och hur länge du har pluggat i veckan, tills du lämnar listan. Skickar du in ett fel eller ett tips sparas det du skrev och vilken sida det gällde, men inte vem du är.</p>
                 <p>Vi har ingen reklam, spårar dig inte och lämnar inte ut något. Vi räknar hur många som övar varje dag, men inte vilka. Det du inte har använt på två år raderas av sig självt, och du kan radera allt när du vill under <a href="#konto">Konto</a>. Där ser du också om du är inloggad.</p>
+                <p>Vill du veta vad som är sparat om dig, eller få något rättat eller raderat, skriv till <a href={`mailto:${CONTACT}`}>{CONTACT}</a>. Är du inte nöjd med hur vi sköter det kan du klaga hos <a href="https://www.imy.se/">Integritetsskyddsmyndigheten</a>.</p>
               </>
             ) : (
               <>
@@ -619,6 +621,8 @@ export function App() {
             )}
             {SYNC && CAN_CREATE && <p>När du skapar uppgifter skickas ämnet du skriver till en AI-tjänst.</p>}
             <p>När du tävlar mot en kompis finns frågorna, resultaten och namnet du skrev i själva länken. Inget skickas till oss, men den som får länken kan se det.</p>
+            <h2>Kontakt</h2>
+            <p>Frågor, fel eller tips? Skriv till <a href={`mailto:${CONTACT}`}>{CONTACT}</a>.</p>
             <p>Luckan är ett fristående projekt utan koppling till UHR. Riktiga prov finns på <a href="https://www.studera.nu/hogskoleprov/om/forbereda/tidigare/">studera.nu</a>.</p>
           </section>
         )}
@@ -637,6 +641,7 @@ export function App() {
             <a href="#uppgifter">Tips</a>
             <a href="#sa-funkar">Så funkar Luckan</a>
             <a href="#om">Om Luckan</a>
+            <a href={`mailto:${CONTACT}`}>Kontakt</a>
             <a href="https://www.studera.nu/hogskoleprov/">Högskoleprovet på studera.nu</a>
           </nav>
         </div>

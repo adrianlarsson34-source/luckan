@@ -1,4 +1,6 @@
 export const ADDRESS = "https://luckan.axiomenn.workers.dev/";
+/** Shown to everyone. */
+export const CONTACT = "axiomenn@gmail.com";
 
 /** Opens the share sheet, or copies the text where there is none. Returns what to tell the visitor. */
 export async function share(text: string, url: string): Promise<string> {
