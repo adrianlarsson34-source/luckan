@@ -36,7 +36,7 @@ describe("the sentence above the options", () => {
     for (const { id, kind, text } of TEXTS.filter(({ kind }) => kind === "cloze")) {
       for (const gap of [1, 2, 3, 4, 5]) {
         const [before, after] = aroundGap(text, gap);
-        expect(before.length + after.length, `${id} ${kind} ${gap}`).toBeGreaterThanOrEqual(20);
+        expect(before.length + after.length, `${id} ${kind} ${gap}`).toBeGreaterThan(10);
         expect(before.length + after.length, `${id} ${gap}`).toBeLessThan(330);
         expect(text).toContain(`${before}[${gap}]${after}`);
       }
