@@ -105,7 +105,7 @@ export function Create({ mine, add, remove, practise }: {
             {step ? "Skapar uppgifter" : "Skapa uppgifter"}
           </button>
           {generator === null && (
-            <p className="note">Generatorn är inte ansluten i den här versionen av sidan. Uppgifterna under Träna och Provpass fungerar som vanligt.</p>
+            <p className="note">Generatorn är inte ansluten i den här versionen av sidan. Uppgifterna under Öva och MEK-pass fungerar som vanligt.</p>
           )}
           {step && <p className="note">Det kan ta någon minut.</p>}
           {error && <p className="note bad" role="alert">{error}</p>}
