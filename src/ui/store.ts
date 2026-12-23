@@ -75,6 +75,8 @@ const SOUND_KEY = "luckan.sound";
 
 /** The sign-up that the visitor has put away. */
 export const SIGN_UP_KEY = "luckan.anmalan";
+/** The box about the home screen that the visitor has put away. */
+export const HOME_KEY = "luckan.hemskarm";
 /** What a backup may hold. A key that is missing here is not read back. */
 export const KNOWN: Record<string, (value: never) => boolean> = {
   "luckan.progress": isProgress,
@@ -92,6 +94,7 @@ export const KNOWN: Record<string, (value: never) => boolean> = {
   "luckan.dolj-klocka": (hidden: boolean) => typeof hidden === "boolean",
   "luckan.nya-per-dag": (pace: number) => typeof pace === "number",
   "luckan.mal": ({ level, words }: { level: number; words: number }) => areNumbers(level, words),
+  [HOME_KEY]: (hidden: boolean) => typeof hidden === "boolean",
   [SIGN_UP_KEY]: (mark: string) => typeof mark === "string",
   "luckan.provdag": (day: string) => typeof day === "string",
   [RUN_KEY]: isRun,

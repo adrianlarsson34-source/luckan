@@ -34,7 +34,9 @@ const offline: Plugin = {
 
 /** Words on the start page. */
 const FRONT = ["tradera", "koncis", "drakonisk", "vederlägga", "godtycklig", "blidka", "nitisk", "avhängig", "sirlig", "försaka"];
-/** The start page needs ten words and two numbers, so it does not have to wait for the whole list. */
+/** How many words take turns as the word of the day. */
+const DAILY = 120;
+/** The start page needs ten words two numbers and the words of the day, so it does not have to wait for the whole list. */
 const front: Plugin = {
   name: "front",
   resolveId: (id) => (id === "virtual:front" ? "\0front" : null),
@@ -48,7 +50,11 @@ const front: Plugin = {
       if (!found) throw new Error(`The start page needs the word "${name}".`);
       return { word: found.word, meaning: found.meaning, example: found.example };
     });
-    return `export const total = ${words.length}; export const fromExams = ${words.filter(({ exam }) => exam).length}; export const cards = ${JSON.stringify(cards)};`;
+    // Short words from the latest exams, spread over the alphabet so that two days in a row are not alike.
+    const recent = words.filter(({ word, example, exam }) => example && word.length <= 13 && !/[ .]/.test(word) && Number(exam?.slice(-4)) >= 2015);
+    const step = Math.floor(recent.length / DAILY);
+    const daily = Array.from({ length: DAILY }, (_, i) => recent[((i * 47) % DAILY) * step]!).map(({ word, meaning, example, exam }) => ({ word, meaning, example, exam }));
+    return `export const daily = ${JSON.stringify(daily)}; export const total = ${words.length}; export const fromExams = ${words.filter(({ exam }) => exam).length}; export const cards = ${JSON.stringify(cards)};`;
   },
 };
 

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { addAnswers, dayKey, daysInRow, duration, durationShort, durationText, monthOf, monthsTo, sumOf, TIMED_SINCE, weekOf, withTraces, type Days } from "../core/days.ts";
+import { addAnswers, dayKey, duration, durationShort, durationText, monthOf, monthsTo, sumOf, TIMED_SINCE, weekOf, withTraces, type Days } from "../core/days.ts";
 import type { Deck } from "../core/memory.ts";
 import { fillOldTime } from "./days.ts";
 import { useExam } from "./ExamDay.tsx";
@@ -33,18 +33,17 @@ export function Study({ progress }: { progress: Progress }) {
   // A short look at a page without an answer is not a day of practice.
   const time = Object.fromEntries(Object.entries(seconds).filter(([day, spent]) => spent >= 60 || active[day]));
   const today = time[dayKey(now)] ?? 0;
-  const row = daysInRow(active, now);
   return (
     <section className="page stats">
       <h1>Din studietid</h1>
       <div className="level">
         <strong>{duration(today).map(([value, unit]) => <span key={unit}>{value}<small> {unit} </small></span>)}</strong>
-        <p><b>Så länge har du övat i dag.</b> {durationText(sumOf(time, weekOf(now)))} den här veckan. {row > 1 && `Du har övat ${row} dagar i rad. En vilodag i veckan bryter inte raden.`}</p>
+        <p><b>Så länge har du övat i dag.</b> {durationText(sumOf(time, weekOf(now)))} den här veckan.</p>
       </div>
       <Calendar numbers={{ time, answers, words }} active={active} now={now} />
       <Milestones active={active} time={time} answers={answers} deck={deck} />
       <Weeks numbers={{ time, answers, words }} active={active} now={now} />
-      <Why title="Hur räknas tiden?" part="klockan">Klockan går medan du övar och har sidan framme. Rör du inget på tre minuter stannar den, så att tiden stämmer även om du går ifrån.</Why>
+      <Why title="Hur räknas tiden?" part="klockan">Klockan går medan du övar och har sidan framme. Rör du inget på tre minuter stannar den, så att tiden stämmer även om du går ifrån. En vilodag i veckan bryter inte dina dagar i rad.</Why>
     </section>
   );
 }

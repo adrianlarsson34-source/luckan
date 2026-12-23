@@ -194,6 +194,7 @@ export function Guide() {
           <li><strong>Ät och drick på rasterna.</strong> Det är inte tillåtet att dricka under provpassen.</li>
         </ul>
         <p>Tiderna gäller det vanliga provet. Det anpassade provet för den som har dyslexi eller synskada har längre pass. Allt praktiskt finns hos <a href="https://www.studera.nu/hogskoleprov/provdag/praktiskt/">studera.nu</a>.</p>
+        <p>Vill du öva på riktiga prov? Tidigare högskoleprov med facit finns gratis på <a href="https://www.studera.nu/hogskoleprov/om/forbereda/tidigare/" target="_blank" rel="noopener">studera.nu</a>. Spara gärna ett eller två till de sista veckorna.</p>
         <div className="go"><a className="main" href="#helprov">Gör ett helt provpass</a></div>
       </section>
     </section>

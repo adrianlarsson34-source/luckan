@@ -226,9 +226,9 @@ it("counts browsers that have practised, once a day", async () => {
   await vi.waitFor(async () => expect(await total()).toBe(before + 1));
 });
 
-it("leaves out only rounds that are under way", () => {
+it("leaves out only rounds that are under way and the box about the home screen", () => {
   const local = Object.keys(a.store.KNOWN).filter((key) => !(SYNCED as readonly string[]).includes(key));
-  expect(local.sort()).toEqual(["luckan.duel", "luckan.exam", "luckan.helprov", "luckan.lasning", "luckan.ordround", "luckan.practice"]);
+  expect(local.sort()).toEqual(["luckan.duel", "luckan.exam", "luckan.hemskarm", "luckan.helprov", "luckan.lasning", "luckan.ordround", "luckan.practice"]);
   expect(SYNCED.every((key) => key in a.store.KNOWN)).toBe(true);
 });
 

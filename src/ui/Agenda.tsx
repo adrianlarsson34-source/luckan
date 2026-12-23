@@ -57,7 +57,8 @@ export function useAgenda(progress: Progress) {
   const asked = cardDays[dayKey(now)] ?? 0;
   const due = dueWords(deck, now).length;
   const minutes = Math.floor((time[dayKey(now)] ?? 0) / 60);
-  const row = daysInRow(withTraces(answers, cards.map(({ last_review }) => last_review)), now);
+  const active = withTraces(answers, cards.map(({ last_review }) => last_review));
+  const row = daysInRow(active, now);
   const parts = [
     { name: "ord", href: "#ordtest", tries: firstWordTries(results) },
     { name: "svensk läsning", href: "#las", tries: firstReadingTries(reading, "las") },
@@ -70,18 +71,18 @@ export function useAgenda(progress: Progress) {
     { name: "Lös dagens lucka", href: "#dagens", done: dailyDone(), text: dailyDone() ? "En ny kommer vid midnatt" : "En uppgift, samma för alla" },
     { name: `Öva i ${MINUTES} minuter`, href: weakest && other ? weakest.href : "#mek", done: minutes >= MINUTES, text: minutes >= MINUTES ? `${minutes} minuter i dag` : `${minutes} av ${MINUTES}. ${weakest && other ? `Mest att vinna på ${weakest.name}` : "Välj vad du vill öva på"}` },
   ];
-  return { tasks, row, left: tasks.filter(({ done }) => !done).length };
+  return { tasks, row, active, left: tasks.filter(({ done }) => !done).length };
 }
 
 /** The part of the start page that says what to do today. Its address is #start/i-dag. */
-export function Agenda({ tasks, row, left }: NonNullable<ReturnType<typeof useAgenda>>) {
+export function Agenda({ tasks, left }: NonNullable<ReturnType<typeof useAgenda>>) {
   const { time: exam, today } = useExam();
   const now = Date.now();
   return (
     <section className="agenda" id="i-dag" aria-labelledby="agenda">
       <header>
         <h2 id="agenda">{left ? "I dag" : "Klart för i dag"}</h2>
-        <p>{[row > 1 && `${row} dagar i rad`, today ? "Provet är i dag. Lycka till!" : exam && Object.values(daysLeft(exam, now)).join(" ")].filter(Boolean).join(" · ")}</p>
+        <p>{today ? "Provet är i dag. Lycka till!" : exam && Object.values(daysLeft(exam, now)).join(" ")}</p>
       </header>
       <ul>
         {tasks.map(({ name, href, done, text }) => (

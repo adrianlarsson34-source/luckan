@@ -5,11 +5,15 @@ import { PARTS, PER_PART } from "../core/reading.ts";
 import { GAP, type MekItem } from "../core/types.ts";
 import { calm, clamp, useScroll } from "./motion.ts";
 import { Agenda, useAgenda } from "./Agenda.tsx";
+import { DailyWord } from "./DailyWord.tsx";
+import { HomeScreen } from "./HomeScreen.tsx";
+import { Row } from "./Row.tsx";
 import { SignUp } from "./SignUp.tsx";
 import { Example } from "./Example.tsx";
 import { Reasons } from "./How.tsx";
 import type { Pile } from "./pile.ts";
 import { play } from "./sound.ts";
+import type { Days } from "../core/days.ts";
 import type { Progress } from "./store.ts";
 import { WordPile, type Tile } from "./WordPile.tsx";
 
@@ -80,7 +84,7 @@ const PAUSE = 450;
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 const smooth = (t: number) => t * t * (3 - 2 * t);
 
-function Hero({ resume, due, today }: { resume: { href: string; text: string } | null; due: number; /** How much of today is done, for someone who has been here before. */ today: string | null }) {
+function Hero({ resume, due, today, week }: { /** Days with practice and how many there are in a row, for someone who has been here before. */ week: { active: Days; row: number } | null; resume: { href: string; text: string } | null; due: number; /** How much of today is done, for someone who has been here before. */ today: string | null }) {
   const gap = useRef<HTMLSpanElement>(null);
   const pile = useRef<Pile | null>(null);
   const busy = useRef(false);
@@ -150,7 +154,8 @@ function Hero({ resume, due, today }: { resume: { href: string; text: string } |
   return (
     <section className="hero">
       <div className="stage">
-        <div className="lines">
+        <div className={week ? "lines back-again" : "lines"}>
+          {week && <Row {...week} />}
           <h1>
             {before}{" "}
             <span className="nowrap">
@@ -357,8 +362,10 @@ export function Home({ bank, progress, resume, due }: { progress: Progress; bank
   const today = agenda && (agenda.left ? `I dag: ${agenda.tasks.length - agenda.left} av ${agenda.tasks.length} klara` : "Allt klart för i dag");
   return (
     <>
-      <Hero resume={resume} due={due} today={today} />
+      <Hero resume={resume} due={due} today={today} week={agenda} />
       {agenda && <Agenda {...agenda} />}
+      <DailyWord />
+      {agenda && <HomeScreen />}
       <SignUp />
       <Opening />
       <Solve item={bank.find((item) => item.text.includes(CLUE))!} />
