@@ -8,6 +8,9 @@ export interface Tile {
   kind?: "choice" | "right" | "wrong";
 }
 
+/** How much of the pile must be in view before the words fall. */
+const SEEN = 0.75;
+
 /** Words that fall into a pile at the bottom of the nearest positioned parent. */
 export function WordPile({ tiles, label, hidden, pressed, pile, onPick, onRelease }: {
   tiles: Tile[];
@@ -29,10 +32,13 @@ export function WordPile({ tiles, label, hidden, pressed, pile, onPick, onReleas
     if (calm()) return;
     let made: Pile | null = null;
     let gone = false;
-    // The words fall when the visitor gets there.
+    // The words fall when most of the pile is in view, so that the fall is seen. It may be taller than the window.
     let watch: IntersectionObserver | undefined;
     const reached = new Promise<void>((resolve) => {
-      watch = new IntersectionObserver(([entry]) => entry!.isIntersecting && resolve(), { threshold: 0.35 });
+      watch = new IntersectionObserver((entries) => {
+        const { intersectionRect, boundingClientRect } = entries.at(-1)!;
+        if (intersectionRect.height >= SEEN * Math.min(boundingClientRect.height, innerHeight)) resolve();
+      }, { threshold: Array.from({ length: 21 }, (_, i) => i / 20) });
       watch.observe(stage.current!);
     });
     Promise.all([import("./pile.ts"), document.fonts.ready, reached]).then(
