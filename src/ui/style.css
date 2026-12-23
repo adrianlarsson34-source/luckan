@@ -864,7 +864,7 @@ body .pass:has(> .level) .paper:not(:has(.read)) > footer { position: static; }
 .pair .option span { display: grid; font-size: 20px; }
 .pair .option small { font-size: 15px; font-weight: 400; }
 .pair .verdict { min-height: 4.5em; }
-.english .passage b { padding: 0 6px; border-radius: 6px; background: var(--sun-soft, #fbe8c8); font-weight: 600; }
+.english .passage b { padding: 0 6px; border-radius: 6px; background: var(--sun-wide); color: var(--on-sun); font-weight: 600; }
 @media (min-width: 761px) {
   .at-work .pair > footer { position: static; }
   .at-work .pair > footer::before { content: none; }
