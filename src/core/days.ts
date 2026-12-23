@@ -72,6 +72,9 @@ export function weekOf(now: number, back = 0): string[] {
   return Array.from({ length: back ? 7 : since + 1 }, (_, i) => dayKey(shift(now, i - since - 7 * back)));
 }
 
+/** A short look at a page without an answer is not a day of practice. */
+export const practisedTime = (seconds: Days, active: Days): Days => Object.fromEntries(Object.entries(seconds).filter(([day, spent]) => spent >= 60 || active[day]));
+
 /** The numbers for some days together. */
 export const sumOf = (days: Days, some: readonly string[]) => some.reduce((sum, day) => sum + (days[day] ?? 0), 0);
 

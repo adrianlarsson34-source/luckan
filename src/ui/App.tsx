@@ -40,7 +40,9 @@ import { Why } from "./Why.tsx";
 import { WordList } from "./WordList.tsx";
 import { repeatWordsFrom, WithWords } from "./words.tsx";
 import { fromExams, total } from "virtual:front";
-import { bestScore, isFilter, isProgress, type Filter, load, emptyProgress, ENOUGH, firstTries, firstWordTries, isDeck, MEMORY_KEY, recordAnswer, useStored, WORD_RESULTS_KEY, type Progress, type Tries } from "./store.ts";
+import { PaceSelect, usePace } from "./ExamDay.tsx";
+import { dayKey, type Days } from "../core/days.ts";
+import { bestScore, CARDS_KEY, isDays, isFilter, isProgress, type Filter, load, emptyProgress, ENOUGH, firstTries, firstWordTries, isDeck, MEMORY_KEY, recordAnswer, useStored, WORD_RESULTS_KEY, type Progress, type Tries } from "./store.ts";
 
 const BANK = rawBank as MekItem[];
 const EXAMS = buildExams(BANK);
@@ -123,10 +125,19 @@ function WordHub() {
   const [deck] = useStored<Deck>(MEMORY_KEY, {}, isDeck);
   const [results] = useStored<WordResults>(WORD_RESULTS_KEY, {});
   const due = dueWords(deck, Date.now()).length;
+  const { pace } = usePace(total, deck);
+  const [days] = useStored<Days>(CARDS_KEY, {}, isDays);
+  const asked = days[dayKey(Date.now())] ?? 0;
   return (
     <Hub
       title="Ord"
       lead={`${total.toLocaleString("sv-SE")} svåra ord. Hur vill du öva?`}
+      goal={(
+        <div className="word-goal">
+          <span><b>{Math.min(asked, pace)} av {pace}</b> ord klara i dag</span>
+          <label>Mål per dag <PaceSelect available={total} deck={deck} /></label>
+        </div>
+      )}
       level={levelOf(firstWordTries(results))}
       main={[
         {

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { addAnswers, dayKey, duration, durationShort, durationText, monthOf, monthsTo, sumOf, TIMED_SINCE, weekOf, withTraces, type Days } from "../core/days.ts";
+import { addAnswers, dayKey, duration, durationShort, durationText, monthOf, monthsTo, practisedTime, sumOf, TIMED_SINCE, weekOf, withTraces, type Days } from "../core/days.ts";
 import type { Deck } from "../core/memory.ts";
 import { fillOldTime } from "./days.ts";
 import { useExam } from "./ExamDay.tsx";
@@ -30,8 +30,7 @@ export function Study({ progress }: { progress: Progress }) {
   const words = cards.reduce<Days>((all, { added }) => addAnswers(all, added), {});
   // Visitors from before the days were counted have left traces of when they practised.
   const active = withTraces(answers, [...cards.flatMap(({ added, last_review }) => [added, last_review]), ...progress.exams.map(({ at }) => at)]);
-  // A short look at a page without an answer is not a day of practice.
-  const time = Object.fromEntries(Object.entries(seconds).filter(([day, spent]) => spent >= 60 || active[day]));
+  const time = practisedTime(seconds, active);
   const today = time[dayKey(now)] ?? 0;
   return (
     <section className="page stats">

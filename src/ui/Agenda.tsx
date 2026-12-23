@@ -1,21 +1,21 @@
-import { useEffect, useState } from "react";
-import { dayKey, daysInRow, withTraces, type Days } from "../core/days.ts";
+import { useEffect, useState, type CSSProperties } from "react";
+import { total } from "virtual:front";
+import { dayKey, daysInRow, duration, practisedTime, sumOf, weekOf, withTraces, type Days } from "../core/days.ts";
 import { dueWords, type Deck } from "../core/memory.ts";
 import { midnight } from "../core/exams.ts";
 import { longestRow } from "../core/milestones.ts";
-import { LAP } from "../core/queue.ts";
 import { calendarFile, googleLink, nextAt } from "../core/reminder.ts";
 import type { WordResults } from "../core/words.ts";
 import { saveCalendar } from "./calendar.ts";
 import { dailyDone } from "./Daily.tsx";
 import { DailyWord } from "./DailyWord.tsx";
-import { useExam } from "./ExamDay.tsx";
+import { PaceSelect, useExam, usePace } from "./ExamDay.tsx";
 import { firstReadingTries, READING_RESULTS_KEY } from "./run.ts";
 import { ADDRESS } from "./share.ts";
-import { CARDS_KEY, DAYS_KEY, ENOUGH, firstTries, firstWordTries, isDays, isDeck, isWordResults, MEMORY_KEY, useStored, WORD_RESULTS_KEY, type Progress } from "./store.ts";
+import { CARDS_KEY, DAYS_KEY, ENOUGH, FIRST_TARGETS, firstTries, firstWordTries, isDays, isDeck, isTargets, isWordResults, MEMORY_KEY, TARGETS_KEY, TIME_KEY, useStored, WORD_RESULTS_KEY, type Progress } from "./store.ts";
 
-/** Questions a day. Low enough to be done on a bad day too, since practising at all matters most. */
-const OTHERS = 5;
+const QUESTIONS = [5, 10, 15, 20, 30, 40];
+const WEEK_HOURS = [1, 2, 3, 4, 5, 7, 10, 15];
 /** When the first part of the exam starts. */
 const STARTS = "09:00";
 const HOURS = Array.from({ length: 16 }, (_, i) => `${String(i + 7).padStart(2, "0")}:00`);
@@ -52,6 +52,8 @@ function useAgenda(progress: Progress) {
   const [answers] = useStored<Days>(DAYS_KEY, {}, isDays);
   const [cardDays] = useStored<Days>(CARDS_KEY, {}, isDays);
   const [deck] = useStored<Deck>(MEMORY_KEY, {}, isDeck);
+  const [{ questions }] = useStored(TARGETS_KEY, FIRST_TARGETS, isTargets);
+  const { pace } = usePace(total, deck);
   const [results] = useStored<WordResults>(WORD_RESULTS_KEY, {}, isWordResults);
   const [reading] = useStored<WordResults>(READING_RESULTS_KEY, {}, isWordResults);
   const now = Date.now();
@@ -70,11 +72,11 @@ function useAgenda(progress: Progress) {
   ];
   const [weakest, other] = parts.filter(({ tries }) => tries.total >= ENOUGH).toSorted((a, b) => a.tries.right / a.tries.total - b.tries.right / b.tries.total);
   const tasks = [
-    { name: `Svara på ${LAP} ordkort`, href: "#ordkort", done: asked >= LAP, text: asked >= LAP ? `${asked} kort i dag${due ? `, ${due} väntar` : ""}` : due ? `${due} ord väntar på dig` : `${asked} av ${LAP} svarade` },
+    { name: `Öva ${pace} ord`, href: "#ordkort", done: asked >= pace, text: `${asked >= pace ? `${asked} ordkort i dag` : `${asked} av ${pace} klara`}${due ? `, ${due} väntar på repetition` : ""}` },
     { name: "Lös dagens lucka", href: "#dagens", done: dailyDone(), text: dailyDone() ? "En ny kommer vid midnatt" : "En uppgift, samma för alla" },
-    { name: `Gör ${OTHERS} uppgifter`, href: weakest && other ? weakest.href : "#trana", done: others >= OTHERS, text: others >= OTHERS ? `${others} uppgifter i dag` : `${others} av ${OTHERS} klara. ${weakest && other ? `Mest att vinna på ${weakest.name}` : "Börja med MEK"}` },
+    { name: `Gör ${questions} uppgifter`, href: weakest && other ? weakest.href : "#trana", done: others >= questions, text: others >= questions ? `${others} uppgifter i dag` : `${others} av ${questions} klara. ${weakest && other ? `Mest att vinna på ${weakest.name}` : "Börja med MEK"}` },
   ];
-  return { tasks, row, longest: longestRow(active), fresh: !cards.length && !Object.keys(answers).length, practised: Boolean(active[dayKey(now)]) };
+  return { tasks, row, active, longest: longestRow(active), fresh: !cards.length && !Object.keys(answers).length, practised: Boolean(active[dayKey(now)]) };
 }
 
 const two = (value: number) => String(value).padStart(2, "0");
@@ -100,12 +102,44 @@ function CountDown() {
   );
 }
 
+/** The time practised since Monday, and the goal for the week. */
+function Week({ active }: { active: Days }) {
+  const [targets, setTargets] = useStored(TARGETS_KEY, FIRST_TARGETS, isTargets);
+  const [seconds] = useStored<Days>(TIME_KEY, {}, isDays);
+  const spent = sumOf(practisedTime(seconds, active), weekOf(Date.now()));
+  return (
+    <div className="week-goal">
+      <p>Pluggat den här veckan</p>
+      <div>
+        <b>{duration(spent).map(([value, unit]) => <span key={unit}>{value}<small> {unit} </small></span>)}</b>
+        <select aria-label="Mål för veckan" value={targets.hours} onChange={(event) => setTargets({ ...targets, hours: Number(event.target.value) })}>
+          {WEEK_HOURS.map((hours) => <option key={hours} value={hours}>av {hours} tim</option>)}
+        </select>
+        <i aria-hidden="true" style={{ "--done": `${Math.min(100, spent / (targets.hours * 36))}%` } as CSSProperties} />
+      </div>
+    </div>
+  );
+}
+
+/** Lets the visitor set the goals for the day. The words are the same goal as under Ord. */
+function OwnGoals() {
+  const [deck] = useStored<Deck>(MEMORY_KEY, {}, isDeck);
+  const [targets, setTargets] = useStored(TARGETS_KEY, FIRST_TARGETS, isTargets);
+  return (
+    <div className="own-goals">
+      <label>Ord <PaceSelect available={total} deck={deck} /></label>
+      <label>Uppgifter <select value={targets.questions} onChange={(event) => setTargets({ ...targets, questions: Number(event.target.value) })}>{QUESTIONS.map((count) => <option key={count}>{count}</option>)}</select></label>
+    </div>
+  );
+}
+
 /** The top of the start page: days in a row, the time left, the word of the day and what to do today. The list has the address #start/i-dag. */
 export function Today({ progress, resume }: { progress: Progress; resume: { href: string; text: string } | null }) {
-  const { tasks, row, longest, fresh, practised } = useAgenda(progress);
+  const { tasks, row, active, longest, fresh, practised } = useAgenda(progress);
+  const [editing, setEditing] = useState(false);
   const left = tasks.filter(({ done }) => !done).length;
   return (
-    <section className="now">
+    <section className="welcome">
       <header>
         {fresh ? (
           <div>
@@ -121,11 +155,18 @@ export function Today({ progress, resume }: { progress: Progress; resume: { href
             </p>
           </div>
         )}
-        <CountDown />
+        <div className="status">
+          <Week active={active} />
+          <CountDown />
+        </div>
       </header>
       <DailyWord />
       <div className="agenda" id="i-dag">
-        <h2>{left ? "Tre mål för i dag" : "Klart för i dag"}</h2>
+        <div>
+          <h2>{left ? "Tre mål för i dag" : "Klart för i dag"}</h2>
+          <button type="button" className="plain" aria-expanded={editing} onClick={() => setEditing(!editing)}>{editing ? "Klar" : "Ändra målen"}</button>
+        </div>
+        {editing && <OwnGoals />}
         <ul>
           {tasks.map(({ name, href, done, text }) => (
             <li key={name}>

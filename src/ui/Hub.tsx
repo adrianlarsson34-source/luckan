@@ -10,10 +10,11 @@ export interface Choice {
 }
 
 /** Start of a section: two main ways to practise, and smaller ones below. */
-export function Hub({ title, lead, level, main, why, more }: {
+export function Hub({ title, lead, level, goal, main, why, more }: {
   title: string;
   lead: string;
   level: string | null;
+  goal?: ReactNode;
   main: [Choice, Choice];
   why: ReactNode;
   more: { href: string; title: string; text: string }[];
@@ -25,6 +26,7 @@ export function Hub({ title, lead, level, main, why, more }: {
         {level && <a className="streak" href="#framsteg">Din nivå <b>ca {level}</b></a>}
       </div>
       <p className="lead">{lead}</p>
+      {goal}
       <div className="choices">
         {main.map((choice, i) => (
           <a key={choice.href} className={`choice-card ${i ? "race-card" : "calm"}`} href={choice.href}>

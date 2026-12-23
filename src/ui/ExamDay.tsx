@@ -34,34 +34,40 @@ function useGoal(available: number) {
   return { level: goal.level, aim: goal.level || DEFAULT_LEVEL, suggested, target: Math.min(available, goal.words || suggested), setGoal };
 }
 
-/** New words a day. The visitor may set their own number, otherwise it follows from the goal and the exam day. */
-export function usePace(words: readonly Card[], deck: Deck) {
+/**
+ * Words a day: the goal on the start page and under Ord, and how many new ones the repetition gives.
+ * The visitor may set their own number, otherwise it follows from the goal and the exam day.
+ */
+export function usePace(available: number, deck: Deck) {
   const { time } = useExam();
   const now = Date.now();
   const [own, setOwn] = useStored<number>("luckan.nya-per-dag", 0, (saved) => saved === 0 || PACES.includes(saved as number));
-  const { level, target } = useGoal(words.length);
+  const { level, target } = useGoal(available);
   const seen = Object.keys(deck).length;
   // Counted from this morning, so that the number stays the same all day.
   const unseen = Math.max(0, target - seen + newToday(deck, now));
-  // Someone who has set a goal gets the pace that reaches it, however high. Others get a sensible one.
-  const suggested = Math.max(newPerDay(unseen, now, time), level ? (paceForAll(unseen, now, time) ?? 0) : 0);
+  // Someone who has set a goal gets the pace that reaches it, however high. Others start low.
+  const suggested = level ? Math.max(newPerDay(unseen, now, time), paceForAll(unseen, now, time) ?? 0) : PACES[0]!;
   return { pace: own || suggested, own, suggested, setOwn };
 }
 
+export function PaceSelect({ available, deck, id }: { available: number; deck: Deck; id?: string }) {
+  const { own, suggested, setOwn } = usePace(available, deck);
+  return (
+    <select id={id} value={own} onChange={(event) => setOwn(Number(event.target.value))}>
+      <option value={0}>{suggested} (förslag)</option>
+      {PACES.map((pace) => <option key={pace} value={pace}>{pace}</option>)}
+    </select>
+  );
+}
+
 export function PacePicker({ words, deck }: { words: readonly Card[]; deck: Deck }) {
-  const { pace, own, suggested, setOwn } = usePace(words, deck);
+  const { pace } = usePace(words.length, deck);
   const id = useId();
   return (
     <p className="pace">
       <label htmlFor={id}>Nya ord per dag</label>
-      <select
-        id={id}
-        value={own}
-        onChange={(event) => setOwn(Number(event.target.value))}
-      >
-        <option value={0}>{suggested} (förslag)</option>
-        {PACES.map((pace) => <option key={pace} value={pace}>{pace}</option>)}
-      </select>
+      <PaceSelect id={id} available={words.length} deck={deck} />
       <small>Ungefär {minutesFor(pace)} minuter om dagen med repetitioner.{pace > MOST_FOR_MANY && " Välj ett lägre tal om det är för mycket."}</small>
     </p>
   );
@@ -73,7 +79,7 @@ const count = (number: number) => number.toLocaleString("sv-SE");
 export function ExamDay({ words }: { words: readonly Card[] }) {
   const [deck, setDeck] = useStored<Deck>(MEMORY_KEY, {}, isDeck);
   const { day, time, coming, choose, today } = useExam();
-  const { pace, suggested: enough, setOwn } = usePace(words, deck);
+  const { pace, suggested: enough, setOwn } = usePace(words.length, deck);
   const { level, aim, suggested, target, setGoal } = useGoal(words.length);
   const [editing, setEditing] = useState(false);
   const now = Date.now();

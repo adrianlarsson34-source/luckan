@@ -51,6 +51,13 @@ export interface Filter {
   pace?: number;
 }
 
+export const TARGETS_KEY = "luckan.dagsmal";
+/** What the visitor wants to do: questions a day and hours a week. The words a day are kept with the plan for the words. */
+export interface Targets { questions: number; hours: number }
+/** Low enough to be done on a bad day too, since practising at all matters most. */
+export const FIRST_TARGETS: Targets = { questions: 5, hours: 1 };
+export const isTargets = (targets: Targets) => [targets?.questions, targets?.hours].every((value) => Number.isInteger(value) && value > 0);
+
 /** What was last read or written per key. `raw` is undefined for a value that could not be saved. */
 const cache = new Map<string, { raw: string | null | undefined; value: unknown }>();
 const listeners = new Set<() => void>();
@@ -100,6 +107,7 @@ export const KNOWN: Record<string, (value: never) => boolean> = {
   "luckan.name": (name: string) => typeof name === "string",
   "luckan.dolj-klocka": (hidden: boolean) => typeof hidden === "boolean",
   "luckan.nya-per-dag": (pace: number) => typeof pace === "number",
+  [TARGETS_KEY]: isTargets,
   "luckan.mal": ({ level, words }: { level: number; words: number }) => areNumbers(level, words),
   [HOME_KEY]: (hidden: boolean) => typeof hidden === "boolean",
   [SIGN_UP_KEY]: (mark: string) => typeof mark === "string",

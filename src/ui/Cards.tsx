@@ -78,7 +78,7 @@ export function Cards({ cards, items, answers }: { cards: Card[]; /** The MEK qu
   const started = newToday(deck, Date.now());
   const added = extra.day === today ? extra.words : 0;
   const left = cards.length - Object.keys(deck).length + started;
-  const { pace } = usePace(cards, deck);
+  const { pace } = usePace(cards.length, deck);
   const newLeft = pace + added - started;
   const [queue, setQueue] = useState(() => session(cards, deck, Date.now(), newLeft));
   /** The words asked before the next pause, so that a long queue never has to be taken at once. */
