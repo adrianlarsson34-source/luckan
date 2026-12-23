@@ -90,11 +90,47 @@ const TIPS: { id: PartId; title: string; steps: Step[]; trap: string; example: E
 ];
 
 /** Works in every part. */
-const ALWAYS: Step[] = [
-  ["Läs frågan ord för ord.", "Små ord som inte, främst och enligt författaren avgör vad som är rätt svar."],
-  ["Stryk det som är fel.", "Det är ofta lättare att se varför ett svar är fel än varför ett är rätt. Varje svar du stryker gör en gissning säkrare."],
-  ["Jämför de två sista med varandra.", "Hitta det som skiljer dem åt. Leta sedan efter just det i texten eller meningen."],
-  ["Byt svar när du har ett skäl.", "Många tror att första känslan alltid är bäst, men i studier går ändringar oftare från fel till rätt än från rätt till fel."],
+const ALWAYS: { head: string; text: string; example: string }[] = [
+  {
+    head: "Hitta ordet som styr frågan",
+    text: "Läs frågan långsamt och leta efter det ord som avgör vad som är rätt, till exempel inte, främst, bäst eller enligt författaren. Missar du det kan du välja ett svar som är sant men som svarar på en annan fråga.",
+    example: "Frågan är vad författaren främst kritiserar. Då räcker det inte att svaret är en kritik som nämns i texten. Det ska vara den viktigaste.",
+  },
+  {
+    head: "Tänk ut ett eget svar först",
+    text: "Håll för svarsförslagen och säg ditt eget svar tyst för dig själv. Leta sedan efter det förslag som ligger närmast. De felaktiga förslagen är skrivna för att locka, och de lockar mindre när du redan vet vad du letar efter.",
+    example: "Du ska välja vad beskedlig betyder och tänker ”snäll och lugn”. Då väljer du foglig och lockas inte av tydlig, även om beskedlig låter som besked.",
+  },
+  {
+    head: "Stryk svaren som är fel",
+    text: "Är du osäker, ta ett förslag i taget och fråga dig vad som är fel med det. Hittar du ett fel, dra ett streck över förslaget i provhäftet. Du behöver inte veta vilket svar som är rätt för att komma närmare det.",
+    example: "Med fyra förslag har en ren gissning en chans på fyra. Har du strukit två är det en chans på två.",
+  },
+  {
+    head: "Hitta skillnaden mellan de två sista",
+    text: "Ofta har du två förslag kvar som båda låter rätt. Säg med egna ord vad som skiljer dem åt. Gå sedan tillbaka till texten eller meningen och leta efter just det.",
+    example: "Ett svar säger att metoden minskade problemet, ett annat att den löste det. Står det i texten att problemet blev mindre men finns kvar är det första rätt.",
+  },
+  {
+    head: "Se upp med starka ord",
+    text: "Ord som alltid, aldrig, alla och bara gör ett svar lätt att motbevisa, för då räcker det med ett enda undantag. Ett sådant svar kan vara rätt, men bara om texten är lika säker.",
+    example: "I texten står det att de flesta sov bättre. Då är svaret ”alla sov bättre” fel.",
+  },
+  {
+    head: "Kräv att hela svaret stämmer",
+    text: "Många felaktiga svar börjar rätt och slutar fel. Läs varje förslag till sista ordet, och stryk det om någon del inte stämmer.",
+    example: "En MEK-uppgift har två luckor. Det första ordet passar perfekt men det andra gör det inte. Då är hela förslaget fel.",
+  },
+  {
+    head: "Pröva svaret innan du går vidare",
+    text: "Läs frågan eller meningen en gång till och se att svaret passar. Det tar några sekunder och fångar många slarvfel. På orden räcker det med en snabb blick.",
+    example: "I MEK läser du hela meningen med orden på plats. I Läs pekar du på stället i texten som ger svaret.",
+  },
+  {
+    head: "Byt svar när du har ett skäl",
+    text: "Många tror att första känslan alltid är bäst, men i studier går ändringar oftare från fel till rätt än från rätt till fel. Byt därför om du har upptäckt något nytt, men inte bara för att du är nervös.",
+    example: "Du ser ett ”trots att” som du missade första gången. Det är ett bra skäl att byta.",
+  },
 ];
 
 const LETTERS = "ABCDE";
@@ -151,7 +187,7 @@ export function Solving() {
         ) : (
           <>
             <h2>Fungerar i alla delar</h2>
-            <Steps steps={ALWAYS} />
+            <ol className="advice shown">{ALWAYS.map(({ head, text, example }) => <li key={head}><h3>{head}</h3><p>{text}</p><p className="for-example"><b>Exempel.</b> {example}</p></li>)}</ol>
             <p>Välj en del här ovanför för att se hur du tänker just där, med ett exempel att prova på.</p>
           </>
         )}

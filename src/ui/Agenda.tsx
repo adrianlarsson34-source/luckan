@@ -115,7 +115,7 @@ function Week({ active }: { active: Days }) {
       <div>
         <b>{duration(spent).map(([value, unit]) => <span key={unit}>{value}<small> {unit} </small></span>)}</b>
         <select aria-label="Mål för veckan" value={targets.hours} onChange={(event) => setTargets({ ...targets, hours: Number(event.target.value) })}>
-          {WEEK_HOURS.map((hours) => <option key={hours} value={hours}>av {hours} tim</option>)}
+          {WEEK_HOURS.map((hours) => <option key={hours} value={hours}>Mål {hours} {hours === 1 ? "timme" : "timmar"}</option>)}
         </select>
         <i aria-hidden="true" style={{ "--done": `${Math.min(100, spent / (targets.hours * 36))}%` } as CSSProperties} />
       </div>
