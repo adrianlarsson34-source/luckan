@@ -6,8 +6,11 @@ import { Confirm } from "./Confirm.tsx";
 import { calm, isOnward, slotOf, useStep } from "./motion.ts";
 import { Question } from "./Question.tsx";
 import { Score } from "./Score.tsx";
-import { clock, isComplete, isRevealed, isRight, score, secondsUsed, type Session } from "./session.ts";
+import { clock, isComplete, isRevealed, isRight, limit, score, secondsUsed, type Session } from "./session.ts";
 import { Countdown, Stopwatch } from "./Timer.tsx";
+
+/** The number of the first question: as on the exam, unless the visitor has put the test together. */
+const firstOf = ({ exam }: Session) => (exam ? FIRST_QUESTION : 1);
 
 function AnswerForm({ session, go, pick }: { session: Session; go(i: number): void; pick(i: number, option: number): void }) {
   return (
@@ -16,8 +19,8 @@ function AnswerForm({ session, go, pick }: { session: Session; go(i: number): vo
         const revealed = isRevealed(session, i);
         return (
           <div key={item.id} className={i === session.current ? "row current" : "row"}>
-            <button type="button" className="number" onClick={() => go(i)} aria-label={`Gå till uppgift ${FIRST_QUESTION + i}`}>
-              {FIRST_QUESTION + i}
+            <button type="button" className="number" onClick={() => go(i)} aria-label={`Gå till uppgift ${firstOf(session) + i}`}>
+              {firstOf(session) + i}
             </button>
             {session.orders[i]!.map((option, slot) => {
               const chosen = session.picks[i] === option;
@@ -28,7 +31,7 @@ function AnswerForm({ session, go, pick }: { session: Session; go(i: number): vo
                   key={slot}
                   type="button"
                   className={["bubble", ...state].filter(Boolean).join(" ")}
-                  aria-label={`Uppgift ${FIRST_QUESTION + i}, svar ${LETTERS[slot]}`}
+                  aria-label={`Uppgift ${firstOf(session) + i}, svar ${LETTERS[slot]}`}
                   aria-pressed={chosen}
                   disabled={revealed}
                   onClick={() => pick(i, option)}
@@ -139,16 +142,16 @@ export function Sheet(props: {
           right={score(session)}
           total={session.items.length}
           cards={words}
-          detail={`${secondsUsed(session) >= EXAM_SECONDS ? "Tiden tog slut, så passet lämnades in." : `Du använde ${clock(secondsUsed(session))} av 8:00.`} Välj en uppgift nedan för att läsa förklaringen.`}
+          detail={`${secondsUsed(session) >= limit(session) ? "Tiden tog slut, så passet lämnades in." : `Du använde ${clock(secondsUsed(session))}${limit(session) < Infinity ? ` av ${clock(limit(session))}` : ""}.`} Välj en uppgift nedan för att läsa förklaringen.`}
           missed={session.items.some((_, at) => session.picks[at] !== null && !isRight(session, at))}
           again={again}
           againLabel={againLabel}
         />
       )}
       {practice && <Steps session={session} go={go} />}
-      <article className="paper" key={item.id} ref={page} tabIndex={-1} aria-label={`Uppgift ${practice ? i + 1 : FIRST_QUESTION + i}`}>
+      <article className="paper" key={item.id} ref={page} tabIndex={-1} aria-label={`Uppgift ${practice ? i + 1 : firstOf(session) + i}`}>
         <header>
-          <h2>{practice ? `${i + 1} av ${session.items.length}` : `Uppgift ${FIRST_QUESTION + i}`}</h2>
+          <h2>{practice ? `${i + 1} av ${session.items.length}` : `Uppgift ${firstOf(session) + i}`}</h2>
           <span>{item.topic}</span>
           {practice && <Stopwatch round={`mek ${session.startedAt}`} minutes={Math.ceil((session.items.length * EXAM_SECONDS) / 600)} done={complete} />}
         </header>
@@ -174,7 +177,7 @@ export function Sheet(props: {
       {!practice && <aside className={complete ? "card" : "card running"}>
         <header>
           <h2>{session.title}</h2>
-          {session.mode === "exam" && !complete && <Countdown until={session.startedAt + EXAM_SECONDS * 1000} low={60} onEnd={finish} />}
+          {session.mode === "exam" && !complete && limit(session) < Infinity && <Countdown until={session.startedAt + limit(session) * 1000} low={60} onEnd={finish} />}
         </header>
         <AnswerForm session={session} go={go} pick={pick} />
         {!complete && (

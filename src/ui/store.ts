@@ -43,6 +43,12 @@ export const emptyProgress: Progress = { answers: {}, exams: [], mine: [] };
 export interface Filter {
   gaps: number;
   level: number;
+  /** Questions in a round. */
+  count?: number;
+  /** Only questions that were wrong the last time. */
+  missed?: boolean;
+  /** The time in a test, compared with the exam. Zero means no clock. */
+  pace?: number;
 }
 
 /** What was last read or written per key. `raw` is undefined for a value that could not be saved. */
@@ -65,7 +71,8 @@ export const isWordRound = ({ words, options, picks }: WordRound) =>
 export const isDays = (days: Days) => eachValue(days, (count) => typeof count === "number");
 export const isDaily = (answers: Record<string, DailyAnswer>) =>
   eachValue(answers, (answer) => typeof answer === "number" || (typeof answer?.id === "string" && typeof answer.option === "number"));
-export const isFilter = ({ gaps, level }: Filter) => [gaps, level].every((value) => [0, 1, 2, 3].includes(value));
+export const isFilter = ({ gaps, level, count, missed, pace }: Filter) =>
+  [gaps, level].every((value) => [0, 1, 2, 3].includes(value)) && [undefined, 5, 10, 20, 30].includes(count) && [undefined, true, false].includes(missed) && [undefined, 0, 1, 1.5].includes(pace);
 export const isProgress = ({ answers, exams, mine }: Progress) =>
   eachValue(answers, (answer) => areNumbers(answer?.right, answer?.wrong)) &&
   Array.isArray(exams) && exams.every((entry) => areNumbers(entry?.exam, entry?.score, entry?.seconds, entry?.at) && (entry.items === undefined || areTexts(entry.items))) &&

@@ -2,7 +2,7 @@ import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState, type R
 import { flushSync } from "react-dom";
 import { Rating, review, type Deck } from "../core/memory.ts";
 import { countAnswers } from "./days.ts";
-import { aroundGap, buildPasses, buildUnits, mekTask, PARTS, PASS_SECONDS, PER_PART, readingTasks, wordTask, type PartId, type ReadingText, type Task } from "../core/reading.ts";
+import { aroundGap, buildPasses, buildUnits, mekTask, PARTS, PER_PART, readingTasks, wordTask, type PartId, type ReadingText, type Task } from "../core/reading.ts";
 import { decimal, estimate, VERBAL } from "../core/scale.ts";
 import type { MekItem } from "../core/types.ts";
 import { WORD_LETTERS, type Word, type WordResults } from "../core/words.ts";
@@ -12,7 +12,9 @@ import { Example } from "./Example.tsx";
 import { Glosses } from "./Glosses.tsx";
 import { bringUp, calm, isOnward, slotOf } from "./motion.ts";
 import { MARKS, Question } from "./Question.tsx";
-import { isPassResults, isSavedRun, newRun, PASS_KEY, PASS_RESULTS_KEY, READING_KEY, READING_RESULTS_KEY, sum, type PassResult, type Run } from "./run.ts";
+import { Choose } from "./Choose.tsx";
+import { Choice, minutesText, PACES } from "./Setup.tsx";
+import { isPassResults, isSavedRun, newRun, PASS_KEY, passLimit, PASS_RESULTS_KEY, READING_KEY, READING_RESULTS_KEY, sum, type PassResult, type Run } from "./run.ts";
 import { rangeText } from "./Scale.tsx";
 import { clock } from "./session.ts";
 import { play } from "./sound.ts";
@@ -217,7 +219,7 @@ function Player({ run, tasks, exam, set, answer, finish, leave, onward, result }
       <div className={exam && !done ? "pass-bar timed" : "pass-bar"}>
         {exam && (
           <div>
-            {!done && <Countdown until={run.startedAt + PASS_SECONDS * 1000} low={300} onEnd={finish} />}
+            {!done && passLimit(run) < Infinity && <Countdown until={run.startedAt + passLimit(run) * 1000} low={300} onEnd={finish} />}
             <div className="switch" role="group" aria-label="Delprov">
               {parts.map(({ id, name }) => (
                 <button key={id} type="button" aria-pressed={id === task.part} onClick={() => go(tasks.findIndex((other) => other.part === id))}>{name}</button>
@@ -280,18 +282,20 @@ function Player({ run, tasks, exam, set, answer, finish, leave, onward, result }
 /** Where each subtest is practised on its own. */
 const PRACTICE: Record<PartId, string> = { ord: "ordkort", las: "las", mek: "trana", elf: "elf" };
 
-function PassScore({ right, answered, seconds, missed }: { right: number[]; /** Whether anything was answered in each part. */ answered: boolean[]; seconds: number; /** Words that went wrong and are now in the repetition. */ missed: number }) {
+function PassScore({ right, asked, answered, seconds, late, missed }: { right: number[]; /** Which parts the visitor chose. */ asked: boolean[]; /** Whether the time ran out. */ late: boolean; /** Whether anything was answered in each part. */ answered: boolean[]; seconds: number; /** Words that went wrong and are now in the repetition. */ missed: number }) {
   // A part that was skipped says nothing about what the visitor can do.
   const least = Math.min(...right.filter((_, i) => answered[i]));
   const weak = PARTS.filter((_, i) => answered[i] && right[i] === least);
   const total = sum(right);
-  const guess = estimate(total, right.length * PER_PART);
+  const questions = asked.filter(Boolean).length * PER_PART;
+  const whole = asked.every(Boolean);
+  const guess = estimate(total, questions);
   return (
     <div className="level" role="status">
       <strong><small>ca </small>{decimal(guess.score)}</strong>
       <div>
-        <p><b>{total} av {right.length * PER_PART} rätt på {clock(seconds)}.</b> {seconds >= PASS_SECONDS && "Tiden tog slut, så passet lämnades in. "}Så mycket motsvarar det i normerad poäng med tabellen från {VERBAL.name}.{rangeText(guess)} På riktiga provet räknas två verbala pass ihop.</p>
-        <ul className="by-part">{PARTS.map(({ id, name }, i) => <li key={id}><span>{name}</span> <b>{right[i]} av {PER_PART}</b></li>)}</ul>
+        <p><b>{total} av {questions} rätt på {clock(seconds)}.</b> {late && "Tiden tog slut, så passet lämnades in. "}Så mycket motsvarar det i normerad poäng med tabellen från {VERBAL.name}.{rangeText(guess)} {whole ? "På riktiga provet räknas två verbala pass ihop." : "Det gäller om hela verbala delen gick lika bra."}</p>
+        <ul className="by-part">{PARTS.map(({ id, name }, i) => asked[i] && <li key={id}><span>{name}</span> <b>{right[i]} av {PER_PART}</b></li>)}</ul>
         {weak.length === 1 && least < PER_PART && answered.filter(Boolean).length > 1 && <p>Du har mest att vinna på <a href={`#${PRACTICE[weak[0]!.id]}`}>{weak[0]!.name}</a>.</p>}
         {missed > 0 && <p>{missed === 1 ? "Ordet du missade ligger" : `De ${missed} ord du missade ligger`} nu bland <a href="#ordkort">dina repetitioner</a>.</p>}
       </div>
@@ -333,8 +337,8 @@ export default function Reading({ view, words, mekTests }: { view: "las" | "elf"
       if (!right) setDeck((before) => review(before, task.word!.word, Rating.Again, Date.now()));
     } else setReading((before) => mark(before, task.id));
   };
-  const start = (name: Run["name"], tasks: Task[]) => {
-    setRun(newRun(name, tasks));
+  const start = (name: Run["name"], tasks: Task[], seconds?: number) => {
+    setRun(newRun(name, tasks, seconds));
     setLook(true);
     toTop();
   };
@@ -358,10 +362,15 @@ export default function Reading({ view, words, mekTests }: { view: "las" | "elf"
     setRun({ ...running, finishedAt: at, current: 0 });
     setLook(true);
     tasks.forEach((task, i) => running.picks[i] !== null && answer(task, running.picks[i]!));
-    setResults((before) => [...before, { pass: running.name as number, ids: running.ids, right: rightByPart(tasks, running), seconds: secondsOf(running, at), at }]);
+    // Only a whole test can be compared with the others.
+    if (running.ids.length === PARTS.length * PER_PART) setResults((before) => [...before, { pass: running.name as number, ids: running.ids, right: rightByPart(tasks, running), seconds: secondsOf(running, at), at }]);
   };
   useEffect(() => () => setLook(false), [exam]);
 
+  const [chosen, setChosen] = useState<PartId[]>(() => PARTS.map(({ id }) => id));
+  const [pace, setPace] = useState(1);
+  const picked = PARTS.filter(({ id }) => chosen.includes(id));
+  const seconds = Math.round(picked.reduce((all, { minutes }) => all + minutes * 60, 0) * pace);
   const [length, setLength] = useState<Length>("all");
   const units = UNITS.filter(({ part }) => part === view);
   const open = (id: string) => {
@@ -409,7 +418,7 @@ export default function Reading({ view, words, mekTests }: { view: "las" | "elf"
         <h1>{exam ? `Helt provpass ${run.name}` : unit!.title}</h1>
         <Player
           run={run} tasks={tasks} exam={exam} set={setRun} answer={answer} finish={finish} leave={leave} onward={following && (() => { start(following.id, following.tasks); history.replaceState(history.state, "", `#${view}/${following.id}`); })}
-          result={exam ? <PassScore right={rightByPart(tasks, run)} seconds={secondsOf(run, run.finishedAt ?? 0)} answered={PARTS.map(({ id }) => tasks.some((task, i) => task.part === id && run.picks[i] !== null))} missed={tasks.filter((task, i) => task.word && run.picks[i] !== null && run.picks[i] !== task.answer).length} /> : (
+          result={exam ? <PassScore asked={PARTS.map(({ id }) => tasks.some((task) => task.part === id))} late={secondsOf(run, run.finishedAt ?? 0) >= passLimit(run)} right={rightByPart(tasks, run)} seconds={secondsOf(run, run.finishedAt ?? 0)} answered={PARTS.map(({ id }) => tasks.some((task, i) => task.part === id && run.picks[i] !== null))} missed={tasks.filter((task, i) => task.word && run.picks[i] !== null && run.picks[i] !== task.answer).length} /> : (
             <>
               <p className="verdict" role="status"><b className="big">{right} av {tasks.length} rätt</b> Tryck på en siffra ovanför texten för att läsa förklaringen igen.</p>
               <Glosses texts={[...new Set(tasks.map((task) => task.reading!.text))]} words={words} />
@@ -424,15 +433,25 @@ export default function Reading({ view, words, mekTests }: { view: "las" | "elf"
     return (
       <section className="page">
         <h1>Helt provpass</h1>
-        <p className="lead">40 uppgifter på 55 minuter, i samma ordning som på riktiga provet: ord, läsförståelse, MEK och engelska. Svaren visas när du har lämnat in. Texterna är samma som under <a href="#lasa">Öva läsning</a>, så gör provpassen först om du vill veta din riktiga nivå.</p>
+        <p className="lead">Välj delar och tid, och tryck sedan på ett pass. Klockan startar direkt, och svaren visas när du har lämnat in. Texterna är samma som under <a href="#lasa">Öva läsning</a>, så gör provpassen först om du vill veta din riktiga nivå.</p>
         {done && <div className="go"><button type="button" className="quiet" onClick={() => { setLook(true); toTop(); }}>Se svaren från provpass {run!.name} igen</button></div>}
+        <div className="setup">
+          <Choice name="Delar">
+            <div className="chips" role="group" aria-label="Delar">
+              {PARTS.map(({ id, name }) => <button key={id} type="button" aria-pressed={chosen.includes(id)} disabled={chosen.length === 1 && chosen[0] === id} onClick={() => setChosen(chosen.includes(id) ? chosen.filter((other) => other !== id) : [...chosen, id])}>{name}</button>)}
+            </div>
+          </Choice>
+          <Choice name="Tid"><Choose label="Tid" options={PACES} chosen={pace} onChoose={setPace} /></Choice>
+        </div>
+        <h2 className="ready">Välj ett pass</h2>
+        <p role="status"><b>{picked.length * PER_PART} uppgifter {pace ? `på ${minutesText(seconds)}` : "utan klocka"}.</b></p>
         <ul className="tests">
           {passes.map((tasks, i) => {
             const ids = tasks.map(({ id }) => id).join();
             const best = Math.max(-1, ...results.filter((result) => result.ids.join() === ids).map((result) => sum(result.right)));
             return (
               <li key={i}>
-                <button type="button" onClick={() => start(i + 1, tasks)}>
+                <button type="button" onClick={() => start(i + 1, tasks.filter(({ part }) => chosen.includes(part)), seconds)}>
                   <b aria-hidden="true">{i + 1}</b>
                   <strong>Provpass {i + 1}</strong>
                   <span>{best >= 0 ? `Bäst: ${best} av 40` : "Inte gjort"}</span>
@@ -494,4 +513,4 @@ const levelsIn = (tasks: Task[]) =>
 const minutesFor = (tasks: Task[]) => Math.round((tasks.length * PARTS.find(({ id }) => id === tasks[0]!.part)!.minutes) / PER_PART);
 const rightByPart = (tasks: Task[], run: Run) =>
   PARTS.map(({ id }: { id: PartId }) => tasks.filter((task, i) => task.part === id && run.picks[i] === task.answer).length);
-const secondsOf = (run: Run, end: number) => Math.min(PASS_SECONDS, Math.round((end - run.startedAt) / 1000));
+const secondsOf = (run: Run, end: number) => Math.min(passLimit(run), Math.round((end - run.startedAt) / 1000));

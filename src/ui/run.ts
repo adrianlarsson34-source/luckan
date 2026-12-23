@@ -18,6 +18,8 @@ export interface Run {
   current: number;
   startedAt: number;
   finishedAt?: number;
+  /** The time, when the visitor has chosen another than the exam has. Zero means no clock. */
+  seconds?: number;
 }
 
 export interface PassResult {
@@ -29,8 +31,9 @@ export interface PassResult {
   at: number;
 }
 
-export const newRun = (name: Run["name"], tasks: readonly Task[], now = Date.now()): Run => ({
+export const newRun = (name: Run["name"], tasks: readonly Task[], seconds?: number, now = Date.now()): Run => ({
   name,
+  ...(seconds !== undefined && { seconds }),
   ids: tasks.map(({ id }) => id),
   orders: taskOrders(tasks),
   picks: tasks.map(() => null),
@@ -38,15 +41,17 @@ export const newRun = (name: Run["name"], tasks: readonly Task[], now = Date.now
   startedAt: now,
 });
 
-export const passSecondsLeft = ({ startedAt }: Run, now: number) => Math.max(0, PASS_SECONDS - Math.floor((now - startedAt) / 1000));
+/** The time a whole test may take. */
+export const passLimit = ({ seconds = PASS_SECONDS }: Run) => seconds || Infinity;
+export const passSecondsLeft = (run: Run, now: number) => Math.max(0, passLimit(run) - Math.floor((now - run.startedAt) / 1000));
 export const isRunning = (run: Run | null, now = Date.now()): run is Run => run !== null && run.finishedAt === undefined && passSecondsLeft(run, now) > 0;
 
 const isIndex = (value: unknown, length: number) => Number.isInteger(value) && (value as number) >= 0 && (value as number) < length;
 
 export const isSavedRun = (run: Run | null) => {
   if (run === null) return true;
-  const { name, ids, orders, picks, current, startedAt } = run;
-  return ["string", "number"].includes(typeof name) && typeof startedAt === "number" &&
+  const { name, ids, orders, picks, current, startedAt, seconds } = run;
+  return ["undefined", "number"].includes(typeof seconds) && ["string", "number"].includes(typeof name) && typeof startedAt === "number" &&
     [ids, orders, picks].every((list) => Array.isArray(list) && list.length === ids.length) &&
     ids.every((id) => typeof id === "string") && isIndex(current, ids.length) &&
     orders.every((order) => Array.isArray(order) && order.toSorted((a, b) => a - b).every((option, i) => option === i)) &&

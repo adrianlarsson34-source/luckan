@@ -11,12 +11,14 @@ export interface Session {
   picks: (number | null)[];
   current: number;
   startedAt: number;
+  /** The time for a test the visitor has put together. Zero means no clock. */
+  seconds?: number;
   /** Set when a test has been handed in. */
   finishedAt?: number;
 }
 
 export function newSession(
-  start: { mode: Session["mode"]; title: string; items: MekItem[]; exam?: number },
+  start: { mode: Session["mode"]; title: string; items: MekItem[]; exam?: number; seconds?: number },
   now = Date.now(),
 ): Session {
   return {
@@ -38,11 +40,14 @@ export const isRevealed = (session: Session, i: number) =>
 export const isComplete = (session: Session) =>
   session.mode === "exam" ? session.finishedAt !== undefined : session.picks.every((pick) => pick !== null);
 
+/** The time a test may take. */
+export const limit = ({ seconds = EXAM_SECONDS }: Session) => seconds || Infinity;
+
 export const secondsLeft = (session: Session, now: number) =>
-  Math.max(0, EXAM_SECONDS - Math.floor((now - session.startedAt) / 1000));
+  Math.max(0, limit(session) - Math.floor((now - session.startedAt) / 1000));
 
 export const secondsUsed = (session: Session) =>
-  Math.min(EXAM_SECONDS, Math.round(((session.finishedAt ?? session.startedAt) - session.startedAt) / 1000));
+  Math.min(limit(session), Math.round(((session.finishedAt ?? session.startedAt) - session.startedAt) / 1000));
 
 export const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 
@@ -59,8 +64,8 @@ export const isItem = (item: MekItem) =>
 /** Whether a saved round can be shown. */
 export const isSession = (session: Session | null) => {
   if (session === null) return true;
-  const { title, items, orders, picks, current, startedAt } = session;
-  return typeof title === "string" && typeof startedAt === "number" &&
+  const { title, items, orders, picks, current, startedAt, seconds } = session;
+  return ["undefined", "number"].includes(typeof seconds) && typeof title === "string" && typeof startedAt === "number" &&
     [items, orders, picks].every((list) => Array.isArray(list) && list.length === items.length) &&
     items.every(isItem) && isPlace(current, items) &&
     orders.every((order, i) => Array.isArray(order) && order.length === items[i]!.options.length && order.every((option) => isPlace(option, items[i]!.options))) &&

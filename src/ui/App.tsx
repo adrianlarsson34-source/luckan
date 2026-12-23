@@ -1,7 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
 import { decimal, estimate } from "../core/scale.ts";
-import { buildExams, gapCount } from "../core/exam.ts";
+import { buildExams, EXAM_PATTERN, EXAM_SECONDS, gapCount, likeExam } from "../core/exam.ts";
 import { dueWords, type Deck } from "../core/memory.ts";
 import { wentBack } from "./back.ts";
 import { Broken } from "./Broken.tsx";
@@ -16,6 +16,7 @@ import { Create } from "./Create.tsx";
 import { Daily, dailyDone } from "./Daily.tsx";
 import { Duel, duelCode, runningDuel } from "./Duel.tsx";
 import { Fresh } from "./Fresh.tsx";
+import { COUNT, Setup } from "./Setup.tsx";
 import { Solving, Studying, Timing } from "./Advice.tsx";
 import { Guide } from "./Guide.tsx";
 import { Home } from "./Home.tsx";
@@ -47,7 +48,7 @@ const ROUND = 10;
 /** A new version of the site may have replaced the file while the page was open. */
 const English = lazy(() => import("./English.tsx").catch(() => ({ default: () => <p className="page">Sidan kunde inte öppnas. Ladda om och försök igen.</p> })));
 const Reading = lazy(() => import("./Reading.tsx").catch(() => ({ default: () => <p className="page">Sidan kunde inte öppnas. Ladda om och försök igen.</p> })));
-const VIEWS = { start: "Start", mek: "MEK", trana: "Öva", prov: "MEK-pass", dagens: "Dagens lucka", skapa: "Skapa", ord: "Ord", ordkort: "Repetera", ordtest: "Ordtest", ordlista: "Ordlista", ordled: "Ordled", ordpar: "Ordpar", lasa: "Läsförståelse", las: "Svenska", elf: "Engelska", engelska: "Engelska ord", helprov: "Helt provpass", tavla: "Tävla", framsteg: "Resultat", studietid: "Studietid", konto: "Konto", uppgifter: "Lös uppgifterna", tiden: "Tiden", plugga: "Plugga", provguide: "Provdagen", "sa-funkar": "Så funkar det", om: "Om" } as const;
+const VIEWS = { start: "Start", mek: "MEK", trana: "Öva", omgang: "Öva", prov: "MEK-pass", dagens: "Dagens lucka", skapa: "Skapa", ord: "Ord", ordkort: "Repetera", ordtest: "Ordtest", ordlista: "Ordlista", ordled: "Ordled", ordpar: "Ordpar", lasa: "Läsförståelse", las: "Svenska", elf: "Engelska", engelska: "Engelska ord", helprov: "Helt provpass", tavla: "Tävla", framsteg: "Resultat", studietid: "Studietid", konto: "Konto", uppgifter: "Lös uppgifterna", tiden: "Tiden", plugga: "Plugga", provguide: "Provdagen", "sa-funkar": "Så funkar det", om: "Om" } as const;
 type View = keyof typeof VIEWS;
 
 /** The generator needs either our server or a host page that provides a model. */
@@ -67,9 +68,9 @@ const SECTIONS: { name: string; short?: string; first: View; pages: View[] }[] =
 ];
 
 /** Where the time counts as practice. */
-const PRACTISING: readonly View[] = ["trana", "prov", "dagens", "ordkort", "ordtest", "ordpar", "ordled", "las", "elf", "engelska", "helprov", "tavla"];
+const PRACTISING: readonly View[] = ["omgang", "prov", "dagens", "ordkort", "ordtest", "ordpar", "ordled", "las", "elf", "engelska", "helprov", "tavla"];
 /** Leads to a round with questions that were missed. */
-const AGAIN = "#trana/missade";
+const AGAIN = "#omgang/missade";
 const READING: readonly View[] = ["las", "elf"];
 /** Changing between the pages of one of these should be calm, so there it happens at once. */
 const CALM: readonly (readonly View[])[] = [["framsteg", "studietid"], ["uppgifter", "tiden", "plugga", "provguide"]];
@@ -80,16 +81,21 @@ const viewFromHash = (): View => {
   return OPEN_VIEWS.some(([id]) => id === name) ? (name as View) : "start";
 };
 
-/** Ten questions for a round: unseen ones first, then missed ones, then the rest. */
-function pickRound(progress: Progress, filter: Filter): MekItem[] {
+/** The questions that fit what the visitor has chosen: unseen ones first, then missed ones, then the rest. */
+function ranked(progress: Progress, { gaps, level, missed }: Filter): MekItem[] {
   const rank = (item: MekItem) => {
     const answer = progress.answers[item.id];
     return !answer ? 0 : answer.last ? 2 : 1;
   };
-  const picked = shuffle([...BANK, ...progress.mine])
-    .filter((item) => (!filter.gaps || gapCount(item) === filter.gaps) && (!filter.level || item.level === filter.level))
-    .sort((a, b) => rank(a) - rank(b))
-    .slice(0, ROUND);
+  return shuffle([...BANK, ...progress.mine])
+    .filter((item) => (!gaps || gapCount(item) === gaps) && (!level || item.level === level) && (!missed || progress.answers[item.id]?.last === false))
+    .sort((a, b) => rank(a) - rank(b));
+}
+
+function pickRound(progress: Progress, filter: Filter): MekItem[] {
+  const all = ranked(progress, filter);
+  // Someone may have answered all the missed ones right since then.
+  const picked = (all.length ? all : ranked(progress, { ...filter, missed: false })).slice(0, filter.count ?? COUNT);
   // The very first round starts with the easiest questions.
   return Object.keys(progress.answers).length ? picked : picked.sort((a, b) => a.level - b.level || gapCount(a) - gapCount(b));
 }
@@ -102,13 +108,15 @@ const levelOf = (tries: Tries) => (tries.total >= ENOUGH ? decimal(estimate(trie
 function resume(exam: Session | null, practice: Session | null) {
   const whole = load<Run | null>(PASS_KEY, null, isSavedRun);
   if (isRunning(whole)) return { href: "#helprov", text: `Fortsätt helt provpass ${whole.name}` };
-  if (exam && !exam.finishedAt && secondsLeft(exam, Date.now()) > 0) return { href: "#prov", text: `Fortsätt MEK-pass ${exam.exam}` };
+  if (exam && !exam.finishedAt && secondsLeft(exam, Date.now()) > 0) return { href: "#prov", text: exam.exam ? `Fortsätt MEK-pass ${exam.exam}` : "Fortsätt ditt MEK-pass" };
   if (runningDuel()) return { href: "#tavla", text: "Fortsätt tävlingen" };
+  return unfinished(practice);
+}
+
+/** The way back to a round that was left half done. */
+function unfinished(practice: Session | null) {
   const answered = practice?.picks.filter((pick) => pick !== null).length ?? 0;
-  if (practice && answered && answered < practice.items.length) {
-    return { href: "#trana", text: `Fortsätt din omgång, ${answered} av ${practice.items.length} klara` };
-  }
-  return null;
+  return practice && answered && answered < practice.items.length ? { href: "#omgang", text: `Fortsätt din omgång, ${answered} av ${practice.items.length} klara` } : null;
 }
 
 function WordHub() {
@@ -196,7 +204,6 @@ export function App() {
   const [challenge, setChallenge] = useState(duelCode);
   const day = useSyncExternalStore(onNewDay, today);
   useStudyTime(PRACTISING.includes(view));
-  const [filtering, setFiltering] = useState(false);
   const [progress, setProgress] = useStored("luckan.progress", emptyProgress, isProgress);
   useHistory(progress);
   const [filter, setFilter] = useStored<Filter>("luckan.filter", { gaps: 0, level: 0 }, isFilter);
@@ -284,7 +291,7 @@ export function App() {
 
   // Whoever comes back wants new questions, not the round that was finished last time.
   useLayoutEffect(() => {
-    if (view === "trana" && practice && isComplete(practice) && !wentBack()) newRound(filter);
+    if (view === "omgang" && practice && isComplete(practice) && !wentBack()) newRound(filter);
   }, [view]);
 
   const answered = (item: MekItem, right: boolean) => {
@@ -295,14 +302,14 @@ export function App() {
 
   const practise = (items: MekItem[]) => {
     setPractice(practiceRound(shuffle(items).slice(0, ROUND), "Övning"));
-    location.hash = "trana";
+    location.hash = "omgang";
   };
 
   /** Questions that were wrong the last time they were answered. */
   const missed = useMemo(() => [...BANK, ...progress.mine].filter(({ id }) => progress.answers[id]?.last === false), [progress]);
   useLayoutEffect(() => {
     if (location.hash !== AGAIN) return;
-    history.replaceState(history.state, "", "#trana");
+    history.replaceState(history.state, "", "#omgang");
     if (missed.length) practise(missed);
     // Only on the way in. A question that is answered right now leaves the list, but stays in the round.
   }, [view]);
@@ -312,6 +319,16 @@ export function App() {
     const item = practice.items[i]!;
     setPractice({ ...practice, picks: practice.picks.with(i, option) });
     answered(item, option === item.answer);
+  };
+
+  /** A test with the questions and the time the visitor has chosen. */
+  const startOwn = () => {
+    const all = ranked(progress, filter);
+    const count = filter.count ?? COUNT;
+    const items = filter.gaps ? all.slice(0, count) : likeExam(all, count);
+    setExam(newSession({ mode: "exam", title: "Svarsformulär", items, seconds: Math.round((items.length * EXAM_SECONDS * (filter.pace ?? 1)) / EXAM_PATTERN.length) }));
+    setLook(true);
+    toTop();
   };
 
   const finishExam = useCallback(() => {
@@ -337,7 +354,10 @@ export function App() {
 
   const tries = firstTries(progress);
   const level = levelOf(tries);
-  const section = SECTIONS.find(({ first, pages }) => first === view || pages.includes(view));
+  const tab = view === "omgang" ? "trana" : view;
+  const left = unfinished(practice);
+  const found = useMemo(() => ranked(progress, filter).length, [progress, filter]);
+  const section = SECTIONS.find(({ first, pages }) => first === view || pages.includes(tab));
   const [sound, toggleSound] = useSound();
   const account = useAccount();
   const allItems = useMemo(() => [...BANK, ...progress.mine], [progress.mine]);
@@ -363,10 +383,10 @@ export function App() {
           </a>
         ))}
       </nav>
-      {section?.pages.includes(view) && (
+      {section?.pages.includes(tab) && (
         <nav className="tabs" aria-label={section.name}>
           {section.pages.filter(isOpen).map((id) => (
-            <a key={id} href={`#${id}`} aria-current={view === id ? "page" : undefined}>{VIEWS[id]}</a>
+            <a key={id} href={`#${id}`} aria-current={view === id ? "page" : tab === id ? "true" : undefined}>{VIEWS[id]}</a>
           ))}
         </nav>
       )}
@@ -383,14 +403,14 @@ export function App() {
                 href: "#trana",
                 title: "Öva i lugn och ro",
                 text: "En uppgift i taget. Du får svaret och förklaringen direkt. Börja här om du vill lära dig.",
-                action: "Börja öva",
+                action: "Välj uppgifter",
                 art: <><i /><i className="fill">MEK</i><i /></>,
               },
               {
                 href: "#prov",
                 title: "Gör ett MEK-pass",
-                text: `Tio uppgifter på åtta minuter, som på riktiga provet. Du får svaren när du har lämnat in. ${EXAMS.length} pass att välja på.`,
-                action: examRuns ? `Fortsätt MEK-pass ${exam.exam}` : "Välj MEK-pass",
+                text: `På tid, som på riktiga provet. Du får svaren när du har lämnat in. ${EXAMS.length} färdiga pass, eller sätt ihop ett eget.`,
+                action: examRuns ? (exam.exam ? `Fortsätt MEK-pass ${exam.exam}` : "Fortsätt ditt MEK-pass") : "Välj MEK-pass",
                 art: "8:00",
               },
             ]}
@@ -429,28 +449,22 @@ export function App() {
         {view === "ordkort" && <WithWords>{(words) => <Cards cards={words} items={allItems} answers={progress.answers} />}</WithWords>}
         {view === "ordtest" && <WithWords>{(words) => <OrdTest words={words} />}</WithWords>}
         </Suspense>
-        {view === "trana" && practice && (
+        {view === "trana" && (
+          <section className="page">
+            <h1>Öva i lugn och ro</h1>
+            <p className="lead">Svar och förklaring direkt efter varje uppgift.</p>
+            {left && <div className="go"><a className="main sun" href={left.href}>{left.text}</a></div>}
+            <Setup filter={filter} set={setFilter} found={found} missed={missed.length} start={() => { newRound(filter); location.hash = "omgang"; }} />
+          </section>
+        )}
+        {view === "omgang" && practice && (
           <section className="page at-work">
             <div className="heading">
               <h1>Öva i lugn och ro</h1>
               {level && (
                 <a className="streak" href="#framsteg">Din nivå <b>ca {level}</b></a>
               )}
-              <button type="button" className="quiet narrow" aria-expanded={filtering} onClick={() => setFiltering(!filtering)}>Välj uppgifter</button>
-              <div className={filtering ? "filters" : "filters folded"}>
-                <label>
-                  Luckor
-                  <select id="filter-gaps" value={filter.gaps} onChange={(event) => { const next = { ...filter, gaps: Number(event.target.value) }; setFilter(next); newRound(next); }}>
-                    <option value={0}>Alla</option><option value={1}>En</option><option value={2}>Två</option><option value={3}>Tre</option>
-                  </select>
-                </label>
-                <label>
-                  Svårighet
-                  <select id="filter-level" value={filter.level} onChange={(event) => { const next = { ...filter, level: Number(event.target.value) }; setFilter(next); newRound(next); }}>
-                    <option value={0}>Alla</option><option value={1}>Lätt</option><option value={2}>Medel</option><option value={3}>Svår</option>
-                  </select>
-                </label>
-              </div>
+              <a className="quiet narrow" href="#trana">Ändra valen</a>
             </div>
             <Sheet
               session={practice}
@@ -467,7 +481,7 @@ export function App() {
           <section className={exam && (!exam.finishedAt || look) ? "page at-work" : "page"}>
             {exam && (!exam.finishedAt || look) ? (
               <>
-                <h1>MEK-pass {exam.exam}</h1>
+                <h1>{exam.exam ? `MEK-pass ${exam.exam}` : "Ditt MEK-pass"}</h1>
                 <Sheet
                   session={exam}
                   go={(current) => setExam({ ...exam, current })}
@@ -481,8 +495,11 @@ export function App() {
             ) : (
               <>
                 <h1>MEK-pass på tid</h1>
-                <p className="lead">Tio uppgifter på åtta minuter, med lika många luckor per uppgift som i provet hösten 2024. Svaren visas när du har lämnat in.</p>
-                {exam?.finishedAt && <div className="go"><button type="button" className="quiet" onClick={() => { setLook(true); toTop(); }}>Se svaren från MEK-pass {exam.exam} igen</button></div>}
+                <p className="lead">Sätt ihop ett eget pass, eller välj ett färdigt längre ner. Svaren visas när du har lämnat in.</p>
+                {exam?.finishedAt && <div className="go"><button type="button" className="quiet" onClick={() => { setLook(true); toTop(); }}>Se svaren från {exam.exam ? `MEK-pass ${exam.exam}` : "ditt senaste pass"} igen</button></div>}
+                <Setup timed filter={filter} set={setFilter} found={found} missed={missed.length} start={startOwn} />
+                <h2 className="ready">Färdiga pass</h2>
+                <p>Tio uppgifter på åtta minuter, med lika många luckor per uppgift som i provet hösten 2024.</p>
                 <ul className="tests">
                   {EXAMS.map((items, i) => (
                     <li key={i}>

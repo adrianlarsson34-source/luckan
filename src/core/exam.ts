@@ -12,6 +12,15 @@ export const FIRST_TESTS = 27;
 
 export const gapCount = (item: MekItem) => item.options[0]?.words.length ?? 0;
 
+/** Takes questions in order of preference, with the gaps the exam has as long as there are any. */
+export function likeExam(ranked: readonly MekItem[], count: number): MekItem[] {
+  const left = [...ranked];
+  return Array.from({ length: Math.min(count, left.length) }, (_, i) => {
+    const at = left.findIndex((item) => gapCount(item) === EXAM_PATTERN[i % EXAM_PATTERN.length]);
+    return left.splice(Math.max(0, at), 1)[0]!;
+  });
+}
+
 /** Splits the bank into as many full tests as it can fill, without using a question twice. */
 export function buildExams(bank: readonly MekItem[], seed = 2027): MekItem[][] {
   return BATCHES.flatMap((from, i) => fillExams(bank.slice(from, BATCHES[i + 1]), seed));
