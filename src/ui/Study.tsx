@@ -3,6 +3,7 @@ import { addAnswers, dayKey, daysInRow, duration, durationShort, durationText, m
 import type { Deck } from "../core/memory.ts";
 import { fillOldTime } from "./days.ts";
 import { useExam } from "./ExamDay.tsx";
+import { Milestones } from "./Milestones.tsx";
 import { DAYS_KEY, isDays, isDeck, MEMORY_KEY, TIME_KEY, useStored, type Progress } from "./store.ts";
 import { Why } from "./Why.tsx";
 
@@ -39,6 +40,7 @@ export function Study({ progress }: { progress: Progress }) {
         <p><b>Så länge har du övat i dag.</b> {durationText(sumOf(time, weekOf(now)))} den här veckan. {row > 1 && `Du har övat ${row} dagar i rad.`}</p>
       </div>
       <Calendar numbers={{ time, answers, words }} active={active} now={now} />
+      <Milestones active={active} time={time} answers={answers} deck={deck} />
       <Weeks numbers={{ time, answers, words }} active={active} now={now} />
       <Why title="Hur räknas tiden?" part="klockan">Klockan går medan du övar och har sidan framme. Rör du inget på tre minuter stannar den, så att tiden stämmer även om du går ifrån.</Why>
     </section>

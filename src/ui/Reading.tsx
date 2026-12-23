@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useMemo, useRef, type ReactNode } from "react";
+import { flushSync } from "react-dom";
 import { Rating, review, type Deck } from "../core/memory.ts";
 import { countAnswers } from "./days.ts";
 import { buildPasses, buildUnits, mekTask, PARTS, PASS_SECONDS, PER_PART, readingTasks, wordTask, type PartId, type ReadingText, type Task } from "../core/reading.ts";
@@ -111,7 +112,7 @@ function Body({ task, tasks, run, revealed, title, pick }: { task: Task; tasks: 
 }
 
 /** The questions one at a time. A whole test shows the answers when it is handed in, a text shows them at once. */
-function Player({ run, tasks, exam, set, answer, finish, leave, result }: {
+function Player({ run, tasks, exam, set, answer, finish, leave, onward, result }: {
   run: Run;
   tasks: Task[];
   exam: boolean;
@@ -119,6 +120,8 @@ function Player({ run, tasks, exam, set, answer, finish, leave, result }: {
   answer(task: Task, option: number): void;
   finish(): void;
   leave(): void;
+  /** Opens the next text, if there is one left to read. */
+  onward?: (() => void) | undefined;
   result: ReactNode;
 }) {
   const i = run.current;
@@ -211,7 +214,7 @@ function Player({ run, tasks, exam, set, answer, finish, leave, result }: {
           ) : !exam && open > 0 ? (
             <button type="button" className="main" disabled={run.picks[i] === null && open === 1} onClick={() => go(run.picks.indexOf(null))}>Nästa</button>
           ) : (
-            <button type="button" className="main" onClick={leave}>{exam ? "Välj nytt provpass" : "Välj nästa text"}</button>
+            <button type="button" className="main" onClick={onward ?? leave}>{exam ? "Välj nytt provpass" : onward ? "Läs nästa text" : "Till alla texter"}</button>
           )}
         </footer>
       </article>
@@ -219,7 +222,7 @@ function Player({ run, tasks, exam, set, answer, finish, leave, result }: {
       {!done && (
         <div className="go">
           {exam && <Confirm className="quiet" label="Lämna in nu" {...handIn} />}
-          {exam ? <Confirm className="plain" label="Avbryt passet" sure="Ja, avbryt utan resultat" onConfirm={leave} /> : open > 0 && <button type="button" className="plain" onClick={leave}>Välj en annan text</button>}
+          {exam ? <Confirm className="plain" label="Avbryt passet" sure="Ja, avbryt utan resultat" onConfirm={leave} /> : <button type="button" className="plain" onClick={leave}>Välj en annan text</button>}
         </div>
       )}
     </div>
@@ -302,6 +305,8 @@ export default function Reading({ view, words, mekTests }: { view: "las" | "elf"
 
   const units = UNITS.filter(({ part }) => part === view);
   const open = (id: string) => {
+    // Where in the list it was, so that the way back leads there.
+    history.replaceState({ ...(history.state as object | null), from: scrollY }, "");
     start(id, units.find((unit) => unit.id === id)!.tasks);
     history.pushState({ fromList: true }, "", `#${view}/${id}`);
   };
@@ -316,8 +321,9 @@ export default function Reading({ view, words, mekTests }: { view: "las" | "elf"
       const now = load<Run | null>(READING_KEY, null, usable);
       if (named && now?.name !== id) start(named.id, named.tasks);
       else if (!id && now) {
-        setRun(null);
-        toTop();
+        const from = (history.state as { from?: number } | null)?.from ?? 0;
+        flushSync(() => setRun(null));
+        window.scrollTo({ top: from, behavior: "instant" });
       }
     };
     const here = load<Run | null>(READING_KEY, null, usable);
@@ -328,14 +334,17 @@ export default function Reading({ view, words, mekTests }: { view: "las" | "elf"
     return () => window.removeEventListener("hashchange", follow);
   }, [exam]);
   const unit = units.find(({ id }) => id === run?.name);
+  const isRead = ({ tasks }: (typeof units)[number]) => tasks.every(({ id }) => reading[id]);
   if (run && (exam || unit)) {
+    const at = units.indexOf(unit!);
+    const following = exam ? undefined : [...units.slice(at + 1), ...units.slice(0, at)].find((other) => !isRead(other));
     const tasks = run.ids.map((id) => byId.get(id)!);
     const right = tasks.filter((task, i) => run.picks[i] === task.answer).length;
     return (
       <section className="page at-work">
         <h1>{exam ? `Helt provpass ${run.name}` : unit!.title}</h1>
         <Player
-          run={run} tasks={tasks} exam={exam} set={setRun} answer={answer} finish={finish} leave={leave}
+          run={run} tasks={tasks} exam={exam} set={setRun} answer={answer} finish={finish} leave={leave} onward={following && (() => { start(following.id, following.tasks); history.replaceState(history.state, "", `#${view}/${following.id}`); })}
           result={exam ? <PassScore right={rightByPart(tasks, run)} seconds={secondsOf(run, run.finishedAt ?? 0)} /> : <p className="verdict" role="status"><b>{right} av {tasks.length} rätt.</b> Tryck på en siffra ovanför texten för att läsa förklaringen igen.</p>}
         />
       </section>
@@ -371,8 +380,9 @@ export default function Reading({ view, words, mekTests }: { view: "las" | "elf"
     <section className="page">
       <h1>{view === "las" ? "Läsförståelse på svenska" : "Läsförståelse på engelska"}</h1>
       <p className="lead">Välj en text och ta den tid du behöver. När du har svarat ser du varför, och var i texten det står. Hur svåra frågorna är har vi själva bedömt.</p>
+      {units.some(isRead) && <p><b>{units.filter(isRead).length} av {units.length} texter lästa.</b> De ligger sist i listan.</p>}
       <ul className="texts">
-        {units.map(({ id, title, topic, tasks }) => {
+        {units.toSorted((a, b) => Number(isRead(a)) - Number(isRead(b))).map(({ id, title, topic, tasks }) => {
           const answered = tasks.filter((task) => reading[task.id]);
           const right = answered.filter((task) => reading[task.id]!.last).length;
           return (
