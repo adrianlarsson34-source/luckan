@@ -92,7 +92,7 @@ const FRAGMENT = `#version 300 es
 precision highp float;
 in float hotness, own, depth;
 uniform vec3 hot, cold, mine, ground;
-uniform float far, fog, dark;
+uniform float far, fog, dark, veil;
 out vec4 colour;
 
 void main() {
@@ -105,7 +105,7 @@ void main() {
   vec3 paint = mix(mix(cold, hot, hotness), mine, own);
   vec3 k = paint * (mix(.56, .34, dark * (1. - lamp)) + .62 * front) + shine * mix(.25, .6, lamp) + dark * hotness * (1. - own) * hot * .22;
   k = mix(ground, k, mix(1., mix(.12, 1., smoothstep(-far, far * .5, depth)), fog));
-  float alpha = smoothstep(1., .75, d);
+  float alpha = smoothstep(1., .75, d) * veil;
   colour = vec4(k * alpha, alpha);
 }`;
 
@@ -378,6 +378,8 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
     number("lit", lit);
     number("globe", Number(isGlobe));
     number("morph", morph);
+    // On a phone the beads pass behind the text, so they are faint on the way.
+    number("veil", narrow && !still ? 1 - 0.82 * smooth(0, 0.3, part) * (1 - smooth(0.7, 1, part)) : 1);
     number("grow", 1 - (1 - grow) ** 3);
     number("raw", grow);
     number("burst", Number(source !== null));

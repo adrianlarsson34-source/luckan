@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import { Today, useAgenda } from "./Agenda.tsx";
+import type { Progress } from "./store.ts";
 
 interface Entry { href: string; title: string; text: string }
 export interface Group { title: string; href: string; entries: readonly Entry[] }
@@ -87,11 +89,13 @@ export function Drop({ href, name, short, current, groups }: { href: string; nam
 }
 
 /** The verbal part: the same choices as in the menu, for those who have no pointer. */
-export function Verbal() {
+export function Verbal({ progress }: { progress: Progress }) {
+  const agenda = useAgenda(progress);
   return (
     <section className="page">
       <h1>Verbala delen</h1>
       <p className="lead">Ord, meningskomplettering och läsning. Välj vad du vill öva.</p>
+      {!agenda.fresh && <Today agenda={agenda} />}
       <div className="part-groups">
         {VERBAL_PARTS.map(({ title, href, entries }) => (
           <section key={title}>
@@ -100,6 +104,7 @@ export function Verbal() {
           </section>
         ))}
       </div>
+      {agenda.fresh && <Today agenda={agenda} />}
     </section>
   );
 }

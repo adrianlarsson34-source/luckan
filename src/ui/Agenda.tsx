@@ -2,7 +2,7 @@ import { useEffect, useState, type CSSProperties } from "react";
 import { total } from "virtual:front";
 import { dayKey, daysInRow, duration, practisedTime, sumOf, weekOf, withTraces, type Days } from "../core/days.ts";
 import { dueWords, finishedToday, type Deck } from "../core/memory.ts";
-import { daysLeft, midnight } from "../core/exams.ts";
+import { midnight } from "../core/exams.ts";
 import { longestRow } from "../core/milestones.ts";
 import { calendarFile, googleLink, nextAt } from "../core/reminder.ts";
 import type { WordResults } from "../core/words.ts";
@@ -86,7 +86,7 @@ export function useAgenda(progress: Progress) {
 const two = (value: number) => String(value).padStart(2, "0");
 
 /** The time left until the first part of the exam starts, second by second. */
-function CountDown() {
+export function CountDown() {
   const { day, today } = useExam();
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
@@ -139,43 +139,31 @@ function OwnGoals() {
   );
 }
 
-/** What to do today, beside the days left. The list has the address #start/i-dag. */
+/** What to do today, on the page of the verbal part. It has the address #verbal/i-dag. */
 export function Today({ agenda }: { agenda: Agenda }) {
   const { missed, tasks, fresh } = agenda;
   const [editing, setEditing] = useState(false);
-  const { day } = useExam();
-  const left = day ? daysLeft(midnight(day), Date.now()).days : 0;
   const done = tasks.every((task) => task.done);
   return (
-    <section className="tall wrap" id="i-dag">
-      <div className="two">
-        {left > 0 && (
-          <div className="until">
-            <div className="slot" data-beads="text" data-text={left}><span className="plain-text" aria-hidden="true">{left}</span></div>
-            <CountDown />
-          </div>
-        )}
-        <div className="agenda">
-          <header>
-            <h2>{done ? "Klart för i dag" : "Dagens mål"}</h2>
-            <button type="button" className="plain" aria-expanded={editing} onClick={() => setEditing(!editing)}>{editing ? "Klar" : "Ändra målen"}</button>
-          </header>
-          {editing && <OwnGoals />}
-          <ul>
-            {tasks.map(({ name, href, done: ready, text }) => (
-              <li key={name}>
-                <a href={href} className={ready ? "done" : undefined}>
-                  <i aria-hidden="true">{ready && "✓"}</i>
-                  <span><b>{name}</b>{ready && <span className="sr"> Klart.</span>}<small>{text}</small></span>
-                </a>
-              </li>
-            ))}
-          </ul>
-          <WeekReady />
-          {missed && <a className="to-misses" href="#fel">Gör om dina fel</a>}
-          {!fresh && <Remind />}
-        </div>
-      </div>
+    <section className="agenda" id="i-dag">
+      <header>
+        <h2>{done ? "Klart för i dag" : "Dagens mål"}</h2>
+        <button type="button" className="plain" aria-expanded={editing} onClick={() => setEditing(!editing)}>{editing ? "Klar" : "Ändra målen"}</button>
+      </header>
+      {editing && <OwnGoals />}
+      <ul>
+        {tasks.map(({ name, href, done: ready, text }) => (
+          <li key={name}>
+            <a href={href} className={ready ? "done" : undefined}>
+              <i aria-hidden="true">{ready && "✓"}</i>
+              <span><b>{name}</b>{ready && <span className="sr"> Klart.</span>}<small>{text}</small></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <WeekReady />
+      {missed && <a className="to-misses" href="#fel">Gör om dina fel</a>}
+      {!fresh && <Remind />}
     </section>
   );
 }

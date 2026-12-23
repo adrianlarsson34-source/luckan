@@ -67,7 +67,7 @@ export function Daily({ bank, onAnswer, as: Title = "h1" }: {
         {chosen !== null && (
           <div className="after">
             <p><b>{right ? "Rätt ord sitter." : "Den föll."}</b> Nästa lucka kommer vid midnatt.</p>
-            <div className="go"><button type="button" className="main" onClick={tell}>Dela resultatet</button><a className="quiet" href="#start/i-dag">Vad är kvar i dag?</a></div>
+            <div className="go"><button type="button" className="main" onClick={tell}>Dela resultatet</button><a className="quiet" href="#verbal/i-dag">Vad är kvar i dag?</a></div>
             <p role="status">{shared} {shared.endsWith(":") && `${ADDRESS}#dagens`}</p>
           </div>
         )}

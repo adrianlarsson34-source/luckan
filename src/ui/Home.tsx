@@ -1,13 +1,14 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
 import { total } from "virtual:front";
+import { daysLeft, midnight } from "../core/exams.ts";
 import { inOrder, statusOf, type Deck } from "../core/memory.ts";
 import { decimal } from "../core/scale.ts";
 import { GAP, type MekItem } from "../core/types.ts";
 import type { Word } from "../core/words.ts";
-import { Today, useAgenda, Week, type Agenda } from "./Agenda.tsx";
+import { CountDown, useAgenda, Week, type Agenda } from "./Agenda.tsx";
 import { startBeads, type Beads } from "./beads.ts";
 import { DailyWord } from "./DailyWord.tsx";
-import { useGoal } from "./ExamDay.tsx";
+import { useExam, useGoal } from "./ExamDay.tsx";
 import { HomeScreen } from "./HomeScreen.tsx";
 import { Intro } from "./Intro.tsx";
 import { Leaders } from "./Leaders.tsx";
@@ -106,7 +107,7 @@ function Top({ agenda, resume, beads }: { agenda: Agenda; resume: { href: string
               <Week active={active} />
               <div className="go">
                 {resume ? <a className="main" href={resume.href}>{resume.text}</a> : <a className="main" href={next?.href ?? "#ordkort"}>{next?.name ?? "Fortsätt öva"}</a>}
-                <a className="quiet" href="#start/i-dag">Dagens mål</a>
+                <a className="quiet" href="#verbal/i-dag">Dagens mål</a>
               </div>
             </>
           )}
@@ -194,6 +195,25 @@ function Free() {
   );
 }
 
+/** The days left, and the word of the day where the menu has no room for it. */
+function Daily() {
+  const { day } = useExam();
+  const left = day ? daysLeft(midnight(day), Date.now()).days : 0;
+  return (
+    <section className="tall wrap day">
+      <div className="two">
+        {left > 0 && (
+          <div className="until">
+            <div className="slot" data-beads="text" data-text={left}><span className="plain-text" aria-hidden="true">{left}</span></div>
+            <CountDown />
+          </div>
+        )}
+        <DailyWord />
+      </div>
+    </section>
+  );
+}
+
 function Page({ bank, progress, resume, theme, from }: { bank: MekItem[]; progress: Progress; resume: { href: string; text: string } | null; theme: Theme; from: DOMRect | null }) {
   const agenda = useAgenda(progress);
   /** The page keeps its order even if the visitor becomes a returning one while it is open. */
@@ -214,12 +234,11 @@ function Page({ bank, progress, resume, theme, from }: { bank: MekItem[]; progre
     <div ref={page} className={`home${plain ? " no-beads" : ""}${from ? " arriving" : ""}`}>
       <canvas ref={canvas} className="beads" aria-hidden="true" />
       <Top agenda={agenda} resume={resume} beads={beads} />
-      {fresh && <Try item={item} beads={beads} />}
       {fresh && <Free />}
-      <Today agenda={agenda} />
-      {!fresh && <HomeScreen />}
-      <DailyWord beads={beads} />
+      {fresh && <Try item={item} beads={beads} />}
       {SYNC && <Leaders onChange={beads?.refresh} />}
+      <Daily />
+      {!fresh && <HomeScreen />}
       {!fresh && <Free />}
       <section className="ending wrap">
         <p className="huge" data-beads="text" data-text="Axiom"><span className="plain-text">Axiom</span></p>

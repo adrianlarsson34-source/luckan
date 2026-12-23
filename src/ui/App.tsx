@@ -1,3 +1,4 @@
+import { DayWordMenu } from "./DailyWord.tsx";
 import { GoalPage } from "./ExamDay.tsx";
 import { Name } from "./Name";
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useState, useSyncExternalStore } from "react";
@@ -231,7 +232,7 @@ const onNewDay = (check: () => void) => {
   };
 };
 
-/** Some links lead to a part of a page, which follows after a slash: #sa-funkar/repetition, #start/i-dag. */
+/** Some links lead to a part of a page, which follows after a slash: #sa-funkar/repetition, #verbal/i-dag. */
 const toPart = () => {
   const [view, name] = location.hash.slice(1).split("/");
   const part = ["sa-funkar", "provguide", "start", "kvant"].includes(view!) && name && document.getElementById(name);
@@ -423,6 +424,7 @@ export function App() {
             <a key={entry.first} href={`#${entry.first}`} aria-current={view === entry.first ? "page" : entry === section ? "true" : undefined}>{entry.name}</a>
           ))}
         </nav>
+        {!PRACTISING.includes(view) && <DayWordMenu />}
         <div className="corner">
           <span id={LEAVE_PLACE} />
           <button type="button" className="sound" onClick={toggleTheme} aria-label={theme === "dark" ? "Byt till ljus bakgrund" : "Byt till mörk bakgrund"}>{theme === "dark" ? "Ljust" : "Mörkt"}</button>
@@ -439,7 +441,7 @@ export function App() {
       )}
       <main key={`${view} ${challenge} ${day}`} tabIndex={-1}><Broken>
         {view === "start" && <Home bank={BANK} progress={progress} resume={resume(exam, practice)} theme={theme} />}
-        {view === "verbal" && <Verbal />}
+        {view === "verbal" && <Verbal progress={progress} />}
         {view === "kvant" && <Quant />}
         {view === "dagens" && <section className="page"><Leave to="#mek" /><Daily bank={BANK} onAnswer={answered} /></section>}
         {view === "mek" && (
