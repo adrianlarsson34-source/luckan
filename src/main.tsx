@@ -2,6 +2,7 @@ import { lazy, StrictMode, Suspense } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./ui/App.tsx";
 import { Broken } from "./ui/Broken.tsx";
+import { moveIn } from "./ui/move.ts";
 import { useTips } from "./ui/tips.ts";
 import { DAYS_KEY, readText } from "./ui/store.ts";
 import { startSync, SYNC } from "./ui/sync.ts";
@@ -18,7 +19,10 @@ function Remarks() {
   return on && <Suspense><TipsPanel close={close} /></Suspense>;
 }
 
-if (SYNC) await startSync();
+if (SYNC) {
+  await moveIn();
+  await startSync();
+}
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

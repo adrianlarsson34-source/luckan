@@ -4,6 +4,8 @@
   "main": "worker/index.ts",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
+  // Otherwise every version also gets an address of its own, which would save to the same place.
+  "preview_urls": false,
   // Pages, pictures and code are served without running the worker. Only the paths below count towards the daily limit.
   "assets": { "directory": "dist", "binding": "ASSETS", "run_worker_first": ["/api/*", "/antal", "/inkorg"] },
   "vars": { "REGION": "eu" },
