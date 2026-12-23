@@ -129,7 +129,7 @@ function Body({ task, tasks, run, revealed, known, title, pick }: { task: Task; 
 }
 
 /** The questions one at a time. A whole test shows the answers when it is handed in, a text shows them at once. */
-function Player({ run, tasks, exam, set, answer, finish, leave, onward, result }: {
+export function Player({ run, tasks, exam, set, answer, finish, leave, onward, result, home, names = { onward: "Läs nästa text", list: "Till alla texter", leave: "Välj en annan text" } }: {
   run: Run;
   tasks: Task[];
   exam: boolean;
@@ -140,6 +140,10 @@ function Player({ run, tasks, exam, set, answer, finish, leave, onward, result }
   /** Opens the next text, if there is one left to read. */
   onward?: (() => void) | undefined;
   result: ReactNode;
+  /** The page to go back to, when it is not the one for the part. */
+  home?: string;
+  /** What the buttons say that lead away from the questions. */
+  names?: Record<"onward" | "list" | "leave", string>;
 }) {
   const i = run.current;
   const task = tasks[i]!;
@@ -210,7 +214,7 @@ function Player({ run, tasks, exam, set, answer, finish, leave, onward, result }
   const part = PARTS.find(({ id }) => id === task.part)!;
   return (
     <div className="desk solo pass">
-      {!exam ? <Leave to={`#${tasks[0]!.part}`} /> : !done && <Leave><Confirm className="leave" label="Avsluta" sure="Avsluta utan resultat?" onConfirm={leave} /></Leave>}
+      {!exam ? <Leave to={`#${home ?? tasks[0]!.part}`} /> : !done && <Leave><Confirm className="leave" label="Avsluta" sure="Avsluta utan resultat?" onConfirm={leave} /></Leave>}
       {exam && done && result}
       {exam && done && misses.length > 0 && misses.length < tasks.length && (
         <div className="chips" role="group" aria-label="Gå igenom">
@@ -231,7 +235,7 @@ function Player({ run, tasks, exam, set, answer, finish, leave, onward, result }
         )}
         <div className="numbers" role="group" aria-label="Uppgifter">
           {tasks.map((other, at) => {
-            if (other.part !== task.part) return null;
+            if (exam && other.part !== task.part) return null;
             const known = exam ? done : run.picks[at] !== null;
             const state = known ? (right(at) ? "right" : run.picks[at] === null ? "skipped" : "wrong") : run.picks[at] === null ? "" : "given";
             const label = { right: "rätt", wrong: "fel", skipped: "obesvarad", given: "besvarad", "": "obesvarad" }[state];
@@ -265,8 +269,8 @@ function Player({ run, tasks, exam, set, answer, finish, leave, onward, result }
         <div className="outcome" ref={outcome}>
           {result}
           <div className="go">
-            {onward && <button type="button" className="main" onClick={onward}>Läs nästa text</button>}
-            <button type="button" className={onward ? "quiet" : "main"} onClick={leave}>Till alla texter</button>
+            {onward && <button type="button" className="main" onClick={onward}>{names.onward}</button>}
+            <button type="button" className={onward ? "quiet" : "main"} onClick={leave}>{names.list}</button>
           </div>
         </div>
       )}
@@ -274,7 +278,7 @@ function Player({ run, tasks, exam, set, answer, finish, leave, onward, result }
       {!done && (exam || open > 0) && (
         <div className="go">
           {exam && after !== undefined && <Confirm className="quiet" label="Lämna in nu" {...handIn} />}
-          {exam ? <Confirm className="plain" label="Avbryt passet" sure="Ja, avbryt utan resultat" onConfirm={leave} /> : <button type="button" className="plain" onClick={leave}>Välj en annan text</button>}
+          {exam ? <Confirm className="plain" label="Avbryt passet" sure="Ja, avbryt utan resultat" onConfirm={leave} /> : <button type="button" className="plain" onClick={leave}>{names.leave}</button>}
         </div>
       )}
     </div>
@@ -305,28 +309,13 @@ function PassScore({ right, asked, answered, seconds, late, missed }: { right: n
   );
 }
 
-/** Reading practice and whole tests. Loaded when it is first opened, since the texts are long. */
-export default function Reading({ view, words, mekTests }: { view: "las" | "elf" | "helprov"; words: Word[]; mekTests: MekItem[][] }) {
-  const passes = useMemo(() => buildPasses(words, mekTests, TEXTS), [words, mekTests]);
-  const byId = useMemo(
-    () => new Map([...words.map(wordTask), ...mekTests.flat().map(mekTask), ...TEXTS.flatMap(readingTasks)].map((task) => [task.id, task])),
-    [words, mekTests],
-  );
-  /** The questions may have changed since the run was saved. */
-  const usable = (run: Run | null) => isSavedRun(run) && (run?.ids.every((id, i) => byId.get(id)?.options.length === run.orders[i]!.length) ?? true);
-  const exam = view === "helprov";
-  const [run, setRun] = useStored<Run | null>(exam ? PASS_KEY : READING_KEY, null, usable);
-  const [results, setResults] = useStored<PassResult[]>(PASS_RESULTS_KEY, [], isPassResults);
-  const [reading, setReading] = useStored<WordResults>(READING_RESULTS_KEY, {}, isWordResults);
+/** Saves an answer to a question of any kind, where its results are kept. */
+export function useAnswer() {
+  const [, setReading] = useStored<WordResults>(READING_RESULTS_KEY, {}, isWordResults);
   const [, setWords] = useStored<WordResults>(WORD_RESULTS_KEY, {}, isWordResults);
   const [, setDeck] = useStored<Deck>(MEMORY_KEY, {}, isDeck);
   const [, setProgress] = useStored<Progress>("luckan.progress", emptyProgress, isProgress);
-
-  /** A whole test that is handed in is kept, so that the visitor can come back to the answers, but it does not open by itself. */
-  const [look, setLook] = useState(false);
-  const done = exam && run?.finishedAt !== undefined;
-
-  const answer = (task: Task, option: number) => {
+  return (task: Task, option: number) => {
     const right = option === task.answer;
     countAnswers();
     const mark = (before: WordResults, name: string) => ({ ...before, [name]: { first: before[name]?.first ?? right, last: right } });
@@ -339,6 +328,27 @@ export default function Reading({ view, words, mekTests }: { view: "las" | "elf"
       if (!right) setDeck((before) => review(before, task.word!.word, Rating.Again, Date.now()));
     } else setReading((before) => mark(before, task.id));
   };
+}
+
+/** Reading practice and whole tests. Loaded when it is first opened, since the texts are long. */
+export default function Reading({ view, words, mekTests }: { view: "las" | "elf" | "helprov"; words: Word[]; mekTests: MekItem[][] }) {
+  const passes = useMemo(() => buildPasses(words, mekTests, TEXTS), [words, mekTests]);
+  const byId = useMemo(
+    () => new Map([...words.map(wordTask), ...mekTests.flat().map(mekTask), ...TEXTS.flatMap(readingTasks)].map((task) => [task.id, task])),
+    [words, mekTests],
+  );
+  /** The questions may have changed since the run was saved. */
+  const usable = (run: Run | null) => isSavedRun(run) && (run?.ids.every((id, i) => byId.get(id)?.options.length === run.orders[i]!.length) ?? true);
+  const exam = view === "helprov";
+  const [run, setRun] = useStored<Run | null>(exam ? PASS_KEY : READING_KEY, null, usable);
+  const [results, setResults] = useStored<PassResult[]>(PASS_RESULTS_KEY, [], isPassResults);
+  const [reading] = useStored<WordResults>(READING_RESULTS_KEY, {}, isWordResults);
+  const answer = useAnswer();
+
+  /** A whole test that is handed in is kept, so that the visitor can come back to the answers, but it does not open by itself. */
+  const [look, setLook] = useState(false);
+  const done = exam && run?.finishedAt !== undefined;
+
   const start = (name: Run["name"], tasks: Task[], seconds?: number) => {
     setRun(newRun(name, tasks, Date.now(), seconds));
     setLook(true);
@@ -512,7 +522,7 @@ const levelsIn = (tasks: Task[]) =>
     .join(", ");
 
 /** The time the exam gives for as many questions of the same kind. */
-const minutesFor = (tasks: Task[]) => Math.round((tasks.length * PARTS.find(({ id }) => id === tasks[0]!.part)!.minutes) / PER_PART);
+const minutesFor = (tasks: Task[]) => Math.max(1, Math.round(sum(tasks.map((task) => PARTS.find(({ id }) => id === task.part)!.minutes)) / PER_PART));
 const rightByPart = (tasks: Task[], run: Run) =>
   PARTS.map(({ id }: { id: PartId }) => tasks.filter((task, i) => task.part === id && run.picks[i] === task.answer).length);
 const secondsOf = (run: Run, end: number) => Math.min(passLimit(run), Math.round((end - run.startedAt) / 1000));

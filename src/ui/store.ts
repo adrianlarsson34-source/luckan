@@ -7,7 +7,7 @@ import { isSynced, merge } from "../core/sync.ts";
 import type { MekItem } from "../core/types.ts";
 import type { WordResults, WordRound } from "../core/words.ts";
 import { isPlayed, isRun, PLAYED_KEY, RUN_KEY } from "./duels.ts";
-import { isPassResults, isSavedRun, PASS_KEY, PASS_RESULTS_KEY, READING_KEY, READING_RESULTS_KEY } from "./run.ts";
+import { isPassResults, isSavedRun, MISSED_KEY, PASS_KEY, PASS_RESULTS_KEY, READING_KEY, READING_RESULTS_KEY } from "./run.ts";
 import { isItem, isSession } from "./session.ts";
 
 export const MEMORY_KEY = "luckan.memory";
@@ -89,6 +89,9 @@ const SOUND_KEY = "luckan.sound";
 
 /** The sign-up that the visitor has put away. */
 export const SIGN_UP_KEY = "luckan.anmalan";
+/** The Monday of the week when the last summary was opened. */
+export const WEEK_KEY = "luckan.veckan";
+export const isHidden = (mark: string) => typeof mark === "string";
 /** The box about the home screen that the visitor has put away. */
 export const HOME_KEY = "luckan.hemskarm";
 /** What a backup may hold. A key that is missing here is not read back. */
@@ -110,7 +113,8 @@ export const KNOWN: Record<string, (value: never) => boolean> = {
   [TARGETS_KEY]: isTargets,
   "luckan.mal": ({ level, words }: { level: number; words: number }) => areNumbers(level, words),
   [HOME_KEY]: (hidden: boolean) => typeof hidden === "boolean",
-  [SIGN_UP_KEY]: (mark: string) => typeof mark === "string",
+  [SIGN_UP_KEY]: isHidden,
+  [WEEK_KEY]: isHidden,
   "luckan.provdag": (day: string) => typeof day === "string",
   [RUN_KEY]: isRun,
   [PLAYED_KEY]: isPlayed,
@@ -121,6 +125,7 @@ export const KNOWN: Record<string, (value: never) => boolean> = {
   [PASS_KEY]: isSavedRun,
   [PASS_RESULTS_KEY]: isPassResults,
   [READING_KEY]: isSavedRun,
+  [MISSED_KEY]: isSavedRun,
   [READING_RESULTS_KEY]: isWordResults,
 };
 

@@ -36,6 +36,7 @@ import { useSound } from "./sound.ts";
 import { Stats } from "./Stats.tsx";
 import { Study } from "./Study.tsx";
 import { SYNC, useAccount } from "./sync.ts";
+import { WeekPage } from "./Week.tsx";
 import { useHistory } from "./Weekly.tsx";
 import { Why } from "./Why.tsx";
 import { WordList } from "./WordList.tsx";
@@ -50,7 +51,8 @@ const ROUND = 10;
 /** A new version of the site may have replaced the file while the page was open. */
 const English = lazy(() => import("./English.tsx").catch(() => ({ default: () => <p className="page">Sidan kunde inte öppnas. Ladda om och försök igen.</p> })));
 const Reading = lazy(() => import("./Reading.tsx").catch(() => ({ default: () => <p className="page">Sidan kunde inte öppnas. Ladda om och försök igen.</p> })));
-const VIEWS = { start: "Start", mek: "MEK", trana: "Öva", omgang: "Öva", prov: "MEK-pass", dagens: "Dagens lucka", skapa: "Skapa", ord: "Ord", ordkort: "Repetera", ordtest: "Ordtest", ordlista: "Ordlista", ordled: "Ordled", ordpar: "Ordpar", lasa: "Läsförståelse", las: "Svenska", elf: "Engelska", engelska: "Engelska ord", helprov: "Helt provpass", tavla: "Tävla", framsteg: "Resultat", studietid: "Studietid", konto: "Konto", uppgifter: "Lös uppgifterna", tiden: "Tiden", plugga: "Plugga", provguide: "Provdagen", "sa-funkar": "Så funkar det", om: "Om" } as const;
+const Misses = lazy(() => import("./Misses.tsx").catch(() => ({ default: () => <p className="page">Sidan kunde inte öppnas. Ladda om och försök igen.</p> })));
+const VIEWS = { start: "Start", mek: "MEK", trana: "Öva", omgang: "Öva", prov: "MEK-pass", dagens: "Dagens lucka", skapa: "Skapa", ord: "Ord", ordkort: "Repetera", ordtest: "Ordtest", ordlista: "Ordlista", ordled: "Ordled", ordpar: "Ordpar", lasa: "Läsförståelse", las: "Svenska", elf: "Engelska", engelska: "Engelska ord", helprov: "Helt provpass", tavla: "Tävla", framsteg: "Resultat", veckan: "Veckan", studietid: "Studietid", fel: "Dina fel", felomgang: "Dina fel", konto: "Konto", uppgifter: "Lös uppgifterna", tiden: "Tiden", plugga: "Plugga", provguide: "Provdagen", "sa-funkar": "Så funkar det", om: "Om" } as const;
 type View = keyof typeof VIEWS;
 
 /** The generator needs either our server or a host page that provides a model. */
@@ -65,17 +67,17 @@ const SECTIONS: { name: string; short?: string; first: View; pages: View[] }[] =
   { name: "Öva ord", short: "Ord", first: "ord", pages: ["ordkort", "ordtest", "ordlista", "ordled", "ordpar"] },
   { name: "Öva läsning", short: "Läs", first: "lasa", pages: ["las", "elf", "engelska"] },
   { name: "Tävla", first: "tavla", pages: [] },
-  { name: "Statistik", first: "framsteg", pages: ["framsteg", "studietid"] },
+  { name: "Statistik", first: "framsteg", pages: ["framsteg", "veckan", "studietid", "fel"] },
   { name: "Tips", first: "uppgifter", pages: ["uppgifter", "tiden", "plugga", "provguide"] },
 ];
 
 /** Where the time counts as practice. */
-const PRACTISING: readonly View[] = ["omgang", "prov", "dagens", "ordkort", "ordtest", "ordpar", "ordled", "las", "elf", "engelska", "helprov", "tavla"];
+const PRACTISING: readonly View[] = ["omgang", "prov", "dagens", "ordkort", "ordtest", "ordpar", "ordled", "las", "elf", "engelska", "helprov", "tavla", "felomgang"];
 /** Leads to a round with questions that were missed. */
 const AGAIN = "#omgang/missade";
 const READING: readonly View[] = ["las", "elf"];
 /** Changing between the pages of one of these should be calm, so there it happens at once. */
-const CALM: readonly (readonly View[])[] = [["framsteg", "studietid"], ["uppgifter", "tiden", "plugga", "provguide"]];
+const CALM: readonly (readonly View[])[] = [["framsteg", "veckan", "studietid", "fel"], ["uppgifter", "tiden", "plugga", "provguide"]];
 
 const viewFromHash = (): View => {
   // A challenge from a friend follows after a slash.
@@ -364,7 +366,7 @@ export function App() {
 
   const tries = firstTries(progress);
   const level = levelOf(tries);
-  const tab = view === "omgang" ? "trana" : view;
+  const tab = view === "omgang" ? "trana" : view === "felomgang" ? "fel" : view;
   const left = unfinished(practice);
   const found = useMemo(() => ranked(progress, filter).length, [progress, filter]);
   const section = SECTIONS.find(({ first, pages }) => first === view || pages.includes(tab));
@@ -536,6 +538,8 @@ export function App() {
           />
         )}
 
+        {view === "veckan" && <WeekPage progress={progress} />}
+        {(view === "fel" || view === "felomgang") && <Suspense fallback={<Loading />}><WithWords>{(words) => <Misses words={words} items={allItems} answers={progress.answers} playing={view === "felomgang"} />}</WithWords></Suspense>}
         {view === "studietid" && <Study progress={progress} />}
         {view === "framsteg" && <Suspense fallback={<Loading />}><WithWords>{(words) => (
           <Stats

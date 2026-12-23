@@ -13,6 +13,7 @@ import { PaceSelect, useExam, usePace } from "./ExamDay.tsx";
 import { firstReadingTries, READING_RESULTS_KEY } from "./run.ts";
 import { ADDRESS } from "./share.ts";
 import { CARDS_KEY, DAYS_KEY, ENOUGH, FIRST_TARGETS, firstTries, firstWordTries, isDays, isDeck, isTargets, isWordResults, MEMORY_KEY, TARGETS_KEY, TIME_KEY, useStored, WORD_RESULTS_KEY, type Progress } from "./store.ts";
+import { WeekReady } from "./Week.tsx";
 
 const QUESTIONS = [5, 10, 15, 20, 30, 40];
 const WEEK_HOURS = [1, 2, 3, 4, 5, 7, 10, 15];
@@ -78,7 +79,8 @@ function useAgenda(progress: Progress) {
     { name: "Lös dagens lucka", href: "#dagens", done: dailyDone(), text: dailyDone() ? "En ny kommer vid midnatt" : "En uppgift, samma för alla" },
     { name: `Gör ${questions} uppgifter`, href: weakest && other ? weakest.href : "#trana", done: others >= questions, text: others >= questions ? `${others} uppgifter i dag` : `${others} av ${questions} klara. ${weakest && other ? `Mest att vinna på ${weakest.name}` : "Börja med MEK"}` },
   ];
-  return { tasks, row, active, longest: longestRow(active), fresh: !cards.length && !Object.keys(answers).length, practised: Boolean(active[dayKey(now)]) };
+  const missed = [...Object.values(results), ...Object.values(reading), ...Object.values(progress.answers)].some(({ last }) => !last);
+  return { missed, tasks, row, active, longest: longestRow(active), fresh: !cards.length && !Object.keys(answers).length, practised: Boolean(active[dayKey(now)]) };
 }
 
 const two = (value: number) => String(value).padStart(2, "0");
@@ -139,7 +141,7 @@ function OwnGoals() {
 
 /** The top of the start page: days in a row, the time left, the word of the day and what to do today. The list has the address #start/i-dag. */
 export function Today({ progress, resume }: { progress: Progress; resume: { href: string; text: string } | null }) {
-  const { tasks, row, active, longest, fresh, practised } = useAgenda(progress);
+  const { missed, tasks, row, active, longest, fresh, practised } = useAgenda(progress);
   const [editing, setEditing] = useState(false);
   const left = tasks.filter(({ done }) => !done).length;
   return (
@@ -164,6 +166,7 @@ export function Today({ progress, resume }: { progress: Progress; resume: { href
           <CountDown />
         </div>
       </header>
+      <WeekReady />
       <DailyWord />
       <div className="agenda" id="i-dag">
         <div>
@@ -181,6 +184,7 @@ export function Today({ progress, resume }: { progress: Progress; resume: { href
             </li>
           ))}
         </ul>
+        {missed && <a className="to-misses" href="#fel">Gör om dina fel</a>}
         {!fresh && <Remind />}
       </div>
     </section>

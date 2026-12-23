@@ -4,6 +4,8 @@ import type { Tries } from "./store.ts";
 
 export const PASS_KEY = "luckan.helprov";
 export const PASS_RESULTS_KEY = "luckan.helprov-resultat";
+/** A round of missed questions from all parts. */
+export const MISSED_KEY = "luckan.felomgang";
 export const READING_KEY = "luckan.lasning";
 export const READING_RESULTS_KEY = "luckan.lasresultat";
 

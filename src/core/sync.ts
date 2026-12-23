@@ -21,6 +21,7 @@ export const SYNCED = [
   "luckan.name",
   "luckan.provdag",
   "luckan.anmalan",
+  "luckan.veckan",
   "luckan.nya-per-dag",
   "luckan.mal",
   "luckan.dagsmal",
