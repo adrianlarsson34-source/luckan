@@ -356,6 +356,10 @@ export function Home({ bank, progress, resume }: { progress: Progress; bank: Mek
       <Today progress={progress} resume={resume} />
       <SignUp />
       {Object.keys(days).length > 0 && <HomeScreen />}
+      <header className="further">
+        <h2>Så fungerar Luckan</h2>
+        <p>Börja med ett litet spel. Sedan kommer en MEK-uppgift, ordkorten, hela provpass och tävlingen.</p>
+      </header>
       <Hero />
       <Opening />
       <Solve item={bank.find((item) => item.text.includes(CLUE))!} />
