@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { comesBack, comesBackSoon, statusOf, type Deck } from "../core/memory.ts";
+import { finder } from "../core/forms.ts";
 import type { Card } from "../core/words.ts";
 import { Example } from "./Example.tsx";
 import { Synonyms } from "./Synonyms.tsx";
@@ -18,8 +19,13 @@ export function WordList({ cards }: { cards: Card[] }) {
   const [filter, setFilter] = useState<Filter>("all");
   const sorted = useMemo(() => [...cards].sort((a, b) => a.word.localeCompare(b.word, "sv")), [cards]);
   const wanted = query.trim().toLocaleLowerCase("sv");
-  const shown = sorted.filter(({ word, meaning, synonyms }) =>
-    (filter === "all" || statusOf(deck[word]) === filter) && [word, meaning, ...(synonyms ?? [])].join(" ").toLocaleLowerCase("sv").includes(wanted));
+  const find = useMemo(() => finder(cards), [cards]);
+  // The word itself comes first, also when it was written in another form: införlivades.
+  const found = useMemo(() => find(wanted), [find, wanted]);
+  const rank = ({ word }: Card) => (word.toLocaleLowerCase("sv") === wanted ? 0 : found.has(word) ? 1 : 2);
+  const matches = sorted.filter(({ word, meaning, synonyms }) =>
+    (filter === "all" || statusOf(deck[word]) === filter) && (found.has(word) || [word, meaning, ...(synonyms ?? [])].join(" ").toLocaleLowerCase("sv").includes(wanted)));
+  const shown = wanted ? matches.sort((a, b) => rank(a) - rank(b)) : matches;
   const { limit, more } = useParts(shown.length, `${filter} ${wanted}`);
   return (
     <section className="page">

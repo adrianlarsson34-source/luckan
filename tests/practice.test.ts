@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { finder } from "../src/core/forms.ts";
 import { dailyItem, dayNumber, streak } from "../src/core/daily.ts";
 import { withoutRetired, comesBack, comesBackSoon, countStatuses, dueWords, finishedToday, forecast, newToday, Rating, review, session, statusOf, strength, type Deck, type Grade } from "../src/core/memory.ts";
 import { seeded } from "../src/core/random.ts";
@@ -198,5 +199,18 @@ describe("spaced repetition", () => {
   it("counts what is due on the coming days", () => {
     const deck = review(review({}, "koncis", Rating.Again, start), "sirlig", Rating.Easy, start - 40 * DAY);
     expect(forecast(deck, start)).toEqual([2, 0, 0, 0, 0, 0, 0]);
+  });
+});
+
+describe("finding a word from another form of it", () => {
+  const listed = ["införliva", "förädla", "uppdagas", "tillskriva", "förbise", "vederlägga", "åta sig", "uppriven", "enträgen", "porös", "etikett", "kumpan", "dimma", "stam", "fågel", "museum", "museal", "bikta sig", "gå i stå", "härröra", "uttömma", "förströdd", "befästa", "lov"];
+  const find = finder(listed.map((word) => ({ word })));
+  it.each([
+    ["införlivades", "införliva"], ["förädlat", "förädla"], ["uppdagades", "uppdagas"], ["tillskrevs", "tillskriva"], ["förbisåg", "förbise"], ["vederlade", "vederlägga"], ["åtog", "åta sig"],
+    ["upprivna", "uppriven"], ["enträgna", "enträgen"], ["poröst", "porös"], ["etiketterna", "etikett"], ["kumpaner", "kumpan"], ["dimmorna", "dimma"], ["stammar", "stam"], ["fåglarna", "fågel"], ["museer", "museum"],
+    ["Biktade", "bikta sig"], ["gick i stå", "gå i stå"], ["härrör", "härröra"], ["uttömt", "uttömma"], ["förstrött", "förströdd"], ["befäste", "befästa"], ["lov", "lov"],
+  ])("%s", (form, word) => expect([...find(form)]).toEqual([word]));
+  it("finds nothing for other words", () => {
+    for (const text of ["", " ", "dagen", "stå", "i", "elefanter"]) expect([...find(text)]).toEqual([]);
   });
 });
