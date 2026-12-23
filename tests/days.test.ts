@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addAnswers, dayKey, daysInRow, monthOf, monthsTo, durationShort, durationText, sumOf, weekOf, withTraces } from "../src/core/days.ts";
+import { addAnswers, dayKey, daysInRow, estimatedTime, monthOf, monthsTo, durationShort, durationText, sumOf, weekOf, withTraces } from "../src/core/days.ts";
 import { hardest, Rating, remembered, review, type Deck } from "../src/core/memory.ts";
 import { merge } from "../src/core/sync.ts";
 
@@ -42,6 +42,15 @@ describe("the days someone has practised", () => {
   });
   it("does not let old traces change what has been counted", () => {
     expect(withTraces({ [dayKey(now)]: 7 }, [now, now - DAY])).toEqual({ [dayKey(now)]: 7, [dayKey(now - DAY)]: 1 });
+  });
+  it("estimates the time of days before it was measured", () => {
+    const start = new Date(2026, 11, 22, 20).getTime();
+    const words = Array.from({ length: 31 }, (_, i) => ({ at: start + i * 60_000 }));
+    // Half an hour of words, a test of eight minutes a bit later, and one lone word the day after, when the time was measured.
+    const traces = [...words, { at: start + 60 * 60_000, seconds: 480 }, { at: start + DAY }];
+    expect(estimatedTime(traces)).toEqual({ "2026-12-22": 30 * 60 + 10 + 480 });
+    // The test and the words overlap.
+    expect(estimatedTime([...words, { at: start + 30 * 60_000, seconds: 480 }])).toEqual({ "2026-12-22": 30 * 60 + 10 });
   });
   it("keeps the higher number when two devices meet", () => {
     expect(merge("luckan.dagar", { a: 3, b: 1 }, { a: 2, c: 5 })).toEqual({ a: 3, b: 1, c: 5 });

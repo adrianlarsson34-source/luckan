@@ -1,11 +1,26 @@
 import { useEffect } from "react";
-import { addAnswers, type Days } from "../core/days.ts";
-import { DAYS_KEY, isDays, load, save, TIME_KEY } from "./store.ts";
+import { addAnswers, estimatedTime, TIMED_SINCE, type Days } from "../core/days.ts";
+import type { Deck } from "../core/memory.ts";
+import { isPlayed, PLAYED_KEY, type Played } from "./duels.ts";
+import { isPassResults, PASS_RESULTS_KEY, type PassResult } from "./run.ts";
+import { DAYS_KEY, emptyProgress, isDays, isDeck, isProgress, load, MEMORY_KEY, save, TIME_KEY } from "./store.ts";
 
 /** Remembers that the visitor has answered something today. */
 export const countAnswers = (count = 1) => {
   if (count > 0) save(DAYS_KEY, addAnswers(load<Days>(DAYS_KEY, {}, isDays), Date.now(), count));
 };
+
+/** Fills in the days before the time was measured. Saved, since the traces disappear as the words are repeated. */
+export function fillOldTime() {
+  const saved = load<Days>(TIME_KEY, {}, isDays);
+  const old = Object.entries(estimatedTime([
+    ...Object.values(load<Deck>(MEMORY_KEY, {}, isDeck)).flatMap(({ added, last_review }) => [{ at: added }, { at: last_review }]),
+    ...load("luckan.progress", emptyProgress, isProgress).exams,
+    ...load<PassResult[]>(PASS_RESULTS_KEY, [], isPassResults),
+    ...load<Played[]>(PLAYED_KEY, [], isPlayed).map(({ at, me }) => ({ at, seconds: me.seconds })),
+  ])).filter(([day, seconds]) => day < TIMED_SINCE && seconds > (saved[day] ?? 0));
+  if (old.length) save(TIME_KEY, { ...saved, ...Object.fromEntries(old) });
+}
 
 /** Someone who has not touched the page for this long has probably left. It has to leave room for reading a text. */
 const IDLE = 3 * 60_000;

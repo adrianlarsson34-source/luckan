@@ -1,6 +1,7 @@
-import { useState } from "react";
-import { addAnswers, dayKey, daysInRow, duration, durationShort, durationText, monthOf, monthsTo, sumOf, weekOf, withTraces, type Days } from "../core/days.ts";
+import { useEffect, useState } from "react";
+import { addAnswers, dayKey, daysInRow, duration, durationShort, durationText, monthOf, monthsTo, sumOf, TIMED_SINCE, weekOf, withTraces, type Days } from "../core/days.ts";
 import type { Deck } from "../core/memory.ts";
+import { fillOldTime } from "./days.ts";
 import { useExam } from "./ExamDay.tsx";
 import { DAYS_KEY, isDays, isDeck, MEMORY_KEY, TIME_KEY, useStored, type Progress } from "./store.ts";
 import { Why } from "./Why.tsx";
@@ -22,6 +23,7 @@ export function Study({ progress }: { progress: Progress }) {
   const [answers] = useStored<Days>(DAYS_KEY, {}, isDays);
   const [time] = useStored<Days>(TIME_KEY, {}, isDays);
   const [deck] = useStored<Deck>(MEMORY_KEY, {}, isDeck);
+  useEffect(fillOldTime, []);
   const now = Date.now();
   const cards = Object.values(deck);
   const words = cards.reduce<Days>((all, { added }) => addAnswers(all, added), {});
@@ -62,6 +64,7 @@ function Calendar({ numbers, active, now }: Practised) {
   const newest = exam ? Math.max(0, monthsTo(exam, now)) : 0;
   // Days without a number of their own, from before it was counted.
   const unknown = shown !== "words" && days.some(({ day, count }) => count && !saved[day]);
+  const guessed = shown === "time" && days.some(({ day }) => day < TIMED_SINCE && saved[day]);
   const shade = (value: number) => (value === 0 ? "" : value < steps[0] ? "n1" : value < steps[1] ? "n2" : "n3");
   return (
     <div className="paper practised">
@@ -82,7 +85,7 @@ function Calendar({ numbers, active, now }: Practised) {
         {["mån", "tis", "ons", "tors", "fre", "lör", "sön"].map((day) => <small key={day}>{day}</small>)}
         {days.map(({ day, count }, i) => {
           const value = saved[day] ?? 0;
-          const label = value ? text(value) : count && shown !== "words" ? "✓" : null;
+          const label = value ? `${shown === "time" && day < TIMED_SINCE ? "~" : ""}${text(value)}` : count && shown !== "words" ? "✓" : null;
           return (
             <i
               key={day}
@@ -95,7 +98,7 @@ function Calendar({ numbers, active, now }: Practised) {
           );
         })}
       </div>
-      <p>{help}{unknown && " En bock är en dag då du övade innan det räknades."}</p>
+      <p>{help}{guessed && " Tecknet ~ betyder ungefär. Före den 23 december mättes inte tiden, så den är uppskattad efter när du svarade och kan vara för låg."}{unknown && " En bock är en dag då du övade innan det räknades."}</p>
       <ul className="facts">
         <li><b>{practised}</b> <span>{practised === 1 ? "dag" : "dagar"} i {month}</span></li>
         <li><b>{durationText(sumOf(numbers.time, keys))}</b></li>

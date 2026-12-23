@@ -19,6 +19,30 @@ export function withTraces(days: Days, times: readonly number[]): Days {
   return all;
 }
 
+/** Time was not measured before this day, so older days are estimates. */
+export const TIMED_SINCE = "2026-12-23";
+/** A longer pause than this between two traces is not counted. */
+const PAUSE = 3 * 60_000;
+/** Seconds for a trace that stands alone, about what a word card takes. */
+const ALONE = 10;
+
+/**
+ * Seconds practised per day before the time was measured, from traces of when the visitor answered: the moment, and the seconds it
+ * had taken if they are known. Each word only remembers its first and latest answer, so the estimate is rather too low than too high.
+ */
+export function estimatedTime(traces: readonly { at: number; seconds?: number }[]): Days {
+  const days: Days = {};
+  let end = 0;
+  const spans = traces.map(({ at, seconds = ALONE }) => ({ at, from: at - seconds * 1000 })).sort((a, b) => a.at - b.at);
+  for (const { at, from } of spans) {
+    const start = at - end < PAUSE || from < end ? end : from;
+    const day = dayKey(at);
+    if (day < TIMED_SINCE) days[day] = (days[day] ?? 0) + (at - start) / 1000;
+    end = at;
+  }
+  return Object.fromEntries(Object.entries(days).map(([day, seconds]) => [day, Math.round(seconds)]));
+}
+
 /** Every day of a month in order. `offset` counts months from the current one, so -1 is the month before. Days to come are null. */
 export function monthOf(days: Days, now: number, offset: number) {
   const today = new Date(now);

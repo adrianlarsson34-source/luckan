@@ -879,7 +879,7 @@ body:has(.timed) .dock { display: none; }
   .calendar i { height: 54px; padding: 5px 6px; border-radius: 9px; }
   .calendar i span { font-size: 12px; }
   .calendar i b { font-size: 16px; }
-  .calendar i .long { font-size: 13px; margin-inline: -4px; }
+  .calendar i .long { font-size: 13px; margin-inline: -4px; white-space: nowrap; }
   .month { width: 100%; justify-content: space-between; }
 }
 .facts { display: flex; flex-wrap: wrap; gap: 8px 28px; }
