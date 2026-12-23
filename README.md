@@ -2,7 +2,7 @@
 
 En fri övningssida för den verbala delen av högskoleprovet: ord, läsförståelse på svenska (LÄS) och engelska (ELF) och meningskomplettering (MEK). Besökaren övar i egen takt med en förklaring till varje svar, gör hela provpass på tid, repeterar ord med kort, tävlar mot en kompis genom en länk och ser sin nivå i normerad poäng. Med en API-nyckel kan AI skapa nya MEK-uppgifter.
 
-**Prova sidan:** https://adrianlarsson34-source.github.io/luckan/
+**Prova sidan:** https://luckan.axiomenn.workers.dev/
 
 ![Tre skärmar på en telefon: startsidan, en besvarad MEK-uppgift och baksidan av ett ordkort](docs/luckan.png)
 

@@ -1,4 +1,4 @@
-export const ADDRESS = "https://adrianlarsson34-source.github.io/luckan/";
+export const ADDRESS = "https://luckan.axiomenn.workers.dev/";
 
 /** Opens the share sheet, or copies the text where there is none. Returns what to tell the visitor. */
 export async function share(text: string, url: string): Promise<string> {
