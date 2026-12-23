@@ -113,7 +113,12 @@ export function review(deck: Deck, word: string, grade: Grade, now: number, exam
 export const bringBack = (deck: Deck, word: string, now: number): Deck =>
   deck[word] ? { ...deck, [word]: { ...deck[word], due: Math.min(deck[word].due, now) } } : review(deck, word, Rating.Again, now);
 
-const startOfDay = (now: number) => new Date(now).setHours(0, 0, 0, 0);
+/** Asking the clock for midnight is slow, and with thousands of words it is asked for the same day each time. */
+let midnight = 0;
+/** No day is shorter than this, not even when the clocks change. */
+const SHORTEST_DAY = 23 * 60 * MINUTE;
+const startOfDay = (time: number) => (time >= midnight && time - midnight < SHORTEST_DAY ? midnight : new Date(time).setHours(0, 0, 0, 0));
+const startOfToday = (now: number) => (midnight = startOfDay(now));
 const daysUntil = (due: number, now: number) => Math.max(0, Math.round((startOfDay(due) - startOfDay(now)) / DAY));
 
 /**
@@ -121,7 +126,7 @@ const daysUntil = (due: number, now: number) => Math.max(0, Math.round((startOfD
  * so nobody has to wait for the hour they happened to practise last time.
  */
 export const comesBackSoon = (memory: Memory, now: number) =>
-  memory.scheduled_days >= 1 ? startOfDay(memory.due) <= now && memory.last_review < startOfDay(now) : memory.due - now <= SOON;
+  memory.scheduled_days >= 1 ? memory.last_review < startOfToday(now) && (memory.due <= now || startOfDay(memory.due) <= now) : memory.due - now <= SOON;
 
 /** How long it is until the word comes back, such as "om 2 dagar". */
 export function waits(memory: Memory, now: number): string {
@@ -146,8 +151,17 @@ export function comesBack(memory: Memory, now: number): string {
 export const dueWords = (deck: Deck, now: number) =>
   Object.keys(deck).filter((word) => comesBackSoon(deck[word]!, now)).sort((a, b) => deck[a]!.due - deck[b]!.due);
 
-export const newToday = (deck: Deck, now: number) =>
-  Object.values(deck).filter(({ added }) => added >= startOfDay(now)).length;
+/** The latest count, since the same deck is counted several times for each card that is shown. */
+let counted: { deck: Deck; day: number; words: number } | null = null;
+export function newToday(deck: Deck, now: number): number {
+  const day = startOfToday(now);
+  if (counted?.deck !== deck || counted.day !== day) {
+    let words = 0;
+    for (const word in deck) if (deck[word]!.added >= day) words++;
+    counted = { deck, day, words };
+  }
+  return counted.words;
+}
 
 export const daysTo = (day: number, now: number) => daysUntil(day, now);
 
@@ -185,7 +199,7 @@ export function session(cards: readonly Card[], deck: Deck, now: number, newLimi
 
 /** Words that have been practised today and are finished for the day. */
 export const finishedToday = (deck: Deck, now: number) =>
-  Object.keys(deck).filter((word) => deck[word]!.last_review >= startOfDay(now) && !comesBackSoon(deck[word]!, now));
+  Object.keys(deck).filter((word) => deck[word]!.last_review >= startOfToday(now) && !comesBackSoon(deck[word]!, now));
 
 /** new: never seen. learning: still asked several times a day. known: put off by days. learned: put off by weeks. */
 export type Status = "new" | "learning" | "known" | "learned";

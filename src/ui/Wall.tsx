@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties } from "react";
+import { memo, useEffect, useState, type CSSProperties } from "react";
 import { countStatuses, statusOf, strength, waits, type Deck, type Status } from "../core/memory.ts";
 import type { Card } from "../core/words.ts";
 import { Synonyms } from "./Synonyms.tsx";
@@ -24,8 +24,8 @@ function nearest(wall: HTMLElement, x: number, y: number): HTMLElement | null {
   return best;
 }
 
-/** One small gap per word. It fills as the word is remembered better, and turns yellow once it is learned. */
-export function Wall({ deck, words, latest }: { deck: Deck; words: readonly Card[]; latest?: string }) {
+/** One small gap per word. It fills as the word is remembered better, and turns yellow once it is learned. Drawn again only when a word has changed, since there can be thousands. */
+export const Wall = memo(function Wall({ deck, words, latest }: { deck: Deck; words: readonly Card[]; latest?: string }) {
   const [peek, setPeek] = useState<Peek | null>(null);
   const [open, setOpen] = useState<{ start: Shown; word?: string } | null>(null);
   const count = countStatuses(words, deck);
@@ -95,4 +95,4 @@ export function Wall({ deck, words, latest }: { deck: Deck; words: readonly Card
       {open && <WordQueue deck={deck} words={words} start={open.start} word={open.word} close={() => setOpen(null)} />}
     </section>
   );
-}
+});
