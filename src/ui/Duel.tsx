@@ -6,6 +6,8 @@ import {
 import { Rating, review, type Deck } from "../core/memory.ts";
 import { GAP, type MekItem } from "../core/types.ts";
 import { WORD_LETTERS, type Word, type WordResults } from "../core/words.ts";
+import { Confirm } from "./Confirm.tsx";
+import { Leave } from "./Leave.tsx";
 import { isPlayed, isRun, PLAYED_KEY, RUN_KEY, type Played, type Run } from "./duels.ts";
 import { slotOf, useStep } from "./motion.ts";
 import { Question } from "./Question.tsx";
@@ -155,6 +157,7 @@ function Play({ run, challenge, answer, next, leave }: {
 
   return (
     <div className="desk solo duel-play">
+      <Leave><Confirm className="leave" label="Avsluta" sure="Avsluta utan resultat?" onConfirm={leave} /></Leave>
       <div className="duel-bar">
         <h1>{run.part === 0 ? "10 ord" : "10 MEK"}</h1>
         <Countdown until={run.started! + PART_SECONDS[run.part]! * 1000} low={30} onEnd={next} />

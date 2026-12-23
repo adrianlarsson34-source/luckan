@@ -63,6 +63,11 @@ button:disabled { cursor: default; }
 
 /* Header, menu and footer */
 .top { display: flex; align-items: center; justify-content: space-between; padding: 18px var(--gutter); min-height: 82px; }
+.leave { min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; border: 1.5px solid currentColor; border-radius: 22px; background: none; color: inherit; font-size: 15px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+/* The menu is in the middle of the header here, so there is no room beside it. */
+@media (min-width: 761px) and (max-width: 1240px) and (min-height: 501px) { .top { position: relative; } .corner a.leave { position: absolute; z-index: 4; top: 84px; right: var(--gutter); } }
+@media (max-width: 480px) { .top:has(button.leave) .sound { display: none; } }
+.leave:hover { background: var(--act); border-color: var(--act); color: var(--on-act); }
 .top.over { position: absolute; inset: 0 0 auto; z-index: 3; color: var(--on-main); }
 .brand { font-size: 29px; text-decoration: none; }
 .brand i, .sign i { display: inline-block; font-style: normal; background: var(--sun); color: var(--on-sun); padding: 0 0.16em 0.04em; margin-left: 0.05em; border-radius: 0.2em; line-height: 1.15; transition: transform 0.35s var(--spring); }
@@ -991,11 +996,10 @@ ul.advice li::before { content: ""; position: absolute; left: 0; top: 9px; width
   .daily .passage { font-size: 21px; line-height: 1.38; }
   .daily .option { min-height: 50px; padding-block: 5px; }
   /* The choice of questions shares the row of tabs, so that all four options fit on a phone. */
-  .page:has(> .heading > .narrow) { position: relative; }
-  .heading:has(> .narrow) { gap: 0; }
-  .page:has(> .heading > .narrow) { padding-top: 0; }
-  .heading:has(> .narrow) h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .heading .narrow { position: absolute; top: -44px; right: var(--gutter); min-height: 44px; padding: 0 0 0 10px; border: 0; border-radius: 0; background: var(--ground); font-size: 14px; font-weight: 500; color: var(--soft); text-decoration: underline; text-underline-offset: 3px; }
+  .page:has(> .bare) { position: relative; }
+  .bare { gap: 0; }
+  .page:has(> .bare) { padding-top: 0; }
+  .bare h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   /* Nothing covers the options until there is an answer to move on from. */
   .desk.solo:not(.duel-play, .pass) > .paper:has(.question):not(:has(.option:disabled)) { min-height: 0; }
   .desk.solo:not(.duel-play, .pass) > .paper:has(.question):not(:has(.option:disabled)) > footer { position: static; }
@@ -1013,7 +1017,6 @@ ul.advice li::before { content: ""; position: absolute; left: 0; top: 9px; width
   .flip > .missed { inset: auto 12px 142px; }
   .flip:has(> .missed) .back { padding-bottom: 184px; }
 }
-@media (max-width: 350px) { .at-work .heading .narrow { position: static; min-height: 32px; padding: 0; } }
 @media (max-width: 640px) and (max-height: 700px) {
   .at-work .desk .passage { font-size: 20px; line-height: 1.35; }
   .at-work .question { gap: 12px; }
@@ -1096,6 +1099,7 @@ ul.advice li::before { content: ""; position: absolute; left: 0; top: 9px; width
 }
 @media (min-width: 560px) and (max-width: 760px) and (max-height: 480px) {
   .dock { top: 8px; bottom: auto; left: 142px; right: 130px; }
+  .top:has(.leave) .sound { display: none; }
 }
 .weeks { width: 100%; border-collapse: collapse; }
 .weeks th { padding: 11px 0; text-align: left; font-weight: 600; }

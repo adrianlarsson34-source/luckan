@@ -12,11 +12,11 @@ const TIPS: { id: PartId; title: string; steps: Step[]; trap: string; example: E
   {
     id: "ord", title: "Ord",
     steps: [
-      ["Svara innan du läser svaren.", "Säg vad ordet betyder med egna ord och leta sedan efter det svaret."],
-      ["Kan du inte ordet, titta på delarna.", "Många ord är byggda av ordled som du känner igen. Tänk också efter om du har hört ordet i en mening."],
-      ["Fastna inte.", "Här är det lättast att spara tid till texterna. Gissa och gå vidare om du inte vet."],
+      ["Svara innan du läser svaren.", "Säg först med egna ord vad ordet betyder. Välj sedan det förslag som ligger närmast det du sa."],
+      ["Kan du inte ordet, titta på delarna.", "Många ord är byggda av delar som du känner igen från andra ord. Fundera också på om du har hört ordet i en mening."],
+      ["Fastna inte.", "Vet du inte svaret, gissa och gå vidare. Tiden du sparar behöver du till texterna."],
     ],
-    trap: "Ett svar som liknar ordet till ljud eller stavning lockar, men hör ofta inte ihop med betydelsen.",
+    trap: "Välj inte ett svar bara för att det låter eller stavas som ordet. Ofta betyder det något helt annat.",
     example: {
       text: <b>antipati</b>, ask: "Vad betyder ordet?", answer: 2,
       options: [
@@ -32,11 +32,11 @@ const TIPS: { id: PartId; title: string; steps: Step[]; trap: string; example: E
   {
     id: "las", title: "Läs",
     steps: [
-      ["Läs frågan före texten.", "Då vet du vad du letar efter. Vänta med svarsförslagen, de kan leda tankarna fel."],
-      ["Svara med egna ord först.", "Välj sedan det förslag som ligger närmast ditt eget svar."],
-      ["Peka på stället.", "Rätt svar har alltid stöd i texten. Hittar du inget sådant ställe är svaret troligen fel."],
+      ["Läs frågan före texten.", "Då vet du vad du letar efter när du läser. Vänta med svarsförslagen tills du har läst texten, för de felaktiga förslagen kan få dig att tro att något står där fast det inte gör det."],
+      ["Svara med egna ord först.", "Bestäm vad du tycker att svaret är innan du tittar på förslagen. Välj sedan det förslag som ligger närmast."],
+      ["Leta upp stället som ger svaret.", "Det rätta svaret går alltid att visa med något som står i texten. Hittar du inget ställe som stöder ditt svar är det troligen fel."],
     ],
-    trap: "Ett svar kan vara sant och ändå fel, om det inte svarar på frågan. Var också misstänksam mot svar som säger mer än texten gör.",
+    trap: "Ett förslag kan stämma med texten men ändå vara fel, om frågan gäller något annat. Se också upp med förslag som påstår mer än det som står i texten.",
     example: {
       text: "Biblioteket förlängde öppettiderna i fjol. Antalet besök ökade med en tredjedel, medan antalet lån var detsamma som året innan.",
       ask: "Vad framgår av texten?", answer: 1,
@@ -52,11 +52,11 @@ const TIPS: { id: PartId; title: string; steps: Step[]; trap: string; example: E
   {
     id: "mek", title: "MEK",
     steps: [
-      ["Läs hela texten med luckan tom.", "Säg ett eget ord som skulle passa och jämför med förslagen."],
-      ["Leta efter ledtråden.", "Ord som men, trots att och därför visar om luckan ska säga samma sak som resten eller tvärtom."],
-      ["Börja med den säkraste luckan.", "Finns det flera luckor räcker det att ett ord är fel för att hela förslaget ska falla."],
+      ["Läs hela texten innan du tittar på förslagen.", "Läs även det som står efter luckan. Tänk ut ett eget ord som skulle passa där och välj det förslag som betyder ungefär samma sak."],
+      ["Leta efter ord som visar hur meningen hänger ihop.", "”Men” och ”trots att” visar att två saker går emot varandra. ”Därför” och ”eftersom” visar att det ena leder till det andra. Då vet du ungefär vad ordet i luckan måste betyda."],
+      ["Finns det flera luckor, börja med den du är säkrast på.", "Stryk alla förslag som har fel ord i den luckan. Då har du färre kvar att välja mellan när du tar nästa lucka."],
     ],
-    trap: "Ett ord kan ha rätt betydelse men inte gå att använda i just den meningen. Läs därför meningen en gång till med ordet på plats.",
+    trap: "Ett ord kan betyda rätt sak men ändå inte gå att använda i meningen. Läs därför hela meningen med ordet på plats innan du bestämmer dig.",
     example: {
       text: <>Trots att kritikerna var <span className="gap" role="img" aria-label="lucka" /> i sina omdömen blev filmen en stor succé hos publiken.</>, answer: 3,
       options: [
@@ -71,11 +71,11 @@ const TIPS: { id: PartId; title: string; steps: Step[]; trap: string; example: E
   {
     id: "elf", title: "ELF",
     steps: [
-      ["Gör som i Läs.", "Frågan först, sedan texten, och peka på stället som ger svaret."],
-      ["Låt okända ord vara.", "Läs meningen klart. Oftast räcker resten för att förstå vad den går ut på."],
-      ["I lucktexten, läs förbi luckan.", "Ledtråden står ofta i meningen efter, inte bara i den före."],
+      ["Läs frågan före texten.", "Gör på samma sätt som i de svenska texterna: läs frågan, läs texten och leta upp stället som ger svaret."],
+      ["Stanna inte vid ord du inte kan.", "Läs meningen till slut. Oftast förstår du vad den handlar om ändå."],
+      ["I texter med luckor, läs även meningen efter luckan.", "Det som visar vilket ord som passar står ofta där, och inte bara i meningen före."],
     ],
-    trap: "Ett förslag som använder samma ord som texten känns tryggt, men rätt svar är ofta omskrivet med andra ord.",
+    trap: "Välj inte ett förslag bara för att det har samma ord som texten. Det rätta svaret säger ofta samma sak med andra ord.",
     example: {
       text: <>The new bridge was meant to ease traffic in the town centre. Instead, queues became <span className="nowrap"><span className="gap" role="img" aria-label="gap" />,</span> and shops began to lose customers.</>, lang: "en", answer: 0,
       options: [
@@ -92,37 +92,37 @@ const TIPS: { id: PartId; title: string; steps: Step[]; trap: string; example: E
 /** Works in every part. */
 const ALWAYS: { head: string; text: string; example: string }[] = [
   {
-    head: "Hitta ordet som styr frågan",
-    text: "Läs frågan långsamt och leta efter det ord som avgör vad som är rätt, till exempel inte, främst, bäst eller enligt författaren. Missar du det kan du välja ett svar som är sant men som svarar på en annan fråga.",
-    example: "Frågan är vad författaren främst kritiserar. Då räcker det inte att svaret är en kritik som nämns i texten. Det ska vara den viktigaste.",
+    head: "Läs frågan noga, även de små orden",
+    text: "Små ord som ”inte”, ”bäst” och ”främst” kan ändra hela frågan. Missar du ett sådant ord är det lätt att välja ett svar som stämmer med texten men inte med frågan.",
+    example: "Frågan är ”Vilket påstående stämmer inte med texten?” Missar du ordet ”inte” letar du efter ett påstående som stämmer, och då väljer du fel.",
   },
   {
     head: "Tänk ut ett eget svar först",
     text: "Håll för svarsförslagen och säg ditt eget svar tyst för dig själv. Leta sedan efter det förslag som ligger närmast. De felaktiga förslagen är skrivna för att locka, och de lockar mindre när du redan vet vad du letar efter.",
-    example: "Du ska välja vad beskedlig betyder och tänker ”snäll och lugn”. Då väljer du foglig och lockas inte av tydlig, även om beskedlig låter som besked.",
+    example: "Frågan är vad ”beskedlig” betyder, och du tänker ”snäll och lugn”. Då väljer du ”foglig”. Du går inte på ”tydlig”, fast ”beskedlig” låter som ”besked”.",
   },
   {
     head: "Stryk svaren som är fel",
-    text: "Är du osäker, ta ett förslag i taget och fråga dig vad som är fel med det. Hittar du ett fel, dra ett streck över förslaget i provhäftet. Du behöver inte veta vilket svar som är rätt för att komma närmare det.",
-    example: "Med fyra förslag har en ren gissning en chans på fyra. Har du strukit två är det en chans på två.",
+    text: "Är du osäker, ta ett förslag i taget och fråga dig vad som är fel med det. Hittar du ett fel, dra ett streck över förslaget i provhäftet. Då har du färre kvar att välja mellan, även om du inte vet vilket som är rätt.",
+    example: "Gissar du mellan fyra förslag har du 25 procents chans att få rätt. Har du strukit två av dem är chansen 50 procent.",
   },
   {
     head: "Hitta skillnaden mellan de två sista",
-    text: "Ofta har du två förslag kvar som båda låter rätt. Säg med egna ord vad som skiljer dem åt. Gå sedan tillbaka till texten eller meningen och leta efter just det.",
+    text: "Ofta har du två förslag kvar som båda låter rätt. Säg med egna ord vad som skiljer dem åt. Gå sedan tillbaka till texten och se vilket av de två som stämmer med det som står där.",
     example: "Ett svar säger att metoden minskade problemet, ett annat att den löste det. Står det i texten att problemet blev mindre men finns kvar är det första rätt.",
   },
   {
-    head: "Se upp med starka ord",
-    text: "Ord som alltid, aldrig, alla och bara gör ett svar lätt att motbevisa, för då räcker det med ett enda undantag. Ett sådant svar kan vara rätt, men bara om texten är lika säker.",
+    head: "Se upp med ord som ”alltid” och ”alla”",
+    text: "Står det ”alltid”, ”aldrig”, ”alla” eller ”bara” i ett svar räcker det med ett enda undantag för att svaret ska vara fel. Välj ett sådant svar bara om det står lika bestämt i texten.",
     example: "I texten står det att de flesta sov bättre. Då är svaret ”alla sov bättre” fel.",
   },
   {
-    head: "Kräv att hela svaret stämmer",
+    head: "Kontrollera att hela svaret stämmer",
     text: "Många felaktiga svar börjar rätt och slutar fel. Läs varje förslag till sista ordet, och stryk det om någon del inte stämmer.",
     example: "En MEK-uppgift har två luckor. Det första ordet passar perfekt men det andra gör det inte. Då är hela förslaget fel.",
   },
   {
-    head: "Pröva svaret innan du går vidare",
+    head: "Kontrollera svaret innan du går vidare",
     text: "Läs frågan eller meningen en gång till och se att svaret passar. Det tar några sekunder och fångar många slarvfel. På orden räcker det med en snabb blick.",
     example: "I MEK läser du hela meningen med orden på plats. I Läs pekar du på stället i texten som ger svaret.",
   },
@@ -188,7 +188,7 @@ export function Solving() {
           <>
             <h2>Fungerar i alla delar</h2>
             <ol className="advice shown">{ALWAYS.map(({ head, text, example }) => <li key={head}><h3>{head}</h3><p>{text}</p><p className="for-example"><b>Exempel.</b> {example}</p></li>)}</ol>
-            <p>Välj en del här ovanför för att se hur du tänker just där, med ett exempel att prova på.</p>
+            <p>Välj en del högst upp på sidan, så får du tips för just den och ett exempel att prova på.</p>
           </>
         )}
       </section>
@@ -204,10 +204,10 @@ const ORDERS: { id: string; name: string; parts: PartId[]; text: string }[] = [
 
 const TIMING: Step[] = [
   ["Börja med orden.", "Kan du inte ordet, titta snabbt på ordets delar och gissa sedan. Att sitta kvar hjälper sällan, och tiden du sparar behövs till texterna."],
-  ["Bestäm när du ger upp.", "Kommer du inte vidare efter en halv minut på ett ord, en minut på MEK eller två minuter på en textfråga: gissa, sätt ett kryss i provhäftet och gå vidare. Alla uppgifter ger lika mycket."],
+  ["Fastna inte på en uppgift.", "Kommer du inte vidare efter en halv minut på ett ord, en minut på MEK eller två minuter på en textfråga: gissa, sätt ett kryss i provhäftet och gå vidare. Alla uppgifter ger lika mycket."],
   ["Titta på klockan när du byter del.", "Då vet du om du ligger rätt till. Tittar du efter varje uppgift blir du lätt stressad. Smarta och digitala klockor är inte tillåtna vid bänken."],
   ["För över svaren efter varje del.", "Bara det som står i svarshäftet räknas, och det ska vara ifyllt innan passet är slut."],
-  ["Försök få två minuter över.", "Tjäna in dem på orden och MEK, för minuterna ovan räcker precis till hela passet. Gå sedan tillbaka till kryssen och fyll i alla rader som är tomma. Fel svar ger inga minuspoäng."],
+  ["Försök få två minuter över.", "Minuterna här ovanför fyller hela passet, så du behöver gå lite snabbare på orden eller MEK. Använd tiden du får över till uppgifterna du satte kryss vid. Fyll sedan i alla rader som är tomma, för fel svar ger inga minuspoäng."],
 ];
 
 /** How to spend the 55 minutes of a part of the exam. */
@@ -245,7 +245,7 @@ const HABITS: Step[] = [
   ["Testa dig i stället för att läsa om.", "Försök minnas svaret innan du tittar. Det känns svårare, men sitter bättre än att läsa samma sak flera gånger."],
   ["Hellre lite varje dag än mycket på söndagen.", "Samma tid ger mer när den är utspridd på flera dagar."],
   ["Gå igenom varje fel.", "Säg med egna ord varför ditt svar var fel och vad som skulle ha lett dig rätt. Då är det lättare att undvika samma fel nästa gång."],
-  ["Lägg mest tid där du tappar mest.", "Alla delar är värda lika många poäng. Under Statistik ser du vilken del som går sämst."],
+  ["Öva mest på det som går sämst.", "Alla delar är värda lika många poäng. Under Statistik ser du vilken del som går sämst."],
   ["Lär in utan klocka, öva sedan med.", "Lär dig först att lösa uppgifterna rätt. Tempot tränar du när du vet hur du ska tänka."],
 ];
 

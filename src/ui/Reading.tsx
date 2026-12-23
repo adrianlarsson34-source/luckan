@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import { Rating, review, type Deck } from "../core/memory.ts";
+import { Leave } from "./Leave.tsx";
 import { countAnswers } from "./days.ts";
 import { aroundGap, buildPasses, buildUnits, mekTask, PARTS, PER_PART, readingTasks, wordTask, type PartId, type ReadingText, type Task } from "../core/reading.ts";
 import { decimal, estimate, VERBAL } from "../core/scale.ts";
@@ -209,6 +210,7 @@ function Player({ run, tasks, exam, set, answer, finish, leave, onward, result }
   const part = PARTS.find(({ id }) => id === task.part)!;
   return (
     <div className="desk solo pass">
+      {!exam ? <Leave to={`#${tasks[0]!.part}`} /> : !done && <Leave><Confirm className="leave" label="Avsluta" sure="Avsluta utan resultat?" onConfirm={leave} /></Leave>}
       {exam && done && result}
       {exam && done && misses.length > 0 && misses.length < tasks.length && (
         <div className="chips" role="group" aria-label="Gå igenom">

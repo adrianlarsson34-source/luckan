@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef } from "react";
 import { EXAM_SECONDS, FIRST_QUESTION } from "../core/exam.ts";
 import { LETTERS } from "../core/types.ts";
 import { glossaryOf } from "../core/words.ts";
+import { Leave } from "./Leave.tsx";
 import { Confirm } from "./Confirm.tsx";
 import { calm, isOnward, slotOf, useStep } from "./motion.ts";
 import { Question } from "./Question.tsx";
@@ -137,6 +138,7 @@ export function Sheet(props: {
   const practice = session.mode === "practice";
   return (
     <div className={practice ? "desk solo" : "desk"}>
+      {!practice && !complete && <Leave><Confirm className="leave" label="Avsluta" sure="Avsluta utan resultat?" onConfirm={() => leave?.()} /></Leave>}
       {!practice && complete && (
         <Score
           right={score(session)}

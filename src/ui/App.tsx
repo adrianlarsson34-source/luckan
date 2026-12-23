@@ -19,6 +19,7 @@ import { Fresh } from "./Fresh.tsx";
 import { COUNT, Setup } from "./Setup.tsx";
 import { Solving, Studying, Timing } from "./Advice.tsx";
 import { Guide } from "./Guide.tsx";
+import { Leave, LEAVE_PLACE } from "./Leave.tsx";
 import { Home } from "./Home.tsx";
 import { calm } from "./motion.ts";
 import { How } from "./How.tsx";
@@ -141,7 +142,7 @@ function WordHub() {
         {
           href: "#ordkort",
           title: "Repetera ord",
-          text: "Vänd kort i din egen takt. Varje ord kommer tillbaka precis innan du är på väg att glömma det. Börja här om du vill lära dig.",
+          text: "Vänd kort i din egen takt. Varje ord kommer tillbaka strax innan du riskerar att glömma det. Börja här om du vill lära dig.",
           action: due ? lapName(due) : "Börja repetera",
           art: <><i /><i className="fill">nitisk</i><i /></>,
         },
@@ -378,6 +379,7 @@ export function App() {
           Luck<i>an</i>
         </a>
         <div className="corner">
+          <span id={LEAVE_PLACE} />
           <button type="button" className="sound" aria-pressed={sound} onClick={toggleSound}>
             Ljud {sound ? "på" : "av"}
           </button>
@@ -401,7 +403,7 @@ export function App() {
       )}
       <main key={`${view} ${challenge} ${day}`} tabIndex={-1}><Broken>
         {view === "start" && <Home bank={BANK} progress={progress} resume={resume(exam, practice)} />}
-        {view === "dagens" && <section className="page"><Daily bank={BANK} onAnswer={answered} /></section>}
+        {view === "dagens" && <section className="page"><Leave to="#mek" /><Daily bank={BANK} onAnswer={answered} /></section>}
         {view === "mek" && (
           <Hub
             title="MEK"
@@ -451,12 +453,12 @@ export function App() {
         {view === "lasa" && <ReadingHub />}
         {(view === "las" || view === "elf" || view === "helprov") && <WithWords>{(words) => <Reading key={view} view={view} words={words} mekTests={EXAMS} />}</WithWords>}
         {view === "ordlista" && <WithWords>{(words) => <WordList cards={words} />}</WithWords>}
-        {view === "engelska" && <English />}
-        {view === "ordpar" && <WithWords>{(words) => <Pairs words={words} />}</WithWords>}
+        {view === "engelska" && <><Leave to="#lasa" /><English /></>}
+        {view === "ordpar" && <><Leave to="#ord" /><WithWords>{(words) => <Pairs words={words} />}</WithWords></>}
         {view === "ordled" && <WithWords>{(words) => <PartsPage words={words} />}</WithWords>}
         {view === "ord" && <WordHub />}
-        {view === "ordkort" && <WithWords>{(words) => <Cards cards={words} items={allItems} answers={progress.answers} />}</WithWords>}
-        {view === "ordtest" && <WithWords>{(words) => <OrdTest words={words} />}</WithWords>}
+        {view === "ordkort" && <><Leave to="#ord" /><WithWords>{(words) => <Cards cards={words} items={allItems} answers={progress.answers} />}</WithWords></>}
+        {view === "ordtest" && <><Leave to="#ord" /><WithWords>{(words) => <OrdTest words={words} />}</WithWords></>}
         </Suspense>
         {view === "trana" && (
           <section className="page">
@@ -468,12 +470,12 @@ export function App() {
         )}
         {view === "omgang" && practice && (
           <section className="page at-work">
-            <div className="heading">
+            <Leave to="#trana" />
+            <div className="heading bare">
               <h1>Öva i lugn och ro</h1>
               {level && (
                 <a className="streak" href="#framsteg">Din nivå <b>ca {level}</b></a>
               )}
-              <a className="quiet narrow" href="#trana">Ändra valen</a>
             </div>
             <Sheet
               session={practice}
@@ -566,7 +568,7 @@ export function App() {
               </>
             )}
             <h2>Det här vet vi inte</h2>
-            <p>Uppgifterna är inte utprövade på provdeltagare. Nivåerna lätt, medel och svår är en bedömning, så de kan vara lättare eller svårare än de riktiga. Hittar du ett fel har du troligen rätt.</p>
+            <p>Uppgifterna är inte utprövade på provdeltagare. Nivåerna lätt, medel och svår är en bedömning, så de kan vara lättare eller svårare än de riktiga. Ser något ut att vara fel kan det alltså vara det.</p>
             <h2>Så funkar det</h2>
             <p>Hur orden väljs och hur repetitionen och poängen fungerar står under <a href="#sa-funkar">Så funkar Luckan</a>.</p>
             {SYNC ? (

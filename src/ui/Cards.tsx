@@ -21,10 +21,10 @@ const isLong = ({ word, meaning, synonyms = [], example = "" }: Card) =>
   [meaning, ...synonyms, ...partsOf(word).map(({ part, meaning: means }) => `${part} ${means}`), example].join(", ").length > 100;
 
 const GRADES: { grade: Grade; name: string; hint: string }[] = [
-  { grade: Rating.Again, name: "Minns inte", hint: "fel eller nästan" },
-  { grade: Rating.Hard, name: "Svårt", hint: "rätt till slut" },
+  { grade: Rating.Again, name: "Minns inte", hint: "fel eller nästan rätt" },
+  { grade: Rating.Hard, name: "Svårt", hint: "rätt efter en stund" },
   { grade: Rating.Good, name: "Minns", hint: "rätt" },
-  { grade: Rating.Easy, name: "Lätt", hint: "rätt direkt" },
+  { grade: Rating.Easy, name: "Lätt", hint: "rätt på en gång" },
 ];
 /** A second tap this soon after a card was dealt or turned is a slip. */
 const SLIP = 300;
@@ -375,7 +375,7 @@ export function Cards({ cards, items, answers }: { cards: Card[]; /** The MEK qu
       </p>
       {left > started && <PacePicker words={cards} deck={deck} />}
       <ExamDay words={cards} />
-      <Why title="Varför kommer orden tillbaka?" part="repetition">Du minns bäst det du repeterar strax innan du hinner glömma det. Varje ord får därför ett eget schema, efter hur du svarar.</Why>
+      <Why title="Varför kommer orden tillbaka?" part="repetition">Du minns bäst det du repeterar strax innan du hinner glömma det. Minns du ordet dröjer det därför längre till nästa gång. Glömmer du det kommer det tillbaka snart.</Why>
       <Wall deck={deck} words={cards} latest={last?.word} />
     </section>
   );

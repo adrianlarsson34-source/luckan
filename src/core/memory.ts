@@ -7,7 +7,9 @@ import { examYear, type Card } from "./words.ts";
  * remembered and shows it again when the chance of remembering has dropped to 90 percent.
  */
 const RETENTION = 0.9;
-const scheduler = fsrs({ request_retention: RETENTION, maximum_interval: 365, enable_fuzz: false });
+/** The most days a word can be put off. */
+const LONGEST = 365;
+const scheduler = fsrs({ request_retention: RETENTION, maximum_interval: LONGEST, enable_fuzz: false });
 /** Every word is seen once more during this many days before the exam. */
 export const LAST_LAP = 14;
 
@@ -36,12 +38,16 @@ const MINUTE = 60 * 1000;
 const DAY = 24 * 60 * MINUTE;
 export const MEMORY_DAY = DAY;
 const SOON = 20 * MINUTE;
-/** On a scale from 1 to 10. A new word that is missed starts just above this. */
+/** On a scale from 1 to 10. */
 const HARD = 6;
+/** How hard the scheduler finds a new word that is missed at once. */
+const MISSED_NEW = scheduler.init_difficulty(Rating.Again);
 /** How long a word waits after a miss, once it has been answered right. */
 const PAUSE = 60 * MINUTE;
 /** The least time since a miss for a right answer to say anything about memory. */
 const FRESH = 30 * MINUTE;
+/** Answers closer together than this belong to the same sitting, also when midnight falls between them. */
+const SITTING = 6 * 60 * MINUTE;
 export const NEW_PER_DAY = 10;
 /** A word is learned when it is expected to last this many days. */
 export const LEARNED_DAYS = 21;
@@ -57,7 +63,7 @@ const fromLocal = (date: Date) => date.getTime() + offset(date.getTime());
  */
 export function beforeExam(due: number, word: string, now: number, exam: number | null): number {
   if (!exam || due < exam || exam <= now) return due;
-  const spread = [...word].reduce((sum, letter) => (sum * 31 + letter.charCodeAt(0)) % 9973, 7) % LAST_LAP;
+  const spread = [...word].reduce((sum, letter) => (sum * 31 + letter.charCodeAt(0)) % 9973, 7) % (LAST_LAP - 1);
   const day = startOfDay(exam) - (1 + spread) * DAY + 12 * 60 * MINUTE;
   // Seen again too early it does little good, so a word from the last days is left as it is.
   return day - now >= DAY ? day : due;
@@ -77,25 +83,35 @@ export function review(deck: Deck, word: string, grade: Grade, now: number, exam
   const before = deck[word];
   // Right after a miss the answer has just been read, so knowing it proves nothing. Such an answer leaves the memory
   // as it was, and the word comes back in an hour. Remembered then, it comes back tomorrow, and after that as usual.
-  const missedToday = grade !== Rating.Again && before?.missed !== undefined && startOfDay(before.missed) === startOfDay(now);
+  const missedToday = grade !== Rating.Again && before?.missed !== undefined && sameDay(before.missed, now);
   if (missedToday && now - before.missed! < FRESH) {
     return { ...deck, [word]: { ...before, due: now + PAUSE, last_review: now, scheduled_days: 0, reps: before.reps + 1 } };
   }
+  const rested = before && !sameDay(before.last_review, now);
+  // A word that is remembered after a night, or with an effort twice the same day, needs no more turns today.
+  const past = before && grade !== Rating.Again && (rested || (grade === Rating.Hard && before.missed === undefined));
   const current = before
-    ? { ...before, due: toLocal(before.due), last_review: toLocal(before.last_review), elapsed_days: 0 }
+    ? {
+        ...before,
+        due: toLocal(before.due),
+        // The scheduler counts midnights. A few minutes across midnight are not a day.
+        last_review: toLocal(rested ? before.last_review : now),
+        elapsed_days: 0,
+        ...(past && { state: State.Review, learning_steps: 0 }),
+      }
     : createEmptyCard(toLocal(now));
   const { card } = scheduler.next(current, toLocal(now), grade);
-  // On its first day a word is new, and missing it a few times is part of learning it. Only the first answer
-  // that day says how hard the word is. Otherwise it would come back every few days for weeks.
-  const firstDay = before && startOfDay(before.added) === startOfDay(now);
+  // On its first day a word is new, and missing it a few times is part of learning it. However many times it is
+  // missed, it counts as no harder than after one miss. Otherwise it would come back every few days for weeks.
+  const firstDay = before && sameDay(before.added, now);
   return {
     ...deck,
     [word]: {
       due: missedToday ? now + DAY : beforeExam(fromLocal(card.due), word, now, exam),
       last_review: now,
       stability: card.stability,
-      difficulty: firstDay ? Math.min(before.difficulty, card.difficulty) : card.difficulty,
-      scheduled_days: missedToday ? 1 : card.scheduled_days,
+      difficulty: firstDay ? Math.min(card.difficulty, Math.max(before.difficulty, MISSED_NEW)) : card.difficulty,
+      scheduled_days: missedToday ? 1 : Math.min(LONGEST, card.scheduled_days),
       learning_steps: missedToday ? 0 : card.learning_steps,
       reps: card.reps,
       lapses: card.lapses,
@@ -118,15 +134,20 @@ let midnight = 0;
 /** No day is shorter than this, not even when the clocks change. */
 const SHORTEST_DAY = 23 * 60 * MINUTE;
 const startOfDay = (time: number) => (time >= midnight && time - midnight < SHORTEST_DAY ? midnight : new Date(time).setHours(0, 0, 0, 0));
+/** Whether two answers belong to the same day of practice. Also true if the clock has been set back. */
+const sameDay = (earlier: number, now: number) => now - earlier < SITTING || startOfDay(earlier) === startOfDay(now);
 const startOfToday = (now: number) => (midnight = startOfDay(now));
 const daysUntil = (due: number, now: number) => Math.max(0, Math.round((startOfDay(due) - startOfDay(now)) / DAY));
+
+/** Adds a word whose meaning has just been shown. Reading is not remembering, so it starts like a word that was missed. */
+export const addSeen = (deck: Deck, word: string, now: number): Deck => (deck[word] ? deck : review(deck, word, Rating.Again, now));
 
 /**
  * Whether a word should be asked now. A word put off by days is ready from the morning of its day,
  * so nobody has to wait for the hour they happened to practise last time.
  */
 export const comesBackSoon = (memory: Memory, now: number) =>
-  memory.scheduled_days >= 1 ? memory.last_review < startOfToday(now) && (memory.due <= now || startOfDay(memory.due) <= now) : memory.due - now <= SOON;
+  memory.scheduled_days >= 1 ? memory.last_review < startOfToday(now) && now - memory.last_review >= SITTING && (memory.due <= now || startOfDay(memory.due) <= now) : memory.due - now <= SOON;
 
 /** How long it is until the word comes back, such as "om 2 dagar". */
 export function waits(memory: Memory, now: number): string {

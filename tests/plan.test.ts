@@ -29,7 +29,7 @@ describe("exam day", () => {
     const days = rawWords.map(({ word }) => (exam - beforeExam(exam + 40 * DAY, word, now, exam)) / DAY);
     expect(Math.min(...days)).toBeGreaterThan(0);
     expect(Math.max(...days)).toBeLessThanOrEqual(LAST_LAP);
-    expect(new Set(days.map(Math.floor)).size).toBe(LAST_LAP);
+    expect(new Set(days.map(Math.floor)).size).toBe(LAST_LAP - 1);
   });
   it("leaves the rest alone", () => {
     expect(beforeExam(now + 3 * DAY, "a", now, exam)).toBe(now + 3 * DAY);

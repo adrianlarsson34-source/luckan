@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { daily } from "virtual:front";
 import { dayNumber } from "../core/daily.ts";
-import { Rating, review, type Deck } from "../core/memory.ts";
+import { addSeen, type Deck } from "../core/memory.ts";
 import { Example } from "./Example.tsx";
 import { isDeck, MEMORY_KEY, useStored } from "./store.ts";
 
@@ -10,7 +10,7 @@ export function DailyWord() {
   const [{ word, meaning, example, exam }] = useState(() => daily[dayNumber(new Date()) % daily.length]!);
   const [deck, setDeck] = useStored<Deck>(MEMORY_KEY, {}, isDeck);
   const [open, setOpen] = useState(false);
-  const add = () => setDeck((before) => (before[word] ? before : review(before, word, Rating.Good, Date.now())));
+  const add = () => setDeck((before) => addSeen(before, word, Date.now()));
   return (
     <section className="day-word" aria-labelledby="day-word">
       <div>

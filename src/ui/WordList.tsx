@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { comesBack, comesBackSoon, Rating, review, statusOf, type Deck } from "../core/memory.ts";
+import { addSeen, comesBack, comesBackSoon, statusOf, type Deck } from "../core/memory.ts";
 import { finder } from "../core/forms.ts";
 import { partsOf } from "../core/parts.ts";
 import type { Card } from "../core/words.ts";
@@ -59,7 +59,7 @@ export function WordList({ cards }: { cards: Card[] }) {
               {exam && <dd className="from">Kom på provet {exam}</dd>}
               {deck[word] && <dd className="next">{comesBackSoon(deck[word], now) ? "Dags att repetera" : `Kommer tillbaka ${comesBack(deck[word], now)}`}</dd>}
               {/* Its meaning has just been read, so it starts like a word that was answered right for the first time. */}
-              {!deck[word] && <dd><button type="button" className="plain" onClick={() => setDeck((before) => (before[word] ? before : review(before, word, Rating.Good, Date.now())))}>Öva på ordet<span className="sr"> {word}</span></button></dd>}
+              {!deck[word] && <dd><button type="button" className="plain" onClick={() => setDeck((before) => addSeen(before, word, Date.now()))}>Öva på ordet<span className="sr"> {word}</span></button></dd>}
             </div>
           ))}
         </dl>

@@ -31,7 +31,7 @@ export function WordStats({ deck, words }: { deck: Deck; words: readonly Word[] 
           <h2>Så många ord minns du</h2>
           {row("I dag", today, seen)}
           {row(time ? "Provdagen" : "Om en månad", later, seen)}
-          <p>Av de {number(seen)} ord du har övat på. Den andra stapeln visar hur det går om du slutar repetera nu. Båda är uppskattningar från samma modell som väljer när orden kommer tillbaka. Talet kan vara lägre än ”Kan” på kartan, eftersom chansen att du minns sjunker medan ett ord väntar.</p>
+          <p>Av de {number(seen)} ord du har övat på. Den andra stapeln visar hur det går om du slutar repetera nu. Båda är uppskattningar. Vi räknar ut dem på samma sätt som när vi väljer vilken dag ett ord ska komma tillbaka. Talet kan vara lägre än ”Kan” på kartan, eftersom man hinner glömma en del ord innan det är dags att repetera dem.</p>
         </div>
         <div className="paper">
           <h2>Ord från riktiga prov</h2>

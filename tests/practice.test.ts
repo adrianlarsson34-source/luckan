@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { finder } from "../src/core/forms.ts";
 import { dailyItem, dayNumber, streak } from "../src/core/daily.ts";
-import { withoutRetired, comesBack, comesBackSoon, countStatuses, dueWords, finishedToday, forecast, newToday, Rating, review, session, statusOf, strength, type Deck, type Grade } from "../src/core/memory.ts";
+import { addSeen, withoutRetired, comesBack, comesBackSoon, countStatuses, dueWords, finishedToday, forecast, newToday, Rating, review, session, statusOf, strength, type Deck, type Grade } from "../src/core/memory.ts";
 import { seeded } from "../src/core/random.ts";
 import type { MekItem } from "../src/core/types.ts";
 import { glossaryOf, newWordRound, pickWords, type Word } from "../src/core/words.ts";
@@ -138,6 +138,48 @@ describe("spaced repetition", () => {
     const { deck, now } = waits([Good, Good, Good, Good]);
     const slipped = review(review(deck, "koncis", Again, now), "koncis", Easy, now + 10_000);
     expect(slipped.koncis!.due - now).toBeLessThanOrEqual(HOUR + 10_000);
+  });
+
+  it("treats a few minutes across midnight as the same day", () => {
+    const late = new Date(2027, 0, 11, 23, 50).getTime();
+    const MINUTE = 60_000;
+    const { Again, Good, Hard } = Rating;
+    // Put off until tomorrow ten minutes before midnight, a word must not be asked again ten minutes after it.
+    const done = review(review({}, "koncis", Good, late - 10 * MINUTE), "koncis", Hard, late);
+    expect(done.koncis!.scheduled_days).toBeGreaterThan(0);
+    expect(comesBackSoon(done.koncis!, late + 20 * MINUTE)).toBe(false);
+    expect(comesBackSoon(done.koncis!, late + 3 * DAY)).toBe(true);
+    // An answer straight after a miss proves as little when midnight falls between them.
+    const missed = review({}, "koncis", Again, late);
+    expect(review(missed, "koncis", Good, late + 15 * MINUTE).koncis!.stability).toBe(missed.koncis!.stability);
+    expect(review(missed, "koncis", Good, late + 70 * MINUTE).koncis!.scheduled_days).toBe(1);
+  });
+
+  it("does not ask a word over and over when it is remembered with an effort", () => {
+    const { Again, Good, Hard } = Rating;
+    const once = review({}, "koncis", Hard, start);
+    expect(comesBackSoon(once.koncis!, start)).toBe(true);
+    expect(review(once, "koncis", Hard, start + 60_000).koncis!.scheduled_days).toBeGreaterThan(0);
+    // Remembered the day after a miss, it is done for the day.
+    expect(review(review({}, "koncis", Again, start), "koncis", Good, start + DAY).koncis!.scheduled_days).toBeGreaterThan(0);
+  });
+
+  it("does not take reading a meaning for remembering it", () => {
+    const added = addSeen({}, "koncis", start);
+    expect(statusOf(added.koncis)).toBe("learning");
+    expect(added.koncis!.missed).toBe(start);
+    expect(addSeen(added, "koncis", start + DAY)).toBe(added);
+  });
+
+  it("calls a word that is missed right after a first good answer as hard as a missed one", () => {
+    const missed = review({}, "koncis", Rating.Again, start).koncis!.difficulty;
+    const guessed = review(review({}, "koncis", Rating.Good, start), "koncis", Rating.Again, start + 60_000);
+    expect(guessed.koncis!.difficulty).toBeCloseTo(missed, 3);
+  });
+
+  it("works when the clock has been set back", () => {
+    const deck = review({}, "koncis", Rating.Easy, start);
+    expect(review(deck, "koncis", Rating.Good, start - 3 * DAY).koncis!.scheduled_days).toBeGreaterThan(0);
   });
 
   it("shows progress from the first answer", () => {

@@ -75,7 +75,7 @@ export function PartsPage({ words }: { words: Word[] }) {
           );
         })}
       </ul>
-      <p className="trap"><b>Se upp.</b> Ett ord kan ha ändrat betydelse sedan det bildades, och ibland är det bara bokstäverna som är lika. Använd delarna för att gissa när du inte kan ordet, inte i stället för att lära dig det.</p>
+      <p className="trap"><b>Se upp.</b> Ett ord kan ha ändrat betydelse sedan det bildades, och ibland ser delen likadan ut utan att betyda samma sak. Använd delarna för att gissa när du inte kan ordet, inte i stället för att lära dig det.</p>
     </section>
   );
 }
