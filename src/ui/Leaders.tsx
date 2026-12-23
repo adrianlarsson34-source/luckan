@@ -10,23 +10,42 @@ const PROBLEMS: Record<string, string> = {
   no_box: "Gör en övning först, så kan du vara med.",
 };
 
+/** The list from the server. Undefined while it is on its way, null if it did not come. */
+function useBoard() {
+  const [board, setBoard] = useState<BoardAnswer | null | undefined>(undefined);
+  useEffect(() => {
+    let here = true;
+    void ask<BoardAnswer>("board", {}).then((answer) => { if (here) setBoard("top" in answer ? answer : null); });
+    return () => { here = false; };
+  }, []);
+  return [board, setBoard] as const;
+}
+
+/** The first three, and the visitor's own place, on the start page. The whole list is at #topplista. */
+export function TopThree() {
+  const [board] = useBoard();
+  if (!board) return null;
+  const { top, me } = board;
+  const rows = top.slice(0, 3).map((one, i) => ({ ...one, place: i + 1 }));
+  if (me?.place && me.place > 3) rows.push({ name: me.name, seconds: me.seconds, place: me.place });
+  return (
+    <section className="top-three" aria-labelledby="top-three">
+      <h2 id="top-three">Pluggat mest i veckan</h2>
+      {rows.length > 0 && <ol>{rows.map(({ name, seconds, place }) => <li key={name} className={name === me?.name ? "mine" : undefined}><i>{place}</i><b>{name}</b><span>{durationText(seconds)}</span></li>)}</ol>}
+      <a href="#topplista">{me ? "Se hela listan" : rows.length ? "Var med på listan" : "Bli den första på listan"}</a>
+    </section>
+  );
+}
+
 /** Those who have practised most this week. Nobody is shown without having chosen it. */
-export function Leaders({ onChange }: { onChange?: (() => void) | undefined }) {
-  const [board, setBoard] = useState<BoardAnswer | null>(null);
+export function Leaders() {
+  const [board, setBoard] = useBoard();
   const account = useAccount();
   const [all, setAll] = useState(false);
   const [naming, setNaming] = useState(false);
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
-  useEffect(() => {
-    let here = true;
-    void ask<BoardAnswer>("board", {}).then((answer) => { if (here && "top" in answer) setBoard(answer); });
-    return () => { here = false; };
-  }, []);
-  // The beads behind the rows have to find their new places.
-  useEffect(() => onChange?.(), [board, all, onChange]);
-  // Without a connection there is nothing to show.
-  if (!board) return null;
+  if (!board) return <section className="page"><h1>Pluggat mest i veckan</h1>{board === null && <p className="lead">Listan kunde inte hämtas just nu. Försök igen om en stund.</p>}</section>;
   const { top, me } = board;
 
   const send = async (body: { join: string } | { leave: true }) => {
@@ -46,18 +65,18 @@ export function Leaders({ onChange }: { onChange?: (() => void) | undefined }) {
   const most = Math.max(1, ...shown.map(({ seconds }) => seconds));
   const outside = me && (me.place === null || me.place > shown.length);
   return (
-    <section className="leaders tall wrap" aria-labelledby="leaders">
+    <section className="leaders page" aria-labelledby="leaders">
       <header>
-        <h2 id="leaders">Pluggat mest i veckan</h2>
+        <h1 id="leaders">Pluggat mest i veckan</h1>
         <p>Listan börjar om varje måndag.</p>
       </header>
       <div>
       {top.length > 0 ? (
-        <ol data-beads="rows">
+        <ol>
           {shown.map(({ name, seconds }, i) => (
-            <li key={name} className={name === me?.name ? "mine" : undefined}><i>{i + 1}</i><b>{name}</b><div className="track-row" data-share={seconds / most} data-own={name === me?.name || (!me && !i) ? "" : undefined} style={{ "--share": seconds / most } as CSSProperties} /><span>{durationText(seconds)}</span></li>
+            <li key={name} className={name === me?.name ? "mine" : undefined}><i>{i + 1}</i><b>{name}</b><div className="track-row" style={{ "--share": seconds / most } as CSSProperties} /><span>{durationText(seconds)}</span></li>
           ))}
-          {outside && <li className="mine"><i>{me.place ?? "–"}</i><b>{me.name}</b><div className="track-row" data-share={me.seconds / most} data-own="" style={{ "--share": me.seconds / most } as CSSProperties} /><span>{durationText(me.seconds)}</span></li>}
+          {outside && <li className="mine"><i>{me.place ?? "–"}</i><b>{me.name}</b><div className="track-row" style={{ "--share": me.seconds / most } as CSSProperties} /><span>{durationText(me.seconds)}</span></li>}
         </ol>
       ) : <p>{me ? "Ingen har pluggat än den här veckan. Bli den första." : "Ingen är med än den här veckan. Bli den första."}</p>}
       {top.length > SHOWN && <button type="button" className="quiet" aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Visa färre" : "Visa fler"}</button>}

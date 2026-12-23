@@ -9,7 +9,6 @@ import { play } from "./sound.ts";
  *   data-beads="globe"                  the globe: one bead per word in the goal, coloured when the visitor knows it
  *   data-beads="text" data-text="108"   a word or a number
  *   data-beads="field"                  data-across times data-down beads, in a square with room for data-most each way
- *   data-beads="rows"                   one row of beads per element with data-share inside it
  *
  * With data-dim a text is grey until `spread` colours it from the place that was pressed.
  */
@@ -24,6 +23,8 @@ const COLOURS: Record<Theme, { hot: string; cold: string; own: string; ground: s
 };
 const rgb = (hex: string): Vec => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255) as Vec;
 
+/** Where on its way the globe hits the edge. */
+const WALL = 0.45;
 /** How far away the eye is. */
 const EYE = 2600;
 const GOLDEN = Math.PI * (3 - Math.sqrt(5));
@@ -206,6 +207,8 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
   /** The number of pixels goes down where the drawing is slow. */
   let [detail, pause] = [1, 0];
   let [rolling, rolled] = [false, 0];
+  /** How far the globe had rolled in the last picture. */
+  let before = 0;
   const waves = new Map<Element, Vec>();
 
   const fibonacci = (i: number): Vec => {
@@ -286,28 +289,8 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
 
   const pictureOf = (element: HTMLElement, box: Box): Picture => {
     const { beads: kind, text: words } = element.dataset;
-    return kind === "globe" ? globe(box) : kind === "rows" ? rows(element, box) : kind === "field" ? field(element, box) : text(words!, box);
+    return kind === "globe" ? globe(box) : kind === "field" ? field(element, box) : text(words!, box);
   };
-
-  function rows(element: HTMLElement, box: Box): Picture {
-    const beads = draft();
-    const tracks = [...element.querySelectorAll<HTMLElement>("[data-share]")];
-    const shares = tracks.map(({ dataset }) => Number(dataset.share));
-    // Never fewer in the sum than one whole row, or a single short row would get every bead.
-    const sum = Math.max(1.5, shares.reduce((all, share) => all + share, 0));
-    tracks.forEach((track, row) => {
-      const { left, top, width: room, height: high } = track.getBoundingClientRect();
-      const long = room * shares[row]!;
-      const r = Math.min(15, high * 0.36);
-      const beadsHere = Math.floor((count * 0.96 * shares[row]!) / sum);
-      for (let i = 0; i < beadsHere; i++) {
-        const part = (i + 0.5) / beadsHere;
-        const angle = i * GOLDEN;
-        beads.add(left - box.x + long * part, top + high / 2 - box.y + r * Math.sin(angle), r * Math.cos(angle), "own" in track.dataset ? 1 : 0, Math.min(7, Math.sqrt((long * r * 6.28) / beadsHere) * 1.12));
-      }
-    });
-    return beads.done();
-  }
 
   const send = (buffer: WebGLBuffer, data: Float32Array) => {
     gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
@@ -329,6 +312,13 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
     return kept ? [kept[0], kept[1] - scrollY, kept[2]] : [0, 0, 0];
   }
 
+  /** The page jolts when the globe hits the edge. The beads follow by themselves, since they keep to the elements. */
+  function shake() {
+    play("thud");
+    const steps = [0, 9, -6, 4, -2, 0].map((x, i) => ({ transform: `translate(${x}px, ${i % 2 ? 2 : 0}px)` }));
+    for (const part of page.querySelectorAll(":scope > section")) part.animate(steps, { duration: 340, easing: "ease-out" });
+  }
+
   function draw() {
     if (!width || shapes.length < 2) return;
     gl.viewport(0, 0, canvas.width, canvas.height);
@@ -345,16 +335,23 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
     const [a, b] = [shapes[at]!, shapes[at + 1]!];
     const isGlobe = a.kind === "globe";
     const [leave, arrive] = narrow ? [isGlobe ? 0.3 : 0.62, 0.96] : [isGlobe ? 0.08 : 0.26, isGlobe ? 0.9 : 0.74];
-    const part = clamp((way - leave) / (arrive - leave));
+    // The question stands above the field, so the beads have to be there earlier.
+    const early = narrow && b.kind === "field" ? 0.76 : arrive;
+    const part = clamp((way - leave) / (early - leave));
     // The globe uses the first part of the way to roll, whole, and the rest to become the next picture.
     const travel = isGlobe && !still ? smooth(0, 0.62, part) : 0;
     const morph = still ? Number(way > 0.5) : isGlobe ? smooth(0.56, 1, part) : smooth(0, 1, part);
     const small = isGlobe ? Math.min(1, (0.36 * Math.min(there.w, there.h)) / radius(here)) : 1;
     const swell = 1 + (small - 1) * travel;
-    // On a phone it keeps to the side, away from the words it passes.
-    const aside = narrow ? Math.sin(travel * Math.PI) * width * 0.34 : 0;
-    const centre: Vec = [here.x + (there.x - here.x) * travel + aside, here.y + (there.y - here.y) * travel, 0];
-    const rollBy = travel * ((there.x - here.x) || 1) / (radius(here) * ((1 + small) / 2) || 1);
+    // It rolls faster and faster into the right edge of the window, is pressed together there and bounces back.
+    const size = radius(here) * swell;
+    const dent = travel > 0 && travel < 1 ? 0.2 * Math.exp(-(((travel - WALL) / 0.07) ** 2)) : 0;
+    const wall = Math.max(here.x, width - size * (1 - dent));
+    const x = travel < WALL ? here.x + (wall - here.x) * (travel / WALL) ** 2 : there.x + (wall - there.x) * (1 - (travel - WALL) / (1 - WALL)) ** 2;
+    const centre: Vec = [x, here.y + (there.y - here.y) * travel, 0];
+    const rollBy = (x - here.x) / (size || 1);
+    if (isGlobe && !still && before < WALL && travel >= WALL && grow === 1) shake();
+    before = travel;
     const tumble = narrow && isGlobe ? travel * 5 : 0;
     rolling = travel > 0;
     if (Math.abs(rollBy + tumble - rolled) > 0.16) {
@@ -377,7 +374,7 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
     const number = (name: string, value: number) => gl.uniform1f(place(name), value);
     const vector = (name: string, value: Vec) => gl.uniform3fv(place(name), value);
     const [leanX, leanY] = [press * (pointerX / width - 0.5) * 0.35, press * (pointerY / height - 0.5) * 0.25];
-    const turned = ({ kind }: Shape) => (kind === "globe" ? times(turn(-tumble, 0, rollBy), globeTurn()) : kind === "field" ? turn(-leanY * 0.4, leanX * 0.4, tilt) : turn(-leanY * 0.7, still ? 0 : Math.sin(time * 0.5) * 0.1 + leanX, 0));
+    const turned = ({ kind }: Shape) => (kind === "globe" ? times([1 - dent, 0, 0, 0, 1 + dent * 0.6, 0, 0, 0, 1], times(turn(-tumble, 0, rollBy), globeTurn())) : kind === "field" ? turn(-leanY * 0.4, leanX * 0.4, tilt) : turn(-leanY * 0.7, still ? 0 : Math.sin(time * 0.5) * 0.1 + leanX, 0));
     gl.uniform2f(place("view"), width, height);
     vector("pointer", [pointerX, pointerY, press]);
     vector("centreFrom", centre);
@@ -396,7 +393,7 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
     number("globe", Number(isGlobe));
     number("morph", morph);
     // On a phone the beads pass behind the text, so they are faint on the way.
-    number("veil", narrow && !still ? 1 - 0.82 * smooth(0, 0.3, part) * (1 - smooth(0.7, 1, part)) : 1);
+    number("veil", narrow && !still ? 1 - (isGlobe ? 0.72 : 0.82) * smooth(0, isGlobe ? 0.12 : 0.3, part) * (1 - smooth(0.7, 1, part)) : 1);
     number("grow", 1 - (1 - grow) ** 3);
     number("raw", grow);
     number("burst", Number(source !== null));

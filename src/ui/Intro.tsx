@@ -162,7 +162,7 @@ export function Intro({ done }: { done: (level: number | null, from: DOMRect | n
         <button type="button" className="skip" onClick={() => !busy.current && done(null, null)}>Hoppa över</button>
       </header>
       <h1 className="gap-line" key={step}>
-        {step ? <>Jag siktar på {hole} på provet<span className="nowrap">{date}.</span></> : <>Utbildning ska inte <span className="together">vara en {hole}.</span></>}
+        {step ? <>Jag siktar på {hole} på <span className="nowrap">provet{date}.</span></> : <>Utbildning ska inte <span className="together">vara en {hole}.</span></>}
       </h1>
       <div className="gap-low">
         <p className="told-line" role="status">{said ?? (step ? "Välj den poäng du vill nå på högskoleprovet. Du kan ändra dig när du vill." : "Gratis övning till högskoleprovet. Börja med att fylla i luckan.")}</p>

@@ -1,5 +1,5 @@
 /* The start page and the two sentences before it. */
-.home { position: relative; }
+.home { position: relative; overflow-x: clip; }
 .beads { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; }
 .wrap { position: relative; z-index: 1; width: 100%; max-width: 1480px; margin-inline: auto; padding-inline: var(--gutter); }
 .home h1 { font-size: clamp(43px, 5.9vw, 98px); line-height: 1.01; }
@@ -19,6 +19,16 @@
 
 .globe-top { display: grid; grid-template-rows: 1fr auto; min-height: calc(100svh - 74px); padding-bottom: 20px; }
 .globe-top .two { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); }
+/* The three who have practised most, on the first screen */
+.top-three { max-width: 430px; margin-top: 26px; }
+.top-three h2 { font: 500 16px/1.4 var(--text, inherit); letter-spacing: 0; color: var(--soft); }
+.top-three li { display: grid; grid-template-columns: 1.4em minmax(0, 1fr) auto; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--hair); font-size: 17px; }
+.top-three li i { font-style: normal; color: var(--sun); font-weight: 600; }
+.top-three li b { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.top-three li span { color: var(--soft); font-variant-numeric: tabular-nums; }
+.top-three .mine b { text-decoration: underline; text-decoration-color: var(--sun); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.top-three a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; }
+
 .globe-side { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 14px; height: 100%; }
 /* Sideways the finger turns the globe, up and down it scrolls the page. */
 .globe-side .slot { height: auto; min-height: 0; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
@@ -112,7 +122,6 @@
 .told-word { display: grid; justify-items: start; align-content: start; gap: 14px; min-height: 190px; max-width: 36em; font-size: 19px; }
 .told-word .means { font: 500 clamp(24px, 2.4vw, 34px)/1.25 var(--head); letter-spacing: -0.02em; outline: none; }
 
-.leaders { align-content: center; gap: 30px 5vw; }
 .leaders > header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 10px 40px; }
 .leaders > header p, .leaders form p, .leaders .gain { color: var(--soft); }
 .leaders li { display: grid; grid-template-columns: 1.4em minmax(0, 10em) minmax(0, 1fr) 8em; align-items: center; gap: 4px 20px; min-height: 74px; border-top: 1px solid var(--hair); font-size: 20px; }
@@ -120,8 +129,7 @@
 .leaders li b { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .leaders li span { text-align: right; color: var(--soft); font-variant-numeric: tabular-nums; }
 .leaders .mine b { text-decoration: underline; text-decoration-color: var(--sun); text-decoration-thickness: 3px; text-underline-offset: 6px; }
-.track-row { height: 44px; }
-.no-beads .track-row { height: 14px; background: linear-gradient(var(--sun), var(--sun)) no-repeat 0 / calc(var(--share) * 100%) 100%; }
+.track-row { height: 14px; border-radius: 3px; background: linear-gradient(var(--sun), var(--sun)) no-repeat 0 / calc(var(--share) * 100%) 100%; }
 .leaders > div { display: grid; gap: 14px; justify-items: start; }
 .leaders > div > ol { width: 100%; }
 .leaders form { display: grid; gap: 8px; max-width: 620px; }
@@ -138,8 +146,11 @@
 @keyframes arrive { from { opacity: 0; } }
 
 /* The two sentences */
-.intro { --b: #cfe3ff; --i: #0b1437; --t: #0b1437; --u: #cfe3ff; position: relative; display: grid; grid-template-rows: auto 1fr auto; min-height: 100svh; padding: 0 var(--gutter) 40px; overflow: clip; background: var(--b); color: var(--i); }
-.intro.second { --b: #0b1437; --i: #dce9ff; --t: #ff5a1f; --u: #160500; }
+/* The second one has the ground of the page that follows. */
+.intro { --b: #0b1437; --i: #dce9ff; --t: #dce9ff; --u: #0b1437; position: relative; display: grid; grid-template-rows: auto 1fr auto; min-height: 100svh; padding: 0 var(--gutter) 40px; overflow: clip; background: var(--b); color: var(--i); }
+.intro.second { --b: #cfe3ff; --i: #0b1437; --t: #ff5a1f; --u: #160500; }
+:root[data-theme="dark"] .intro { --b: #cfe3ff; --i: #0b1437; --t: #0b1437; --u: #cfe3ff; }
+:root[data-theme="dark"] .intro.second { --b: #0b1437; --i: #dce9ff; --t: #ff5a1f; --u: #160500; }
 body:has(.intro) :is(.top, .foot) { display: none; }
 .intro header { display: flex; align-items: center; gap: 20px; height: 74px; }
 .intro .brand { margin-right: auto; }
@@ -191,7 +202,7 @@ body:has(.intro) :is(.top, .foot) { display: none; }
   .agenda { margin-top: 26px; }
   .agenda li a { min-height: 74px; }
   .leaders li { grid-template-columns: 1.4em minmax(0, 1fr) auto; gap: 4px 12px; padding: 12px 0; }
-  .leaders .track-row { grid-column: 1 / -1; grid-row: 2; height: 26px; }
+  .leaders .track-row { grid-column: 1 / -1; grid-row: 2; height: 10px; }
 }
 @media (max-width: 699px) {
   /* The globe and the numbers side by side, so that the button is in view. */

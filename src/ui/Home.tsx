@@ -11,7 +11,7 @@ import { DailyWord } from "./DailyWord.tsx";
 import { useExam, useGoal } from "./ExamDay.tsx";
 import { HomeScreen } from "./HomeScreen.tsx";
 import { Intro } from "./Intro.tsx";
-import { Leaders } from "./Leaders.tsx";
+import { TopThree } from "./Leaders.tsx";
 import { clamp } from "./motion.ts";
 import { CONTACT } from "./share.ts";
 import { Percent } from "./Percent.tsx";
@@ -92,7 +92,7 @@ function Top({ agenda, resume, beads }: { agenda: Agenda; resume: { href: string
         <div>
           {fresh ? (
             <>
-              <p className="what">Ord, meningskomplettering och läsning. Matten är på väg.</p>
+              <p className="what">Verbala delen nu. Matten är på väg.</p>
               <h1>Öva gratis till högskoleprovet.</h1>
               <p className="lead">Varje kula är ett ord att lära sig. När du kan ordet blir kulan orange.</p>
               <div className="go">
@@ -112,6 +112,7 @@ function Top({ agenda, resume, beads }: { agenda: Agenda; resume: { href: string
               </div>
             </>
           )}
+          {SYNC && <TopThree />}
         </div>
         <div className="globe-side">
           <div className="slot" data-beads="globe" {...hands} />
@@ -239,7 +240,6 @@ function Page({ bank, progress, resume, theme, from }: { bank: MekItem[]; progre
       <Daily />
       {fresh && <Try item={item} beads={beads} />}
       <Percent beads={beads} />
-      {SYNC && <Leaders onChange={beads?.refresh} />}
       {!fresh && <HomeScreen />}
       <section className="ending wrap">
         <p className="huge" data-beads="text" data-text="Axiom"><span className="plain-text">Axiom</span></p>
