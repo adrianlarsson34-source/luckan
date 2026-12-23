@@ -32,7 +32,7 @@ export const believable = (claimed: number, before: number, since: number, now: 
   Math.max(before, Math.min(claimed, before + Math.max(0, Math.round((now - since) / 1000)) + SLACK));
 
 /** Parts of words that don't belong on a page for everyone. Digits that look like letters are read as letters. */
-const RUDE = ["fitta", "kuk", "hora", "knull", "neger", "nigg", "blatte", "bög", "fuck", "cunt", "bitch", "nazi", "hitler", "porr", "våldt", "rape", "svartskalle", "luder", "runk", "idiot", "mongo", "admin", "luckan"];
+const RUDE = ["fitta", "kuk", "hora", "knull", "neger", "nigg", "blatte", "bög", "fuck", "cunt", "bitch", "nazi", "hitler", "porr", "våldt", "rape", "svartskalle", "luder", "runk", "idiot", "mongo", "admin", "luckan", "axiom"];
 const LOOKALIKES: Record<string, string> = { 0: "o", 1: "i", 3: "e", 4: "a", 5: "s", 7: "t" };
 
 /** The board is not for telling others where to call or what to visit. */

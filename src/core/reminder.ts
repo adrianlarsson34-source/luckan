@@ -31,7 +31,7 @@ export function nextAt(clock: string, now: number): Date {
 /** A calendar file, which every phone and computer can open. */
 export function calendarFile({ from, until, address, title = TITLE, text = TEXT }: Reminder, now: number): string {
   return [
-    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Luckan//Paminnelse//SV", "CALSCALE:GREGORIAN",
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Axiom//Paminnelse//SV", "CALSCALE:GREGORIAN",
     "BEGIN:VEVENT", `UID:${now}@luckan`, `DTSTAMP:${new Date(now).toISOString().replace(/[-:]|\.\d+/g, "")}`,
     `DTSTART:${stamp(from)}`, `DTEND:${stamp(end(from))}`, ...(until === null ? [] : [rule(until)]),
     `SUMMARY:${title}`, `DESCRIPTION:${text} ${address}`, `URL:${address}`, "TRANSP:TRANSPARENT",

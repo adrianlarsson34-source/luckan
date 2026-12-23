@@ -1,4 +1,4 @@
-# Luckan
+# Axiom
 
 En fri övningssida för den verbala delen av högskoleprovet: ord, läsförståelse på svenska (LÄS) och engelska (ELF) och meningskomplettering (MEK). Besökaren övar i egen takt med en förklaring till varje svar, gör hela provpass på tid, repeterar ord med kort, tävlar mot en kompis genom en länk och ser sin nivå i normerad poäng. Med en API-nyckel kan AI skapa nya MEK-uppgifter.
 

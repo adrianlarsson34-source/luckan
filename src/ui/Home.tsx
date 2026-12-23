@@ -204,7 +204,8 @@ function Page({ bank, progress, resume, theme, from }: { bank: MekItem[]; progre
       {SYNC && <Leaders onChange={beads?.refresh} />}
       {!fresh && <Free />}
       <section className="ending wrap">
-        <p className="huge" data-beads="text" data-text="Luckan"><span className="plain-text">Luckan</span></p>
+        <p className="huge" data-beads="text" data-text="Axiom"><span className="plain-text">Axiom</span></p>
+        <p className="lead">Ett axiom är något man utgår från. Vårt är att utbildning inte ska vara en klassfråga.</p>
         <a className="main" href={fresh ? "#trana" : "#ordkort"}>Börja öva</a>
       </section>
     </div>

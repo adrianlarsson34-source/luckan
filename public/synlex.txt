@@ -1,4 +1,4 @@
-Luckan: some of the synonyms in src/data/words.json are based on Synlex. They are a selection, have been
+Axiom: some of the synonyms in src/data/words.json are based on Synlex. They are a selection, have been
 reviewed and changed, and are mixed with synonyms from other sources. The notices below come with the original.
 
 This thesaurus was directly converted from Synlex. The synonyms will be

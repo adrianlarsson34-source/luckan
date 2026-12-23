@@ -27,7 +27,7 @@ export function HomeScreen() {
   if (hidden || installed() || !matchMedia("(pointer: coarse) and (max-width: 760px)").matches) return null;
   return (
     <aside className="home-screen" aria-labelledby="home-screen">
-      <h2 id="home-screen">Lägg Luckan på hemskärmen</h2>
+      <h2 id="home-screen">Lägg Axiom på hemskärmen</h2>
       <p>Då öppnar du den med ett tryck, som en app.</p>
       {INSIDE ? (
         <p>Öppna först sidan i {APPLE ? "Safari" : "Chrome"}. Det går inte härifrån.</p>

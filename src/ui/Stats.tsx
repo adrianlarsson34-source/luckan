@@ -76,7 +76,7 @@ function Copy() {
           <input type="file" accept=".json,application/json" className="sr" onChange={async (event) => {
             const file = event.target.files?.[0];
             event.target.value = "";
-            if (file) setTold(restore(await file.text()) ? "Kopian är inläst. Det du redan hade övat här finns kvar." : "Filen är inte en kopia från Luckan.");
+            if (file) setTold(restore(await file.text()) ? "Kopian är inläst. Det du redan hade övat här finns kvar." : "Filen är inte en kopia från Axiom.");
           }} />
         </label>
       </div>

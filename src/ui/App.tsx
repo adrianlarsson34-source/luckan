@@ -1,3 +1,4 @@
+import { Name } from "./Name";
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
 import { decimal, estimate } from "../core/scale.ts";
@@ -309,7 +310,7 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    document.title = view === "start" ? "Luckan, träna inför högskoleprovet" : `${view === "framsteg" ? "Statistik" : VIEWS[view]} | Luckan`;
+    document.title = view === "start" ? "Axiom, träna inför högskoleprovet" : `${view === "framsteg" ? "Statistik" : VIEWS[view]} | Axiom`;
   }, [view]);
   const [look, setLook] = useState(false);
   useEffect(() => {
@@ -412,7 +413,7 @@ export function App() {
   return (
     <>
       <header className="top">
-        <a className="brand" href="#start" aria-label="Luckan, till startsidan">Luckan</a>
+        <a className="brand" href="#start" aria-label="Axiom, till startsidan"><Name /></a>
         <nav className="dock" aria-label="Huvudmeny">
           <a href="#start" aria-current={view === "start" ? "page" : undefined}><i className="bead" aria-hidden="true" />Start</a>
           <Drop href="#verbal" name="Verbalt" short="Verbalt" current={view === "verbal" ? "page" : section?.part || view === "helprov" ? "true" : undefined} groups={VERBAL_PARTS} />
@@ -595,8 +596,9 @@ export function App() {
         {view === "villkor" && <Terms />}
         {view === "om" && (
           <section className="page about">
-            <h1>Om Luckan</h1>
-            <p className="lead">Luckan är en fri övningssida för högskoleprovet. Du övar på hela den verbala delen: svåra ord, läsförståelse på svenska och engelska, och MEK, där man fyller luckor i korta texter. Den kvantitativa delen är på väg, med en exempeluppgift per delprov så länge. Sidan har {BANK.length} MEK-uppgifter, 75 texter att läsa och {total.toLocaleString("sv-SE")} ord{CAN_CREATE && ", och kan skapa fler uppgifter"}.</p>
+            <h1>Om Axiom</h1>
+            <p className="lead">Axiom är en fri övningssida för högskoleprovet. Du övar på hela den verbala delen: svåra ord, läsförståelse på svenska och engelska, och MEK, där man fyller luckor i korta texter. Den kvantitativa delen är på väg, med en exempeluppgift per delprov så länge. Sidan har {BANK.length} MEK-uppgifter, 75 texter att läsa och {total.toLocaleString("sv-SE")} ord{CAN_CREATE && ", och kan skapa fler uppgifter"}.</p>
+            <p>Ett axiom är något man utgår från utan att behöva bevisa det. Vårt är att utbildning inte ska vara en klassfråga. Därför är allt här gratis.</p>
             <h2>Texterna är nyskrivna</h2>
             <p>Alla MEK-uppgifter och alla texter med frågor är skrivna av AI i provets stil. Inga meningar kommer från tidningsartiklar eller gamla högskoleprov, eftersom de texterna kan vara skyddade av upphovsrätt. Exempelmeningarna, de flesta synonymerna och {(total - fromExams).toLocaleString("sv-SE")} av orden är också skrivna av AI. En del synonymer bygger på Folkets synonymlexikon Synlex, © Viggo Kann, KTH 2009, i bearbetad form (<a href="synlex.txt">licens</a>). Typsnitten och programdelarna som andra har gjort står i <a href="licenser.txt">listan över licenser</a>.</p>
             <h2>{fromExams.toLocaleString("sv-SE")} ord har kommit på riktiga prov</h2>
@@ -610,7 +612,7 @@ export function App() {
             <h2>Det här vet vi inte</h2>
             <p>Uppgifterna är inte utprövade på provdeltagare. Nivåerna lätt, medel och svår är en bedömning, så de kan vara lättare eller svårare än de riktiga. Ser något ut att vara fel kan det alltså vara det.</p>
             <h2>Så funkar det</h2>
-            <p>Hur orden väljs och hur repetitionen och poängen fungerar står under <a href="#sa-funkar">Så funkar Luckan</a>.</p>
+            <p>Hur orden väljs och hur repetitionen och poängen fungerar står under <a href="#sa-funkar">Så funkar Axiom</a>.</p>
             {SYNC ? (
               <>
                 <h2>Dina uppgifter</h2>
@@ -625,8 +627,8 @@ export function App() {
             {SYNC && CAN_CREATE && <p>När du skapar uppgifter skickas ämnet du skriver till en AI-tjänst.</p>}
             <p>När du tävlar mot en kompis finns frågorna, resultaten och namnet du skrev i själva länken. Inget skickas till oss, men den som får länken kan se det.</p>
             <h2>Kontakt</h2>
-            <p>Luckan är gjord av Adrian Larsson, som också ansvarar för dina uppgifter. Frågor, fel eller tips? Skriv till <a href={`mailto:${CONTACT}`}>{CONTACT}</a>.</p>
-            <p>Luckan är ett fristående projekt utan koppling till UHR. Riktiga prov finns på <a href="https://www.studera.nu/hogskoleprov/om/forbereda/tidigare/">studera.nu</a>.</p>
+            <p>Axiom är gjord av Adrian Larsson, som också ansvarar för dina uppgifter. Frågor, fel eller tips? Skriv till <a href={`mailto:${CONTACT}`}>{CONTACT}</a>.</p>
+            <p>Axiom är ett fristående projekt utan koppling till UHR. Riktiga prov finns på <a href="https://www.studera.nu/hogskoleprov/om/forbereda/tidigare/">studera.nu</a>.</p>
           </section>
         )}
         {SYNC && PRACTISING.includes(view) && <Remark />}
@@ -643,8 +645,8 @@ export function App() {
             <a href="#helprov">Helt provpass</a>
             <a href="#tavla">Tävla mot en kompis</a>
             <a href="#uppgifter">Tips</a>
-            <a href="#sa-funkar">Så funkar Luckan</a>
-            <a href="#om">Om Luckan</a>
+            <a href="#sa-funkar">Så funkar Axiom</a>
+            <a href="#om">Om Axiom</a>
             {SYNC && <a href="#integritet">Integritetspolicy</a>}
             {SYNC && <a href="#villkor">Användarvillkor</a>}
             <a href={`mailto:${CONTACT}`}>Kontakt</a>

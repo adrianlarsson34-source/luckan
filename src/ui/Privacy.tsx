@@ -13,8 +13,8 @@ export function Privacy() {
   return (
     <section className="page about">
       <h1>Integritetspolicy</h1>
-      <p className="lead">Här står vad Luckan sparar om dig, varför, hur länge och vad du kan bestämma själv.</p>
-      <p>Adrian Larsson har gjort Luckan och är ansvarig för dina personuppgifter. Skriv till <Mail /> om du undrar något.</p>
+      <p className="lead">Här står vad Axiom sparar om dig, varför, hur länge och vad du kan bestämma själv.</p>
+      <p>Adrian Larsson har gjort Axiom och är ansvarig för dina personuppgifter. Skriv till <Mail /> om du undrar något.</p>
 
       <h2>Kort sagt</h2>
       <ul className="plain-list">
@@ -83,9 +83,9 @@ export function Terms() {
   return (
     <section className="page about">
       <h1>Användarvillkor</h1>
-      <p className="lead">Det här gäller när du använder Luckan.</p>
+      <p className="lead">Det här gäller när du använder Axiom.</p>
       <h2>Gratis och fristående</h2>
-      <p>Luckan är en gratis övningssida som drivs av Adrian Larsson som privatperson. Den har ingen koppling till UHR, som ansvarar för högskoleprovet.</p>
+      <p>Axiom är en gratis övningssida som drivs av Adrian Larsson som privatperson. Den har ingen koppling till UHR, som ansvarar för högskoleprovet.</p>
       <h2>Innehållet kan ha fel</h2>
       <p>En stor del av uppgifterna, texterna och förklaringarna är skrivna av AI och har inte prövats på riktiga provdeltagare. Det kan finnas fel. Hittar du något, tryck på ”Hittat ett fel eller har ett tips?” under övningen.</p>
       <h2>Poängen är en uppskattning</h2>
@@ -100,7 +100,7 @@ export function Terms() {
       <p>Försök inte ta dig in i andras konton, fuska på topplistan eller belasta sidan så att andra inte kan använda den.</p>
       <h2>Vad vi ansvarar för</h2>
       <p>Eftersom tjänsten är gratis ansvarar vi inte för följder av fel i innehållet eller av avbrott. Det begränsar inte de rättigheter du har enligt lag.</p>
-      <p>Hur vi hanterar dina uppgifter står i <a href="#integritet">integritetspolicyn</a>. Varifrån orden och texterna kommer står under <a href="#om">Om Luckan</a>. Frågor? Skriv till <Mail />.</p>
+      <p>Hur vi hanterar dina uppgifter står i <a href="#integritet">integritetspolicyn</a>. Varifrån orden och texterna kommer står under <a href="#om">Om Axiom</a>. Frågor? Skriv till <Mail />.</p>
       <p>Senast ändrade {CHANGED}.</p>
     </section>
   );

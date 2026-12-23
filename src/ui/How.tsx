@@ -90,7 +90,7 @@ const Part = ({ id, title, children }: { id: string; title: string; children: Re
 export function How() {
   return (
     <section className="page how">
-      <h1>Så funkar Luckan</h1>
+      <h1>Så funkar Axiom</h1>
       <p className="lead">Här ser du hur de olika delarna fungerar, varför de är gjorda så och vad vi inte vet.</p>
       <nav className="chips" aria-label="På den här sidan">
         {REASONS.map(({ id, question }) => <a key={id} href={`#sa-funkar/${id}`}>{question}</a>)}
@@ -115,7 +115,7 @@ export function How() {
         <details>
           <summary>Läs mer om metoden</summary>
           <p>Metoden heter FSRS och går att välja i <a href="https://docs.ankiweb.net/faqs/what-spaced-repetition-algorithm">Anki</a>, ett av de mest kända programmen för ordkort. Där finns även den äldre metoden SM-2. Den räknar med enklare regler från 1980-talet, medan FSRS är utprovad på svaren från tusentals Anki-användare.</p>
-          <p>FSRS uppskattar hur stor chans du har att minnas varje ord just nu. När chansen har sjunkit till 90 procent visas ordet igen. I en <a href="https://expertium.github.io/Benchmark.html">jämförelse på 350 miljoner repetitioner</a> gissade FSRS bättre än SM-2 för nästan alla användare. Där hade FSRS anpassats efter varje persons tidigare svar. Luckan använder grundinställningen, som är lika för alla från början. Vi har också gjort några egna tillägg: missar du ett helt nytt ord flera gånger samma dag bedöms det inte som svårare än om du hade missat det en gång. Vi har också bestämt att ett ord du nyss missade kommer tillbaka efter ungefär en timme och sedan nästa dag, även om du svarar ”Lätt” direkt efteråt. Då har du ju precis läst svaret, och det visar inte att du minns ordet. Den som skapade FSRS har varit med och gjort jämförelsen.</p>
+          <p>FSRS uppskattar hur stor chans du har att minnas varje ord just nu. När chansen har sjunkit till 90 procent visas ordet igen. I en <a href="https://expertium.github.io/Benchmark.html">jämförelse på 350 miljoner repetitioner</a> gissade FSRS bättre än SM-2 för nästan alla användare. Där hade FSRS anpassats efter varje persons tidigare svar. Axiom använder grundinställningen, som är lika för alla från början. Vi har också gjort några egna tillägg: missar du ett helt nytt ord flera gånger samma dag bedöms det inte som svårare än om du hade missat det en gång. Vi har också bestämt att ett ord du nyss missade kommer tillbaka efter ungefär en timme och sedan nästa dag, även om du svarar ”Lätt” direkt efteråt. Då har du ju precis läst svaret, och det visar inte att du minns ordet. Den som skapade FSRS har varit med och gjort jämförelsen.</p>
           <p>Att det hjälper att försöka minnas och att sprida ut övningen har starkt stöd i forskningen. Här finns <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10950551">en genomgång</a>.</p>
         </details>
       </Part>

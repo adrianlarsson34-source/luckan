@@ -45,7 +45,7 @@ const licences: Plugin = {
       const { version, license } = JSON.parse(readFileSync(new URL("package.json", folder), "utf8")) as { version: string; license: string };
       return `${name} ${version} (${license})\n\n${readFileSync(new URL(file, folder), "utf8").trim()}`;
     });
-    this.emitFile({ type: "asset", fileName: "licenser.txt", source: `Luckan använder de här delarna, som andra har gjort.\n\n${texts.join(`\n\n${"-".repeat(72)}\n\n`)}\n` });
+    this.emitFile({ type: "asset", fileName: "licenser.txt", source: `Axiom använder de här delarna, som andra har gjort.\n\n${texts.join(`\n\n${"-".repeat(72)}\n\n`)}\n` });
   },
 };
 

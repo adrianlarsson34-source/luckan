@@ -111,6 +111,7 @@
 .leaders .remark { width: 100%; margin: 0; text-align: left; }
 .ending { display: grid; justify-items: center; gap: 22px; padding-block: 60px 90px; }
 .ending .huge { width: 100%; font-size: clamp(92px, 25vw, 400px); line-height: 1; }
+.ending .lead { max-width: 34ch; margin: 0; text-align: center; }
 .ending .main { justify-self: center; min-height: 58px; padding: 0 34px; font-size: 19px; }
 
 .arriving .wrap { animation: arrive 0.9s 1.1s both; }

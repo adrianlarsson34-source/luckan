@@ -122,7 +122,7 @@ const TOO_MANY = "För många försök. Vänta en kvart.";
 /** Asks for the password from the settings of the server. Returns null for the one who runs the site, and otherwise what to answer. */
 async function stopOthers(request: Request, env: Env): Promise<Response | null> {
   const plain = { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" };
-  const locked = () => new Response("Fel lösenord.", { status: 401, headers: { ...plain, "www-authenticate": 'Basic realm="Luckan"' } });
+  const locked = () => new Response("Fel lösenord.", { status: 401, headers: { ...plain, "www-authenticate": 'Basic realm="Axiom"' } });
   const [, given] = /^Basic (.+)$/.exec(request.headers.get("authorization") ?? "") ?? [];
   if (!env.INBOX_PASSWORD) return refuse("not_found", 404);
   if (!given) return locked();
@@ -153,7 +153,7 @@ async function remarks(request: Request, env: Env): Promise<Response> {
   }
   const list = (await inbox(env).read()) as Remark[];
   const { top } = await board(env).read(null);
-  const page = `<!DOCTYPE html><html lang="sv"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Fel och tips | Luckan</title><style>${STYLE}</style>
+  const page = `<!DOCTYPE html><html lang="sv"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Fel och tips | Axiom</title><style>${STYLE}</style>
 <h1>Fel och tips</h1><ul>${list.map(({ id, at, text, page }) => `<li><p>${escaped(text)}</p><small>${escaped(page)}</small><small>${new Date(at).toLocaleString("sv-SE", { timeZone: "Europe/Stockholm" })}</small><form method="post"><button name="id" value="${id}">Ta bort</button></form>`).join("") || "<li>Inget än."}</ul>
 <h2>Namn på topplistan</h2><ul>${top.map(({ name }) => `<li><form method="post">${escaped(name)} <button name="name" value="${escaped(name)}">Ta bort</button></form>`).join("") || "<li>Ingen än."}</ul></html>`;
   return new Response(page, { headers: PAGE });
@@ -230,7 +230,7 @@ const table = (title: string, first: string, rows: (Count & { name: string })[])
 async function numbers(env: Env): Promise<Response> {
   const { total, days, weeks, months } = await tally(env).read();
   const month = months.find(({ name }) => name === periodsOf(swedishDay(Date.now())).month) ?? { all: 0, back: 0 };
-  const page = `<!DOCTYPE html><html lang="sv"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Besökare | Luckan</title>
+  const page = `<!DOCTYPE html><html lang="sv"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Besökare | Axiom</title>
 <style>body{font:18px/1.5 system-ui;margin:40px auto;max-width:560px;padding:0 20px;color:#16312a;background:#f6f3ea}h1{font-size:72px;line-height:1;margin:0}h2{margin:40px 0 8px;font-size:20px}table{width:100%;border-collapse:collapse}td,th{padding:10px 0;border-top:1px solid #0002;text-align:right}td:first-child,th:first-child{text-align:left}</style>
 <h1>${swedish(month.back)}</h1><p><b>återkommande användare den här månaden.</b> De har övat i månaden och även någon tidigare dag. Totalt har ${swedish(month.all)} övat i månaden och ${swedish(total)} sedan starten.</p>
 ${table("Per vecka", "Måndag", weeks)}${table("Per månad", "Månad", months)}${table("Per dag", "Dag", days)}

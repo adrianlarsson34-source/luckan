@@ -65,6 +65,8 @@ button:disabled { cursor: default; }
 .top { position: relative; z-index: 20; display: flex; align-items: center; gap: 8px 30px; min-height: 74px; padding: 0 var(--gutter); /* Not quite solid: behind a solid sticky bar Chrome leaves out the lowest part of the beads. */ background: color-mix(in srgb, var(--ground) 97%, transparent); }
 @media (min-width: 761px) and (min-height: 501px) { .top { position: sticky; top: 0; } }
 .brand { font-size: 27px; line-height: 1; padding: 10px 0; text-decoration: none; }
+.dotted { position: relative; font-style: normal; }
+.dotted::before { content: ""; position: absolute; left: 50%; top: 0.17em; width: 0.24em; height: 0.24em; margin-left: -0.13em; border-radius: 50%; background: var(--sun); }
 .dock { display: flex; gap: 2px; view-transition-name: dock; }
 .dock a { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 13px; border-radius: var(--r); font-size: 16px; font-weight: 500; color: var(--soft); text-decoration: none; white-space: nowrap; transition: color 0.2s; }
 @media (hover: hover) { .dock a:hover { color: var(--ink); } }

@@ -1,3 +1,4 @@
+import { Name } from "./Name";
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
 import { total } from "virtual:front";
 import { wordsFor } from "../core/goal.ts";
@@ -156,7 +157,7 @@ export function Intro({ done }: { done: (level: number | null, from: DOMRect | n
   return (
     <section className={step ? "intro second" : "intro"} ref={page} aria-label="Välkommen">
       <header>
-        <span className="brand">Luckan</span>
+        <span className="brand"><Name /></span>
         <span className="steps-left" aria-hidden="true"><i className={step ? "" : "now"} /><i className={step ? "now" : ""} /></span>
         <button type="button" className="skip" onClick={() => !busy.current && done(null, null)}>Hoppa över</button>
       </header>
