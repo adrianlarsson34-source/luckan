@@ -3,6 +3,7 @@ import { flushSync } from "react-dom";
 import { decimal, estimate } from "../core/scale.ts";
 import { buildExams, gapCount } from "../core/exam.ts";
 import { dueWords, type Deck } from "../core/memory.ts";
+import { Broken } from "./Broken.tsx";
 import { countAnswers, useStudyTime } from "./days.ts";
 import { lapName } from "../core/queue.ts";
 import { shuffle } from "../core/random.ts";
@@ -351,7 +352,7 @@ export function App() {
           ))}
         </nav>
       )}
-      <main key={`${view} ${challenge} ${day}`} tabIndex={-1}>
+      <main key={`${view} ${challenge} ${day}`} tabIndex={-1}><Broken>
         {view === "start" && <Home bank={BANK} progress={progress} resume={resume(exam, practice)} due={dueWords(load<Deck>(MEMORY_KEY, {}, isDeck), Date.now()).length} />}
         {view === "dagens" && <section className="page"><Daily bank={BANK} onAnswer={answered} /></section>}
         {view === "mek" && (
@@ -535,7 +536,7 @@ export function App() {
             <p>Luckan är ett fristående projekt utan koppling till UHR. Riktiga prov finns på <a href="https://www.studera.nu/hogskoleprov/om/forbereda/tidigare/">studera.nu</a>.</p>
           </section>
         )}
-      </main>
+      </Broken></main>
       <Fresh />
       <footer className="foot">
         {view === "start" && <a className="sign" href="#mek" aria-label="Börja öva">Luck<i>an</i></a>}
