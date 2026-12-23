@@ -38,6 +38,7 @@ import { Sheet } from "./Sheet.tsx";
 import { firstReadingTries, isRunning, isSavedRun, PASS_KEY, READING_RESULTS_KEY, type Run } from "./run.ts";
 import { Quant } from "./Quant.tsx";
 import { Remark } from "./Remark.tsx";
+import { Gear, Settings } from "./Settings.tsx";
 import { useSound } from "./sound.ts";
 import { useTheme } from "./theme.ts";
 import { Stats } from "./Stats.tsx";
@@ -62,12 +63,12 @@ const ROUND = 10;
 const English = lazy(() => import("./English.tsx").catch(() => ({ default: () => <p className="page">Sidan kunde inte öppnas. Ladda om och försök igen.</p> })));
 const Reading = lazy(() => import("./Reading.tsx").catch(() => ({ default: () => <p className="page">Sidan kunde inte öppnas. Ladda om och försök igen.</p> })));
 const Misses = lazy(() => import("./Misses.tsx").catch(() => ({ default: () => <p className="page">Sidan kunde inte öppnas. Ladda om och försök igen.</p> })));
-const VIEWS = { start: "Start", verbal: "Verbala delen", kvant: "Kvantitativa delen", mek: "MEK", trana: "Öva", omgang: "Öva", prov: "MEK-pass", dagens: "Dagens lucka", skapa: "Skapa", ord: "Ord", ordkort: "Ordkort", ordtest: "Ordtest", ordlista: "Ordlista", ordled: "Ordled", ordpar: "Ordpar", lasa: "Läsförståelse", las: "Svenska", elf: "Engelska", engelska: "Engelska ord", helprov: "Helt provpass", tavla: "Tävla", framsteg: "Resultat", veckan: "Veckan", studietid: "Studietid", fel: "Dina fel", felomgang: "Dina fel", konto: "Konto", uppgifter: "Lös uppgifterna", tiden: "Tiden", plugga: "Plugga", provguide: "Provdagen", "sa-funkar": "Så funkar det", om: "Om", integritet: "Integritetspolicy", villkor: "Användarvillkor" } as const;
+const VIEWS = { start: "Start", verbal: "Verbala delen", kvant: "Kvantitativa delen", mek: "MEK", trana: "Öva", omgang: "Öva", prov: "MEK-pass", dagens: "Dagens lucka", skapa: "Skapa", ord: "Ord", ordkort: "Ordkort", ordtest: "Ordtest", ordlista: "Ordlista", ordled: "Ordled", ordpar: "Ordpar", lasa: "Läsförståelse", las: "Svenska", elf: "Engelska", engelska: "Engelska ord", helprov: "Helt provpass", tavla: "Tävla", framsteg: "Resultat", veckan: "Veckan", studietid: "Studietid", fel: "Dina fel", felomgang: "Dina fel", konto: "Konto", installningar: "Inställningar", uppgifter: "Lös uppgifterna", tiden: "Tiden", plugga: "Plugga", provguide: "Provdagen", "sa-funkar": "Så funkar det", om: "Om", integritet: "Integritetspolicy", villkor: "Användarvillkor" } as const;
 type View = keyof typeof VIEWS;
 
 /** The generator needs either our server or a host page that provides a model. */
 const CAN_CREATE = Boolean(import.meta.env.VITE_GENERATOR_API || window.claude?.use);
-const OPEN_VIEWS = Object.entries(VIEWS).filter(([id]) => (id !== "skapa" || CAN_CREATE) && (!["konto", "integritet", "villkor"].includes(id) || SYNC));
+const OPEN_VIEWS = Object.entries(VIEWS).filter(([id]) => (id !== "skapa" || CAN_CREATE) && (!["konto", "installningar", "integritet", "villkor"].includes(id) || SYNC));
 const isOpen = (view: View) => OPEN_VIEWS.some(([id]) => id === view);
 
 /** Pages in the same section share a row of tabs. The sections of the verbal part are together in the menu, see Menu.tsx. */
@@ -424,7 +425,9 @@ export function App() {
         <div className="corner">
           <span id={LEAVE_PLACE} />
           <button type="button" className="sound" onClick={toggleTheme} aria-label={theme === "dark" ? "Byt till ljus bakgrund" : "Byt till mörk bakgrund"}>{theme === "dark" ? "Ljust" : "Mörkt"}</button>
-          <button type="button" className="sound noise" aria-pressed={sound} onClick={toggleSound}>Ljud {sound ? "på" : "av"}</button>
+          {SYNC
+            ? <a className="sound gear" href="#installningar" aria-label="Inställningar" title="Inställningar" aria-current={view === "installningar" ? "page" : undefined}><Gear /></a>
+            : <button type="button" className="sound noise" aria-pressed={sound} onClick={toggleSound}>Ljud {sound ? "på" : "av"}</button>}
           {SYNC && <a className={account ? "sound" : "sound join"} href="#konto" aria-current={view === "konto" ? "page" : undefined}>{account ? "Konto" : "Skapa konto"}</a>}
         </div>
       </header>
@@ -586,6 +589,7 @@ export function App() {
         )}</WithWords></Suspense>}
 
         {view === "konto" && <Konto />}
+        {view === "installningar" && <Settings />}
         {view === "uppgifter" && <Solving />}
         {view === "tiden" && <Timing />}
         {view === "plugga" && <Studying />}
@@ -614,7 +618,7 @@ export function App() {
             {SYNC ? (
               <>
                 <h2>Dina uppgifter</h2>
-                <p>Det du övar sparas i din webbläsare och på en server inom EU, så att du kan fortsätta där du var. Vi har ingen reklam, säljer inga uppgifter och behöver inte veta vem du är. I <a href="#integritet">integritetspolicyn</a> står allt som sparas, varför och hur länge. Du kan radera allt under <a href="#konto">Konto</a>. Här finns också <a href="#villkor">användarvillkoren</a>.</p>
+                <p>Det du övar sparas i din webbläsare och på en server inom EU, så att du kan fortsätta där du var. Vi har ingen reklam, säljer inga uppgifter och behöver inte veta vem du är. I <a href="#integritet">integritetspolicyn</a> står allt som sparas, varför och hur länge. Du kan radera allt under <a href="#installningar">Inställningar</a>. Här finns också <a href="#villkor">användarvillkoren</a>.</p>
               </>
             ) : (
               <>
@@ -645,6 +649,7 @@ export function App() {
             <a href="#uppgifter">Tips</a>
             <a href="#sa-funkar">Så funkar Luckan</a>
             <a href="#om">Om Luckan</a>
+            {SYNC && <a href="#installningar">Inställningar</a>}
             {SYNC && <a href="#integritet">Integritetspolicy</a>}
             {SYNC && <a href="#villkor">Användarvillkor</a>}
             <a href={`mailto:${CONTACT}`}>Kontakt</a>

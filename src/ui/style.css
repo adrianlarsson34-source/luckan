@@ -96,6 +96,7 @@ button:disabled { cursor: default; }
 .sound:hover { color: var(--ink); }
 a.sound { display: grid; place-items: center; text-decoration: none; }
 a.sound[aria-current] { color: var(--ink); background: var(--tint); }
+.gear { width: 44px; padding: 0; }
 a.join { background: var(--act); color: var(--on-act); }
 a.join:hover { background: var(--sun); color: var(--on-sun); }
 .leave { min-height: 44px; display: inline-flex; align-items: center; margin-right: 6px; padding: 0 16px; border: 1.5px solid currentColor; border-radius: var(--r); background: none; color: inherit; font-size: 15px; font-weight: 600; text-decoration: none; white-space: nowrap; }

@@ -21,7 +21,7 @@ export function Privacy() {
         <li>Du behöver inte uppge vem du är. Välj gärna ett smeknamn.</li>
         <li>Det du övar sparas i din webbläsare och på en server, även om du inte har ett konto. Annars kan webbläsaren slänga det efter en vecka.</li>
         <li>Vi har ingen reklam och säljer inga uppgifter.</li>
-        <li>Du kan radera allt själv under <a href="#konto">Konto</a>.</li>
+        <li>Du kan radera allt själv under <a href="#installningar">Inställningar</a>.</li>
       </ul>
 
       <h2>Det här sparas</h2>
@@ -71,7 +71,7 @@ export function Privacy() {
 
       <h2>Dina rättigheter</h2>
       <p>Du har rätt att få veta vad som är sparat om dig, få en kopia, få det rättat eller raderat, ta med dig uppgifter till en annan tjänst och be oss begränsa hur de används. Du kan invända mot det vi gör med stöd av berättigat intresse, och ta tillbaka ett samtycke när du vill.</p>
-      <p>Radera kan du göra själv under <a href="#konto">Konto</a>, även om du inte har skapat något konto. Skriv till <Mail /> om resten. Har du inget konto kan vi oftast inte se vilka uppgifter som är dina, eftersom vi inte vet vem du är.</p>
+      <p>Radera kan du göra själv under <a href="#installningar">Inställningar</a>, även om du inte har skapat något konto. Skriv till <Mail /> om resten. Har du inget konto kan vi oftast inte se vilka uppgifter som är dina, eftersom vi inte vet vem du är.</p>
       <p>Är du inte nöjd kan du klaga hos <a href="https://www.imy.se/">Integritetsskyddsmyndigheten</a>.</p>
       <p>Senast ändrad {CHANGED}.</p>
     </section>

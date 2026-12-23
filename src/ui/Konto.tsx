@@ -1,8 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { problemWith, SHORTEST } from "../core/password.ts";
-import { copy } from "./Broken.tsx";
-import { Confirm } from "./Confirm.tsx";
-import { enter, erase, leave, LOGIN, useAccount } from "./sync.ts";
+import { enter, leave, LOGIN, useAccount } from "./sync.ts";
 
 export function Form({ path, action, busyText, onDone }: { path: "account" | "login"; action: string; busyText: string; onDone(): void }) {
   const [busy, setBusy] = useState(false);
@@ -38,22 +36,6 @@ export function Form({ path, action, busyText, onDone }: { path: "account" | "lo
       {problem && <p role="alert">{problem}</p>}
       <button type="submit" className="main" disabled={busy}>{busy ? busyText : action}</button>
     </form>
-  );
-}
-
-/** Deletes everything that is saved. */
-function Erase() {
-  const [problem, setProblem] = useState<string | null>(null);
-  return (
-    <div className="copy">
-      <h2>Dina uppgifter</h2>
-      <p>Hämta en fil med allt du har sparat, eller läs <a href="#integritet">vad vi sparar och varför</a>.</p>
-      <div className="go"><button type="button" className="quiet" onClick={copy}>Hämta en kopia</button></div>
-      <h2>Radera allt</h2>
-      <p>Tar bort allt du har sparat, både här och på servern. Det går inte att ångra.</p>
-      <div className="go"><Confirm className="quiet" label="Radera allt om mig" sure="Ja, radera allt" keep="Behåll" onConfirm={async () => setProblem(await erase())} /></div>
-      {problem && <p role="alert">{problem}</p>}
-    </div>
   );
 }
 
@@ -123,7 +105,7 @@ export function Konto() {
           <p className="lead">Du kan också <a href="#start">öva utan konto</a>. Då sparas det du övar här i webbläsaren och på vår server, men du kommer bara åt det från den här webbläsaren.</p>
         </>
       )}
-      <Erase />
+      <p>Under <a href="#installningar">Inställningar</a> kan du hämta en kopia av det du har sparat eller radera allt.</p>
     </section>
   );
 }
