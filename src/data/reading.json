@@ -3638,5 +3638,905 @@
     "level": 2
    }
   ]
+ },
+ {
+  "id": "l9a",
+  "part": "LÄS",
+  "kind": "short",
+  "title": "Sjuttio procent regn",
+  "topic": "Meteorologi",
+  "text": "Prognosen sa sjuttio procents risk för regn, men himlen förblev blå hela dagen. Vid middagen konstaterar någon att meteorologerna hade fel igen. Det är ett omdöme som låter rimligt och som är omöjligt att försvara. Den som säger sjuttio procent har nämligen också sagt trettio, och tre dagar av tio ska det alltså vara uppehåll. Skulle det regna varje gång vore prognosen sämre, inte bättre.\n\nEn enskild dag kan med andra ord aldrig fälla en sådan prognos. Det kan bara många dagar göra tillsammans. Man samlar alla tillfällen då det har utlovats sjuttio procent och räknar hur ofta det faktiskt regnade. Blev det ungefär sju av tio vet meteorologen vad hen talar om. Sådana kontroller görs, och vädertjänsterna brukar klara dem bättre än de flesta andra yrkesgrupper som uttalar sig om framtiden. Det beror knappast på att de är klokare. De får veta hur det gick redan nästa morgon, och de får veta det varje dag.\n\nÄndå är det de som blir utskrattade. Experten som med fast röst förklarar hur ekonomin ser ut om fem år riskerar mindre, eftersom ingen minns uttalandet när åren har gått. Vi säger att vi vill ha ärliga besked, men ärligheten har en nackdel. Den som anger hur osäker hen är ger oss en siffra att vara missnöjd med, medan den tvärsäkre bara ger oss ett intryck. Och ett intryck är svårt att kontrollera.",
+  "questions": [
+   {
+    "question": "Vad skulle det innebära om det regnade varje gång prognosen angav sjuttio procent?",
+    "options": [
+     "Att vädret hade blivit svårare att förutsäga.",
+     "Att prognosen hade angett för låg sannolikhet.",
+     "Att allmänheten hade förstått prognosen rätt.",
+     "Att prognosen hade varit så bra som den kan bli."
+    ],
+    "answer": 1,
+    "why": "Den som säger sjuttio procent har också sagt att det blir uppehåll tre gånger av tio. Regnar det alltid borde siffran ha varit högre.",
+    "wrong": [
+     "Texten säger inget om att vädret förändras. Det är siffran som är fel.",
+     "",
+     "Vad allmänheten förstår påverkar inte om siffran stämmer.",
+     "Tvärtom: texten säger att prognosen då vore sämre, inte bättre."
+    ],
+    "quote": "Skulle det regna varje gång vore prognosen sämre, inte bättre.",
+    "level": 2
+   },
+   {
+    "question": "Varför kommer den tvärsäkra experten enligt texten lättare undan än meteorologen?",
+    "options": [
+     "Experten uttalar sig om sådant som få människor bryr sig om.",
+     "Experten har oftare rätt i det långa loppet.",
+     "Det är svårt att ställa experten till svars för uttalandena i efterhand.",
+     "Experten är noga med att redovisa hur osäker bedömningen är."
+    ],
+    "answer": 2,
+    "why": "Ingen minns uttalandet när fem år har gått, och ett intryck är svårt att kontrollera. Meteorologen ger en siffra som prövas redan nästa dag.",
+    "wrong": [
+     "Exemplet är ekonomin om fem år, och texten säger inte att den är ointressant.",
+     "Texten säger att det är meteorologerna som klarar kontrollerna bättre än de flesta.",
+     "",
+     "Det är tvärtom meteorologen som anger osäkerheten."
+    ],
+    "quote": "ingen minns uttalandet när åren har gått",
+    "level": 1
+   }
+  ]
+ },
+ {
+  "id": "l9b",
+  "part": "LÄS",
+  "kind": "long",
+  "title": "När brottet blir för gammalt",
+  "topic": "Juridik",
+  "text": "I de flesta rättssystem finns en regel som många uppfattar som en orättvisa. Efter ett visst antal år kan den som har begått ett brott inte längre straffas för det. Brottet är preskriberat. Bevisen kan ligga på bordet, den skyldige kan till och med erkänna, och ändå händer ingenting. Den som hör om saken för första gången frågar gärna vem regeln egentligen är till för.\n\nDet vanligaste försvaret är praktiskt. Vittnen glömmer, papper förstörs, och den som är oskyldigt anklagad har svårt att efter tjugo år visa var hen befann sig en viss tisdagskväll. En rättegång om något mycket gammalt riskerar därför att sluta fel. Argumentet är gott, men det bevisar mindre än det brukar få göra. Bevis blir inte dåliga på ett bestämt datum. Somliga är usla redan efter en vecka, andra håller i ett sekel. Vore det bevisen det handlade om kunde man överlåta åt domstolen att bedöma dem, så som den gör i alla andra mål. Dessutom har dna-tekniken gjort att vissa spår i dag säger mer än de gjorde när de säkrades. Då borde den praktiska invändningen rimligen ha förlorat sin kraft.\n\nSå resonerade också många i Sverige när reglerna ändrades 2010. Sedan dess preskriberas inte mord, och ändringen gällde även äldre mord för vilka tiden ännu inte hade gått ut. Kritiker påpekade att mycket få fall skulle kunna lösas så långt efteråt. Det var sant, men det träffade inte det som saken gällde. Den som har förlorat ett barn frågar inte hur många procent av fallen som klaras upp. Hen vill att samhället ska låta bli att säga att det är över.\n\nHär kommer man närmare det som preskriptionen i grunden handlar om. Den är inte bara en regel om bevis utan ett påstående om tid. Den säger att straffet har ett syfte, och att syftet bleknar. Mannen som vid sextio års ålder ställs inför rätta för ett inbrott han begick som tjugoåring är i juridisk mening samma person. Men knappast någon tror att fängelset skulle göra honom laglydig, eftersom han har varit det i fyrtio år. Inte heller avskräcks någon annan av att straffet kommer när de flesta har glömt vad det gällde. Kvar står att han förtjänar det. Frågan är om det räcker.\n\nFör de grövsta brotten svarar vi ja. Det är värt att lägga märke till, för det säger något om oss. I andra sammanhang är vi noga med att förklara att straffet ska vara till nytta: det ska förebygga, skydda och återanpassa. Vedergällning är ett ord som mest används om andra länder och andra tider. Men när vi vägrar låta ett mord preskriberas är det inte nyttan vi försvarar. Då menar vi att vissa handlingar kräver ett svar, oavsett om svaret leder till något. Det är en fullt respektabel hållning. Den blir problematisk först när vi låtsas att vi inte har den.\n\nMan kan invända att gränsen då borde tas bort även för mindre brott, om det nu är förtjänsten som räknas. En stöld blir ju inte mindre orätt av att klockan går. Men den slutsatsen drar nästan ingen, och jag tror att tveksamheten är klok. Ett samhälle där allt kan plockas fram när som helst är inte bara strängare utan också ett annat slags samhälle. I det måste var och en leva som om det förflutna aldrig blev förflutet. Det skulle inte bara drabba de skyldiga. Den som har blivit bestulen har också ett intresse av att någon gång kunna sluta vänta.\n\nPreskriptionen är alltså ett sätt att glömma på order, och glömskan har alltid haft dåligt rykte. Den förknippas med likgiltighet. Men ett minne som inte kan släppa något är inte ett bättre minne, bara ett tyngre. Konsten är att bestämma vad som får läggas bort och vad som inte får det, och att göra det i förväg, innan man vet vem det kommer att gälla. Så länge det sista villkoret är uppfyllt kan reglerna diskuteras lugnt. Det är när ett enskilt fall har upprört alla som man bör akta sig för att skriva om dem. Inte för att känslan är fel, utan för att den alltid har ett ansikte för ögonen, och lagen måste gälla även dem som ingen har sett.",
+  "questions": [
+   {
+    "question": "Vad anser författaren om argumentet att bevis blir sämre med tiden?",
+    "options": [
+     "Det förklarar inte varför gränsen dras vid ett bestämt antal år.",
+     "Det har fått större tyngd genom den moderna dna-tekniken.",
+     "Det är felaktigt, eftersom vittnen sällan glömmer något viktigt.",
+     "Det är det enda argument som håller vid en närmare granskning."
+    ],
+    "answer": 0,
+    "why": "Bevis blir inte dåliga på ett bestämt datum. Vore det bevisen saken gällde kunde domstolen bedöma dem från fall till fall.",
+    "wrong": [
+     "",
+     "Tvärtom: dna-tekniken gör att den praktiska invändningen borde ha tappat i kraft.",
+     "Författaren kallar argumentet gott och medger att vittnen glömmer.",
+     "Argumentet ”bevisar mindre än det brukar få göra”, så det räcker inte."
+    ],
+    "quote": "Bevis blir inte dåliga på ett bestämt datum.",
+    "level": 2
+   },
+   {
+    "question": "Vad var enligt författaren fel med kritiken mot lagändringen 2010?",
+    "options": [
+     "Den byggde på felaktiga uppgifter om hur många mord som klaras upp.",
+     "Den missade att ändringen också gällde vissa äldre mord.",
+     "Den tog inte hänsyn till att de anhöriga sällan vill ha en rättegång.",
+     "Den stämde i sak men förbisåg vad ändringen betydde för de drabbade."
+    ],
+    "answer": 3,
+    "why": "Det var sant att få fall skulle lösas, men de anhöriga ville att samhället skulle låta bli att säga att det är över.",
+    "wrong": [
+     "Författaren skriver att påståendet var sant.",
+     "Att äldre mord omfattades nämns, men inte som något kritikerna hade missat.",
+     "Något sådant står inte i texten. De anhöriga vill att saken inte ska förklaras avslutad.",
+     ""
+    ],
+    "quote": "Det var sant, men det träffade inte det som saken gällde.",
+    "level": 1
+   },
+   {
+    "question": "Vad säger enligt författaren vår syn på mord om oss själva?",
+    "options": [
+     "Att vi tror att långa straff avskräcker andra från att döda.",
+     "Att vi har blivit hårdare i vår syn på brott än tidigare generationer.",
+     "Att vi anser att vissa brott ska straffas även när det inte gör nytta.",
+     "Att vi har svårt att skilja mellan grova och mindre grova brott."
+    ],
+    "answer": 2,
+    "why": "När vi vägrar låta mord preskriberas försvarar vi inte nyttan. Vi menar att vissa handlingar kräver ett svar, vad det än leder till.",
+    "wrong": [
+     "Det vore ett nyttoskäl, och författaren säger att det inte är nyttan vi försvarar.",
+     "Texten jämför inte med tidigare generationer på det sättet.",
+     "",
+     "Tvärtom gör vi skillnad: bara de grövsta brotten undantas."
+    ],
+    "quote": "Då menar vi att vissa handlingar kräver ett svar, oavsett om svaret leder till något.",
+    "level": 2
+   },
+   {
+    "question": "Varför bör man enligt författaren inte ändra reglerna när ett enskilt fall har väckt starka känslor?",
+    "options": [
+     "Känslor hör inte hemma i ett samtal om rättvisa.",
+     "Lagen riskerar att formas efter ett fall fast den ska gälla alla.",
+     "Politiker brukar då lova mer än de kan hålla.",
+     "De som är inblandade i fallet måste först få säga sin mening."
+    ],
+    "answer": 1,
+    "why": "Känslan har alltid ett ansikte för ögonen, men lagen måste gälla även dem som ingen har sett.",
+    "wrong": [
+     "Författaren säger uttryckligen att känslan inte är fel.",
+     "",
+     "Politikers löften nämns inte i texten.",
+     "Texten talar om att bestämma innan man vet vem det gäller, inte om att höra de inblandade."
+    ],
+    "quote": "den alltid har ett ansikte för ögonen, och lagen måste gälla även dem som ingen har sett",
+    "level": 3
+   }
+  ]
+ },
+ {
+  "id": "l9c",
+  "part": "LÄS",
+  "kind": "long",
+  "title": "Planeten som röstades bort",
+  "topic": "Astronomi",
+  "text": "En eftermiddag i augusti 2006 räckte några hundra astronomer i Prag upp gula kort i luften. När omröstningen var över hade solsystemet åtta planeter. På morgonen hade det haft nio. Ingenting hade hänt med Pluto, som fortsatte sin bana kring solen i samma makliga takt som förut. Ett varv tar ungefär 248 år, så den har inte ens hunnit runt en gång sedan den upptäcktes 1930.\n\nReaktionerna blev häftiga. Skolbarn skrev arga brev, och tidningarna fylldes av skämt om den degraderade planeten. Bakom skämten fanns en undran som var allvarligare: hur kan man rösta om en sanning? Antingen är väl Pluto en planet eller också är den det inte. Att låta en församling avgöra saken med handuppräckning verkade lika orimligt som att rösta om jordens omkrets.\n\nInvändningen bygger på ett missförstånd, men ett intressant sådant. Jordens omkrets är något man mäter. Vad ordet planet ska betyda är något man bestämmer. Plutos storlek, bana och sammansättning var kända och stod inte på dagordningen i Prag. Det som stod där var vilken låda den skulle ligga i, och lådor finns inte i rymden. De finns hos oss.\n\nAv detta drar somliga slutsatsen att det hela var ett spel om ord. Så enkelt är det inte. En indelning kan inte vara sann eller falsk på samma sätt som ett mätvärde, men den kan vara bättre eller sämre. En bibliotekarie som sorterar böckerna efter ryggens färg har inte gjort något fel i sak. Hyllorna blir vackra. Men den som letar efter något får inte hjälp av att ha hittat en annan röd bok. En god indelning för samman det som liknar varandra i det som spelar roll, så att den som vet något om en sak i lådan också kan gissa sig till något om de andra.\n\nDet var just detta som hade börjat brista. Under 1990-talet upptäckte astronomerna den ena himlakroppen efter den andra i Plutos trakter, alla små, isiga och med liknande banor. År 2005 hittades en som till och med tycktes större än Pluto. Då fanns två möjligheter. Antingen fick man släppa in den nya, och sedan sannolikt ett stort antal till, eller också fick man medge att Pluto inte var den minsta i en familj av planeter utan en av de största i en helt annan familj. Det var inte så att man hade fått veta något ofördelaktigt om Pluto. Man hade fått veta vilka den hörde ihop med.\n\nDen som tycker att detta är en ny sorts vankelmod kan titta längre bakåt. Den första januari 1801 upptäcktes Ceres mellan Mars och Jupiter. Den hälsades som en planet, och i flera årtionden stod den i läroböckerna bland de andra. Sedan hittades fler och fler i samma område, tills man tröttnade på att räkna upp dem som planeter och i stället förde dem till en egen grupp, asteroiderna. Ingen skrev arga brev för Ceres skull. Kanske berodde det på att den aldrig hann bli någons barndomsminne.\n\nFör det är nog där skon klämmer. En indelning som man har lärt sig som barn känns inte som en indelning utan som världen själv. Ramsan med planeterna hör till det första vi får veta om något som är större än vi, och den som ändrar i den tycks rubba själva himlen. I själva verket visar ändringen att vetenskapen gör det den ska. En lärobok som ser likadan ut efter sjuttio år är inte pålitlig. Den är oläst av dem som borde ha rättat den.\n\nDen definition som antogs i Prag är för övrigt långt ifrån oomstridd. Den kräver bland annat att en planet ska ha rensat sin omgivning från andra kroppar, och många forskare menar att villkoret är oklart. Bara en liten del av världens astronomer var på plats när korten räcktes upp. Det är fullt möjligt att frågan kommer upp igen, och att Pluto då får flytta tillbaka eller hamna någon helt annanstans. Den dagen lär tidningarna skriva att astronomerna har ändrat sig om Pluto. Det blir lika fel som förra gången. Det de ändrar sig om är oss, och hur vi bäst håller reda på vad vi vet.",
+  "questions": [
+   {
+    "question": "Vad gällde omröstningen i Prag?",
+    "options": [
+     "Hur stor en himlakropp i det yttre solsystemet är.",
+     "Hur den nyupptäckta himlakroppen från 2005 skulle namnges.",
+     "Vad som ska menas med ordet planet.",
+     "Om uppgifterna om Plutos bana var tillförlitliga."
+    ],
+    "answer": 2,
+    "why": "Plutos egenskaper var kända och stod inte på dagordningen. Det som avgjordes var vad ordet planet ska betyda.",
+    "wrong": [
+     "Storleken är något man mäter, och den stod inte på dagordningen.",
+     "Upptäckten 2005 bidrog till att frågan kom upp, men namnet på kroppen nämns inte.",
+     "",
+     "Banan var känd och ifrågasattes inte."
+    ],
+    "quote": "Vad ordet planet ska betyda är något man bestämmer.",
+    "level": 1
+   },
+   {
+    "question": "Vad vill författaren visa med exemplet om bibliotekarien?",
+    "options": [
+     "Att en indelning kan vara oanvändbar utan att vara felaktig.",
+     "Att alla sätt att ordna kunskap är lika godtyckliga.",
+     "Att den som ordnar något alltid utgår från sin egen smak.",
+     "Att vetenskapliga indelningar bör vara lätta att lära sig."
+    ],
+    "answer": 0,
+    "why": "Att sortera efter färg är inget fel i sak, men det hjälper inte den som letar. En indelning kan alltså vara bättre eller sämre.",
+    "wrong": [
+     "",
+     "Tvärtom: exemplet ska visa att vissa indelningar är bättre än andra.",
+     "Texten gör ingen sådan allmän iakttagelse. Poängen är vad indelningen är bra för.",
+     "Det handlar om nyttan för den som söker kunskap, inte om hur lätt indelningen är att minnas."
+    ],
+    "quote": "En bibliotekarie som sorterar böckerna efter ryggens färg har inte gjort något fel i sak.",
+    "level": 2
+   },
+   {
+    "question": "Vilken roll spelar Ceres i författarens resonemang?",
+    "options": [
+     "Den visar att äldre tiders astronomer var mindre noggranna.",
+     "Den förklarar varför Pluto till en början misstogs för en asteroid.",
+     "Den är ett exempel på en himlakropp som borde ha fått förbli planet.",
+     "Den visar att något liknande har hänt förut utan att väcka protester."
+    ],
+    "answer": 3,
+    "why": "Även Ceres räknades först som planet och flyttades när fler liknande kroppar hittades. Ingen skrev arga brev för dess skull.",
+    "wrong": [
+     "Författaren kritiserar inte astronomerna på 1800-talet. De gjorde samma sak som man gjorde 2006.",
+     "Pluto kallades planet från början. Det var Ceres som blev asteroid.",
+     "Författaren beklagar inte att Ceres flyttades.",
+     ""
+    ],
+    "quote": "Ingen skrev arga brev för Ceres skull.",
+    "level": 2
+   },
+   {
+    "question": "Hur ska man förstå textens sista mening?",
+    "options": [
+     "Astronomerna ändrar uppfattning när allmänheten protesterar.",
+     "En ny definition säger mer om hur vi ordnar kunskap än om Pluto.",
+     "Människan har fått en mindre central plats i astronomin.",
+     "Forskarna har insett att deras tidigare mätningar var osäkra."
+    ],
+    "answer": 1,
+    "why": "Pluto är densamma. Det som ändras är våra lådor, det vill säga hur vi håller reda på det vi vet.",
+    "wrong": [
+     "Protesterna nämns, men författaren säger inte att de påverkar definitionen.",
+     "",
+     "”Oss” syftar på vårt sätt att ordna kunskapen, inte på människans plats i universum.",
+     "Mätningarna var inte det som diskuterades."
+    ],
+    "quote": "Det de ändrar sig om är oss, och hur vi bäst håller reda på vad vi vet.",
+    "level": 3
+   }
+  ]
+ },
+ {
+  "id": "e9a",
+  "part": "ELF",
+  "kind": "cloze",
+  "title": "Ten Minutes Behind",
+  "topic": "Teknikhistoria",
+  "text": "Until the railways came, every English town kept its own time. Noon was when the sun stood highest over the local church, and since the sun reaches Bristol about ten minutes later than it reaches London, Bristol’s clocks were about ten minutes slow by London’s reckoning. Nobody was [1] by this. A traveller who spent a whole day in a coach was in no position to notice such a difference, and would hardly have cared if he had.\n\nThe train altered that. A timetable is a promise made to several towns at once, and it cannot be kept if each of them means something different by nine o’clock. In 1840 the Great Western Railway began to run its trains by London time, and other companies soon followed [2]. The towns themselves were slower to give in. Some regarded the new hour as an [3] by the capital, and Bristol for a while went so far as to fit its Corn Exchange clock with two minute hands, one for the city and one for the trains. [4] the arrangement looks absurd, it was a perfectly accurate picture of the situation. People were living in two times, and the clock said so.\n\nParliament did not make a single time law for the whole country until 1880, by which point the matter had long been settled in practice. It is often said that the railways taught people to be punctual. What they really did was more far-reaching. They turned the hour from something a place had into something a place was [5]. We have lived with the result for so long that it takes some effort to see that anything was given up.",
+  "questions": [
+   {
+    "question": "",
+    "options": [
+     "inconvenienced",
+     "persuaded",
+     "relieved",
+     "deceived"
+    ],
+    "answer": 0,
+    "why": "”Inconvenience” betyder att vålla besvär. Resenären märkte inte ens skillnaden, så den besvärade ingen.",
+    "wrong": [
+     "",
+     "”Persuade” betyder att övertyga. Det finns inget som någon skulle övertygas om här.",
+     "”Relieved” betyder lättad. Nästa mening säger att skillnaden inte märktes, så det finns inget att vara lättad över.",
+     "”Deceive” betyder att lura. Ingen försökte dölja skillnaden."
+    ],
+    "quote": "A traveller who spent a whole day in a coach was in no position to notice such a difference",
+    "level": 2
+   },
+   {
+    "question": "",
+    "options": [
+     "trail",
+     "orders",
+     "course",
+     "suit"
+    ],
+    "answer": 3,
+    "why": "”Follow suit” är ett fast uttryck som betyder att göra likadant som någon annan. De andra bolagen gick också över till Londontid.",
+    "wrong": [
+     "”Follow a trail” betyder att följa ett spår. Uttrycket kräver dessutom en artikel.",
+     "”Follow orders” betyder att lyda order. Bolagen fick inga order utan tog efter.",
+     "”Follow a course” betyder att följa en kurs eller riktning och kräver också en artikel.",
+     ""
+    ],
+    "quote": "other companies soon followed [2]",
+    "level": 2
+   },
+   {
+    "question": "",
+    "options": [
+     "improvement",
+     "invention",
+     "intrusion",
+     "apology"
+    ],
+    "answer": 2,
+    "why": "”Intrusion” betyder intrång. Städerna gav motvilligt efter och såg den nya tiden som något huvudstaden trängde sig på med.",
+    "wrong": [
+     "Den som ser något som en förbättring ger inte efter långsamt.",
+     "Tiden var ingen uppfinning av huvudstaden, och det förklarar inte motståndet.",
+     "",
+     "”Apology” betyder ursäkt, vilket inte passar in alls."
+    ],
+    "quote": "The towns themselves were slower to give in.",
+    "level": 2
+   },
+   {
+    "question": "",
+    "options": [
+     "Because",
+     "Although",
+     "Unless",
+     "Once"
+    ],
+    "answer": 1,
+    "why": "”Although” betyder fastän. Klockan ser löjlig ut, men den gav ändå en riktig bild av läget.",
+    "wrong": [
+     "”Because” (därför att) skulle betyda att den var rättvisande tack vare att den ser löjlig ut.",
+     "",
+     "”Unless” betyder om inte. Meningen ställer inte upp något villkor.",
+     "”Once” (så snart) skulle betyda att den blev rättvisande först när den började se löjlig ut."
+    ],
+    "quote": "the arrangement looks absurd, it was a perfectly accurate picture of the situation",
+    "level": 1
+   },
+   {
+    "question": "",
+    "options": [
+     "denied",
+     "given",
+     "worth",
+     "asked"
+    ],
+    "answer": 1,
+    "why": "Förut hade varje plats sin egen tid. Efter järnvägen fick den sin tid utifrån. Det är motsatsen mellan att ha och att få.",
+    "wrong": [
+     "”Denied” betyder förvägrad. Platserna fick en tid, fast inte sin egen.",
+     "",
+     "”Worth” (värd) ger ingen mening: en timme är inte vad en plats är värd.",
+     "”Asked” skulle betyda att platsen tillfrågades om tiden, men den bestämdes utan att städerna ville det."
+    ],
+    "quote": "They turned the hour from something a place had into something a place was [5].",
+    "level": 3
+   }
+  ]
+ },
+ {
+  "id": "e9b",
+  "part": "ELF",
+  "kind": "long",
+  "title": "Sorry, But",
+  "topic": "Språk",
+  "text": "We live in a golden age of apology. Companies apologise for delays, politicians for remarks and celebrities for things they did before they were famous. Hardly a week passes without somebody standing before a microphone with lowered eyes. If the quantity of regret on display were any guide, we ought to be the most forgiving society in history, or at any rate the best behaved. We seem to be neither, which suggests that something other than regret is being expressed.\n\nConsider the grammar. ‘I am sorry I broke your window’ contains a person, a deed and a victim. ‘We are sorry if anyone was offended’ contains none of these. The speaker has dissolved into a ‘we’, the deed has disappeared altogether, and the victim has become a hypothesis. Worse, the fault has quietly changed hands: the problem is no longer what was said but the fact that somebody took it badly. The sentence has the form of an apology in much the same way as a scarecrow has the form of a farmer. From a distance it does the job.\n\nIt would be easy to conclude that people in public life are simply cowards. But there is usually a lawyer in the room, and the lawyer has a point. In many places a plain admission of fault may be used in court, and an organisation that says ‘this was our doing’ may find itself paying for its honesty. The hollow phrase is therefore not always a sign that no one feels anything. It may be what is left when a sincere sentence has been through three departments. Some legislatures have recognised this and passed laws that allow doctors, for instance, to express sympathy to a patient without its being held against them. The intention is humane. Yet one notices that several of these laws protect only the expression of sympathy, not the admission of a mistake. The doctor may safely say how sad she is. What she may not safely say is why.\n\nAnd it is the why that people want. Studies of patients who have taken hospitals to court have repeatedly found that many of them were not primarily after money. They wanted to know what had happened, and to be told that it would not happen to anybody else. An apology, properly understood, is not a display of feeling at all. It is a piece of information. It tells the injured party that the two of you now agree about what took place, that the thing was wrong, and that you, not fate or circumstances, did it. Until that is settled, the most eloquent sorrow is beside the point, and may even make matters worse. To be offered sympathy by the person who ran you over, as if he had merely happened to be passing, is its own kind of insult.\n\nThis explains something that puzzles the professional advisers. Again and again they produce statements that contain all the recommended ingredients, warmth, humility, a promise to listen, and again and again the public is unmoved. The advisers conclude that the tone was wrong and try a warmer one. But the public is not marking the performance. It is listening for a fact, and notices when the fact is missing. A curt ‘We knew, and we should have told you’ would do more than a page of heartfelt concern, precisely because it costs the speaker something. That is the uncomfortable part. An apology that carries no risk is worth roughly what it has cost.\n\nThere is an objection to all this which deserves an answer. If only costly apologies count, then we are asking people to harm themselves for our satisfaction, and the scene at the microphone becomes a sort of public punishment. No doubt it sometimes is. Some of those who demand an apology have no intention of accepting one; they want to see a person brought low, and no form of words will ever be sufficient. To such an audience the evasive statement is almost a reasonable reply. But it would be a pity to let them set the rules for everybody else. Most people who ask for an apology are asking for something rather modest, and children, who have not yet met a lawyer, understand perfectly well what it is. They do not say that they are sorry if a window has been affected. They look at the floor and say, ‘It was me.’",
+  "questions": [
+   {
+    "question": "What is the main point of the comparison with a scarecrow?",
+    "options": [
+     "Public apologies are meant to frighten off further criticism.",
+     "A vague apology resembles a real one without being one.",
+     "Listeners are easily fooled by people in positions of power.",
+     "An apology works best when the parties keep their distance."
+    ],
+    "answer": 1,
+    "why": "En fågelskrämma ser ut som en bonde på håll. På samma sätt har den vaga ursäkten formen av en ursäkt men saknar innehållet.",
+    "wrong": [
+     "Att fågelskrämmor skrämmer är inte det som jämförs. Det gäller formen, ”has the form of”.",
+     "",
+     "Texten säger senare att allmänheten inte alls låter sig luras.",
+     "”From a distance” gäller hur den ser ut, inte hur man bör be om ursäkt."
+    ],
+    "quote": "The sentence has the form of an apology in much the same way as a scarecrow has the form of a farmer.",
+    "level": 2
+   },
+   {
+    "question": "What does the writer suggest about the laws that protect doctors?",
+    "options": [
+     "They have made doctors less willing to admit their mistakes.",
+     "They were introduced mainly in order to save hospitals money.",
+     "They are well meant but leave out what matters most.",
+     "They show that lawyers have too much influence over medicine."
+    ],
+    "answer": 2,
+    "why": "Avsikten är human, men flera av lagarna skyddar bara medkänslan. Att säga varför det gick fel är fortfarande riskabelt, och det är just det patienterna vill veta.",
+    "wrong": [
+     "Texten säger att det är riskabelt att erkänna, men inte att lagarna har gjort läkarna mindre villiga.",
+     "Syftet kallas humant. Pengar nämns inte som skäl till lagarna.",
+     "",
+     "Juristerna sägs ha en poäng. Texten kritiserar inte deras inflytande över vården."
+    ],
+    "quote": "several of these laws protect only the expression of sympathy, not the admission of a mistake",
+    "level": 2
+   },
+   {
+    "question": "What does the writer mean by calling an apology ‘a piece of information’?",
+    "options": [
+     "It should establish what happened and who was responsible.",
+     "It should be put in writing so that it can be checked later.",
+     "It should explain the circumstances that led to the mistake.",
+     "It should tell the public how the speaker is feeling."
+    ],
+    "answer": 0,
+    "why": "En ursäkt ska visa att båda är överens om vad som hände, att det var fel och vem som gjorde det.",
+    "wrong": [
+     "",
+     "Texten säger inget om att ursäkten måste vara skriftlig.",
+     "Tvärtom ska den som talar ta på sig skulden och inte skylla på omständigheterna: ”you, not fate or circumstances, did it”.",
+     "Författaren säger uttryckligen att ursäkten inte är en uppvisning av känslor."
+    ],
+    "quote": "It tells the injured party that the two of you now agree about what took place, that the thing was wrong, and that you, not fate or circumstances, did it.",
+    "level": 2
+   },
+   {
+    "question": "Why, according to the text, do carefully prepared statements often fail?",
+    "options": [
+     "The public has heard too many of them to believe in any.",
+     "The advisers do not agree on which ingredients to use.",
+     "They promise improvements that are never carried out.",
+     "They improve the tone but not the content."
+    ],
+    "answer": 3,
+    "why": "Rådgivarna provar en varmare ton, men publiken lyssnar efter ett faktum och märker att det saknas.",
+    "wrong": [
+     "Texten talar om många ursäkter, men skälet som anges är att ett faktum saknas.",
+     "Alla de rekommenderade ingredienserna finns med. Någon oenighet nämns inte.",
+     "Uteblivna förbättringar nämns inte.",
+     ""
+    ],
+    "quote": "It is listening for a fact, and notices when the fact is missing.",
+    "level": 2
+   },
+   {
+    "question": "How does the writer respond to the objection in the last paragraph?",
+    "options": [
+     "By denying that anyone takes pleasure in seeing others humiliated.",
+     "By admitting that it is partly justified but not decisive.",
+     "By arguing that public punishment is sometimes necessary.",
+     "By claiming that evasive statements are usually the best choice."
+    ],
+    "answer": 1,
+    "why": "Författaren medger att det ibland är som ett offentligt straff, men vill inte låta de oförsonliga bestämma reglerna för alla andra.",
+    "wrong": [
+     "Författaren medger att vissa vill se någon förödmjukad.",
+     "",
+     "Författaren försvarar inte bestraffningen utan beklagar den.",
+     "Det undvikande svaret kallas nästan rimligt inför just den publiken, inte i allmänhet."
+    ],
+    "quote": "But it would be a pity to let them set the rules for everybody else.",
+    "level": 3
+   }
+  ]
+ },
+ {
+  "id": "l10a",
+  "part": "LÄS",
+  "kind": "short",
+  "title": "Rösten på bandet",
+  "topic": "Psykologi",
+  "text": "Nästan alla ryggar tillbaka första gången de hör sin egen röst inspelad. Den låter ljusare, tunnare och på något vis mer påträngande än den man känner. Vänner försäkrar att den låter precis som vanligt. Det gör den också, för dem.\n\nFörklaringen är enkel. När vi talar når ljudet våra öron på två vägar, dels genom luften som hos alla andra, dels inifrån, genom skallens ben. Benet leder de låga tonerna väl och ger rösten en fyllighet som ingen utanför huvudet någonsin har hört. Inspelningen tar bort den. Det vi hör på bandet är alltså inte en förvrängning av vår röst utan den röst som resten av världen har känt hela tiden.\n\nSå långt ljudet. Men skillnaden är inte så stor att den ensam kan förklara obehaget. Den som får höra en något ljusare version av en väns röst rycker på axlarna. Forskare har spelat upp inspelningar för försökspersoner utan att berätta att deras egen röst fanns med bland de andra. De som inte kände igen sig tyckte ofta bättre om den än andra lyssnare gjorde.\n\nDet tyder på att det inte är rösten vi har något emot utan upptäckten. På bandet finns dialekten vi trodde att vi hade lagt av med, tvekan som vi inte visste hördes och en iver som vi hade velat hålla för oss själva. I spegeln kan vi rätta till minen innan vi tittar. Inspelningen visar oss så som vi är medan vi har uppmärksamheten på annat, och det är så de flesta har lärt känna oss.",
+  "questions": [
+   {
+    "question": "Vad har den inspelade rösten gemensamt med den röst våra vänner hör?",
+    "options": [
+     "Båda saknar det ljud som leds genom skallens ben.",
+     "Båda återger de låga tonerna särskilt tydligt.",
+     "Båda förvrängs av luften på vägen till örat.",
+     "Båda låter olika beroende på vem som lyssnar."
+    ],
+    "answer": 0,
+    "why": "Benet ger rösten en fyllighet som ingen utanför huvudet hör. Den saknas både på inspelningen och i vännernas öron.",
+    "wrong": [
+     "",
+     "Det är tvärtom vi själva som hör de låga tonerna extra väl, genom benet.",
+     "Texten säger att inspelningen inte är någon förvrängning.",
+     "Vännerna och inspelningen ger samma röst. Det är bara vi själva som hör en annan."
+    ],
+    "quote": "den röst som resten av världen har känt hela tiden",
+    "level": 1
+   },
+   {
+    "question": "Vad är enligt texten den främsta orsaken till att vi ogillar att höra oss själva?",
+    "options": [
+     "Rösten låter ljusare än den gör när vi talar.",
+     "Vi jämför oss med människor som är vana vid att tala.",
+     "Vi får höra sidor av oss själva som vi inte har haft kontroll över.",
+     "Vi vet att andra bedömer oss hårdare än vi själva gör."
+    ],
+    "answer": 2,
+    "why": "Det är inte rösten utan upptäckten som stör: dialekten, tvekan och ivern som vi inte visste hördes.",
+    "wrong": [
+     "Skillnaden i ljud finns, men texten säger att den inte ensam kan förklara obehaget.",
+     "Någon sådan jämförelse nämns inte.",
+     "",
+     "Texten säger inget om att andra är hårdare. De som inte visste att det var de själva var till och med mer positiva än andra lyssnare."
+    ],
+    "quote": "Det tyder på att det inte är rösten vi har något emot utan upptäckten.",
+    "level": 2
+   }
+  ]
+ },
+ {
+  "id": "l10b",
+  "part": "LÄS",
+  "kind": "long",
+  "title": "Priset på en försening",
+  "topic": "Ekonomi",
+  "text": "I slutet av 1990-talet hade några förskolor i den israeliska staden Haifa ett problem som de flesta förskolor känner till. Föräldrar kom för sent för att hämta sina barn, och personalen fick stanna kvar och vänta. Två ekonomer föreslog ett försök. På en del av förskolorna infördes en avgift för den som kom mer än tio minuter efter stängning. Summan var blygsam men kännbar. Enligt all rimlighet borde förseningarna då ha minskat. De ökade i stället, och efter några veckor var de ungefär dubbelt så många som förut.\n\nResultatet har blivit en klassiker, och den vanliga tolkningen är lätt att följa. Före avgiften var en försening en fråga om hänsyn. Där satt en trött människa med jackan på och ens barn i knät, och det kändes i magen när man sprang uppför trappan. Efter avgiften var förseningen en tjänst med ett pris. Man köpte tjugo minuter till på kontoret, och den som betalar för något behöver inte skämmas. Avgiften hade inte lagts ovanpå det dåliga samvetet. Den hade ersatt det.\n\nMer tankeväckande är det som hände sedan. Efter knappt tre månader togs avgiften bort, och man kunde ha väntat sig att allt återgick till det gamla. Det gjorde det inte. Föräldrarna fortsatte att komma lika sent, nu utan att betala. Hänsynen kom inte tillbaka när priset försvann. Det är som om någon hade talat om för dem vad personalens kväll var värd och sedan satt ner beloppet till noll.\n\nBerättelsen har blivit ett vapen mot dem som tror att allt går att lösa med pengar, och den används ofta slarvigt. Den visar inte att avgifter saknar verkan. Hade det kostat tiotusen kronor att komma tio minuter för sent hade gården säkerligen varit tom på slaget. Den visar inte heller att föräldrar är själviska. Snarare visar den att de hade varit mer hänsynsfulla än någon hade insett, eftersom ingen hade lagt märke till vad som höll igen förrän det var borta. Skolan såg förseningarna. Den såg inte alla de gånger då någon hade avbrutit ett samtal, lämnat en matkasse i kön eller ringt en granne för att slippa låta en fröken vänta.\n\nJust därför är lärdomen svår att använda. Den säger att det finns en osynlig ordning som bär upp mycket av vardagen, och att den kan skadas av välmenande försök att stärka den. Men den säger inte var ordningen finns. På en arbetsplats där folk redan gör så lite de kan komma undan med finns kanske inget att förstöra, och där kan en bonus göra nytta. På en annan kan samma bonus få människor att fråga sig varför de hittills har hjälpt varandra gratis. Utifrån ser arbetsplatserna likadana ut. Skillnaden märks först efteråt.\n\nMan bör också akta sig för att göra pengarna till skurken i dramat. En avgift är inte bara ett belopp utan även ett meddelande, och samma belopp kan betyda olika saker. Säger man att pengarna är en ersättning till personalen för den tid de förlorar har man medgivit att tiden är deras. Säger man ingenting har man satt upp en prislapp. En lapp på dörren om att fröknarna också har barn att hämta hade antagligen gjort större nytta än avgiften och kostat mindre. Eller så hade den fungerat i två veckor. Det vet man inte, för det prövades aldrig.\n\nDen invändningen bör inte skymma hur ovanligt försöket var. De allra flesta regler av det här slaget införs utan att någon tar reda på hur det var förut eller låter några slippa dem för att kunna jämföra. Hade förskolorna bara satt upp sin avgift och sedan sett att många kom sent, hade de troligen dragit slutsatsen att den var för låg. De hade höjt den och varit övertygade om att de var på rätt väg. Kanske är detta försökets viktigaste bidrag: inte att det ger oss en regel om hur människor fungerar, utan att det visar hur lätt man hittar bevis för en regel som gör skada.",
+  "questions": [
+   {
+    "question": "Hur förklarar den vanliga tolkningen att förseningarna ökade?",
+    "options": [
+     "Föräldrarna protesterade mot en avgift som de fann orättvis.",
+     "Avgiften var så låg att de flesta inte lade märke till den.",
+     "Personalen slutade att påminna föräldrarna om stängningstiden.",
+     "Avgiften gjorde att föräldrarna inte längre behövde ha dåligt samvete."
+    ],
+    "answer": 3,
+    "why": "När förseningen fick ett pris blev den en tjänst man köpte. Den som betalar behöver inte skämmas.",
+    "wrong": [
+     "Ingen protest nämns. Föräldrarna betalade och kom sent.",
+     "Summan var blygsam men kännbar, så den märktes.",
+     "Något sådant står inte i texten.",
+     ""
+    ],
+    "quote": "Avgiften hade inte lagts ovanpå det dåliga samvetet. Den hade ersatt det.",
+    "level": 1
+   },
+   {
+    "question": "Vad menar författaren att försöket visar om föräldrarna?",
+    "options": [
+     "De hade ansträngt sig mer än någon hade förstått.",
+     "De brydde sig egentligen inte om personalens situation.",
+     "De var känsligare för priser än ekonomerna hade räknat med.",
+     "De skulle ha kommit för sent oavsett vad skolan gjorde."
+    ],
+    "answer": 0,
+    "why": "Ingen hade sett alla de gånger då föräldrar skyndade sig av hänsyn. Det märktes först när hänsynen var borta.",
+    "wrong": [
+     "",
+     "Tvärtom: försöket visar inte att föräldrar är själviska.",
+     "Det var inte priset i sig som drog upp förseningarna, utan att samvetet kopplades bort.",
+     "Förseningarna fördubblades efter avgiften, så skolans åtgärd spelade stor roll."
+    ],
+    "quote": "Snarare visar den att de hade varit mer hänsynsfulla än någon hade insett",
+    "level": 2
+   },
+   {
+    "question": "Varför är lärdomen enligt författaren svår att använda?",
+    "options": [
+     "Den bygger på ett försök som inte har gått att upprepa.",
+     "Man kan inte i förväg veta var det finns en hänsyn som kan gå förlorad.",
+     "Den gäller bara platser där människor känner varandra väl.",
+     "De som bestämmer vill sällan höra att pengar kan göra skada."
+    ],
+    "answer": 1,
+    "why": "Lärdomen säger att det finns en osynlig ordning men inte var. Skillnaden mellan två arbetsplatser märks först efteråt.",
+    "wrong": [
+     "Texten säger inget om att försöket har upprepats eller inte.",
+     "",
+     "Texten gör ingen sådan begränsning. Exemplet gäller arbetsplatser som ser likadana ut.",
+     "Beslutsfattares vilja att lyssna nämns inte."
+    ],
+    "quote": "Men den säger inte var ordningen finns.",
+    "level": 2
+   },
+   {
+    "question": "Vad hade förskolorna enligt sista stycket troligen gjort om de inte hade haft något att jämföra med?",
+    "options": [
+     "Tagit bort avgiften så snart som föräldrarna klagade.",
+     "Satt upp en lapp på dörren i stället för att ta ut en avgift.",
+     "Skärpt en åtgärd som i själva verket förvärrade problemet.",
+     "Slutat att räkna hur många föräldrar som kom för sent."
+    ],
+    "answer": 2,
+    "why": "De hade trott att avgiften var för låg och höjt den, övertygade om att de var på rätt väg.",
+    "wrong": [
+     "Klagomål nämns inte, och författaren tror att de hade höjt avgiften.",
+     "Lappen är författarens eget förslag tidigare i texten.",
+     "",
+     "Författaren skriver att de hade sett att många kom sent."
+    ],
+    "quote": "De hade höjt den och varit övertygade om att de var på rätt väg.",
+    "level": 2
+   }
+  ]
+ },
+ {
+  "id": "l10c",
+  "part": "LÄS",
+  "kind": "long",
+  "title": "Kilot som bantade",
+  "topic": "Fysik",
+  "text": "I ett valv utanför Paris ligger en metallcylinder, inte större än ett ägg, under tre glaskupor. Den tillverkades av platina och iridium på 1880-talet och var i hundratrettio år det viktigaste föremålet i världens alla köksvågar. Den vägde nämligen inte ungefär ett kilo, inte heller mycket exakt ett kilo. Den var kilot. Vad cylindern än vägde så var det per definition ett kilogram.\n\nOrdningen hade sina fördelar. Alla länder som anslöt sig fick en egen kopia, och med jämna mellanrum reste kopiorna till Paris för att jämföras med originalet. Men vid jämförelserna märkte man något oroande. Cylindrarna hade börjat väga olika. Skillnaden var i storleksordningen femtio miljondels gram, ungefär som ett fingeravtryck, och den hade växt fram under loppet av ett sekel. Man visste att originalet och kopiorna hade glidit isär. Vad man inte kunde veta var vilka som hade rört sig.\n\nEller rättare sagt: det visste man mycket väl, och det var det som var problemet. Enligt definitionen kunde originalet inte ändra sig. Hade det tappat några atomer när det tvättades innebar det att allt annat i universum hade blivit en aning tyngre, stjärnorna inräknade. Ingen trodde på detta. Men ingen kunde heller säga att det var fel utan att först säga vad ett kilo var, och svaret på den frågan låg under tre glaskupor.\n\nMan kan se det hela som en kuriositet, och för den som ska baka en sockerkaka är det inget annat. Det intressanta är vad det avslöjar om mätande. Att mäta är att jämföra, och varje jämförelse måste sluta någonstans, vid något som inte självt blir jämfört. Barnet som frågar hur vi vet att linjalen är tjugo centimeter kan hänvisas till en bättre linjal, och sedan till en ännu bättre. Men frågar det tillräckligt länge kommer man till en punkt där svaret är att vi har bestämt det. Där finns ingen säkerhet av samma slag som längre ner i kedjan. Där finns bara en överenskommelse, och förhoppningen att det man har kommit överens om ligger stilla.\n\nMeterns väg visar åt vilket håll utvecklingen gick. Även den var länge ett föremål i metall, men sedan 1983 bestäms den av hur långt ljuset hinner på en viss bråkdel av en sekund. Ljusets fart i vakuum är densamma i Paris och i Peking, den blir inte dammig, och ingen kan tappa den i golvet. Den som vill kontrollera sin meter behöver inte be om lov att få låsa upp ett valv. För kilot dröjde det längre, eftersom det krävdes mätningar av en noggrannhet som länge var utom räckhåll. Först i maj 2019 kopplades även det till en naturkonstant. Cylindern i valvet är sedan dess ett stycke metall som väger ungefär ett kilo. Den kan numera vägas som vilket annat föremål som helst, och det är kanske det egendomligaste som har hänt den.\n\nVid ceremonin talades det om att mänskligheten äntligen hade fått mått för alla tider och för alla folk. Orden var lånade från den franska revolutionen, då metersystemet föddes, och de är vackra. De är också en smula förrädiska. En naturkonstant tillhör visserligen ingen, men utrustningen som behövs för att utnyttja den finns bara på ett fåtal laboratorier. I praktiken har makten över kilot flyttats från ett valv till en handfull instrument, som inte står i de fattigaste länderna. Skillnaden är att det nu går att skaffa sig ett eget, om man har råd. Dörren är olåst. Trappan är fortfarande hög.\n\nDetta förringar inte vad som har åstadkommits. Snarare säger det något om vad framsteg av det här slaget består i. Ingen vara i affären kostar mindre än förut, ingen har gått ner i vikt, och de allra flesta har aldrig hört talas om saken. En förändring av grunden är lyckad när ingen i huset märker den. Forskarna hade ägnat årtionden åt att det nya kilot skulle bli så likt det gamla som någonsin var möjligt. Det är inte många yrkesgrupper som firar med champagne att allt är precis som i går.",
+  "questions": [
+   {
+    "question": "Varför kunde man inte säga att cylindern i Paris hade blivit lättare?",
+    "options": [
+     "Vågarna var inte tillräckligt noggranna för att visa det.",
+     "Den var själv det som bestämde vad ett kilo är.",
+     "Kopiorna hade förvarats under sämre förhållanden.",
+     "Skillnaden var för liten för att ha någon betydelse."
+    ],
+    "answer": 1,
+    "why": "Originalet var kilot per definition. Hade det tappat atomer hade allt annat i så fall blivit tyngre, hur orimligt det än låter.",
+    "wrong": [
+     "Vågarna kunde visa att cylindrarna vägde olika, till och med så lite som ett fingeravtryck.",
+     "",
+     "Förvaringen av kopiorna nämns inte som förklaring.",
+     "Skillnaden var liten men oroande. Hindret låg i definitionen."
+    ],
+    "quote": "Vad cylindern än vägde så var det per definition ett kilogram.",
+    "level": 1
+   },
+   {
+    "question": "Vad vill författaren säga med exemplet om barnet och linjalen?",
+    "options": [
+     "Att barn ofta ställer frågor som vetenskapen inte har svar på.",
+     "Att enkla mätredskap blir mindre exakta med tiden.",
+     "Att allt mätande till sist vilar på något man har bestämt.",
+     "Att noggranna mått kräver allt dyrare utrustning."
+    ],
+    "answer": 2,
+    "why": "Varje linjal kan kontrolleras mot en bättre, men till slut kommer man till en punkt där svaret är att vi har bestämt det.",
+    "wrong": [
+     "Det finns ett svar, men det är en överenskommelse och inte en mätning.",
+     "Det handlar om vad måtten vilar på, inte om att redskapen slits.",
+     "",
+     "Kostnaden för utrustning tas upp senare och hör inte till det här exemplet."
+    ],
+    "quote": "Men frågar det tillräckligt länge kommer man till en punkt där svaret är att vi har bestämt det.",
+    "level": 2
+   },
+   {
+    "question": "Vad syftar ”Trappan är fortfarande hög” på?",
+    "options": [
+     "Att det tar lång tid innan alla länder har godkänt den nya definitionen.",
+     "Att det gamla kilot fortfarande förvaras så att få kan komma åt det.",
+     "Att den nya definitionen är svår att förklara för en bredare allmänhet.",
+     "Att det krävs resurser som många saknar för att kunna använda den nya definitionen."
+    ],
+    "answer": 3,
+    "why": "Naturkonstanten är fri för alla, men utrustningen är dyr och finns bara på ett fåtal laboratorier. Dörren är öppen, men det är svårt att nå den.",
+    "wrong": [
+     "Något motstånd från enskilda länder nämns inte.",
+     "Det gamla kilot styr inte längre något. ”Dörren är olåst” gäller den nya definitionen.",
+     "Hur svår definitionen är att förklara nämns inte här.",
+     ""
+    ],
+    "quote": "Skillnaden är att det nu går att skaffa sig ett eget, om man har råd.",
+    "level": 2
+   },
+   {
+    "question": "Hur ser författaren på att så få har lagt märke till förändringen?",
+    "options": [
+     "Som ett tecken på att den har lyckats.",
+     "Som ett bevis på att den var onödig.",
+     "Som en följd av att forskarna har varit för tystlåtna.",
+     "Som en orättvisa mot dem som har arbetat med den."
+    ],
+    "answer": 0,
+    "why": "En förändring av grunden är lyckad när ingen i huset märker den. Forskarnas mål var att det nya kilot skulle likna det gamla.",
+    "wrong": [
+     "",
+     "Författaren säger att det inte förringar vad som har åstadkommits.",
+     "Texten kritiserar inte forskarna för att ha informerat för lite.",
+     "Författaren skämtar om att de firar att allt är som i går, men beklagar det inte."
+    ],
+    "quote": "En förändring av grunden är lyckad när ingen i huset märker den.",
+    "level": 2
+   }
+  ]
+ },
+ {
+  "id": "e10a",
+  "part": "ELF",
+  "kind": "short",
+  "title": "I Have Read and Agree",
+  "topic": "Juridik",
+  "text": "Several researchers have amused themselves by hiding absurd conditions in the small print that we accept before using a website. In one such experiment most of the participants happily promised to hand over their first-born child. The usual moral is that people are careless. But consider the alternative. Somebody who conscientiously read every agreement placed in front of them would have little time left for anything else, and at the end of it would still have only two choices: to accept or to go without. It is odd to call it carelessness when people decline to study a text they have no power to change. The ones who know perfectly well that nobody reads these documents are the companies that go on writing them.",
+  "questions": [
+   {
+    "question": "What is the writer’s view of people who do not read the agreements?",
+    "options": [
+     "They deserve the consequences of their laziness.",
+     "They would read them if the language were simpler.",
+     "They behave quite sensibly in the circumstances.",
+     "They are proud of having tricked the companies."
+    ],
+    "answer": 2,
+    "why": "Den som läste allt skulle inte hinna annat och ändå bara kunna tacka ja eller nej. Därför är det konstigt att kalla det slarv.",
+    "wrong": [
+     "”The usual moral is that people are careless”, men författaren säger emot den.",
+     "Språket i avtalen nämns inte. Problemet är tiden och att man inget kan ändra.",
+     "",
+     "Ingen lurar företagen. De vet mycket väl att ingen läser."
+    ],
+    "quote": "It is odd to call it carelessness when people decline to study a text they have no power to change.",
+    "level": 1
+   }
+  ]
+ },
+ {
+  "id": "e10b",
+  "part": "ELF",
+  "kind": "short",
+  "title": "What to Call a Storm",
+  "topic": "Språk",
+  "text": "Storms used to be known by the damage they had done, or by the saint’s day on which they arrived. Today they are given names in advance, from an alphabetical list, before they have so much as lifted a roof tile. Forecasters defend the custom on practical grounds: a name is easier to remember than a set of coordinates, and people are more inclined to follow a warning about something they can talk about. No doubt that is true. But a name also does something to the weather itself. Three days of ordinary wind and rain, which our grandparents would have called November, now has a character, a career and a place in the headlines. One wonders how many of these storms would have been noticed had they not been introduced.",
+  "questions": [
+   {
+    "question": "What is the writer’s reservation about naming storms?",
+    "options": [
+     "The names make dangerous weather sound harmless.",
+     "It makes unremarkable weather seem like an event.",
+     "The alphabetical list is confusing for the public.",
+     "It has caused people to ignore official warnings."
+    ],
+    "answer": 1,
+    "why": "Några dagars vanligt regn och blåst, som förr bara var november, får nu en personlighet och en plats i rubrikerna.",
+    "wrong": [
+     "Det är tvärtom så att vanligt väder låter märkvärdigare än det är.",
+     "",
+     "Listan nämns utan kritik.",
+     "Författaren medger att namn nog får fler att följa varningarna."
+    ],
+    "quote": "Three days of ordinary wind and rain, which our grandparents would have called November, now has a character, a career and a place in the headlines.",
+    "level": 2
+   }
+  ]
+ },
+ {
+  "id": "e10c",
+  "part": "ELF",
+  "kind": "short",
+  "title": "A Drawerful of Good Ideas",
+  "topic": "Ekonomi",
+  "text": "Visitors to a certain kind of old-fashioned kitchen may have noticed that the cook owns a drawerful of gadgets and uses about three of them. The egg slicer, the cherry stoner and the device for separating yolks lie undisturbed beside the knife that does all their work. It is tempting to laugh at the purchases. Yet none of them was foolish on the day it was made. Each gadget solves a problem perfectly; it is only that the problem arises twice a year, and that finding the solution takes longer than managing without it. Shops sell us the minute we shall save. They are less eager to mention the ten we shall spend looking for it.",
+  "questions": [
+   {
+    "question": "What does the writer say about the gadgets?",
+    "options": [
+     "They do their job, but too rarely to be worth it.",
+     "They are of poorer quality than an ordinary knife.",
+     "They are bought mainly in order to impress guests.",
+     "They save time once the cook has learnt to use them."
+    ],
+    "answer": 0,
+    "why": "Varje redskap löser sitt problem perfekt, men problemet uppstår två gånger om året och det tar längre tid att leta fram lösningen.",
+    "wrong": [
+     "",
+     "Texten säger att de löser problemet perfekt.",
+     "Några gäster att imponera på nämns inte.",
+     "Tvärtom går det åt mer tid att leta än man sparar."
+    ],
+    "quote": "it is only that the problem arises twice a year, and that finding the solution takes longer than managing without it",
+    "level": 1
+   }
+  ]
+ },
+ {
+  "id": "e10d",
+  "part": "ELF",
+  "kind": "long",
+  "title": "Whose Ruin Is It?",
+  "topic": "Arkeologi",
+  "text": "Most of the ruins we visit are, to a greater or lesser degree, new. Columns have been picked up and stood on their ends again, gaps filled, walls straightened, lawns laid. The visitor who sighs at the work of time is as a rule also admiring the work of a restorer, and is seldom told so. This is not necessarily a scandal. Left entirely to themselves, ruins do not stay picturesque. They turn into heaps, and nobody buys a ticket to see a heap. The question is not whether to interfere, but when to stop.\n\nThe classic case of somebody who did not stop is Sir Arthur Evans. In 1900 he began to dig at Knossos in Crete, on land that he had bought, and discovered the remains of a vast palace some three and a half thousand years old. Its upper floors had rested on wooden columns, which had long since perished. As the excavation proceeded, the floors threatened to come down. Evans first had the missing columns replaced in wood, which rotted, and later in concrete, which did not. So far he had done what any responsible excavator would have done. But concrete is an encouraging material. Over the following decades staircases rose, whole rooms were completed, and columns were painted a confident red. Scraps of plaster, some no larger than a hand, were extended by a gifted artist into full-length princes and dancing ladies. What began as support had become a proposal, and what began as a proposal became, for most of the world, simply what Knossos looks like.\n\nCritics were not slow to respond. The novelist Evelyn Waugh, who saw the paintings in the 1920s, remarked that the restorers seemed to have been influenced by the covers of a well-known fashion magazine. It was a cruel observation, and a shrewd one. The figures do have something of the period about them, namely the period of the restorers. One of the most famous, a young man with a crown of lilies, is now widely suspected of having been put together from pieces belonging to more than one figure. He appears on postcards, on ferries and on jars of honey. It would take more than a scholarly article to dethrone him.\n\nThe modern rule, laid down in international charters since the 1960s, is that a restorer must stop where guesswork begins, and that whatever is added must be possible to tell apart from the original. It is a sound rule and has spared us many a red column. It should be recognised, however, that it is a rule for people who can already see. An archaeologist looks at a row of low stones and perceives a granary. The rest of us perceive a row of low stones, and consult our watches. Something of the kind may be observed at any scrupulously treated site: the experts are delighted, the information board is excellent, and the visitors are in the café. Evans, whatever his sins, knew that a building which cannot be imagined has in a sense not been found.\n\nNor should we be too certain that restraint is the same thing as neutrality. To leave a ruin exactly as it was on the day the diggers went home is also to choose a date. Many Greek temples served for centuries as churches or mosques, and had houses built against their walls, before the nineteenth century decided that all this was rubbish and carried it away in order to get at the real thing. What we call the untouched original is thus often the result of a very thorough cleaning. Every generation has cleared away whatever the previous one had been mistaken enough to add, and has been quite confident that its own work consisted in adding nothing.\n\nTechnology now offers a way out, or seems to. Hold up a telephone in front of the stones and the granary rises on the screen, complete with roof and grain, and vanishes again without having disturbed a pebble. Rival theories can be shown one after the other. Evans would have loved it. The danger is no longer to the stones. It is, as it was a hundred years ago, that a picture is so much easier to remember than the word ‘perhaps’, and that ‘perhaps’ has never yet been printed on a jar of honey.",
+  "questions": [
+   {
+    "question": "What does the writer say in the first paragraph about visitors to ruins?",
+    "options": [
+     "They are usually disappointed by what they find.",
+     "They would rather see ruins that have not been restored.",
+     "They do more damage to the ruins than time does.",
+     "They are often unaware of how much has been restored."
+    ],
+    "answer": 3,
+    "why": "Besökaren beundrar tidens verk men ser i själva verket ofta en restaurerares arbete, och får sällan veta det.",
+    "wrong": [
+     "Besökaren suckar av beundran, inte av besvikelse.",
+     "Texten säger att ingen skulle köpa biljett till en hög med sten.",
+     "Att besökarna skadar ruinerna nämns inte.",
+     ""
+    ],
+    "quote": "The visitor who sighs at the work of time is as a rule also admiring the work of a restorer, and is seldom told so.",
+    "level": 1
+   },
+   {
+    "question": "What is meant by ‘concrete is an encouraging material’?",
+    "options": [
+     "Its strength tempted Evans to build more than was needed.",
+     "It gave the workers confidence that the site was safe.",
+     "It was cheap enough for Evans to use as he pleased.",
+     "It resembled the materials the Minoans themselves had used."
+    ],
+    "answer": 0,
+    "why": "Betongen höll, och det som började som stöd växte till trappor och hela rum. Materialet lockade honom att fortsätta.",
+    "wrong": [
+     "",
+     "Uttrycket gäller vad som sedan byggdes, inte arbetarnas trygghet.",
+     "Priset nämns inte.",
+     "De ursprungliga pelarna var av trä."
+    ],
+    "quote": "Over the following decades staircases rose, whole rooms were completed, and columns were painted a confident red.",
+    "level": 2
+   },
+   {
+    "question": "Why does the writer mention postcards, ferries and jars of honey?",
+    "options": [
+     "To show that Crete has profited from the work of Evans.",
+     "To criticise the way in which tourists treat ancient art.",
+     "To show how firmly a doubtful image has become established.",
+     "To prove that the figure with the lilies is a modern forgery."
+    ],
+    "answer": 2,
+    "why": "Figuren är troligen hopsatt av delar från flera, men bilden finns överallt. Det krävs mer än en vetenskaplig artikel för att rubba den.",
+    "wrong": [
+     "Kretas inkomster nämns inte.",
+     "Det är bildens spridning som är poängen, inte turisternas beteende.",
+     "",
+     "Den misstänks vara fel hopsatt av äkta delar. Texten kallar den inte en förfalskning."
+    ],
+    "quote": "It would take more than a scholarly article to dethrone him.",
+    "level": 2
+   },
+   {
+    "question": "What problem does the writer see with the modern rule?",
+    "options": [
+     "It is too vague to be followed by restorers.",
+     "It has come too late to save the most important sites.",
+     "It is ignored in countries that depend on tourism.",
+     "It leaves ordinary visitors with little to look at."
+    ],
+    "answer": 3,
+    "why": "Regeln passar den som redan kan se. Arkeologen ser ett sädesmagasin, men vi andra ser en rad låga stenar och tittar på klockan.",
+    "wrong": [
+     "Regeln kallas sund, och texten säger inte att den är otydlig.",
+     "Den har tvärtom ”spared us many a red column”.",
+     "Något sådant står inte i texten.",
+     ""
+    ],
+    "quote": "it is a rule for people who can already see",
+    "level": 2
+   },
+   {
+    "question": "What point is made with the example of the Greek temples?",
+    "options": [
+     "Religious buildings are especially difficult to restore.",
+     "What looks like an untouched ruin may itself be the product of choices.",
+     "The nineteenth century showed greater respect for history than we do.",
+     "Later additions are often more valuable than the original building."
+    ],
+    "answer": 1,
+    "why": "Tillbyggnaderna från senare århundraden städades bort. Det vi kallar orört är alltså resultatet av ett val om vad som skulle räknas.",
+    "wrong": [
+     "Templen blev kyrkor och moskéer, men svårigheten att restaurera dem tas inte upp.",
+     "",
+     "1800-talet beskrivs tvärtom som säkert på att allt senare var skräp.",
+     "Författaren jämför inte värdet. Poängen är att något har valts bort."
+    ],
+    "quote": "What we call the untouched original is thus often the result of a very thorough cleaning.",
+    "level": 3
+   }
+  ]
+ },
+ {
+  "id": "e10e",
+  "part": "ELF",
+  "kind": "short",
+  "title": "The Price of a Scarf",
+  "topic": "Vardagsliv",
+  "text": "Economists have long been puzzled by presents. If I spend twenty pounds on a scarf that you would never have paid more than ten for, then ten pounds have in effect been thrown on the fire, and you would have been better off had I simply handed you the money. The reasoning is flawless, and anyone who has acted on it at a birthday will know how it is received. For the present was never meant to be an efficient way of moving scarves about. It is evidence: that somebody went out in the rain, stood in a shop and tried to picture your neck. Cash would prove only that they had remembered the date. Judged as evidence, even an ugly scarf may be worth more than it cost.",
+  "questions": [
+   {
+    "question": "What is the writer’s attitude to the economists’ argument?",
+    "options": [
+     "It is based on incorrect figures.",
+     "It is logical but misses the point of giving.",
+     "It should be applied to birthdays more often.",
+     "It proves that people choose presents badly."
+    ],
+    "answer": 1,
+    "why": "Resonemanget kallas felfritt, men presenten är ett bevis på omtanke och inte ett sätt att flytta varor.",
+    "wrong": [
+     "Texten säger ”The reasoning is flawless”.",
+     "",
+     "Den som har provat vet hur det tas emot, alltså illa.",
+     "Även en ful halsduk kan vara värd mer än den kostade, enligt författaren."
+    ],
+    "quote": "the present was never meant to be an efficient way of moving scarves about",
+    "level": 2
+   }
+  ]
+ },
+ {
+  "id": "e10f",
+  "part": "ELF",
+  "kind": "short",
+  "title": "As Wise as an Owl",
+  "topic": "Djur",
+  "text": "The owl owes its reputation for wisdom chiefly to its face. Most birds have their eyes at the sides of the head; the owl’s are placed in front, like ours, and since they cannot be moved in their sockets it must turn its whole head to look at us, which it does slowly and with every appearance of having considered the matter. In fact a large part of its small skull is taken up by those magnificent eyes, leaving no great amount of room for reflection. Crows, which nobody has ever put on the cover of a school-book, solve puzzles that defeat many mammals. But the crow has shifty eyes and hops. We are, it appears, no better at judging birds than we are at judging people.",
+  "questions": [
+   {
+    "question": "What is the writer’s main point?",
+    "options": [
+     "We tend to mistake appearance for ability.",
+     "Owls are more intelligent than is often believed.",
+     "Crows deserve better protection than they get.",
+     "Birds with large eyes have superior eyesight."
+    ],
+    "answer": 0,
+    "why": "Ugglan ser klok ut och kråkan ser opålitlig ut, men det är kråkan som löser problem. Vi dömer efter utseendet, även när det gäller människor.",
+    "wrong": [
+     "",
+     "Tvärtom: skallen har inte mycket plats över för eftertanke.",
+     "Kråkans skydd nämns inte. Det handlar om dess rykte.",
+     "Ögonen beskrivs som praktfulla, men synen är inte det texten vill säga något om."
+    ],
+    "quote": "We are, it appears, no better at judging birds than we are at judging people.",
+    "level": 1
+   }
+  ]
  }
 ]
