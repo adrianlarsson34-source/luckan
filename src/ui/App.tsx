@@ -62,7 +62,7 @@ const SECTIONS: { name: string; short?: string; first: View; pages: View[] }[] =
 ];
 
 /** Where the time counts as practice. */
-const PRACTISING: readonly View[] = ["trana", "prov", "dagens", "ordkort", "ordtest", "las", "elf", "helprov", "tavla"];
+const PRACTISING: readonly View[] = ["trana", "prov", "dagens", "ordkort", "ordtest", "ordled", "las", "elf", "helprov", "tavla"];
 /** Leads to a round with questions that were missed. */
 const AGAIN = "#trana/missade";
 const READING: readonly View[] = ["las", "elf"];
@@ -195,6 +195,11 @@ export function App() {
   const [filter, setFilter] = useStored<Filter>("luckan.filter", { gaps: 0, level: 0 }, isFilter);
   const [practice, setPractice] = useStored<Session | null>("luckan.practice", null, isSession);
   const [exam, setExam] = useStored<Session | null>("luckan.exam", null, isSession);
+
+  // Someone may come straight to a part of a page through a link. After a reload the browser has already gone back to the right place.
+  useEffect(() => {
+    if (!scrollY) toPart();
+  }, []);
 
   useEffect(() => {
     let shown = -Infinity;
