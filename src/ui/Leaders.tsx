@@ -1,6 +1,7 @@
-import { useEffect, useState, type CSSProperties, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { LISTED, LONGEST_NAME, SHOWN, type BoardAnswer } from "../core/board.ts";
 import { durationText } from "../core/days.ts";
+import { BeadBar } from "./BeadBar.tsx";
 import { Remark } from "./Remark.tsx";
 import { ask, useAccount } from "./sync.ts";
 
@@ -28,10 +29,11 @@ export function TopThree() {
   const { top, me } = board;
   const rows = top.slice(0, 3).map((one, i) => ({ ...one, place: i + 1 }));
   if (me?.place && me.place > 3) rows.push({ name: me.name, seconds: me.seconds, place: me.place });
+  const most = Math.max(1, ...rows.map(({ seconds }) => seconds));
   return (
     <section className="top-three" aria-labelledby="top-three">
       <h2 id="top-three">Pluggat mest i veckan</h2>
-      {rows.length > 0 && <ol>{rows.map(({ name, seconds, place }) => <li key={name} className={name === me?.name ? "mine" : undefined}><i>{place}</i><b>{name}</b><span>{durationText(seconds)}</span></li>)}</ol>}
+      {rows.length > 0 && <ol>{rows.map(({ name, seconds, place }) => <li key={name} className={name === me?.name ? "mine" : undefined}><i>{place}</i><b>{name}</b><BeadBar share={seconds / most} own={me ? name === me.name : place === 1} /><span>{durationText(seconds)}</span></li>)}</ol>}
       <a href="#topplista">{me ? "Se hela listan" : rows.length ? "Var med på listan" : "Bli den första på listan"}</a>
     </section>
   );
@@ -74,9 +76,9 @@ export function Leaders() {
       {top.length > 0 ? (
         <ol>
           {shown.map(({ name, seconds }, i) => (
-            <li key={name} className={name === me?.name ? "mine" : undefined}><i>{i + 1}</i><b>{name}</b><div className="track-row" style={{ "--share": seconds / most } as CSSProperties} /><span>{durationText(seconds)}</span></li>
+            <li key={name} className={name === me?.name ? "mine" : undefined}><i>{i + 1}</i><b>{name}</b><BeadBar share={seconds / most} own={me ? name === me.name : !i} /><span>{durationText(seconds)}</span></li>
           ))}
-          {outside && <li className="mine"><i>{me.place ?? "–"}</i><b>{me.name}</b><div className="track-row" style={{ "--share": me.seconds / most } as CSSProperties} /><span>{durationText(me.seconds)}</span></li>}
+          {outside && <li className="mine"><i>{me.place ?? "–"}</i><b>{me.name}</b><BeadBar share={me.seconds / most} own={true} /><span>{durationText(me.seconds)}</span></li>}
         </ol>
       ) : <p>{me ? "Ingen har pluggat än den här veckan. Bli den första." : "Ingen är med än den här veckan. Bli den första."}</p>}
       {top.length > SHOWN && <button type="button" className="quiet" aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Visa färre" : "Visa fler"}</button>}

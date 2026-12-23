@@ -207,8 +207,8 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
   /** The number of pixels goes down where the drawing is slow. */
   let [detail, pause] = [1, 0];
   let [rolling, rolled] = [false, 0];
-  /** How far the globe had rolled in the last picture. */
-  let before = 0;
+  /** How far the globe had rolled in the last picture. Below the globe it counts as having rolled all the way, so that scrolling up and down there does not jolt the page. */
+  let before = 1;
   const waves = new Map<Element, Vec>();
 
   const fibonacci = (i: number): Vec => {
@@ -351,7 +351,7 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
     const centre: Vec = [x, here.y + (there.y - here.y) * travel, 0];
     const rollBy = (x - here.x) / (size || 1);
     if (isGlobe && !still && before < WALL && travel >= WALL && grow === 1) shake();
-    before = travel;
+    before = isGlobe ? travel : 1;
     const tumble = narrow && isGlobe ? travel * 5 : 0;
     rolling = travel > 0;
     if (Math.abs(rollBy + tumble - rolled) > 0.16) {

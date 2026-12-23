@@ -20,9 +20,9 @@
 .globe-top { display: grid; grid-template-rows: 1fr auto; min-height: calc(100svh - 74px); padding-bottom: 20px; }
 .globe-top .two { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); }
 /* The three who have practised most, on the first screen */
-.top-three { max-width: 430px; margin-top: 26px; }
+.top-three { max-width: 540px; margin-top: 26px; }
 .top-three h2 { font: 500 16px/1.4 var(--text, inherit); letter-spacing: 0; color: var(--soft); }
-.top-three li { display: grid; grid-template-columns: 1.4em minmax(0, 1fr) auto; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--hair); font-size: 17px; }
+.top-three li { display: grid; grid-template-columns: 1.2em minmax(0, 6.5em) minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 4px 0; border-bottom: 1px solid var(--hair); font-size: 17px; }
 .top-three li i { font-style: normal; color: var(--sun); font-weight: 600; }
 .top-three li b { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .top-three li span { color: var(--soft); font-variant-numeric: tabular-nums; }
@@ -129,7 +129,7 @@
 .leaders li b { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .leaders li span { text-align: right; color: var(--soft); font-variant-numeric: tabular-nums; }
 .leaders .mine b { text-decoration: underline; text-decoration-color: var(--sun); text-decoration-thickness: 3px; text-underline-offset: 6px; }
-.track-row { height: 14px; border-radius: 3px; background: linear-gradient(var(--sun), var(--sun)) no-repeat 0 / calc(var(--share) * 100%) 100%; }
+.bead-bar { display: block; width: 100%; height: 34px; }
 .leaders > div { display: grid; gap: 14px; justify-items: start; }
 .leaders > div > ol { width: 100%; }
 .leaders form { display: grid; gap: 8px; max-width: 620px; }
@@ -202,7 +202,7 @@ body:has(.intro) :is(.top, .foot) { display: none; }
   .agenda { margin-top: 26px; }
   .agenda li a { min-height: 74px; }
   .leaders li { grid-template-columns: 1.4em minmax(0, 1fr) auto; gap: 4px 12px; padding: 12px 0; }
-  .leaders .track-row { grid-column: 1 / -1; grid-row: 2; height: 10px; }
+  .leaders .bead-bar { grid-column: 1 / -1; grid-row: 2; height: 28px; }
 }
 @media (max-width: 699px) {
   /* The globe and the numbers side by side, so that the button is in view. */
