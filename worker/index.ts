@@ -1,4 +1,5 @@
 import { tidyName, tidyRemark, weekSeconds } from "../src/core/board.ts";
+import { networkOf } from "../src/core/network.ts";
 import type { SyncAnswer } from "../src/core/sync.ts";
 import { periodsOf, swedishDay } from "../src/core/visits.ts";
 import type { Remark } from "./board.ts";
@@ -42,7 +43,7 @@ const boxWith = (env: Env, id: string) => {
 /** How many attempts one sender may make in a quarter of an hour. A whole school can share an address, so there is plenty of room. */
 const MOST = { box: 600, login: 60, account: 60, owner: 10 } as const;
 /** A fingerprint of the address someone writes from. It is never saved. */
-const sender = (request: Request) => digest(request.headers.get("cf-connecting-ip") ?? "");
+const sender = (request: Request) => digest(networkOf(request.headers.get("cf-connecting-ip") ?? ""));
 const allow = async (request: Request, env: Env, what: keyof typeof MOST) => inbox(env).allow(what, await sender(request), MOST[what]);
 
 /** The text of a request, or null if it is too long, whatever the sender says about its length. */
@@ -125,6 +126,8 @@ async function stopOthers(request: Request, env: Env): Promise<Response | null> 
   const [, given] = /^Basic (.+)$/.exec(request.headers.get("authorization") ?? "") ?? [];
   if (!env.INBOX_PASSWORD) return refuse("not_found", 404);
   if (!given) return locked();
+  // Counted before the password is looked at, so that not even the right one works for someone who has guessed too often.
+  if (!(await allow(request, env, "owner"))) return new Response(TOO_MANY, { status: 429, headers: plain });
   let password = "";
   try {
     password = atob(given).split(":").slice(1).join(":");
@@ -132,8 +135,9 @@ async function stopOthers(request: Request, env: Env): Promise<Response | null> 
     // Counts as a wrong one.
   }
   // Fingerprints take equally long to compare whatever was typed.
-  if ((await digest(password)) === (await digest(env.INBOX_PASSWORD))) return null;
-  return (await allow(request, env, "owner")) ? locked() : new Response(TOO_MANY, { status: 429, headers: plain });
+  if ((await digest(password)) !== (await digest(env.INBOX_PASSWORD))) return locked();
+  await inbox(env).forgive("owner", await sender(request));
+  return null;
 }
 
 const PAGE = { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff", "referrer-policy": "same-origin", "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'" };

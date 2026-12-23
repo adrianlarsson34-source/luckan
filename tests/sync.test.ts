@@ -247,7 +247,9 @@ describe("protection", () => {
     const answers = [];
     for (let i = 0; i < 12; i++) answers.push((await guess()).status);
     expect(answers).toEqual([...Array<number>(10).fill(401), 429, 429]);
-    expect((await ask("/inkorg", { headers: { ...OWNER, "cf-connecting-ip": "192.0.2.1" } })).status).toBe(200);
+    // Otherwise the guessing could go on until the right one opens the page.
+    expect((await ask("/inkorg", { headers: { ...OWNER, "cf-connecting-ip": "192.0.2.1" } })).status).toBe(429);
+    for (let i = 0; i < 12; i++) expect((await ask("/inkorg", { headers: { ...OWNER, "cf-connecting-ip": "192.0.2.4" } })).status).toBe(200);
   });
 
   it("stops someone who tries many names from the same place, but nobody else", async () => {
@@ -255,6 +257,9 @@ describe("protection", () => {
     const answers = await Promise.all(Array.from({ length: 70 }, (_, i) => attempt(i, "192.0.2.2")));
     expect(answers.filter((status) => status === 429)).toHaveLength(10);
     expect(await attempt(99, "192.0.2.3")).toBe(401);
+    // One connection has any number of IPv6 addresses.
+    const moving = await Promise.all(Array.from({ length: 70 }, (_, i) => attempt(i, `2001:db8:1:2::${i + 1}`)));
+    expect(moving.filter((status) => status === 429)).toHaveLength(10);
   });
 
   it("logs out other browsers when the password is changed", async () => {

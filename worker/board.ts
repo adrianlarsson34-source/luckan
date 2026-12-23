@@ -133,6 +133,11 @@ export class Inbox extends DurableObject {
     return true;
   }
 
+  /** Starts the count over, for someone who turned out to know the password. */
+  forgive(what: string, from: string) {
+    this.tries.delete(`${what} ${from}`);
+  }
+
   read(): Remark[] {
     this.tidy();
     return this.ctx.storage.sql.exec<Remark & Record<string, SqlStorageValue>>("SELECT id, at, text, page FROM remarks ORDER BY id DESC LIMIT 500").toArray();

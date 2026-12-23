@@ -70,7 +70,7 @@ Webbläsare kan kasta det en sida har sparat, Safari redan efter en vecka. Därf
 - Når sidan inte servern fungerar den ändå och skickar det som väntar senare.
 - `/antal` visar hur många webbläsare som har använts för att öva, utan att veta vilka. `/inkorg` visar fel och tips. Båda kräver lösenordet `INBOX_PASSWORD`, som bara finns i Cloudflare.
 
-`npm run dev:server` kör allt på den egna datorn. På Cloudflare: byggkommando `npm run build:server`, publiceringskommando `npx wrangler deploy`. Utan `VITE_SYNC` byggs sidan som förut, utan server.
+`npm run dev:server` kör allt på den egna datorn. På Cloudflare: byggkommando `npm run build:server` (kör testerna först, så att en trasig version inte publiceras), publiceringskommando `npx wrangler deploy`. Utan `VITE_SYNC` byggs sidan som förut, utan server.
 
 ## Kom igång
 
