@@ -844,8 +844,19 @@ body .pass:has(> .level) .paper:not(:has(.read)) > footer { position: static; }
 .pair .option small { font-size: 15px; font-weight: 400; }
 .pair .verdict { min-height: 4.5em; }
 .english .passage b { padding: 0 6px; border-radius: 6px; background: var(--sun-soft, #fbe8c8); font-weight: 600; }
-.at-work .pair > footer { position: static; margin: 0; padding: 0; background: none; }
-.at-work .pair > footer::before { content: none; }
+@media (min-width: 761px) {
+  .at-work .pair > footer { position: static; }
+  .at-work .pair > footer::before { content: none; }
+}
+@media (max-width: 760px) {
+  /* The button stays above the menu here too, and its background ends where the card does. */
+  .at-work .pair { --under: var(--card); overflow: clip; }
+  .at-work .pair { gap: 14px; padding-top: 16px; }
+  .at-work .pair > footer { justify-content: end; }
+  .at-work .pair .passage { font-size: 21px; line-height: 1.38; }
+  .at-work .pair .option span { font-size: 18px; }
+  .at-work .pair .verdict { min-height: 4em; }
+}
 .all-pairs summary { min-height: 44px; font-weight: 600; cursor: pointer; }
 .all-pairs dd + dt { margin-top: 8px; }
 
@@ -917,7 +928,7 @@ ul.advice li::before { content: ""; position: absolute; left: 0; top: 9px; width
   .at-work .options { gap: 6px; }
   .at-work .option { min-height: 50px; padding-block: 5px; }
   /* The tab above already says that this is a test. */
-  .at-work > h1:has(+ .desk:not(.solo)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .at-work > h1:has(+ .pair), .at-work > h1:has(+ .desk:not(.solo)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .flip > .missed { inset: auto 12px 142px; }
   .flip:has(> .missed) .back { padding-bottom: 184px; }
 }
