@@ -6,7 +6,7 @@ import type { MekItem } from "../core/types.ts";
 import { glossaryOf, type Word, type WordResults } from "../core/words.ts";
 import { Bars } from "./Bars.tsx";
 import { Confirm } from "./Confirm.tsx";
-import { Compared, PractiseDays } from "./Overview.tsx";
+import { Compared } from "./Overview.tsx";
 import { rangeText, Scale, type Part } from "./Scale.tsx";
 import { firstReadingTries, isPassResults, PASS_RESULTS_KEY, READING_RESULTS_KEY, sum, type PassResult } from "./run.ts";
 import { backup, ENOUGH, firstTries, firstWordTries, forget, isDeck, MEMORY_KEY, restore, useStored, WORD_RESULTS_KEY, WORD_ROUND_KEY, type Progress, type Tries } from "./store.ts";
@@ -119,13 +119,13 @@ export function Stats({ progress, items, words, practise, reset }: {
   const ord = firstWordTries(results);
   return (
     <section className="page stats">
-      <h1>Din statistik</h1>
+      <h1>Dina resultat</h1>
       <div className="switch" role="group" aria-label="Vad vill du se?">
         {PARTS.map(({ id, name }) => (
           <button key={id} type="button" aria-pressed={part === id} onClick={() => setPart(id)}>{name}</button>
         ))}
       </div>
-      {part === "hela" && <Whole ord={ord} las={las} mek={mek} elf={elf} times={[...Object.values(deck).flatMap(({ added, last_review }) => [added, last_review]), ...progress.exams.map(({ at }) => at)]} show={setPart} />}
+      {part === "hela" && <Whole ord={ord} las={las} mek={mek} elf={elf} show={setPart} />}
       {part === "ord" && (
         <>
           <Level name="ord" tries={ord} unit="ord i ordtestet" one="ord i ordtestet" href="#ordtest" start="Gör ett ordtest" />
@@ -155,7 +155,7 @@ export function Stats({ progress, items, words, practise, reset }: {
   );
 }
 
-function Whole({ ord, las, mek, elf, times, show }: { ord: Tries; las: Tries; mek: Tries; elf: Tries; /** When the visitor is known to have practised. */ times: number[]; show(part: Part): void }) {
+function Whole({ ord, las, mek, elf, show }: { ord: Tries; las: Tries; mek: Tries; elf: Tries; show(part: Part): void }) {
   const [passes] = useStored<PassResult[]>(PASS_RESULTS_KEY, [], isPassResults);
   const parts = [{ name: "ord", tries: ord }, { name: "läs", tries: las }, { name: "MEK", tries: mek }, { name: "ELF", tries: elf }];
   const counted = parts.filter(({ tries }) => enough(tries));
@@ -182,7 +182,6 @@ function Whole({ ord, las, mek, elf, times, show }: { ord: Tries; las: Tries; me
         ]}
         show={show}
       />
-      <PractiseDays times={times} />
       <div className="paper">
         <h2>Hela provpass</h2>
         {passes.length ? (

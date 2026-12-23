@@ -133,6 +133,7 @@ export function How() {
 
       <Part id="klockan" title="Varför finns det en klocka?">
         <p>På provet har du 55 minuter till 40 uppgifter, så det gäller att hålla tempot. Klockan visar hur lång tid som är rimlig för varje del. Blir du stressad kan du dölja den.</p>
+        <p>Under <a href="#studietid">Studietid</a> ser du hur länge du har övat varje dag. Tiden räknas bara när du är inne på en övning och har sidan framme, och den stannar om du inte rör något på tre minuter.</p>
         <ul className="times">
           {PARTS.map(({ id, name, minutes }) => <li key={id}><b>{minutes} min</b><span>{name}, {PER_PART} uppgifter</span></li>)}
         </ul>

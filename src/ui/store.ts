@@ -10,6 +10,8 @@ import { isItem, isSession } from "./session.ts";
 
 export const MEMORY_KEY = "luckan.memory";
 export const DAYS_KEY = "luckan.dagar";
+/** Seconds practised per day. */
+export const TIME_KEY = "luckan.tid";
 export const WORD_RESULTS_KEY = "luckan.ordresults";
 export const WORD_ROUND_KEY = "luckan.ordround";
 /** Fewer answers than this say too little to be turned into a score. */
@@ -72,6 +74,7 @@ export const KNOWN: Record<string, (value: never) => boolean> = {
   "luckan.exam": isSession,
   "luckan.daily": isDaily,
   [DAYS_KEY]: isDays,
+  [TIME_KEY]: isDays,
   "luckan.extra": ({ day, words }: { day: number; words: number }) => areNumbers(day, words),
   "luckan.part": (part: string) => typeof part === "string",
   "luckan.name": (name: string) => typeof name === "string",

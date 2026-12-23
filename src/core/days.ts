@@ -1,7 +1,10 @@
 /** Answers given per day. The key is the date where the visitor is, such as 2026-12-22. */
 export type Days = Record<string, number>;
 
-export const dayKey = (time: number) => new Date(time).toLocaleDateString("sv-SE");
+export const dayKey = (time: number) => {
+  const date = new Date(time);
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+};
 const shift = (time: number, days: number) => {
   const date = new Date(time);
   return new Date(date.getFullYear(), date.getMonth(), date.getDate() + days, 12).getTime();
@@ -39,10 +42,26 @@ export function monthsTo(day: string, now: number): number {
   return (year - today.getFullYear()) * 12 + month - 1 - today.getMonth();
 }
 
-/** Answers from Monday up to now. */
-export function thisWeek(days: Days, now: number): number {
+/** The days of a week from Monday, up to today. `back` counts weeks from the current one, so 1 is the week before. */
+export function weekOf(now: number, back = 0): string[] {
   const since = (new Date(now).getDay() + 6) % 7;
-  return Array.from({ length: since + 1 }, (_, back) => days[dayKey(shift(now, -back))] ?? 0).reduce((sum, count) => sum + count, 0);
+  return Array.from({ length: back ? 7 : since + 1 }, (_, i) => dayKey(shift(now, i - since - 7 * back)));
+}
+
+/** The numbers for some days together. */
+export const sumOf = (days: Days, some: readonly string[]) => some.reduce((sum, day) => sum + (days[day] ?? 0), 0);
+
+/** Seconds as "2 tim 5 min". A started minute counts, so that nobody who has practised sees a zero. */
+export function duration(seconds: number): [number, "tim" | "min"][] {
+  const minutes = seconds < 60 ? Math.ceil(seconds / 60) : Math.floor(seconds / 60);
+  const hours = Math.floor(minutes / 60);
+  return [...(hours ? [[hours, "tim"] as [number, "tim"]] : []), ...(minutes % 60 || !hours ? [[minutes % 60, "min"] as [number, "min"]] : [])];
+}
+export const durationText = (seconds: number) => duration(seconds).flat().join(" ");
+/** The same as "2:05", for small places. */
+export function durationShort(seconds: number): string {
+  const minutes = seconds < 60 ? Math.ceil(seconds / 60) : Math.floor(seconds / 60);
+  return `${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, "0")}`;
 }
 
 /** Days in a row, up to today, or up to yesterday if today is still open. */

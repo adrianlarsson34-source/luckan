@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addAnswers, dayKey, daysInRow, monthOf, monthsTo, thisWeek, withTraces } from "../src/core/days.ts";
+import { addAnswers, dayKey, daysInRow, monthOf, monthsTo, durationShort, durationText, sumOf, weekOf, withTraces } from "../src/core/days.ts";
 import { hardest, Rating, remembered, review, type Deck } from "../src/core/memory.ts";
 import { merge } from "../src/core/sync.ts";
 
@@ -30,7 +30,15 @@ describe("the days someone has practised", () => {
   });
   it("counts a week from Monday", () => {
     const days = addAnswers(addAnswers(addAnswers({}, now, 3), now - 2 * DAY, 4), now - 3 * DAY, 50);
-    expect(thisWeek(days, now)).toBe(7);
+    expect(sumOf(days, weekOf(now))).toBe(7);
+    expect(weekOf(now)).toEqual(["2027-01-11", "2027-01-12", "2027-01-13"]);
+    expect(weekOf(now, 1)).toHaveLength(7);
+    expect(weekOf(now, 1)[0]).toBe("2027-01-04");
+    expect(sumOf(days, weekOf(now, 1))).toBe(50);
+  });
+  it("writes time in hours and minutes", () => {
+    expect([0, 5, 60, 119, 3600, 7500].map(durationText)).toEqual(["0 min", "1 min", "1 min", "1 min", "1 tim", "2 tim 5 min"]);
+    expect([0, 5, 720, 7500, 36_000].map(durationShort)).toEqual(["0:00", "0:01", "0:12", "2:05", "10:00"]);
   });
   it("does not let old traces change what has been counted", () => {
     expect(withTraces({ [dayKey(now)]: 7 }, [now, now - DAY])).toEqual({ [dayKey(now)]: 7, [dayKey(now - DAY)]: 1 });

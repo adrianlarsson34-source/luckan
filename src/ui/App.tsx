@@ -3,7 +3,7 @@ import { flushSync } from "react-dom";
 import { decimal, estimate } from "../core/scale.ts";
 import { buildExams, gapCount } from "../core/exam.ts";
 import { dueWords, type Deck } from "../core/memory.ts";
-import { countAnswers } from "./days.ts";
+import { countAnswers, useStudyTime } from "./days.ts";
 import { lapName } from "../core/queue.ts";
 import { shuffle } from "../core/random.ts";
 import type { MekItem } from "../core/types.ts";
@@ -25,6 +25,7 @@ import { Sheet } from "./Sheet.tsx";
 import { firstReadingTries, isRunning, isSavedRun, PASS_KEY, READING_RESULTS_KEY, type Run } from "./run.ts";
 import { useSound } from "./sound.ts";
 import { Stats } from "./Stats.tsx";
+import { Study } from "./Study.tsx";
 import { SYNC, useAccount } from "./sync.ts";
 import { Why } from "./Why.tsx";
 import { WordList } from "./WordList.tsx";
@@ -37,7 +38,7 @@ const EXAMS = buildExams(BANK);
 const ROUND = 10;
 /** A new version of the site may have replaced the file while the page was open. */
 const Reading = lazy(() => import("./Reading.tsx").catch(() => ({ default: () => <p className="page">Sidan kunde inte öppnas. Ladda om och försök igen.</p> })));
-const VIEWS = { start: "Start", mek: "MEK", trana: "Öva", prov: "Provpass", dagens: "Dagens lucka", skapa: "Skapa", ord: "Ord", ordkort: "Repetera", ordtest: "Ordtest", ordlista: "Ordlista", lasa: "Läsförståelse", las: "Svenska", elf: "Engelska", helprov: "Helt provpass", tavla: "Tävla", framsteg: "Statistik", konto: "Konto", "sa-funkar": "Så funkar det", om: "Om" } as const;
+const VIEWS = { start: "Start", mek: "MEK", trana: "Öva", prov: "Provpass", dagens: "Dagens lucka", skapa: "Skapa", ord: "Ord", ordkort: "Repetera", ordtest: "Ordtest", ordlista: "Ordlista", lasa: "Läsförståelse", las: "Svenska", elf: "Engelska", helprov: "Helt provpass", tavla: "Tävla", framsteg: "Resultat", studietid: "Studietid", konto: "Konto", "sa-funkar": "Så funkar det", om: "Om" } as const;
 type View = keyof typeof VIEWS;
 
 /** The generator needs either our server or a host page that provides a model. */
@@ -52,8 +53,12 @@ const SECTIONS: { name: string; short?: string; first: View; pages: View[] }[] =
   { name: "Öva ord", short: "Ord", first: "ord", pages: ["ordkort", "ordtest", "ordlista"] },
   { name: "Öva läsning", short: "Läs", first: "lasa", pages: ["las", "elf"] },
   { name: "Tävla", first: "tavla", pages: [] },
-  { name: "Statistik", first: "framsteg", pages: [] },
+  { name: "Statistik", first: "framsteg", pages: ["framsteg", "studietid"] },
 ];
+
+/** Where the time counts as practice. */
+const PRACTISING: readonly View[] = ["trana", "prov", "dagens", "ordkort", "ordtest", "las", "elf", "helprov", "tavla"];
+const STATISTICS: readonly View[] = ["framsteg", "studietid"];
 
 const viewFromHash = (): View => {
   // A challenge from a friend follows after a slash.
@@ -172,6 +177,7 @@ export function App() {
   const [view, setView] = useState(viewFromHash);
   const [challenge, setChallenge] = useState(duelCode);
   const day = useSyncExternalStore(onNewDay, today);
+  useStudyTime(PRACTISING.includes(view));
   const [filtering, setFiltering] = useState(false);
   const [progress, setProgress] = useStored("luckan.progress", emptyProgress, isProgress);
   const [filter, setFilter] = useStored<Filter>("luckan.filter", { gaps: 0, level: 0 }, isFilter);
@@ -193,8 +199,12 @@ export function App() {
       document.querySelector("main")?.focus({ preventScroll: true });
     };
     // The new page opens like a gap in the old one, where the browser can animate it.
+    // Between the pages of the statistics it should be calm, so there it changes at once.
+    let from = viewFromHash();
     const onHash = () => {
-      if (!document.startViewTransition || calm()) return show();
+      const [old, next] = [from, viewFromHash()];
+      from = next;
+      if (!document.startViewTransition || calm() || (STATISTICS.includes(old) && STATISTICS.includes(next))) return show();
       // A new change of page cuts the animation short, which is not an error.
       const opening = document.startViewTransition(show);
       moving = opening;
@@ -228,7 +238,7 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    document.title = view === "start" ? "Luckan, träna inför högskoleprovet" : `${VIEWS[view]} | Luckan`;
+    document.title = view === "start" ? "Luckan, träna inför högskoleprovet" : `${view === "framsteg" ? "Statistik" : VIEWS[view]} | Luckan`;
   }, [view]);
   useEffect(() => {
     if (view !== "prov") return;
@@ -451,6 +461,7 @@ export function App() {
           />
         )}
 
+        {view === "studietid" && <Study progress={progress} />}
         {view === "framsteg" && <Suspense><WithWords>{(words) => (
           <Stats
             progress={progress}
