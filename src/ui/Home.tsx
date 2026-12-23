@@ -14,7 +14,7 @@ import { Intro } from "./Intro.tsx";
 import { TopThree } from "./Leaders.tsx";
 import { clamp } from "./motion.ts";
 import { CONTACT } from "./share.ts";
-import { Percent } from "./Percent.tsx";
+import { Price } from "./Price.tsx";
 import { play } from "./sound.ts";
 import { INTRO_KEY, isDeck, MEMORY_KEY, useStored, type Progress } from "./store.ts";
 import { LOGIN, SYNC, useAccount } from "./sync.ts";
@@ -239,7 +239,7 @@ function Page({ bank, progress, resume, theme, from }: { bank: MekItem[]; progre
       <Free />
       <Daily />
       {fresh && <Try item={item} beads={beads} />}
-      <Percent beads={beads} />
+      <Price beads={beads} />
       {!fresh && <HomeScreen />}
       <section className="ending wrap">
         <p className="huge" data-beads="text" data-text="Axiom"><span className="plain-text">Axiom</span></p>

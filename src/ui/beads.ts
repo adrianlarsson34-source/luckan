@@ -8,7 +8,7 @@ import { play } from "./sound.ts";
  *
  *   data-beads="globe"                  the globe: one bead per word in the goal, coloured when the visitor knows it
  *   data-beads="text" data-text="108"   a word or a number
- *   data-beads="field"                  data-across times data-down beads, in a square with room for data-most each way
+ *   data-beads="line"                   a rope from one side to the other, which can be pulled
  *
  * With data-dim a text is grey until `spread` colours it from the place that was pressed.
  */
@@ -38,6 +38,7 @@ in vec4 from, to;      // place, and whether it is coloured
 in vec2 look;          // size before and after
 uniform vec2 view;
 uniform vec3 pointer, centreFrom, centreTo, waveFrom, waveTo;
+uniform vec3 bendFrom, bendTo; // place, distance and half the length of a pulled line
 uniform vec4 source;   // the tile that the beads fly out of on the first visit
 uniform mat3 turnFrom, turnTo;
 uniform float swell, lit, globe, morph, grow, raw, burst, dpr;
@@ -45,12 +46,21 @@ out float hotness, own, depth;
 
 float rand(float n) { return fract(sin(n * 12.9898) * 43758.5453); }
 
+/** How far a pulled line is from its place: most where it is held, nothing at the ends. */
+float bent(float x, vec3 bend) {
+  if (bend.z < 1.) return 0.;
+  float part = x < bend.x ? (x + bend.z) / (bend.x + bend.z) : (bend.z - x) / (bend.z - bend.x);
+  return bend.y * sin(clamp(part, 0., 1.) * 1.5708);
+}
+
 void main() {
   float id = float(gl_VertexID);
   float step_ = smoothstep(0., 1., clamp(morph * 1.7 - rand(id) * .7, 0., 1.));
   float known = clamp(lit - id, 0., 1.);
   vec3 a = centreFrom + turnFrom * (from.xyz * swell * (1. + .02 * known * globe));
   vec3 b = centreTo + turnTo * to.xyz;
+  a.y += bent(from.x, bendFrom);
+  b.y += bent(to.x, bendTo);
 
   // Colour spreads as a ring from what was pressed.
   float farFrom = length((centreFrom + from.xyz).xy - waveFrom.xy);
@@ -159,8 +169,8 @@ export interface Beads {
   theme(theme: Theme): void;
   /** Colours a dimmed picture, starting from what was pressed. Null takes the colour away. */
   spread(picture: Element, from: Element | null): void;
-  /** Call when the numbers of a field have changed. If it has been turned on its side, the beads turn with it. */
-  change(field: HTMLElement, turned: boolean): void;
+  /** Pulls the line at a place counted from its middle, so far down. Null lets go of it. */
+  pull(x: number, down: number | null): void;
   /** Call when the pictures on the page have changed. */
   refresh(): void;
   /** The bead of the globe at a point in the window, or -1. */
@@ -196,8 +206,8 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
   /** How the visitor has turned the globe, and the speed it still has. */
   let turnedBy = turn(0, 0, 0);
   let [speedX, speedY, held] = [0, 0, 0];
-  /** What is left of a quarter turn of the field. */
-  let tilt = 0;
+  /** Where the line is pulled, how far it is from its place, its speed, and whether somebody holds it. */
+  const bend = { x: 0, y: 0, speed: 0, held: false };
   let shapes: Shape[] = [];
   /** The picture the beads are leaving, whose points are in the buffers. */
   let loaded = -1;
@@ -279,17 +289,22 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
     return beads.done();
   }
 
-  function field({ dataset }: HTMLElement, { w, h }: Box): Picture {
+  function line({ w, h }: Box): Picture {
     const beads = draft();
-    const [across, down] = [Number(dataset.across), Number(dataset.down)];
-    const gap = Math.min(w, h) / Number(dataset.most);
-    for (let i = 0; i < across * down; i++) beads.add(((i % across) - (across - 1) / 2) * gap, (Math.floor(i / across) - (down - 1) / 2) * gap, 0, 1, gap * 0.92);
+    const [size, r] = [h * 0.24, h * 0.36];
+    const around = 11;
+    for (let x = size / 2, column = 0; x < w - size / 2; x += size * 0.82, column++) {
+      for (let k = 0; k < around; k++) {
+        const angle = (k / around) * 2 * Math.PI + column * 0.3;
+        beads.add(x - w / 2, r * Math.sin(angle), r * Math.cos(angle), 1, size);
+      }
+    }
     return beads.done();
   }
 
   const pictureOf = (element: HTMLElement, box: Box): Picture => {
     const { beads: kind, text: words } = element.dataset;
-    return kind === "globe" ? globe(box) : kind === "field" ? field(element, box) : text(words!, box);
+    return kind === "globe" ? globe(box) : kind === "line" ? line(box) : text(words!, box);
   };
 
   const send = (buffer: WebGLBuffer, data: Float32Array) => {
@@ -335,8 +350,8 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
     const [a, b] = [shapes[at]!, shapes[at + 1]!];
     const isGlobe = a.kind === "globe";
     const [leave, arrive] = narrow ? [isGlobe ? 0.3 : 0.62, 0.96] : [isGlobe ? 0.08 : 0.26, isGlobe ? 0.9 : 0.74];
-    // The question stands above the field, so the beads have to be there earlier.
-    const early = narrow && b.kind === "field" ? 0.76 : arrive;
+    // The question stands above the line, so the beads have to be there earlier.
+    const early = narrow && b.kind === "line" ? 0.76 : arrive;
     const part = clamp((way - leave) / (early - leave));
     // The globe uses the first part of the way to roll, whole, and the rest to become the next picture.
     const travel = isGlobe && !still ? smooth(0, 0.62, part) : 0;
@@ -374,12 +389,16 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
     const number = (name: string, value: number) => gl.uniform1f(place(name), value);
     const vector = (name: string, value: Vec) => gl.uniform3fv(place(name), value);
     const [leanX, leanY] = [press * (pointerX / width - 0.5) * 0.35, press * (pointerY / height - 0.5) * 0.25];
-    const turned = ({ kind }: Shape) => (kind === "globe" ? times([1 - dent, 0, 0, 0, 1 + dent * 0.6, 0, 0, 0, 1], times(turn(-tumble, 0, rollBy), globeTurn())) : kind === "field" ? turn(-leanY * 0.4, leanX * 0.4, tilt) : turn(-leanY * 0.7, still ? 0 : Math.sin(time * 0.5) * 0.1 + leanX, 0));
+    const turned = ({ kind }: Shape) => (kind === "globe" ? times([1 - dent, 0, 0, 0, 1 + dent * 0.6, 0, 0, 0, 1], times(turn(-tumble, 0, rollBy), globeTurn())) : kind === "line" ? turn(0, 0, 0) : turn(-leanY * 0.7, still ? 0 : Math.sin(time * 0.5) * 0.1 + leanX, 0));
     gl.uniform2f(place("view"), width, height);
-    vector("pointer", [pointerX, pointerY, press]);
+    // A held line stays whole under the pointer.
+    vector("pointer", [pointerX, pointerY, bend.held ? 0 : press]);
     vector("centreFrom", centre);
     number("swell", swell);
     vector("centreTo", [there.x, there.y, 0]);
+    const bendOf = ({ kind }: Shape, { w }: Box): Vec => (kind === "line" ? [bend.x, bend.y, w / 2] : [0, 0, 0]);
+    vector("bendFrom", bendOf(a, here));
+    vector("bendTo", bendOf(b, there));
     vector("waveFrom", wave(a));
     vector("waveTo", wave(b));
     gl.uniformMatrix3fv(place("turnFrom"), false, turned(a));
@@ -436,7 +455,14 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
       speedX *= 0.95;
       speedY *= 0.95;
     }
-    tilt *= Math.exp(-step / 170);
+    if (!bend.held && (bend.y || bend.speed)) {
+      // A spring, in short steps so that it stays steady on a slow screen.
+      for (let left = step; left > 0; left -= 4) {
+        bend.speed += (-bend.y * 900 - bend.speed * 5.5) * 0.004;
+        bend.y += bend.speed * 0.004;
+      }
+      if (Math.abs(bend.y) < 0.2 && Math.abs(bend.speed) < 5) bend.y = bend.speed = 0;
+    }
     press += (pressing - press) * 0.08;
     for (const kept of waves.values()) kept[2] = Math.min(4000, kept[2] + Math.max(9, kept[2] * 0.045));
     draw();
@@ -487,12 +513,10 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
       waves.set(picture, [x, y + scrollY, still ? 4000 : 1]);
       if (still) draw();
     },
-    change(element, turned) {
-      const shape = shapes.find((one) => one.element === element);
-      if (!shape) return;
-      shape.picture = pictureOf(element, boxOf(element));
-      loaded = -1;
-      if (turned && !still) tilt = -Math.PI / 2;
+    pull(x, down) {
+      bend.held = down !== null;
+      if (down !== null) Object.assign(bend, { x, y: down, speed: 0 });
+      else if (still) bend.y = 0;
       if (still) draw();
     },
     refresh: fit,
