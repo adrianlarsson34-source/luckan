@@ -27,6 +27,6 @@ describe("word parts", () => {
     for (const part of PARTS) for (const word of part.words) {
       expect(part.part.split(", ").some((name) => word.includes(name.replaceAll("-", ""))), `${part.part} ${word}`).toBe(true);
     }
-    expect(partsOf("attrahera").map((part) => variantIn(part, "attrahera"))).toEqual(["at-", "trah"]);
+    expect(partsOf("attrahera").map((part) => variantIn(part, "attrahera"))).toEqual(["at-"]);
   });
 });

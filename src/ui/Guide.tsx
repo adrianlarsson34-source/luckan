@@ -37,7 +37,7 @@ const TIPS: { id: PartId; title: string; steps: [string, string][]; trap: string
     steps: [
       ["Läs frågan före texten.", "Då vet du vad du letar efter. Vänta med svarsförslagen, de kan leda tankarna fel."],
       ["Svara med egna ord först.", "Välj sedan det förslag som ligger närmast ditt eget svar."],
-      ["Peka på stället.", "Rätt svar har alltid stöd i texten. Hittar du inget ställe som visar det är det troligen fel."],
+      ["Peka på stället.", "Rätt svar har alltid stöd i texten. Hittar du inget sådant ställe är svaret troligen fel."],
     ],
     trap: "Ett svar kan vara sant och ändå fel, om det inte svarar på frågan. Var också misstänksam mot svar som säger mer än texten gör.",
     example: {
@@ -45,7 +45,7 @@ const TIPS: { id: PartId; title: string; steps: [string, string][]; trap: string
       ask: "Vad framgår av texten?", answer: 1,
       options: [
         { text: "Längre öppettider får fler att läsa böcker.", why: "Lånen ökade inte, och texten säger inget om hur mycket besökarna läste." },
-        { text: "Varje besök ledde i genomsnitt till färre lån än förut.", why: "Fler besök och lika många lån ger färre lån per besök. Det står inte rakt ut, men det följer av texten." },
+        { text: "Ett besök ledde i genomsnitt till färre lån än förut.", why: "Fler besök och lika många lån ger färre lån per besök. Det står inte rakt ut, men det följer av texten." },
         { text: "Besökarna var nöjda med de nya tiderna.", why: "Det låter rimligt, men texten säger inget om vad besökarna tyckte." },
         { text: "Biblioteket borde köpa in fler böcker.", why: "Det är en åsikt som inte har stöd i texten." },
       ],
@@ -61,11 +61,11 @@ const TIPS: { id: PartId; title: string; steps: [string, string][]; trap: string
     ],
     trap: "Ett ord kan ha rätt betydelse men inte gå att använda i just den meningen. Läs därför meningen en gång till med ordet på plats.",
     example: {
-      text: <>Trots att kritikerna var <span className="gap" role="img" aria-label="lucka" /> blev filmen en stor succé hos publiken.</>, answer: 3,
+      text: <>Trots att kritikerna var <span className="gap" role="img" aria-label="lucka" /> i sina omdömen blev filmen en stor succé hos publiken.</>, answer: 3,
       options: [
         { text: "lyriska", why: "Lyrisk betyder här förtjust. Då finns ingen motsats, och ”trots att” blir konstigt." },
-        { text: "fåtaliga", why: "Att de var få hindrar inte en succé, så ”trots att” får inget att syfta på." },
-        { text: "ense", why: "Det säger inte vad de var ense om, så motsatsen saknas." },
+        { text: "fåtaliga", why: "Kritikerna kan vara få, men man kan inte vara fåtalig i sina omdömen." },
+        { text: "ense", why: "Det säger inte vad de tyckte, så motsatsen till succén saknas." },
         { text: "skoningslösa", why: "”Trots att” kräver en motsats till succén, och hård kritik är just det." },
       ],
     },
@@ -80,12 +80,12 @@ const TIPS: { id: PartId; title: string; steps: [string, string][]; trap: string
     ],
     trap: "Ett förslag som använder samma ord som texten känns tryggt, men rätt svar är ofta omskrivet med andra ord.",
     example: {
-      text: <>The new bridge was meant to ease traffic in the town centre. Instead, queues grew <span className="gap" role="img" aria-label="gap" />, and shops began to lose customers.</>, lang: "en", answer: 0,
+      text: <>The new bridge was meant to ease traffic in the town centre. Instead, queues became <span className="gap" role="img" aria-label="gap" />, and shops began to lose customers.</>, lang: "en", answer: 0,
       options: [
         { text: "longer", why: "Instead visar att det blev tvärtom mot planen, och att affärerna förlorade kunder stämmer med längre köer." },
         { text: "shorter", why: "Det var planen, men instead säger att det inte blev så." },
-        { text: "gradually", why: "Det säger hur något sker, men då får man inte veta vad som hände med köerna jämfört med planen." },
-        { text: "elsewhere", why: "Då skulle centrum få det bättre, och affärerna där inte förlora kunder på det." },
+        { text: "rarer", why: "Det var också planen, men instead säger att det inte blev så." },
+        { text: "calmer", why: "Lugnare köer hade varit en förbättring. Då passar varken instead eller att affärerna förlorade kunder." },
       ],
     },
     practise: [{ href: "#elf", text: "Öva engelska texter" }],
@@ -147,7 +147,7 @@ export function Guide() {
         <h2>Provet i korthet</h2>
         <ul className="figures">{FACTS.map(({ figure, text }) => <li key={figure}><b>{figure}</b><span>{text}</span></li>)}</ul>
         <p>Två av passen är verbala och två är kvantitativa, med matematik, logik och diagram. Det femte provar ut uppgifter till framtida prov och räknas inte. Du får inte veta vilket det är, så gör ditt bästa på alla. Här på Luckan övar du på den verbala halvan.</p>
-        <p>Ett verbalt pass har 40 uppgifter. Så här fördelas tiden:</p>
+        <p>Ett verbalt pass har 40 uppgifter. Du bestämmer själv hur du lägger tiden, men så här brukar provet rekommendera:</p>
         <ol className="split" aria-label="Tid per del i ett verbalt pass">
           {PARTS.map(({ id, name, minutes }) => <li key={id} style={{ flexGrow: minutes }}><b>{name}</b><span>{minutes} min</span></li>)}
         </ol>
@@ -158,7 +158,7 @@ export function Guide() {
         return (
           <section className="why-part" id={`tips-${id}`} key={id}>
             <h2>{title}</h2>
-            <p>{PER_PART} uppgifter på {minutes} minuter, alltså {pace(minutes)} per uppgift{minutes > 10 && " med läsningen inräknad"}.</p>
+            <p>{PER_PART} uppgifter på ungefär {minutes} minuter, alltså {pace(minutes)} per uppgift{minutes > 10 && " med läsningen inräknad"}.</p>
             <ol className="advice">{steps.map(([head, text]) => <li key={head}><strong>{head}</strong> {text}</li>)}</ol>
             <p className="trap"><b>Se upp.</b> {trap}</p>
             <Try example={example} />
@@ -172,7 +172,7 @@ export function Guide() {
         {now < NEXT.ends && <p><b>Nästa prov är {NEXT.day}.</b>{now < NEXT.signUpEnds && ` Anmälan är öppen ${NEXT.signUp} på hogskoleprov.nu och kostar ${NEXT.fee}. Det går inte att anmäla sig i efterhand.`}</p>}
         <ol className="hours">{DAY.map(([time, what]) => <li key={time}><b>{time}</b><span>{what}</span></li>)}</ol>
         <ul className="advice">
-          <li><strong>Ta med giltig legitimation.</strong> Den ska vara fysisk. Digital legitimation godkänns inte.</li>
+          <li><strong>Ta med giltig legitimation.</strong> Har du svenskt personnummer måste den vara svensk, till exempel pass, körkort eller nationellt id-kort. Digital legitimation godkänns inte.</li>
           <li><strong>Kom i tid.</strong> Ingen släpps in efter att provet har börjat. Lokalen står i kallelsen, som kommer ungefär en vecka före.</li>
           <li><strong>För över svaren medan du har tid.</strong> Bara det som står i svarshäftet räknas, och det ska vara ifyllt innan passet är slut.</li>
           <li><strong>Hoppa över det som är svårt.</strong> Gissa på allt som är kvar när det är några minuter kvar.</li>
