@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { comesBack, comesBackSoon, statusOf, type Deck } from "../core/memory.ts";
+import { comesBack, comesBackSoon, Rating, review, statusOf, type Deck } from "../core/memory.ts";
 import { finder } from "../core/forms.ts";
 import type { Card } from "../core/words.ts";
 import { Example } from "./Example.tsx";
@@ -13,7 +13,7 @@ type Filter = keyof typeof FILTERS;
 
 /** Every word with its meaning, to look up or read through. */
 export function WordList({ cards }: { cards: Card[] }) {
-  const [deck] = useStored<Deck>(MEMORY_KEY, {}, isDeck);
+  const [deck, setDeck] = useStored<Deck>(MEMORY_KEY, {}, isDeck);
   const now = Date.now();
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<Filter>("all");
@@ -52,6 +52,8 @@ export function WordList({ cards }: { cards: Card[] }) {
               {example && <dd><Example text={example} /></dd>}
               {exam && <dd className="from">Kom på provet {exam}</dd>}
               {deck[word] && <dd className="next">{comesBackSoon(deck[word], now) ? "Dags att repetera" : `Kommer tillbaka ${comesBack(deck[word], now)}`}</dd>}
+              {/* Its meaning has just been read, so it starts like a word that was answered right for the first time. */}
+              {!deck[word] && <dd><button type="button" className="plain" onClick={() => setDeck((before) => (before[word] ? before : review(before, word, Rating.Good, Date.now())))}>Öva på ordet<span className="sr"> {word}</span></button></dd>}
             </div>
           ))}
         </dl>

@@ -166,9 +166,10 @@ const onNewDay = (check: () => void) => {
   };
 };
 
-/** Some links lead to a part of a page, which follows after a slash: #sa-funkar/repetition. */
+/** Some links lead to a part of a page, which follows after a slash: #sa-funkar/repetition, #start/i-dag. */
 const toPart = () => {
-  const part = location.hash.startsWith("#sa-funkar/") && document.getElementById(location.hash.slice(11));
+  const [view, name] = location.hash.slice(1).split("/");
+  const part = ["sa-funkar", "start"].includes(view!) && name && document.getElementById(name);
   if (part) part.scrollIntoView({ behavior: "instant" });
   else toTop();
 };

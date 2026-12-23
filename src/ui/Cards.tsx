@@ -322,7 +322,7 @@ export function Cards({ cards, items, answers }: { cards: Card[]; /** The MEK qu
           <div className="go">
             <button type="button" className="main" ref={onward} onClick={() => nextLap(LAP)}>Ta {Math.min(LAP, queue.length)} till</button>
             {queue.length > LAP && <button type="button" className="quiet" onClick={() => nextLap(Infinity)}>Ta alla {queue.length}</button>}
-            <a className="quiet" href="#start">Klar för nu</a>
+            <a className="quiet" href="#start/i-dag">Klar för nu</a>
           </div>
           <ComingBack deck={deck} words={lapDone} />
         </div>

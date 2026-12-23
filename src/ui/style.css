@@ -684,7 +684,7 @@ html:has(.queue[open]) { overflow: hidden; }
 
 /* Synonyms */
 .synonyms { display: block; font: 500 17px/1.35 var(--sans); }
-.synonyms small { font-size: 14px; opacity: 0.85; margin-right: 4px; }
+.synonyms small { font-size: 14px; opacity: 0.88; margin-right: 4px; }
 .back .synonyms { font: 500 17px/1.35 var(--sans); }
 .peek .synonyms small { margin-top: 0; }
 

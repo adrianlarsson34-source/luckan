@@ -4,7 +4,7 @@ import { lapName } from "../core/queue.ts";
 import { PARTS, PER_PART } from "../core/reading.ts";
 import { GAP, type MekItem } from "../core/types.ts";
 import { calm, clamp, useScroll } from "./motion.ts";
-import { Agenda } from "./Agenda.tsx";
+import { Agenda, useAgenda } from "./Agenda.tsx";
 import { Example } from "./Example.tsx";
 import { Reasons } from "./How.tsx";
 import type { Pile } from "./pile.ts";
@@ -79,7 +79,7 @@ const PAUSE = 450;
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 const smooth = (t: number) => t * t * (3 - 2 * t);
 
-function Hero({ resume, due }: { resume: { href: string; text: string } | null; due: number }) {
+function Hero({ resume, due, today }: { resume: { href: string; text: string } | null; due: number; /** How much of today is done, for someone who has been here before. */ today: string | null }) {
   const gap = useRef<HTMLSpanElement>(null);
   const pile = useRef<Pile | null>(null);
   const busy = useRef(false);
@@ -160,7 +160,7 @@ function Hero({ resume, due }: { resume: { href: string; text: string } | null; 
             </span>
           </h1>
           <p className="answer" role="status">
-            {message ? <><b>{message.lead}</b> {message.text}</> : round ? <><b>Rätt.</b> Vilket ord passar nu?</> : resume ? <a className="resume" href={resume.href}>{resume.text}</a> : due ? "Välkommen tillbaka. Tryck på ordet som passar i luckan, eller fortsätt här:" : "Öva gratis till högskoleprovet. Tryck på ordet som passar i luckan, eller börja här:"}
+            {message ? <><b>{message.lead}</b> {message.text}</> : round ? <><b>Rätt.</b> Vilket ord passar nu?</> : resume ? <a className="resume" href={resume.href}>{resume.text}</a> : today ? <>Välkommen tillbaka. <a className="resume" href="#start/i-dag">{today}</a></> : "Öva gratis till högskoleprovet. Tryck på ordet som passar i luckan, eller börja här:"}
           </p>
           <div className="go">
             {due > 0 && <a className="start sun" href="#ordkort"><b>{lapName(due)}</b><small>Repetera det du har lärt dig</small></a>}
@@ -352,10 +352,12 @@ function Compete() {
 }
 
 export function Home({ bank, progress, resume, due }: { progress: Progress; bank: MekItem[]; resume: { href: string; text: string } | null; /** Words to repeat today. */ due: number }) {
+  const agenda = useAgenda(progress);
+  const today = agenda && (agenda.left ? `I dag: ${agenda.tasks.length - agenda.left} av ${agenda.tasks.length} klara` : "Allt klart för i dag");
   return (
     <>
-      <Hero resume={resume} due={due} />
-      <Agenda progress={progress} />
+      <Hero resume={resume} due={due} today={today} />
+      {agenda && <Agenda {...agenda} />}
       <Opening />
       <Solve item={bank.find((item) => item.text.includes(CLUE))!} />
       <Learn />

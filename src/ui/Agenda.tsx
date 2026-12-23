@@ -45,14 +45,13 @@ function Remind() {
   );
 }
 
-/** Three small things to do today, for someone who has practised before. */
-export function Agenda({ progress }: { progress: Progress }) {
+/** Three small things to do today, for someone who has practised before. Null for a new visitor. */
+export function useAgenda(progress: Progress) {
   const [answers] = useStored<Days>(DAYS_KEY, {}, isDays);
   const [time] = useStored<Days>(TIME_KEY, {}, isDays);
   const [deck] = useStored<Deck>(MEMORY_KEY, {}, isDeck);
   const [results] = useStored<WordResults>(WORD_RESULTS_KEY, {}, isWordResults);
   const [reading] = useStored<WordResults>(READING_RESULTS_KEY, {}, isWordResults);
-  const { time: exam } = useExam();
   const now = Date.now();
   const cards = Object.values(deck);
   if (!cards.length && !Object.keys(answers).length) return null;
@@ -73,9 +72,15 @@ export function Agenda({ progress }: { progress: Progress }) {
     { name: "Lös dagens lucka", href: "#dagens", done: dailyDone(), text: dailyDone() ? "En ny kommer vid midnatt" : "En uppgift, samma för alla" },
     { name: `Öva i ${MINUTES} minuter`, href: weakest && other ? weakest.href : "#mek", done: minutes >= MINUTES, text: minutes >= MINUTES ? `${minutes} minuter i dag` : `${minutes} av ${MINUTES}. ${weakest && other ? `Mest att vinna på ${weakest.name}` : "Välj vad du vill öva på"}` },
   ];
-  const left = tasks.filter(({ done }) => !done).length;
+  return { tasks, row, left: tasks.filter(({ done }) => !done).length };
+}
+
+/** The part of the start page that says what to do today. Its address is #start/i-dag. */
+export function Agenda({ tasks, row, left }: NonNullable<ReturnType<typeof useAgenda>>) {
+  const { time: exam } = useExam();
+  const now = Date.now();
   return (
-    <section className="agenda" aria-labelledby="agenda">
+    <section className="agenda" id="i-dag" aria-labelledby="agenda">
       <header>
         <h2 id="agenda">{left ? "I dag" : "Klart för i dag"}</h2>
         <p>{[row > 1 && `${row} dagar i rad`, exam && `${daysTo(exam, now)} dagar till provet`].filter(Boolean).join(" · ")}</p>
