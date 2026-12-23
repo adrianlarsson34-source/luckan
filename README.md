@@ -26,6 +26,10 @@ Allt utgår från luckan. Orden är fysiska brickor: rätt ord sitter, fel ord f
 
 Målet (`src/core/goal.ts`) är ett antal ord som besökaren väljer själv. Förslaget är alla ord för 2,0, eftersom den poängen bara tål några få fel, och sjunker sedan snabbt för lägre poäng. Det är vår uppskattning, eftersom det inte finns någon statistik som kopplar antal ord till poäng.
 
+## Ordled och provguide
+
+`src/data/parts.json` har ordled med betydelse, ursprung och exempelord ur ordlistan. De visas på `#ordled` och bredvid svaret för de ord som består av dem (`src/core/parts.ts`). `#provguide` (`src/ui/Guide.tsx`) beskriver provet och provdagen enligt studera.nu. Uppdatera datumen i `NEXT` inför varje nytt prov.
+
 ## Läsförståelse och hela provpass
 
 `src/data/reading.json` har 42 texter med 120 frågor. Varje fråga har ett citat, `quote`, som markeras i texten när besökaren har svarat. `src/core/reading.ts` sätter ihop hela provpass med 10 ord, 10 LÄS, 10 MEK och 10 ELF, i provets ordning. Texterna hämtas först när någon öppnar dem, eftersom de är långa.

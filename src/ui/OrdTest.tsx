@@ -5,6 +5,7 @@ import { newWordRound, pickWords, WORD_LETTERS, type Word, type WordResults, typ
 import { calm, isOnward, slotOf, useStep } from "./motion.ts";
 import { Example } from "./Example.tsx";
 import { Score } from "./Score.tsx";
+import { BuiltOf } from "./Parts.tsx";
 import { play } from "./sound.ts";
 import { Synonyms } from "./Synonyms.tsx";
 import { Stopwatch } from "./Timer.tsx";
@@ -108,6 +109,7 @@ export function OrdTest({ words }: { words: Word[] }) {
           <p className="verdict" role="status">
             {chosen !== null && (right(at) ? "Rätt." : <><b>{item.word}</b> betyder {item.meaning}. Ordet ligger nu bland dina repetitioner.</>)}
             {chosen !== null && <Synonyms of={item.synonyms} />}
+            {chosen !== null && <BuiltOf word={item.word} />}
             {chosen !== null && item.exam && <span className="from">Kom på provet {item.exam}</span>}
             {chosen !== null && item.example && <Example text={item.example} />}
           </p>

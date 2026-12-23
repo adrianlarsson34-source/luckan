@@ -14,6 +14,7 @@ import { Create } from "./Create.tsx";
 import { Daily, dailyDone } from "./Daily.tsx";
 import { Duel, duelCode, runningDuel } from "./Duel.tsx";
 import { Fresh } from "./Fresh.tsx";
+import { Guide } from "./Guide.tsx";
 import { Home } from "./Home.tsx";
 import { calm } from "./motion.ts";
 import { How } from "./How.tsx";
@@ -21,6 +22,7 @@ import { Hub } from "./Hub.tsx";
 import { Konto } from "./Konto.tsx";
 import { Loading } from "./Loading.tsx";
 import { OrdTest } from "./OrdTest.tsx";
+import { PartsPage } from "./Parts.tsx";
 import { isSession, newSession, score, secondsLeft, secondsUsed, type Session } from "./session.ts";
 import { Sheet } from "./Sheet.tsx";
 import { firstReadingTries, isRunning, isSavedRun, PASS_KEY, READING_RESULTS_KEY, type Run } from "./run.ts";
@@ -40,7 +42,7 @@ const EXAMS = buildExams(BANK);
 const ROUND = 10;
 /** A new version of the site may have replaced the file while the page was open. */
 const Reading = lazy(() => import("./Reading.tsx").catch(() => ({ default: () => <p className="page">Sidan kunde inte öppnas. Ladda om och försök igen.</p> })));
-const VIEWS = { start: "Start", mek: "MEK", trana: "Öva", prov: "Provpass", dagens: "Dagens lucka", skapa: "Skapa", ord: "Ord", ordkort: "Repetera", ordtest: "Ordtest", ordlista: "Ordlista", lasa: "Läsförståelse", las: "Svenska", elf: "Engelska", helprov: "Helt provpass", tavla: "Tävla", framsteg: "Resultat", studietid: "Studietid", konto: "Konto", "sa-funkar": "Så funkar det", om: "Om" } as const;
+const VIEWS = { start: "Start", mek: "MEK", trana: "Öva", prov: "Provpass", dagens: "Dagens lucka", skapa: "Skapa", ord: "Ord", ordkort: "Repetera", ordtest: "Ordtest", ordlista: "Ordlista", ordled: "Ordled", lasa: "Läsförståelse", las: "Svenska", elf: "Engelska", helprov: "Helt provpass", tavla: "Tävla", framsteg: "Resultat", studietid: "Studietid", konto: "Konto", provguide: "Provguide", "sa-funkar": "Så funkar det", om: "Om" } as const;
 type View = keyof typeof VIEWS;
 
 /** The generator needs either our server or a host page that provides a model. */
@@ -52,7 +54,7 @@ const isOpen = (view: View) => OPEN_VIEWS.some(([id]) => id === view);
 /** The short name is used in the menu on phones. */
 const SECTIONS: { name: string; short?: string; first: View; pages: View[] }[] = [
   { name: "Öva MEK", short: "MEK", first: "mek", pages: ["trana", "prov", "dagens", "skapa"] },
-  { name: "Öva ord", short: "Ord", first: "ord", pages: ["ordkort", "ordtest", "ordlista"] },
+  { name: "Öva ord", short: "Ord", first: "ord", pages: ["ordkort", "ordtest", "ordlista", "ordled"] },
   { name: "Öva läsning", short: "Läs", first: "lasa", pages: ["las", "elf"] },
   { name: "Tävla", first: "tavla", pages: [] },
   { name: "Statistik", first: "framsteg", pages: ["framsteg", "studietid"] },
@@ -130,6 +132,7 @@ function WordHub() {
       why={<Why title="Varför just de här orden?" part="orden">{fromExams.toLocaleString("sv-SE")} av dem har kommit på riktiga högskoleprov, och dem får du först. De flesta av de andra är valda för att likna dem: ovanliga, men inte alltför ovanliga.</Why>}
       more={[
         WHOLE,
+        { href: "#ordled", title: "Ordled", text: "Lär dig delarna som svåra ord är byggda av, så kan du lista ut fler." },
         { href: "#ordlista", title: "Ordlista", text: "Slå upp och läs igenom alla ord." },
         { href: "#tavla", title: "Tävla mot en kompis", text: "Tio ord och tio MEK, samma frågor för er båda." },
       ]}
@@ -139,6 +142,7 @@ function WordHub() {
 
 /** Shown in every section, since a whole test has all of them. */
 const WHOLE = { href: "#helprov", title: "Gör ett helt provpass", text: "Ord, läsförståelse, MEK och engelska. 40 uppgifter på 55 minuter." };
+const GUIDE = { href: "#provguide", title: "Provguide", text: "Så ser provet ut, och så tänker du på varje del." };
 
 function ReadingHub() {
   const [results] = useStored<WordResults>(READING_RESULTS_KEY, {});
@@ -154,7 +158,7 @@ function ReadingHub() {
         { href: "#elf", title: "Engelska texter", text: "Delprovet ELF. Långa texter, korta texter och texter med luckor.", action: "Välj en text", art: "ELF" },
       ]}
       why={<Why title="Varför visar vi stället i texten?" part="forklaringar">På provet ska svaret ha stöd i texten. Därför ser du efter varje fråga var stödet finns, och varför de andra svaren faller.</Why>}
-      more={[WHOLE]}
+      more={[WHOLE, GUIDE]}
     />
   );
 }
@@ -173,7 +177,7 @@ const onNewDay = (check: () => void) => {
 /** Some links lead to a part of a page, which follows after a slash: #sa-funkar/repetition, #start/i-dag. */
 const toPart = () => {
   const [view, name] = location.hash.slice(1).split("/");
-  const part = ["sa-funkar", "start"].includes(view!) && name && document.getElementById(name);
+  const part = ["sa-funkar", "provguide", "start"].includes(view!) && name && document.getElementById(name);
   if (part) part.scrollIntoView({ behavior: "instant" });
   else toTop();
 };
@@ -375,6 +379,7 @@ export function App() {
             more={[
               ...(missed.length ? [{ href: AGAIN, title: "Gör om det du missade", text: missed.length === 1 ? "En uppgift som blev fel senast." : `${missed.length} uppgifter som blev fel senast.` }] : []),
               WHOLE,
+              GUIDE,
               { href: "#dagens", title: "Dagens lucka", text: dailyDone() ? "Klar för i dag. En ny kommer vid midnatt." : "En uppgift om dagen, samma för alla." },
               { href: "#tavla", title: "Tävla mot en kompis", text: "Tio ord och tio MEK, samma frågor för er båda." },
               ...(CAN_CREATE ? [{ href: "#skapa", title: "Skapa egna uppgifter", text: "Välj ett ämne, så skriver AI nya uppgifter åt dig." }] : []),
@@ -398,6 +403,7 @@ export function App() {
         {view === "lasa" && <ReadingHub />}
         {(view === "las" || view === "elf" || view === "helprov") && <WithWords>{(words) => <Reading key={view} view={view} words={words} mekTests={EXAMS} />}</WithWords>}
         {view === "ordlista" && <WithWords>{(words) => <WordList cards={words} />}</WithWords>}
+        {view === "ordled" && <WithWords>{(words) => <PartsPage words={words} />}</WithWords>}
         {view === "ord" && <WordHub />}
         {view === "ordkort" && <WithWords>{(words) => <Cards cards={words} items={allItems} answers={progress.answers} />}</WithWords>}
         {view === "ordtest" && <WithWords>{(words) => <OrdTest words={words} />}</WithWords>}
@@ -492,6 +498,7 @@ export function App() {
         )}</WithWords></Suspense>}
 
         {view === "konto" && <Konto />}
+        {view === "provguide" && <Guide />}
         {view === "sa-funkar" && <How />}
         {view === "om" && (
           <section className="page about">
@@ -539,6 +546,7 @@ export function App() {
             <a href="#lasa">Öva läsning</a>
             <a href="#helprov">Helt provpass</a>
             <a href="#tavla">Tävla mot en kompis</a>
+            <a href="#provguide">Provguide</a>
             <a href="#sa-funkar">Så funkar Luckan</a>
             <a href="#om">Om Luckan</a>
             <a href="https://www.studera.nu/hogskoleprov/">Högskoleprovet på studera.nu</a>

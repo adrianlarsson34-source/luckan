@@ -41,13 +41,15 @@ export function Daily({ bank, onAnswer, as: Title = "h1" }: {
   return (
     <div className="daily">
       <div className="heading">
-        <div>
+        <div className="titled">
           <Title className="big">Dagens lucka</Title>
           <p className="lead">En ny uppgift varje dag, samma för alla.</p>
         </div>
-        <p className="streak">
-          <b>{row}</b> {row === 1 ? "dag" : "dagar"} i rad
-        </p>
+        {row > 0 && (
+          <p className="streak">
+            <b>{row}</b> {row === 1 ? "dag" : "dagar"} i rad
+          </p>
+        )}
       </div>
       <div className="paper">
         <Question item={item} order={order} chosen={chosen} revealed={chosen !== null} pick={pick} />

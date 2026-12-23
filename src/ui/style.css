@@ -791,6 +791,59 @@ body:has(.timed) .dock { display: none; }
 @media (prefers-reduced-motion: reduce) { .waits i { animation: none; } }
 .repeated { color: var(--soft); }
 
+/* The parts words are built of */
+.taken { display: grid; gap: 20px; padding: clamp(22px, 4vw, 44px); border-radius: 28px; background: var(--main); color: var(--on-main); }
+.taken > p { font-size: 19px; }
+.pieces { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; }
+.pieces > span { display: grid; align-content: start; gap: 2px; padding: 12px clamp(14px, 2vw, 22px); border-radius: 14px; background: var(--tile); animation: rise 0.35s ease both; }
+.pieces > span:nth-child(2) { animation-delay: 0.08s; }
+.pieces > span:nth-child(3) { animation-delay: 0.16s; }
+.pieces b { font: 700 clamp(26px, 4vw, 44px)/1.1 var(--head); letter-spacing: -0.02em; }
+.pieces small { font-size: 16px; }
+.pieces > .sum-up { flex: 1 1 280px; align-content: center; min-height: 86px; background: none; border: 2px dashed var(--line); animation: none; }
+.pieces > .sum-up.open { background: var(--sun); color: var(--on-sun); border-color: var(--sun); }
+.taken .main { background: var(--sun); color: var(--on-sun); }
+.parts .search { justify-content: space-between; align-items: center; }
+.part-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 16px; }
+.part-list li { display: grid; align-content: start; gap: 8px; padding: 22px; border-radius: 22px; background: var(--card); box-shadow: var(--lift); }
+.part-list h2 { font-size: 27px; overflow-wrap: anywhere; }
+.part-list li > p:not(.note) { font-weight: 600; font-size: 17px; }
+.part-list dl { display: grid; gap: 6px; padding-top: 10px; border-top: 1.5px solid var(--hair); }
+.part-list dt { display: inline; font: 600 17px/1.35 var(--serif); }
+.part-list dd { display: inline; margin-left: 8px; color: var(--soft); font-size: 15px; }
+.part-list .note { font-size: 15px; }
+.part-list small { color: var(--soft); font-size: 14px; }
+.covered { justify-self: start; min-height: 44px; padding: 6px 22px; border: 2px dashed var(--hair); border-radius: 12px; background: var(--empty); font-weight: 600; }
+.built, .back .built { display: block; margin-top: 4px; font: 500 15px/1.4 var(--sans); letter-spacing: 0; }
+.built span, .back .built span { font: inherit; letter-spacing: 0; }
+.built small { font-size: 14px; opacity: 0.88; margin-right: 4px; }
+.built b, .back .built b { font: inherit; font-weight: 700; letter-spacing: 0; }
+
+.titled { display: grid; gap: 12px; }
+
+/* The guide to the exam */
+.figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 12px; }
+.figures li { display: grid; align-content: start; gap: 6px; padding: 18px 20px; border-radius: 18px; background: var(--tint); }
+.figures b { font: 700 38px/1 var(--head); letter-spacing: -0.03em; }
+.split { display: flex; gap: 4px; }
+.split li { flex: 1 1 0; display: grid; gap: 2px; min-width: 58px; padding: 12px 10px; border-radius: 6px; background: var(--main); color: var(--on-main); }
+.split li:nth-child(odd) { background: var(--sun); color: var(--on-sun); }
+.split li:first-child { border-radius: 16px 6px 6px 16px; }
+.split li:last-child { border-radius: 6px 16px 16px 6px; }
+.split b { font: 700 20px/1.1 var(--head); }
+.split span { font-size: 14px; white-space: nowrap; }
+.advice { display: grid; gap: 10px; max-width: 64ch; font-size: 17px; counter-reset: step; }
+.advice li { position: relative; padding-left: 44px; min-height: 30px; }
+ol.advice li::before { counter-increment: step; content: counter(step); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: var(--main); color: var(--on-main); font: 700 16px/1 var(--head); }
+ul.advice li { padding-left: 22px; }
+ul.advice li::before { content: ""; position: absolute; left: 0; top: 9px; width: 10px; height: 10px; border-radius: 3px; background: var(--sun); }
+.trap { padding: 14px 20px; border-left: 5px solid var(--sun); border-radius: 6px 18px 18px 6px; background: var(--tint); }
+.guess .passage { font-size: clamp(19px, 2.4vw, 24px); }
+.because { padding: 6px 18px 4px 66px; color: var(--soft); }
+.hours { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 0 20px; }
+.hours li { display: flex; gap: 12px; padding: 12px 0; border-top: 1.5px solid var(--hair); }
+.hours b { flex: none; font-variant-numeric: tabular-nums; }
+
 /* Why something is made the way it is, beside it */
 .why-box { justify-self: start; display: grid; gap: 4px; max-width: 640px; padding: 16px 20px; border-left: 5px solid var(--sun); border-radius: 6px 18px 18px 6px; background: var(--tint); }
 .why-box h2 { font-size: 18px; }
@@ -841,7 +894,7 @@ body:has(.timed) .dock { display: none; }
   .flip:has(> .missed) .back { padding-bottom: 184px; }
 }
 /* On a short phone the sentence from the question takes the place of the example. */
-@media (max-width: 760px) and (max-height: 740px) { .flip:has(> .missed) .example { display: none; } }
+@media (max-width: 760px) and (max-height: 740px) { .flip:has(> .missed) .example, .back .built { display: none; } }
 /* The word, its meaning, synonyms and an example have to share a small card there. */
 @media (max-width: 760px) and (max-height: 740px) {
   .back { gap: 6px; }

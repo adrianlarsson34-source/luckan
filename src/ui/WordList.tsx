@@ -1,14 +1,16 @@
 import { useMemo, useState } from "react";
 import { comesBack, comesBackSoon, Rating, review, statusOf, type Deck } from "../core/memory.ts";
 import { finder } from "../core/forms.ts";
+import { partsOf } from "../core/parts.ts";
 import type { Card } from "../core/words.ts";
 import { Example } from "./Example.tsx";
+import { BuiltOf } from "./Parts.tsx";
 import { Synonyms } from "./Synonyms.tsx";
 import { STATUS_NAMES } from "./Wall.tsx";
 import { useParts } from "./words.tsx";
 import { isDeck, MEMORY_KEY, useStored } from "./store.ts";
 
-const FILTERS = { all: "Alla", ...STATUS_NAMES } as const;
+const FILTERS = { all: "Alla", exam: "Från prov", ...STATUS_NAMES } as const;
 type Filter = keyof typeof FILTERS;
 
 /** Every word with its meaning, to look up or read through. */
@@ -23,8 +25,8 @@ export function WordList({ cards }: { cards: Card[] }) {
   // The word itself comes first, also when it was written in another form: införlivades.
   const found = useMemo(() => find(wanted), [find, wanted]);
   const rank = ({ word }: Card) => (word.toLocaleLowerCase("sv") === wanted ? 0 : found.has(word) ? 1 : 2);
-  const matches = sorted.filter(({ word, meaning, synonyms }) =>
-    (filter === "all" || statusOf(deck[word]) === filter) && (found.has(word) || [word, meaning, ...(synonyms ?? [])].join(" ").toLocaleLowerCase("sv").includes(wanted)));
+  const matches = sorted.filter(({ word, meaning, synonyms, exam }) =>
+    (filter === "all" || (filter === "exam" ? exam : statusOf(deck[word]) === filter)) && (found.has(word) || [word, meaning, ...(synonyms ?? [])].join(" ").toLocaleLowerCase("sv").includes(wanted)));
   const shown = wanted ? matches.sort((a, b) => rank(a) - rank(b)) : matches;
   const { limit, more } = useParts(shown.length, `${filter} ${wanted}`);
   return (
@@ -49,6 +51,7 @@ export function WordList({ cards }: { cards: Card[] }) {
               <dt>{word}</dt>
               <dd>{meaning}</dd>
               {synonyms && <dd><Synonyms of={synonyms} /></dd>}
+              {partsOf(word).length > 0 && <dd><BuiltOf word={word} /></dd>}
               {example && <dd><Example text={example} /></dd>}
               {exam && <dd className="from">Kom på provet {exam}</dd>}
               {deck[word] && <dd className="next">{comesBackSoon(deck[word], now) ? "Dags att repetera" : `Kommer tillbaka ${comesBack(deck[word], now)}`}</dd>}

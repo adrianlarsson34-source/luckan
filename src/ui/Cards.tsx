@@ -10,6 +10,7 @@ import { ExamDay, PacePicker, useExam, usePace } from "./ExamDay.tsx";
 import { Example } from "./Example.tsx";
 import { countAnswers } from "./days.ts";
 import { Missed } from "./Missed.tsx";
+import { BuiltOf } from "./Parts.tsx";
 import { Synonyms } from "./Synonyms.tsx";
 import { Wall } from "./Wall.tsx";
 import { Why } from "./Why.tsx";
@@ -296,6 +297,7 @@ export function Cards({ cards, items, answers }: { cards: Card[]; /** The MEK qu
                   <span>{card.word}</span>
                   <b>{card.meaning}</b>
                   <Synonyms of={card.synonyms} />
+                  <BuiltOf word={card.word} />
                   {card.example && <Example text={card.example} />}
                   {card.exam && <small className="from">Kom på provet {card.exam}</small>}
                 </span>

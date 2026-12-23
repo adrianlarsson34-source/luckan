@@ -42,11 +42,11 @@ const front: Plugin = {
     if (id !== "\0front") return null;
     const path = new URL("src/data/words.json", import.meta.url).pathname;
     this.addWatchFile(path);
-    const words: { word: string; meaning: string; exam?: string; retired?: boolean }[] = JSON.parse(readFileSync(path, "utf8")).filter(({ retired }: { retired?: boolean }) => !retired);
+    const words: { word: string; meaning: string; example?: string; exam?: string; retired?: boolean }[] = JSON.parse(readFileSync(path, "utf8")).filter(({ retired }: { retired?: boolean }) => !retired);
     const cards = FRONT.map((name) => {
       const found = words.find(({ word }) => word === name);
       if (!found) throw new Error(`The start page needs the word "${name}".`);
-      return { word: found.word, meaning: found.meaning };
+      return { word: found.word, meaning: found.meaning, example: found.example };
     });
     return `export const total = ${words.length}; export const fromExams = ${words.filter(({ exam }) => exam).length}; export const cards = ${JSON.stringify(cards)};`;
   },
