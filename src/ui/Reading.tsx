@@ -23,6 +23,8 @@ import { repeatWordsFrom } from "./words.tsx";
 const TEXTS = rawTexts as ReadingText[];
 const UNITS = buildUnits(TEXTS);
 const toTop = () => window.scrollTo({ top: 0, behavior: "instant" });
+/** The text named in the address, after a slash. */
+const openText = () => location.hash.split("/")[1] ?? "";
 const GAPS = /(\[\d\])/;
 
 /** The text, with the deciding place marked once the question is answered. */
@@ -275,6 +277,10 @@ export default function Reading({ view, words, mekTests }: { view: "las" | "elf"
   const leave = () => {
     setRun(null);
     toTop();
+    if (exam || !openText()) return;
+    // The list is one step back, unless the visitor came straight to the text.
+    if ((history.state as { fromList?: boolean } | null)?.fromList) history.back();
+    else history.replaceState(null, "", `#${view}`);
   };
   const finish = () => {
     const running = load<Run | null>(PASS_KEY, null, usable);
@@ -295,6 +301,32 @@ export default function Reading({ view, words, mekTests }: { view: "las" | "elf"
   }, [exam]);
 
   const units = UNITS.filter(({ part }) => part === view);
+  const open = (id: string) => {
+    start(id, units.find((unit) => unit.id === id)!.tasks);
+    history.pushState({ fromList: true }, "", `#${view}/${id}`);
+  };
+  // Each text has an address, so that the back button of the browser leads to the list and a text can be shared.
+  useEffect(() => {
+    if (exam) return;
+    const follow = () => {
+      // On the way to another page the text is kept, so that it can be opened again.
+      if (location.hash.slice(1).split("/")[0] !== view) return;
+      const id = openText();
+      const named = units.find((unit) => unit.id === id);
+      const now = load<Run | null>(READING_KEY, null, usable);
+      if (named && now?.name !== id) start(named.id, named.tasks);
+      else if (!id && now) {
+        setRun(null);
+        toTop();
+      }
+    };
+    const here = load<Run | null>(READING_KEY, null, usable);
+    if (openText()) follow();
+    // A text that was left half done is opened again, with the list one step back.
+    else if (here && units.some(({ id }) => id === here.name)) history.pushState({ fromList: true }, "", `#${view}/${here.name}`);
+    window.addEventListener("hashchange", follow);
+    return () => window.removeEventListener("hashchange", follow);
+  }, [exam]);
   const unit = units.find(({ id }) => id === run?.name);
   if (run && (exam || unit)) {
     const tasks = run.ids.map((id) => byId.get(id)!);
@@ -345,7 +377,7 @@ export default function Reading({ view, words, mekTests }: { view: "las" | "elf"
           const right = answered.filter((task) => reading[task.id]!.last).length;
           return (
             <li key={id}>
-              <button type="button" onClick={() => start(id, tasks)}>
+              <button type="button" onClick={() => open(id)}>
                 <strong lang={view === "elf" && !id.endsWith("korta") ? "en" : undefined}>{title}</strong>
                 <span>{topic}. {tasks.length} frågor, ungefär {minutesFor(tasks)} minuter.</span>
                 <span>{levelsIn(tasks)}</span>

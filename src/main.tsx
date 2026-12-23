@@ -26,5 +26,10 @@ createRoot(document.getElementById("root")!).render(
   </StrictMode>,
 );
 
+// Keeps a copy for use without a connection. Late, so that it does not compete with the page itself.
+if (import.meta.env.VITE_BUILD && "serviceWorker" in navigator) {
+  setTimeout(() => navigator.serviceWorker.register("./sw.js").catch(() => { /* The site works as before. */ }), 4000);
+}
+
 // Fetched while the visitor looks around, so that the word pages open at once.
 setTimeout(loadWords, 1500);

@@ -18,6 +18,20 @@ const version: Plugin = {
   },
 };
 
+/** Writes the file that keeps a copy of the site for use without a connection. */
+const offline: Plugin = {
+  name: "offline",
+  generateBundle(_, bundle) {
+    const files = Object.values(bundle);
+    const entry = files.find((file) => file.type === "chunk" && file.isEntry)!.fileName;
+    // The owner's remarks are never shown to visitors.
+    const kept = files.map(({ fileName }) => fileName).filter((name) => name.startsWith("assets/") && !/\/Tips-/.test(name));
+    const source = readFileSync(new URL("src/sw.js", import.meta.url), "utf8")
+      .replace("%BUILD%", BUILD).replace("%ENTRY%", entry).replace('"%FILES%"', [...kept, "icon.png", "manifest.webmanifest"].map((name) => JSON.stringify(`./${name}`)).join(", "));
+    this.emitFile({ type: "asset", fileName: "sw.js", source });
+  },
+};
+
 /** Words on the start page. */
 const FRONT = ["tradera", "koncis", "drakonisk", "vederlägga", "godtycklig", "blidka", "nitisk", "avhängig", "sirlig", "försaka"];
 /** The start page needs ten words and two numbers, so it does not have to wait for the whole list. */
@@ -42,6 +56,6 @@ const front: Plugin = {
 export default defineConfig(({ mode }) => ({
   base: "./",
   define: { "import.meta.env.VITE_BUILD": JSON.stringify(mode === "production" ? BUILD : "") },
-  plugins: mode === "single" ? [react(), front, viteSingleFile()] : [react(), front, withoutSearchText, version],
+  plugins: mode === "single" ? [react(), front, viteSingleFile()] : [react(), front, withoutSearchText, version, offline],
   build: { outDir: mode === "single" ? "dist-single" : "dist" },
 }));

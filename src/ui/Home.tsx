@@ -4,10 +4,12 @@ import { lapName } from "../core/queue.ts";
 import { PARTS, PER_PART } from "../core/reading.ts";
 import { GAP, type MekItem } from "../core/types.ts";
 import { calm, clamp, useScroll } from "./motion.ts";
+import { Agenda } from "./Agenda.tsx";
 import { Example } from "./Example.tsx";
 import { Reasons } from "./How.tsx";
 import type { Pile } from "./pile.ts";
 import { play } from "./sound.ts";
+import type { Progress } from "./store.ts";
 import { WordPile, type Tile } from "./WordPile.tsx";
 
 /** Easy sentences to warm up with. The first choice is the right one here, and is moved below. */
@@ -349,10 +351,11 @@ function Compete() {
   );
 }
 
-export function Home({ bank, resume, due }: { bank: MekItem[]; resume: { href: string; text: string } | null; /** Words to repeat today. */ due: number }) {
+export function Home({ bank, progress, resume, due }: { progress: Progress; bank: MekItem[]; resume: { href: string; text: string } | null; /** Words to repeat today. */ due: number }) {
   return (
     <>
       <Hero resume={resume} due={due} />
+      <Agenda progress={progress} />
       <Opening />
       <Solve item={bank.find((item) => item.text.includes(CLUE))!} />
       <Learn />

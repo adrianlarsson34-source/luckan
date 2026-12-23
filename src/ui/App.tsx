@@ -58,6 +58,7 @@ const SECTIONS: { name: string; short?: string; first: View; pages: View[] }[] =
 
 /** Where the time counts as practice. */
 const PRACTISING: readonly View[] = ["trana", "prov", "dagens", "ordkort", "ordtest", "las", "elf", "helprov", "tavla"];
+const READING: readonly View[] = ["las", "elf"];
 const STATISTICS: readonly View[] = ["framsteg", "studietid"];
 
 const viewFromHash = (): View => {
@@ -204,6 +205,8 @@ export function App() {
     const onHash = () => {
       const [old, next] = [from, viewFromHash()];
       from = next;
+      // Opening or closing a text stays on the same page, which takes care of it.
+      if (old === next && READING.includes(next)) return;
       if (!document.startViewTransition || calm() || (STATISTICS.includes(old) && STATISTICS.includes(next))) return show();
       // A new change of page cuts the animation short, which is not an error.
       const opening = document.startViewTransition(show);
@@ -330,7 +333,7 @@ export function App() {
         </nav>
       )}
       <main key={`${view} ${challenge} ${day}`} tabIndex={-1}>
-        {view === "start" && <Home bank={BANK} resume={resume(exam, practice)} due={dueWords(load<Deck>(MEMORY_KEY, {}, isDeck), Date.now()).length} />}
+        {view === "start" && <Home bank={BANK} progress={progress} resume={resume(exam, practice)} due={dueWords(load<Deck>(MEMORY_KEY, {}, isDeck), Date.now()).length} />}
         {view === "dagens" && <section className="page"><Daily bank={BANK} onAnswer={answered} /></section>}
         {view === "mek" && (
           <Hub
