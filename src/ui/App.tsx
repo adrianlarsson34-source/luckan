@@ -2,7 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useSt
 import { flushSync } from "react-dom";
 import { decimal, estimate } from "../core/scale.ts";
 import { abilityOf, ADAPTED, suited } from "../core/adapt.ts";
-import { buildExams, EXAM_PATTERN, EXAM_SECONDS, gapCount, likeExam, optionOrders } from "../core/exam.ts";
+import { buildExams, EXAM_PATTERN, EXAM_SECONDS, gapCount, LIKE_EXAM, likeExam, optionOrders } from "../core/exam.ts";
 import { dueWords, finishedToday, type Deck } from "../core/memory.ts";
 import { wentBack } from "./back.ts";
 import { Broken } from "./Broken.tsx";
@@ -49,6 +49,9 @@ import { bestScore, isFilter, isProgress, type Filter, load, emptyProgress, ENOU
 
 const BANK = rawBank as MekItem[];
 const EXAMS = buildExams(BANK);
+const LIKEST = new Set(BANK.slice(LIKE_EXAM).map(({ id }) => id));
+/** The tests in the order they are shown, with those most like the exam first. The numbers never change. */
+const SHOWN_EXAMS = EXAMS.map((items, i) => ({ items, i })).sort((a, b) => Number(LIKEST.has(b.items[0]!.id)) - Number(LIKEST.has(a.items[0]!.id)) || a.i - b.i);
 const ROUND = 10;
 /** A new version of the site may have replaced the file while the page was open. */
 const English = lazy(() => import("./English.tsx").catch(() => ({ default: () => <p className="page">Sidan kunde inte öppnas. Ladda om och försök igen.</p> })));
@@ -87,11 +90,13 @@ const viewFromHash = (): View => {
   return OPEN_VIEWS.some(([id]) => id === name) ? (name as View) : "start";
 };
 
-/** The questions that fit what the visitor has chosen: unseen ones first, then missed ones, then the rest. */
+/** The questions that fit what the visitor has chosen: unseen ones first, with those most like the exam before the others, then missed ones, then the rest. */
 function ranked(progress: Progress, { gaps, level, missed }: Filter): MekItem[] {
+  // The first round is for getting to know the task.
+  const experienced = Object.keys(progress.answers).length > 0;
   const rank = (item: MekItem) => {
     const answer = progress.answers[item.id];
-    return !answer ? 0 : answer.last ? 2 : 1;
+    return !answer ? (experienced && LIKEST.has(item.id) ? 0 : 1) : answer.last ? 3 : 2;
   };
   return shuffle([...BANK, ...progress.mine])
     .filter((item) => (!gaps || gapCount(item) === gaps) && (!level || level === ADAPTED || item.level === level) && (!missed || progress.answers[item.id]?.last === false))
@@ -537,9 +542,9 @@ export function App() {
                 {exam?.finishedAt && <div className="go"><button type="button" className="quiet" onClick={() => { setLook(true); toTop(); }}>Se svaren från {exam.exam ? `MEK-pass ${exam.exam}` : "ditt senaste pass"} igen</button></div>}
                 <Setup timed filter={filter} set={setFilter} found={found} missed={missed.length} start={startOwn} />
                 <h2 className="ready">Färdiga pass</h2>
-                <p>Tio uppgifter på åtta minuter, med lika många luckor per uppgift som i provet hösten 2024.</p>
+                <p>Tio uppgifter på åtta minuter, med lika många luckor per uppgift som i provet hösten 2024. De sex första är nyast. De är skrivna efter en jämförelse med riktiga uppgifter och är tänkta att vara svårare än de andra.</p>
                 <ul className="tests">
-                  {EXAMS.map((items, i) => (
+                  {SHOWN_EXAMS.map(({ items, i }) => (
                     <li key={i}>
                       <button type="button" onClick={() => { setExam(newSession({ mode: "exam", title: "Svarsformulär", exam: i + 1, items })); setLook(true); toTop(); }}>
                         <b aria-hidden="true">{i + 1}</b>

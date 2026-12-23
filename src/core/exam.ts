@@ -6,7 +6,9 @@ export const EXAM_PATTERN: readonly GapCount[] = [1, 2, 3, 1, 2, 1, 2, 3, 1, 2];
 export const EXAM_SECONDS = 8 * 60;
 export const FIRST_QUESTION = 21;
 /** Where each new batch in the bank begins. Every batch fills tests of its own, so that a test someone has done keeps its questions. */
-const BATCHES = [0, 279, 339];
+const BATCHES = [0, 279, 339, 399];
+/** From here on the questions are written after a comparison with 300 real ones from 2020 to 2026: harder words and options that are closer to each other. */
+export const LIKE_EXAM = 399;
 /** Tests in the first batch. */
 export const FIRST_TESTS = 27;
 

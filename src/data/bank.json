@@ -18420,5 +18420,2997 @@
    }
   ],
   "source": "bank"
+ },
+ {
+  "id": "b400",
+  "topic": "Juridik",
+  "level": 3,
+  "text": "En dom som har vunnit laga kraft kan i regel inte överklagas. Endast om det framkommer nya omständigheter eller bevis av avgörande betydelse kan den dömde beviljas ____ och få saken prövad på nytt.",
+  "options": [
+   {
+    "words": [
+     "benådning"
+    ],
+    "why": "Den som benådas får straffet lindrat eller struket, men målet prövas inte igen."
+   },
+   {
+    "words": [
+     "resning"
+    ],
+    "why": "Resning är just att ett avslutat mål tas upp till ny prövning."
+   },
+   {
+    "words": [
+     "respit"
+    ],
+    "why": "Respit är uppskov. Det ger mer tid, inte en ny prövning."
+   },
+   {
+    "words": [
+     "dispens"
+    ],
+    "why": "Dispens är ett undantag från en regel och har inget med en ny rättegång att göra."
+   }
+  ],
+  "answer": 1,
+  "glossary": [
+   {
+    "word": "respit",
+    "meaning": "frist"
+   },
+   {
+    "word": "dispens",
+    "meaning": "undantag från regel"
+   }
+  ],
+  "source": "bank"
+ },
+ {
+  "id": "b401",
+  "topic": "Historia",
+  "level": 3,
+  "text": "Regalskeppet Vasa sjönk på sin jungfrufärd i augusti 1628, efter bara drygt tusen meter och inför ögonen på en stor folkmassa. Skeppet var för högt i förhållande till sin bredd och hade för lite barlast. Vid förhören som följde försökte de inblandade ____ allt ansvar, och någon skyldig utpekades aldrig.",
+  "options": [
+   {
+    "words": [
+     "ikläda sig"
+    ],
+    "why": "Att ikläda sig ansvar är att ta på sig det. Då hade det funnits en skyldig."
+   },
+   {
+    "words": [
+     "förbehålla sig"
+    ],
+    "why": "Man förbehåller sig en rätt man vill behålla, inte ett ansvar man vill slippa."
+   },
+   {
+    "words": [
+     "frånsäga sig"
+    ],
+    "why": "Att frånsäga sig ansvar är att neka till att ha det. Därför blev ingen utpekad."
+   },
+   {
+    "words": [
+     "tillskansa sig"
+    ],
+    "why": "Man tillskansar sig något åtråvärt på ett ohederligt sätt, inte ett ansvar för en olycka."
+   }
+  ],
+  "answer": 2,
+  "glossary": [
+   {
+    "word": "tillskansa sig",
+    "meaning": "lägga beslag på"
+   },
+   {
+    "word": "ikläda sig",
+    "meaning": "ta på sig"
+   },
+   {
+    "word": "frånsäga sig",
+    "meaning": "avstå från"
+   }
+  ],
+  "source": "bank"
+ },
+ {
+  "id": "b402",
+  "topic": "Språk",
+  "level": 3,
+  "text": "Många av de lågtyska ord som kom in i svenskan under medeltiden är i dag så ____ att få talare uppfattar dem som lån.",
+  "options": [
+   {
+    "words": [
+     "inskränkta"
+    ],
+    "why": "Inskränkt betyder begränsad eller trångsynt och säger inget om hur vana vi är vid orden."
+   },
+   {
+    "words": [
+     "inbilska"
+    ],
+    "why": "Bara personer kan vara inbilska, det vill säga ha för höga tankar om sig själva."
+   },
+   {
+    "words": [
+     "insinuanta"
+    ],
+    "why": "Insinuant betyder antydande eller inställsam. Det gör inte att ett lån märks mindre."
+   },
+   {
+    "words": [
+     "inarbetade"
+    ],
+    "why": "Ord som är inarbetade har använts så länge att de känns självklara."
+   }
+  ],
+  "answer": 3,
+  "glossary": [
+   {
+    "word": "inbilsk",
+    "meaning": "fåfängt överlägsen"
+   },
+   {
+    "word": "insinuant",
+    "meaning": "inställsam"
+   }
+  ],
+  "source": "bank"
+ },
+ {
+  "id": "b403",
+  "topic": "Ekonomi",
+  "level": 2,
+  "text": "Centralbankens besked att styrräntan lämnas oförändrad var väntat av i stort sett samtliga bedömare och gav därför endast ____ utslag på börsen.",
+  "options": [
+   {
+    "words": [
+     "marginella"
+    ],
+    "why": "Marginell betyder mycket liten. Det som alla väntar sig påverkar inte kurserna mycket."
+   },
+   {
+    "words": [
+     "drastiska"
+    ],
+    "why": "Drastiska utslag är kraftiga, och det går emot både ”endast” och att beskedet var väntat."
+   },
+   {
+    "words": [
+     "exponentiella"
+    ],
+    "why": "Exponentiell beskriver något som ökar allt snabbare, inte en liten rörelse."
+   },
+   {
+    "words": [
+     "kumulativa"
+    ],
+    "why": "Kumulativ betyder att något läggs ihop efter hand. Här handlar det om ett enda besked."
+   }
+  ],
+  "answer": 0,
+  "glossary": [
+   {
+    "word": "marginell",
+    "meaning": "mycket liten"
+   },
+   {
+    "word": "drastisk",
+    "meaning": "kraftig och verkningsfull"
+   },
+   {
+    "word": "kumulativ",
+    "meaning": "successivt ökande"
+   }
+  ],
+  "source": "bank"
+ },
+ {
+  "id": "b404",
+  "topic": "Litteratur",
+  "level": 3,
+  "text": "I Hjalmar Söderbergs roman Doktor Glas från 1905 brottas huvudpersonen med frågan om huruvida ett mord under vissa omständigheter kan vara moraliskt ____.",
+  "options": [
+   {
+    "words": [
+     "klanderbart"
+    ],
+    "why": "Klanderbart betyder värt kritik. Att ett mord kan vara det är inget att brottas med."
+   },
+   {
+    "words": [
+     "försvarbart"
+    ],
+    "why": "Frågan är om ett mord någonsin kan vara rätt, alltså gå att försvara."
+   },
+   {
+    "words": [
+     "vanskligt"
+    ],
+    "why": "Vansklig betyder svår eller riskabel. Det är knappast en öppen fråga om ett mord."
+   },
+   {
+    "words": [
+     "förgripligt"
+    ],
+    "why": "Förgriplig betyder kränkande. Att ett mord är det behöver ingen grubbla över."
+   }
+  ],
+  "answer": 1,
+  "glossary": [
+   {
+    "word": "klandervärd",
+    "meaning": "förkastlig"
+   },
+   {
+    "word": "vansklig",
+    "meaning": "osäker, riskabel"
+   }
+  ],
+  "source": "bank"
+ },
+ {
+  "id": "b405",
+  "topic": "Natur",
+  "level": 2,
+  "text": "Eftersom igelkotten går i ide redan under hösten är det avgörande att den dessförinnan hinner bygga upp tillräckliga fettreserver. En underviktig individ löper betydande risk att ____ under vintern.",
+  "options": [
+   {
+    "words": [
+     "ta vid"
+    ],
+    "why": "Ta vid betyder att fortsätta där något annat slutar."
+   },
+   {
+    "words": [
+     "falla in"
+    ],
+    "why": "Falla in betyder att instämma eller att något dyker upp i tankarna."
+   },
+   {
+    "words": [
+     "duka under"
+    ],
+    "why": "Duka under betyder att gå under eller dö, vilket är risken med för lite fett."
+   },
+   {
+    "words": [
+     "stå över"
+    ],
+    "why": "Stå över betyder att avstå från att delta."
+   }
+  ],
+  "answer": 2,
+  "glossary": [],
+  "source": "bank"
+ },
+ {
+  "id": "b406",
+  "topic": "Filosofi",
+  "level": 3,
+  "text": "Enligt David Hume kan man aldrig från enbart påståenden om hur världen är beskaffad ____ slutsatser om hur den bör vara.",
+  "options": [
+   {
+    "words": [
+     "hänföra"
+    ],
+    "why": "Man hänför något till en grupp eller en orsak. Man hänför inte slutsatser från påståenden."
+   },
+   {
+    "words": [
+     "härröra"
+    ],
+    "why": "Något härrör från en källa, men man kan inte härröra något."
+   },
+   {
+    "words": [
+     "hänskjuta"
+    ],
+    "why": "Man hänskjuter ett ärende till någon annan som ska avgöra det."
+   },
+   {
+    "words": [
+     "härleda"
+    ],
+    "why": "Man härleder en slutsats ur det man redan vet. Hume menar att det inte går här."
+   }
+  ],
+  "answer": 3,
+  "glossary": [
+   {
+    "word": "härleda",
+    "meaning": "leda i bevis"
+   },
+   {
+    "word": "härröra",
+    "meaning": "ha sitt ursprung i"
+   },
+   {
+    "word": "hänskjuta",
+    "meaning": "överlämna för avgörande"
+   }
+  ],
+  "source": "bank"
+ },
+ {
+  "id": "b407",
+  "topic": "Samhällsliv",
+  "level": 2,
+  "text": "Kommunen motiverade nedläggningen av landsbygdsskolan med ett sviktande elevunderlag, men i byn uppfattades det mest som ett ____ för att spara pengar.",
+  "options": [
+   {
+    "words": [
+     "svepskäl"
+    ],
+    "why": "Ett svepskäl döljer det riktiga skälet, här att spara pengar."
+   },
+   {
+    "words": [
+     "incitament"
+    ],
+    "why": "Ett incitament är något som lockar till handling. Här gäller det en förklaring som byn inte tror på."
+   },
+   {
+    "words": [
+     "rättesnöre"
+    ],
+    "why": "Ett rättesnöre är en princip att följa, inte en ursäkt."
+   },
+   {
+    "words": [
+     "åtagande"
+    ],
+    "why": "Ett åtagande är något man har lovat att göra."
+   }
+  ],
+  "answer": 0,
+  "glossary": [
+   {
+    "word": "svepskäl",
+    "meaning": "påhittad ursäkt"
+   },
+   {
+    "word": "incitament",
+    "meaning": "stimulerande faktor"
+   },
+   {
+    "word": "rättesnöre",
+    "meaning": "vägledande princip"
+   }
+  ],
+  "source": "bank"
+ },
+ {
+  "id": "b408",
+  "topic": "Medicin",
+  "level": 3,
+  "text": "Symtomen vid borrelia är ofta så ____ att sjukdomen kan förväxlas med allt från influensa till ledbesvär, vilket gör att diagnosen ibland dröjer.",
+  "options": [
+   {
+    "words": [
+     "omisskännliga"
+    ],
+    "why": "Omisskännlig betyder att något inte går att ta fel på, alltså tvärtom."
+   },
+   {
+    "words": [
+     "diffusa"
+    ],
+    "why": "Diffus betyder otydlig. Otydliga symtom är lätta att förväxla."
+   },
+   {
+    "words": [
+     "akuta"
+    ],
+    "why": "Akuta symtom kommer hastigt, men det gör dem inte svårare att känna igen."
+   },
+   {
+    "words": [
+     "påträngande"
+    ],
+    "why": "Påträngande symtom är svåra att bortse från, men det förklarar inte förväxlingen."
+   }
+  ],
+  "answer": 1,
+  "glossary": [
+   {
+    "word": "diffus",
+    "meaning": "oklar"
+   },
+   {
+    "word": "omisskännlig",
+    "meaning": "som inte kan förväxlas"
+   }
+  ],
+  "source": "bank"
+ },
+ {
+  "id": "b409",
+  "topic": "Musik",
+  "level": 3,
+  "text": "När Igor Stravinskijs balett Våroffer uruppfördes i Paris 1913 möttes verket, med sina hårda dissonanser och ständigt skiftande rytmer, av burop och visslingar. I dag räknas det till 1900-talets mest ____ kompositioner.",
+  "options": [
+   {
+    "words": [
+     "undfallande"
+    ],
+    "why": "Undfallande betyder eftergiven och beskriver hur någon beter sig, inte ett viktigt verk."
+   },
+   {
+    "words": [
+     "välvilliga"
+    ],
+    "why": "Välvillig är den som vill andra väl. En komposition kan inte vara det."
+   },
+   {
+    "words": [
+     "tongivande"
+    ],
+    "why": "Tongivande betyder att något visar vägen för andra. Meningen ställer dagens uppskattning mot buropen då."
+   },
+   {
+    "words": [
+     "svårfunna"
+    ],
+    "why": "Svårfunnen betyder svår att hitta. Det är ingen kontrast till att verket buades ut."
+   }
+  ],
+  "answer": 2,
+  "glossary": [
+   {
+    "word": "tongivande",
+    "meaning": "ledande"
+   },
+   {
+    "word": "undfallande",
+    "meaning": "eftergiven, som ger vika"
+   }
+  ],
+  "source": "bank"
+ },
+ {
+  "id": "b410",
+  "topic": "Politik",
+  "level": 2,
+  "text": "Förslaget om en ny skattereform har hittills fått ett ____ mottagande. Inget av partierna i riksdagen har avvisat det, men heller inget har uttalat något stöd.",
+  "options": [
+   {
+    "words": [
+     "hätskt"
+    ],
+    "why": "Hätsk betyder hatiskt fientlig, men ingen har avvisat förslaget."
+   },
+   {
+    "words": [
+     "översvallande"
+    ],
+    "why": "Översvallande betyder överdrivet varm, men ingen har uttalat stöd."
+   },
+   {
+    "words": [
+     "handgripligt"
+    ],
+    "why": "Handgriplig betyder påtaglig eller våldsam och passar inte på avvaktande partier."
+   },
+   {
+    "words": [
+     "ljumt"
+    ],
+    "why": "Ljum betyder varken varm eller kall. Partierna är varken för eller emot."
+   }
+  ],
+  "answer": 3,
+  "glossary": [
+   {
+    "word": "ljum",
+    "meaning": "halvhjärtad"
+   },
+   {
+    "word": "hätsk",
+    "meaning": "hatisk"
+   },
+   {
+    "word": "översvallande",
+    "meaning": "ohämmat känslosam"
+   },
+   {
+    "word": "handgriplig",
+    "meaning": "fysisk"
+   }
+  ],
+  "source": "bank"
+ },
+ {
+  "id": "b411",
+  "topic": "Konst",
+  "level": 3,
+  "text": "En konservator bör använda material som går att avlägsna utan att originalet skadas. Principen är att varje ingrepp ska vara ____, eftersom framtidens metoder kan vara bättre än dagens.",
+  "options": [
+   {
+    "words": [
+     "reversibelt"
+    ],
+    "why": "Reversibel betyder att något går att göra ogjort, och det är just vad regeln kräver."
+   },
+   {
+    "words": [
+     "irreparabelt"
+    ],
+    "why": "Irreparabel betyder att något inte går att laga eller göra ogjort."
+   },
+   {
+    "words": [
+     "autentiskt"
+    ],
+    "why": "Autentisk betyder äkta. Originalet är äkta, men ett ingrepp kan inte vara det."
+   },
+   {
+    "words": [
+     "provisoriskt"
+    ],
+    "why": "En provisorisk lagning är tillfällig. Här ska ingreppet hålla, men gå att ta bort."
+   }
+  ],
+  "answer": 0,
+  "glossary": [
+   {
+    "word": "reversibel",
+    "meaning": "omvändbar"
+   },
+   {
+    "word": "irreparabel",
+    "meaning": "omöjlig att laga"
+   },
+   {
+    "word": "autentisk",
+    "meaning": "äkta"
+   },
+   {
+    "word": "provisorisk",
+    "meaning": "tillfällig"
+   }
+  ],
+  "source": "bank"
+ },
+ {
+  "id": "b412",
+  "topic": "Teknik",
+  "level": 2,
+  "text": "Innan järnvägen kom höll varje ort sin egen lokala tid efter solen. När tågen skulle gå efter en gemensam tidtabell blev skillnaderna så ____ att Sverige 1879 införde en enhetlig normaltid.",
+  "options": [
+   {
+    "words": [
+     "blygsamma"
+    ],
+    "why": "Blygsamma skillnader är små, och då hade ingen behövt göra något."
+   },
+   {
+    "words": [
+     "besvärande"
+    ],
+    "why": "Skillnaderna ställde till problem, och därför infördes en gemensam tid."
+   },
+   {
+    "words": [
+     "berättigade"
+    ],
+    "why": "Berättigad betyder befogad. Var skillnaderna befogade fanns inget skäl att ta bort dem."
+   },
+   {
+    "words": [
+     "beständiga"
+    ],
+    "why": "Beständig betyder varaktig, men de försvann ju när normaltiden kom."
+   }
+  ],
+  "answer": 1,
+  "glossary": [
+   {
+    "word": "beständig",
+    "meaning": "varaktig"
+   }
+  ],
+  "source": "bank"
+ },
+ {
+  "id": "b413",
+  "topic": "Psykologi",
+  "level": 3,
+  "text": "Minnet är inte någon videoinspelning som kan spelas upp på nytt, utan rekonstrueras varje gång vi berättar. Vittnen som får prata med varandra efter en händelse tenderar att omedvetet anpassa sina berättelser. Att flera utsagor är ____ är därför inte i sig ett bevis för att de är sanna.",
+  "options": [
+   {
+    "words": [
+     "samtida"
+    ],
+    "why": "Samtida betyder från samma tid. Det är inte tidpunkten som har anpassats."
+   },
+   {
+    "words": [
+     "sammansatta"
+    ],
+    "why": "Sammansatt betyder gjord av flera delar och säger inget om att vittnena är överens."
+   },
+   {
+    "words": [
+     "samstämmiga"
+    ],
+    "why": "Samstämmig betyder överensstämmande. Vittnena kan ha påverkat varandra till att säga samma sak."
+   },
+   {
+    "words": [
+     "samvetsgranna"
+    ],
+    "why": "Samvetsgrann betyder noggrann. Det beskriver ett vittne, inte att berättelserna liknar varandra."
+   }
+  ],
+  "answer": 2,
+  "glossary": [
+   {
+    "word": "samstämmig",
+    "meaning": "som stämmer överens"
+   },
+   {
+    "word": "samvetsgrann",
+    "meaning": "plikttrogen"
+   }
+  ],
+  "source": "bank"
+ },
+ {
+  "id": "b414",
+  "topic": "Miljö",
+  "level": 2,
+  "text": "Montrealprotokollet från 1987, där världens länder kom överens om att fasa ut de ämnen som bryter ned ozonet, brukar framhållas som ett av de mest framgångsrika miljöavtalen någonsin. Halten av sådana ämnen har sjunkit, och forskare räknar med att ozonskiktet på de flesta håll kommer att vara i stort sett ____ kring mitten av århundradet.",
+  "options": [
+   {
+    "words": [
+     "återkallat"
+    ],
+    "why": "Man återkallar ett beslut eller en vara, inte ett skikt i atmosfären."
+   },
+   {
+    "words": [
+     "återgäldat"
+    ],
+    "why": "Återgälda betyder att betala tillbaka en skuld eller en tjänst."
+   },
+   {
+    "words": [
+     "återbördat"
+    ],
+    "why": "Återbörda betyder att lämna tillbaka något till sin ägare eller plats."
+   },
+   {
+    "words": [
+     "återställt"
+    ],
+    "why": "När ämnena minskar kan ozonskiktet bli som det var förut."
+   }
+  ],
+  "answer": 3,
+  "glossary": [
+   {
+    "word": "återgälda",
+    "meaning": "betala igen"
+   }
+  ],
+  "source": "bank"
+ },
+ {
+  "id": "b415",
+  "topic": "Arkeologi",
+  "level": 3,
+  "text": "Dateringen av gravfältet är alltjämt ____. Medan en del forskare förlägger det till äldre järnålder menar andra att föremålen pekar på en betydligt senare period.",
+  "options": [
+   {
+    "words": [
+     "omtvistad"
+    ],
+    "why": "Forskarna är oense, alltså är dateringen omtvistad."
+   },
+   {
+    "words": [
+     "omvittnad"
+    ],
+    "why": "Omvittnad betyder intygad av många, men här går meningarna isär."
+   },
+   {
+    "words": [
+     "omständlig"
+    ],
+    "why": "Omständlig betyder onödigt utförlig och säger inget om oenighet."
+   },
+   {
+    "words": [
+     "omedelbar"
+    ],
+    "why": "Omedelbar betyder genast eller direkt. En datering som man bråkar om är inte det."
+   }
+  ],
+  "answer": 0,
+  "glossary": [
+   {
+    "word": "omtvistad",
+    "meaning": "som man är oense om"
+   },
+   {
+    "word": "omvittnad",
+    "meaning": "bekräftad av många"
+   },
+   {
+    "word": "omständlig",
+    "meaning": "onödigt utförlig"
+   }
+  ],
+  "source": "bank"
+ },
+ {
+  "id": "b416",
+  "topic": "Utbildning",
+  "level": 3,
+  "text": "Handledaren framhöll att uppsatsen visserligen var välskriven men att den saknade ____. Argumenten följde på varandra utan att läsaren förstod hur de hängde ihop.",
+  "options": [
+   {
+    "words": [
+     "relevans"
+    ],
+    "why": "Relevans handlar om att något har med saken att göra, inte om att delarna hänger ihop."
+   },
+   {
+    "words": [
+     "koherens"
+    ],
+    "why": "Koherens är inre sammanhang, just det som läsaren inte fann."
+   },
+   {
+    "words": [
+     "elegans"
+    ],
+    "why": "Uppsatsen var välskriven, så det var inte stilen som brast."
+   },
+   {
+    "words": [
+     "redundans"
+    ],
+    "why": "Redundans är onödig upprepning. Att det saknas är ingen brist."
+   }
+  ],
+  "answer": 1,
+  "glossary": [
+   {
+    "word": "koherens",
+    "meaning": "inre sammanhang"
+   },
+   {
+    "word": "redundans",
+    "meaning": "överflöd av information"
+   }
+  ],
+  "source": "bank"
+ },
+ {
+  "id": "b417",
+  "topic": "Djur",
+  "level": 1,
+  "text": "Göken bygger inget eget bo utan lägger sina ägg hos andra fågelarter, som sedan ovetande ____ ungen tills den är flygfärdig.",
+  "options": [
+   {
+    "words": [
+     "avlar fram"
+    ],
+    "why": "Avla fram betyder att få fram djur genom att para dem."
+   },
+   {
+    "words": [
+     "stöter bort"
+    ],
+    "why": "Då hade ungen inte överlevt tills den kunde flyga."
+   },
+   {
+    "words": [
+     "föder upp"
+    ],
+    "why": "De andra fåglarna matar ungen som om den vore deras egen."
+   },
+   {
+    "words": [
+     "tar efter"
+    ],
+    "why": "Ta efter betyder att härma, och det är inte vad ungen behöver."
+   }
+  ],
+  "answer": 2,
+  "glossary": [],
+  "source": "bank"
+ },
+ {
+  "id": "b418",
+  "topic": "Juridik",
+  "level": 2,
+  "text": "Den som i god tro har köpt ett stulet föremål kan trots det bli ____ att lämna tillbaka det till den rättmätige ägaren.",
+  "options": [
+   {
+    "words": [
+     "åtalad"
+    ],
+    "why": "Man blir åtalad för ett brott, inte åtalad att göra något."
+   },
+   {
+    "words": [
+     "åberopad"
+    ],
+    "why": "Man åberopar ett skäl eller ett bevis, inte en köpare."
+   },
+   {
+    "words": [
+     "åsamkad"
+    ],
+    "why": "Man kan åsamkas skada, men inte åsamkas att lämna tillbaka något."
+   },
+   {
+    "words": [
+     "ålagd"
+    ],
+    "why": "Att bli ålagd något är att bli beordrad av till exempel en domstol."
+   }
+  ],
+  "answer": 3,
+  "glossary": [
+   {
+    "word": "ålägga",
+    "meaning": "beordra"
+   },
+   {
+    "word": "åberopa",
+    "meaning": "hänvisa till som stöd"
+   },
+   {
+    "word": "åsamka",
+    "meaning": "orsaka"
+   }
+  ],
+  "source": "bank"
+ },
+ {
+  "id": "b419",
+  "topic": "Historia",
+  "level": 3,
+  "text": "Digerdöden nådde Sverige omkring 1350 och beräknas ha skördat minst en tredjedel av befolkningen. Många gårdar lämnades öde, och de som överlevde kunde därför ofta ____ bättre villkor som arbetare eller arrendatorer.",
+  "options": [
+   {
+    "words": [
+     "betinga sig"
+    ],
+    "why": "Betinga sig betyder att kräva och få. Det var ont om folk, så de som fanns kvar kunde ställa krav."
+   },
+   {
+    "words": [
+     "avhända sig"
+    ],
+    "why": "Avhända sig betyder att göra sig av med. Ingen ger bort bättre villkor när det råder brist på folk."
+   },
+   {
+    "words": [
+     "gå miste om"
+    ],
+    "why": "Då skulle bristen på arbetare ha varit till nackdel för dem, men ”därför” pekar åt andra hållet."
+   },
+   {
+    "words": [
+     "vinnlägga sig om"
+    ],
+    "why": "Vinnlägga sig om betyder att anstränga sig för att göra något väl, inte att få något."
+   }
+  ],
+  "answer": 0,
+  "glossary": [
+   {
+    "word": "avhända sig",
+    "meaning": "göra sig av med"
+   },
+   {
+    "word": "vinnlägga sig om",
+    "meaning": "bemöda sig om"
+   }
+  ],
+  "source": "bank"
+ },
+ {
+  "id": "b420",
+  "topic": "Medier",
+  "level": 2,
+  "text": "Redaktionen valde att publicera uppgifterna trots att källan inte kunde verifieras, ett beslut som chefredaktören i efterhand medgav var ____.",
+  "options": [
+   {
+    "words": [
+     "förtjänstfullt"
+    ],
+    "why": "Förtjänstfull betyder berömvärd. Det är inget man medger i efterhand."
+   },
+   {
+    "words": [
+     "förhastat"
+    ],
+    "why": "Förhastad betyder gjord för snabbt. De borde ha kontrollerat källan först."
+   },
+   {
+    "words": [
+     "förbehållslöst"
+    ],
+    "why": "Förbehållslös betyder utan villkor och beskriver inte ett misstag."
+   },
+   {
+    "words": [
+     "förutseende"
+    ],
+    "why": "Förutseende betyder framsynt, alltså motsatsen till vad beslutet var."
+   }
+  ],
+  "answer": 1,
+  "glossary": [
+   {
+    "word": "förhastad",
+    "meaning": "gjord utan eftertanke"
+   },
+   {
+    "word": "förtjänstfull",
+    "meaning": "värd beröm"
+   },
+   {
+    "word": "förbehållslös",
+    "meaning": "utan villkor"
+   },
+   {
+    "word": "förutseende",
+    "meaning": "framsynt"
+   }
+  ],
+  "source": "bank"
+ },
+ {
+  "id": "b421",
+  "topic": "Kroppen",
+  "level": 1,
+  "text": "Blodet transporterar syre från lungorna ut till kroppens celler och för på återvägen med sig koldioxid, en restprodukt som vi ____ när vi andas ut.",
+  "options": [
+   {
+    "words": [
+     "drar nytta av"
+    ],
+    "why": "En restprodukt är något som kroppen inte behöver."
+   },
+   {
+    "words": [
+     "tillgodogör oss"
+    ],
+    "why": "Tillgodogöra sig betyder att ta till sig, men här andas vi ut."
+   },
+   {
+    "words": [
+     "gör oss av med"
+    ],
+    "why": "En restprodukt är något som blir över, och den lämnar kroppen med luften."
+   },
+   {
+    "words": [
+     "går miste om"
+    ],
+    "why": "Gå miste om säger man om något man hade velat ha."
+   }
+  ],
+  "answer": 2,
+  "glossary": [],
+  "source": "bank"
+ },
+ {
+  "id": "b422",
+  "topic": "Religion",
+  "level": 2,
+  "text": "Munkarna i de medeltida klostren skulle leva ____ och avstå från såväl personlig egendom som äktenskap och all överflödig njutning.",
+  "options": [
+   {
+    "words": [
+     "hedonistiskt"
+    ],
+    "why": "Hedonisten sätter njutningen främst, tvärtemot vad reglerna krävde."
+   },
+   {
+    "words": [
+     "nomadiskt"
+    ],
+    "why": "Nomader flyttar runt, medan munkarna bodde i sitt kloster."
+   },
+   {
+    "words": [
+     "opportunistiskt"
+    ],
+    "why": "Den som är opportunistisk utnyttjar varje tillfälle till egen fördel."
+   },
+   {
+    "words": [
+     "asketiskt"
+    ],
+    "why": "Den som lever asketiskt avstår från njutning och bekvämlighet."
+   }
+  ],
+  "answer": 3,
+  "glossary": [
+   {
+    "word": "asketisk",
+    "meaning": "försakande"
+   }
+  ],
+  "source": "bank"
+ },
+ {
+  "id": "b423",
+  "topic": "Vetenskap",
+  "level": 3,
+  "text": "Att två företeelser varierar på samma sätt över tid bevisar inte att den ena orsakar den andra. ____ ska med andra ord inte förväxlas med kausalitet.",
+  "options": [
+   {
+    "words": [
+     "Korrelation"
+    ],
+    "why": "Korrelation är att två saker följs åt, och det är just vad första meningen beskriver."
+   },
+   {
+    "words": [
+     "Konsekvens"
+    ],
+    "why": "En konsekvens är en följd av något, alltså nära det som kausalitet handlar om."
+   },
+   {
+    "words": [
+     "Konfiguration"
+    ],
+    "why": "Konfiguration är hur något är uppbyggt eller inställt."
+   },
+   {
+    "words": [
+     "Kontinuitet"
+    ],
+    "why": "Kontinuitet är att något fortsätter utan avbrott. Här handlar det om två saker som följs åt."
+   }
+  ],
+  "answer": 0,
+  "glossary": [
+   {
+    "word": "korrelation",
+    "meaning": "ömsesidigt samband"
+   },
+   {
+    "word": "kausalitet",
+    "meaning": "orsakssamband"
+   },
+   {
+    "word": "kontinuitet",
+    "meaning": "obrutet sammanhang"
+   }
+  ],
+  "source": "bank"
+ },
+ {
+  "id": "b424",
+  "topic": "Arkitektur",
+  "level": 2,
+  "text": "Bostäderna i miljonprogrammets storskaliga områden hyllades till en början för sin höga ____, men redan på 1970-talet kom områdena att ____ för sin enformighet.",
+  "options": [
+   {
+    "words": [
+     "trivsel",
+     "lovordas"
+    ],
+    "why": "Lovorda betyder berömma, men enformighet är inget man får beröm för."
+   },
+   {
+    "words": [
+     "standard",
+     "klandras"
+    ],
+    "why": "Först beröm för bra bostäder, sedan kritik för enformigheten. Ordet ”men” kräver vändningen."
+   },
+   {
+    "words": [
+     "exploatering",
+     "förordas"
+    ],
+    "why": "Förorda betyder rekommendera, och det passar inte med ”för sin enformighet”."
+   },
+   {
+    "words": [
+     "hyra",
+     "förskonas"
+    ],
+    "why": "Ingen hyllar bostäder för hög hyra, och man förskonas från något, inte för något."
+   }
+  ],
+  "answer": 1,
+  "glossary": [
+   {
+    "word": "klandra",
+    "meaning": "kritisera"
+   },
+   {
+    "word": "lovorda",
+    "meaning": "berömma starkt"
+   },
+   {
+    "word": "förorda",
+    "meaning": "rekommendera"
+   }
+  ],
+  "source": "bank"
+ },
+ {
+  "id": "b425",
+  "topic": "Medicin",
+  "level": 2,
+  "text": "Antibiotika är verkningslöst mot virus. Att ändå ____ det vid en vanlig förkylning är inte bara till ingen nytta utan bidrar dessutom till att bakterier utvecklar ____ mot läkemedlet.",
+  "options": [
+   {
+    "words": [
+     "fördröja",
+     "aversion"
+    ],
+    "why": "Aversion är motvilja, och det kan bakterier inte känna."
+   },
+   {
+    "words": [
+     "avfärda",
+     "immunitet"
+    ],
+    "why": "Att avfärda medicinen vid förkylning vore klokt och skulle inte göra bakterierna starkare."
+   },
+   {
+    "words": [
+     "ordinera",
+     "resistens"
+    ],
+    "why": "Läkaren ordinerar medicin, och resistens är motståndskraft hos bakterierna."
+   },
+   {
+    "words": [
+     "dosera",
+     "allergi"
+    ],
+    "why": "Det är människor som kan bli allergiska mot läkemedel, inte bakterier."
+   }
+  ],
+  "answer": 2,
+  "glossary": [
+   {
+    "word": "ordinera",
+    "meaning": "föreskriva"
+   },
+   {
+    "word": "resistens",
+    "meaning": "motståndskraft"
+   },
+   {
+    "word": "aversion",
+    "meaning": "motvilja"
+   },
+   {
+    "word": "avfärda",
+    "meaning": "vägra ta på allvar"
+   }
+  ],
+  "source": "bank"
+ },
+ {
+  "id": "b426",
+  "topic": "Litteratur",
+  "level": 2,
+  "text": "Selma Lagerlöf, som i unga år hade försörjt sig som lärarinna i Landskrona, blev 1909 den första kvinna som ____ Nobelpriset i litteratur, och fem år senare fick hon som första kvinna ____ i Svenska Akademien.",
+  "options": [
+   {
+    "words": [
+     "förärade",
+     "tillträde"
+    ],
+    "why": "Den som förärar ger bort något, men hon fick priset."
+   },
+   {
+    "words": [
+     "avböjde",
+     "inträde"
+    ],
+    "why": "Avböja betyder att tacka nej, men hon tog emot det."
+   },
+   {
+    "words": [
+     "nominerades",
+     "plats"
+    ],
+    "why": "Man nomineras till ett pris. ”Nominerades Nobelpriset” går inte ihop."
+   },
+   {
+    "words": [
+     "tilldelades",
+     "säte"
+    ],
+    "why": "Hon fick priset, och att få säte är att bli medlem."
+   }
+  ],
+  "answer": 3,
+  "glossary": [
+   {
+    "word": "avböja",
+    "meaning": "tacka nej"
+   }
+  ],
+  "source": "bank"
+ },
+ {
+  "id": "b427",
+  "topic": "Politik",
+  "level": 3,
+  "text": "Ministern ____ att regeringen skulle ha känt till bristerna i förväg, men vägrade att ____ varför rapporten hade hemligstämplats.",
+  "options": [
+   {
+    "words": [
+     "dementerade",
+     "redogöra för"
+    ],
+    "why": "Dementera betyder att förneka officiellt. ”Skulle ha” visar att det är andras påstående."
+   },
+   {
+    "words": [
+     "vidgick",
+     "förtiga"
+    ],
+    "why": "Vidgå betyder erkänna, och den som vägrar att förtiga berättar ju. Då försvinner motsättningen."
+   },
+   {
+    "words": [
+     "insinuerade",
+     "ta avstånd från"
+    ],
+    "why": "Insinuera är att antyda något ofördelaktigt, och ministern antyder knappast det om sin egen regering."
+   },
+   {
+    "words": [
+     "föranledde",
+     "upplysa om"
+    ],
+    "why": "Föranleda betyder att orsaka och följs inte av en sådan att-sats."
+   }
+  ],
+  "answer": 0,
+  "glossary": [
+   {
+    "word": "dementera",
+    "meaning": "förneka offentligt"
+   },
+   {
+    "word": "vidgå",
+    "meaning": "erkänna"
+   },
+   {
+    "word": "insinuera",
+    "meaning": "antyda"
+   },
+   {
+    "word": "föranleda",
+    "meaning": "orsaka"
+   }
+  ],
+  "source": "bank"
+ },
+ {
+  "id": "b428",
+  "topic": "Natur",
+  "level": 2,
+  "text": "En lav är inte en växt utan en ____ mellan en svamp och en alg. Svampen ger skydd och fukt, medan algen ____ med näring som den bildar genom fotosyntes.",
+  "options": [
+   {
+    "words": [
+     "rivalitet",
+     "bistår"
+    ],
+    "why": "Rivaler hjälper inte varandra, men svampen och algen gör det."
+   },
+   {
+    "words": [
+     "symbios",
+     "bidrar"
+    ],
+    "why": "Symbios är att två arter lever ihop och har nytta av varandra. Båda bidrar med något."
+   },
+   {
+    "words": [
+     "kompromiss",
+     "försummar"
+    ],
+    "why": "En kompromiss är en överenskommelse, och den som försummar något struntar i det."
+   },
+   {
+    "words": [
+     "konflikt",
+     "livnär sig"
+    ],
+    "why": "Här beskrivs ett samarbete, inte en konflikt."
+   }
+  ],
+  "answer": 1,
+  "glossary": [
+   {
+    "word": "symbios",
+    "meaning": "samliv mellan olika arter"
+   },
+   {
+    "word": "försumma",
+    "meaning": "inte bry sig om, missköta"
+   }
+  ],
+  "source": "bank"
+ },
+ {
+  "id": "b429",
+  "topic": "Ekonomi",
+  "level": 3,
+  "text": "Företaget hade länge ____ sina förluster genom kreativ bokföring, men när revisorerna granskade räkenskaperna gick sanningen inte längre att ____.",
+  "options": [
+   {
+    "words": [
+     "beklagat",
+     "förneka"
+    ],
+    "why": "Man kan beklaga förluster, men inte genom kreativ bokföring."
+   },
+   {
+    "words": [
+     "redovisat",
+     "förvränga"
+    ],
+    "why": "Hade förlusterna redan redovisats fanns ingen dold sanning att hitta."
+   },
+   {
+    "words": [
+     "maskerat",
+     "mörka"
+    ],
+    "why": "Maskera betyder dölja, och mörka är att hemlighålla. Till slut gick det inte längre."
+   },
+   {
+    "words": [
+     "täckt",
+     "uppdaga"
+    ],
+    "why": "Uppdaga betyder upptäcka. Granskningen gjorde att sanningen just gick att uppdaga."
+   }
+  ],
+  "answer": 2,
+  "glossary": [
+   {
+    "word": "förvränga",
+    "meaning": "återge felaktigt"
+   },
+   {
+    "word": "uppdaga",
+    "meaning": "avslöja"
+   }
+  ],
+  "source": "bank"
+ },
+ {
+  "id": "b430",
+  "topic": "Filosofi",
+  "level": 2,
+  "text": "Utilitarismen bedömer en handling efter dess ____ snarare än efter avsikten bakom den. En välment gärning som leder till stort lidande kan därmed vara moraliskt ____.",
+  "options": [
+   {
+    "words": [
+     "motiv",
+     "oantastlig"
+    ],
+    "why": "Motiv är ungefär avsikt, men följderna ställs just mot avsikten."
+   },
+   {
+    "words": [
+     "utfall",
+     "föredömlig"
+    ],
+    "why": "Med ett dåligt utfall kan handlingen inte vara ett föredöme."
+   },
+   {
+    "words": [
+     "förtjänster",
+     "irrelevant"
+    ],
+    "why": "Lidandet är just det som räknas, så handlingen är inte moraliskt oviktig."
+   },
+   {
+    "words": [
+     "följder",
+     "förkastlig"
+    ],
+    "why": "Om bara följderna räknas kan en handling vara fel trots att någon menade väl."
+   }
+  ],
+  "answer": 3,
+  "glossary": [
+   {
+    "word": "förkastlig",
+    "meaning": "som bör fördömas"
+   },
+   {
+    "word": "oantastlig",
+    "meaning": "omöjlig att klandra"
+   },
+   {
+    "word": "föredömlig",
+    "meaning": "mönstergill"
+   }
+  ],
+  "source": "bank"
+ },
+ {
+  "id": "b431",
+  "topic": "Musik",
+  "level": 3,
+  "text": "Ludwig van Beethoven var i det närmaste helt döv när hans nionde symfoni uruppfördes 1824. Enligt en ofta ____ anekdot märkte han inte publikens ____ förrän en av sångerskorna vände honom mot salongen.",
+  "options": [
+   {
+    "words": [
+     "återgiven",
+     "ovationer"
+    ],
+    "why": "Berättelsen har återgetts många gånger. Ovationer är kraftigt bifall, som han inte kunde höra."
+   },
+   {
+    "words": [
+     "förbisedd",
+     "jubel"
+    ],
+    "why": "Förbisedd betyder att något inte har uppmärksammats, men en anekdot berättas ju vidare."
+   },
+   {
+    "words": [
+     "åberopad",
+     "frånvaro"
+    ],
+    "why": "Han behövde vända sig om för att se publiken, så den var på plats."
+   },
+   {
+    "words": [
+     "förtigen",
+     "uppskattning"
+    ],
+    "why": "Förtiga är att låta bli att berätta. En förtigen anekdot sprids inte."
+   }
+  ],
+  "answer": 0,
+  "glossary": [
+   {
+    "word": "ovation",
+    "meaning": "kraftigt bifall"
+   },
+   {
+    "word": "åberopa",
+    "meaning": "hänvisa till som stöd"
+   },
+   {
+    "word": "förbise",
+    "meaning": "missa"
+   },
+   {
+    "word": "förtiga",
+    "meaning": "medvetet låta bli att berätta"
+   }
+  ],
+  "source": "bank"
+ },
+ {
+  "id": "b432",
+  "topic": "Samhällsliv",
+  "level": 2,
+  "text": "Allemansrätten, som sedan 1994 omnämns i grundlagen, ger var och en rätt att vistas i naturen, men friheten är inte ____. Den som tältar, plockar bär eller gör upp eld måste visa ____ mot både markägare och djurliv.",
+  "options": [
+   {
+    "words": [
+     "villkorad",
+     "aktning"
+    ],
+    "why": "Är friheten inte villkorad finns inga krav, men nästa mening ställer krav."
+   },
+   {
+    "words": [
+     "oinskränkt",
+     "hänsyn"
+    ],
+    "why": "Oinskränkt betyder utan gränser. Kravet på hänsyn är en sådan gräns."
+   },
+   {
+    "words": [
+     "kringskuren",
+     "omtanke"
+    ],
+    "why": "Kringskuren betyder begränsad. Meningen fortsätter med just begränsningar."
+   },
+   {
+    "words": [
+     "ömsesidig",
+     "tillförsikt"
+    ],
+    "why": "Tillförsikt är förtröstan inför framtiden, inte omtanke om andra."
+   }
+  ],
+  "answer": 1,
+  "glossary": [
+   {
+    "word": "oinskränkt",
+    "meaning": "obegränsad"
+   },
+   {
+    "word": "kringskuren",
+    "meaning": "begränsad"
+   },
+   {
+    "word": "tillförsikt",
+    "meaning": "förtröstan"
+   },
+   {
+    "word": "aktning",
+    "meaning": "respekt"
+   }
+  ],
+  "source": "bank"
+ },
+ {
+  "id": "b433",
+  "topic": "Historia",
+  "level": 2,
+  "text": "Under stormaktstiden ____ Sverige stora områden runt Östersjön, men efter nederlaget vid Poltava 1709 inleddes en period då de flesta besittningarna gick ____.",
+  "options": [
+   {
+    "words": [
+     "avträdde",
+     "till spillo"
+    ],
+    "why": "Avträda betyder att lämna ifrån sig, men det skedde efter Poltava."
+   },
+   {
+    "words": [
+     "införlivade",
+     "i arv"
+    ],
+    "why": "Efter ett nederlag förlorar man land, man ärver det inte."
+   },
+   {
+    "words": [
+     "behärskade",
+     "förlorade"
+    ],
+    "why": "Behärska betyder här att ha makten över. Efter nederlaget vände det."
+   },
+   {
+    "words": [
+     "skövlade",
+     "i lås"
+    ],
+    "why": "Gå i lås betyder att lyckas och sägs om planer, inte om områden."
+   }
+  ],
+  "answer": 2,
+  "glossary": [
+   {
+    "word": "avträda",
+    "meaning": "lämna ifrån sig"
+   },
+   {
+    "word": "införliva",
+    "meaning": "göra till en del av något större"
+   },
+   {
+    "word": "skövla",
+    "meaning": "förstöra hänsynslöst"
+   }
+  ],
+  "source": "bank"
+ },
+ {
+  "id": "b434",
+  "topic": "Språk",
+  "level": 3,
+  "text": "Språkvårdare har sällan makt att ____ hur folk faktiskt talar. Deras råd får genomslag först när de ligger i linje med ett bruk som redan är på väg att ____.",
+  "options": [
+   {
+    "words": [
+     "iaktta",
+     "avta"
+    ],
+    "why": "Att iaktta kräver ingen makt, det kan vem som helst göra."
+   },
+   {
+    "words": [
+     "beklaga",
+     "falla i glömska"
+    ],
+    "why": "Den som vill kan beklaga hur folk talar. Det behövs ingen makt till det."
+   },
+   {
+    "words": [
+     "förutsäga",
+     "förbjudas"
+    ],
+    "why": "Språkbruk förbjuds inte av att folk ändrar sitt sätt att tala."
+   },
+   {
+    "words": [
+     "påbjuda",
+     "etableras"
+    ],
+    "why": "Påbjuda betyder att befalla. Råden fungerar när ett bruk redan håller på att slå igenom."
+   }
+  ],
+  "answer": 3,
+  "glossary": [
+   {
+    "word": "påbjuda",
+    "meaning": "ge order om"
+   },
+   {
+    "word": "etablera",
+    "meaning": "upprätta"
+   },
+   {
+    "word": "iaktta",
+    "meaning": "betrakta"
+   }
+  ],
+  "source": "bank"
+ },
+ {
+  "id": "b435",
+  "topic": "Vetenskap",
+  "level": 3,
+  "text": "När Alfred Wegener 1912 lade fram sin teori om kontinenternas rörelse ____ den av de flesta geologer. Först ett halvsekel senare, när havsbottnarna hade kartlagts, kunde den ____ med övertygande belägg.",
+  "options": [
+   {
+    "words": [
+     "avfärdades",
+     "underbyggas"
+    ],
+    "why": "Ordet ”först” visar att teorin inte godtogs från början. Senare fick den stöd."
+   },
+   {
+    "words": [
+     "anammades",
+     "kompletteras"
+    ],
+    "why": "Anamma betyder att ta till sig. Då hade teorin inte behövt vänta i femtio år."
+   },
+   {
+    "words": [
+     "förlöjligades",
+     "vederläggas"
+    ],
+    "why": "Vederlägga betyder motbevisa, men beläggen talade för teorin."
+   },
+   {
+    "words": [
+     "bejakades",
+     "stärkas"
+    ],
+    "why": "Bejaka betyder att säga ja till, och det går inte ihop med ”först ett halvsekel senare”."
+   }
+  ],
+  "answer": 0,
+  "glossary": [
+   {
+    "word": "avfärda",
+    "meaning": "vägra ta på allvar"
+   },
+   {
+    "word": "underbygga",
+    "meaning": "ge stöd åt"
+   },
+   {
+    "word": "anamma",
+    "meaning": "ta till sig, godta"
+   },
+   {
+    "word": "vederlägga",
+    "meaning": "bevisa att något är fel"
+   },
+   {
+    "word": "bejaka",
+    "meaning": "vara positiv till"
+   }
+  ],
+  "source": "bank"
+ },
+ {
+  "id": "b436",
+  "topic": "Djur",
+  "level": 1,
+  "text": "Bävern fäller träd och bygger dammar som får vattnet att stiga. På så sätt ____ den inte bara sitt eget revir utan skapar också våtmarker som ____ många andra arter.",
+  "options": [
+   {
+    "words": [
+     "försummar",
+     "lockar"
+    ],
+    "why": "Försumma betyder att inte sköta, men bävern arbetar ju med sitt revir."
+   },
+   {
+    "words": [
+     "omformar",
+     "gynnar"
+    ],
+    "why": "Dammarna förändrar området, och våtmarkerna blir till nytta för andra."
+   },
+   {
+    "words": [
+     "överger",
+     "hotar"
+    ],
+    "why": "Bävern bygger sig ett hem med dammen, den lämnar det inte."
+   },
+   {
+    "words": [
+     "försvarar",
+     "missunnar"
+    ],
+    "why": "Missunna är att inte unna någon något, och det kan en våtmark inte göra."
+   }
+  ],
+  "answer": 1,
+  "glossary": [
+   {
+    "word": "gynna",
+    "meaning": "främja"
+   },
+   {
+    "word": "försumma",
+    "meaning": "inte bry sig om, missköta"
+   },
+   {
+    "word": "missunna",
+    "meaning": "inte vilja att någon får"
+   }
+  ],
+  "source": "bank"
+ },
+ {
+  "id": "b437",
+  "topic": "Konst",
+  "level": 3,
+  "text": "Förfalskaren Han van Meegeren sålde flera målningar i Vermeers stil till ____ priser och blev på några år förmögen. När han efter kriget ställdes inför rätta bevisade han att tavlorna var falska genom att måla ännu en under ____.",
+  "options": [
+   {
+    "words": [
+     "facila",
+     "övervakning"
+    ],
+    "why": "Facil betyder billig, och då hade han inte blivit rik så fort."
+   },
+   {
+    "words": [
+     "gängse",
+     "pseudonym"
+    ],
+    "why": "En pseudonym är ett antaget namn. Det hade inte bevisat att han var förfalskaren."
+   },
+   {
+    "words": [
+     "hutlösa",
+     "uppsikt"
+    ],
+    "why": "Hutlös betyder skamlöst hög. Han målade medan andra såg på, och då syntes det att han var förfalskaren."
+   },
+   {
+    "words": [
+     "överkomliga",
+     "förevändning"
+    ],
+    "why": "Överkomliga priser gör ingen rik så snabbt, och en förevändning bevisar inget."
+   }
+  ],
+  "answer": 2,
+  "glossary": [
+   {
+    "word": "hutlös",
+    "meaning": "skamlös"
+   },
+   {
+    "word": "facil",
+    "meaning": "överkomlig"
+   },
+   {
+    "word": "gängse",
+    "meaning": "vanlig, allmänt förekommande"
+   },
+   {
+    "word": "pseudonym",
+    "meaning": "påhittat namn"
+   },
+   {
+    "word": "förevändning",
+    "meaning": "påhittad ursäkt"
+   }
+  ],
+  "source": "bank"
+ },
+ {
+  "id": "b438",
+  "topic": "Psykologi",
+  "level": 2,
+  "text": "Den som lider av sömnbrist ____ ofta sin egen förmåga. Reaktionstiden blir längre och omdömet sämre, men personen själv är sällan ____ om försämringen.",
+  "options": [
+   {
+    "words": [
+     "ifrågasätter",
+     "ovetande"
+    ],
+    "why": "Är man sällan ovetande känner man till försämringen, men ”men” visar på motsatsen."
+   },
+   {
+    "words": [
+     "nedvärderar",
+     "underrättad"
+    ],
+    "why": "Nedvärdera är att tycka för lite om. Den som inte märker försämringen gör tvärtom."
+   },
+   {
+    "words": [
+     "underskattar",
+     "omedveten"
+    ],
+    "why": "Den som underskattar sig tror sig kunna mindre, och ”sällan omedveten” betyder att man vet."
+   },
+   {
+    "words": [
+     "överskattar",
+     "medveten"
+    ],
+    "why": "Den som inte märker försämringen tror sig kunna mer än den kan."
+   }
+  ],
+  "answer": 3,
+  "glossary": [
+   {
+    "word": "nedvärdera",
+    "meaning": "ringakta"
+   }
+  ],
+  "source": "bank"
+ },
+ {
+  "id": "b439",
+  "topic": "Juridik",
+  "level": 3,
+  "text": "Avtalet innehöll en klausul som gav hyresvärden rätt att ____ höja avgiften. Domstolen fann villkoret ____ och lämnade det utan avseende.",
+  "options": [
+   {
+    "words": [
+     "ensidigt",
+     "oskäligt"
+    ],
+    "why": "Att bara den ena parten får bestämma är orättvist, och därför brydde sig domstolen inte om villkoret."
+   },
+   {
+    "words": [
+     "godtyckligt",
+     "sedvanligt"
+    ],
+    "why": "Sedvanlig betyder vanlig. Då hade domstolen inte bortsett från villkoret."
+   },
+   {
+    "words": [
+     "ömsesidigt",
+     "otillbörligt"
+    ],
+    "why": "Ömsesidigt gäller två parter, men här är det bara värden som höjer."
+   },
+   {
+    "words": [
+     "retroaktivt",
+     "bindande"
+    ],
+    "why": "Ett bindande villkor ska följas, inte lämnas utan avseende."
+   }
+  ],
+  "answer": 0,
+  "glossary": [
+   {
+    "word": "oskälig",
+    "meaning": "orimlig"
+   },
+   {
+    "word": "godtycklig",
+    "meaning": "utan saklig grund"
+   },
+   {
+    "word": "sedvanlig",
+    "meaning": "bruklig"
+   },
+   {
+    "word": "ömsesidig",
+    "meaning": "som gäller åt båda håll"
+   },
+   {
+    "word": "otillbörlig",
+    "meaning": "opassande"
+   },
+   {
+    "word": "retroaktiv",
+    "meaning": "som gäller bakåt i tiden"
+   }
+  ],
+  "source": "bank"
+ },
+ {
+  "id": "b440",
+  "topic": "Miljö",
+  "level": 3,
+  "text": "När permafrosten tinar frigörs metan, en växthusgas som i sin tur ____ uppvärmningen. Det är ett exempel på en självförstärkande process som är svår att ____ när den väl har satt i gång.",
+  "options": [
+   {
+    "words": [
+     "motverkar",
+     "bromsa"
+    ],
+    "why": "Motverkade gasen uppvärmningen skulle processen inte vara självförstärkande."
+   },
+   {
+    "words": [
+     "påskyndar",
+     "hejda"
+    ],
+    "why": "Självförstärkande betyder att processen driver på sig själv. Då är den svår att stoppa."
+   },
+   {
+    "words": [
+     "avspeglar",
+     "vidmakthålla"
+    ],
+    "why": "En sådan process fortsätter av sig själv, så den är inte svår att vidmakthålla."
+   },
+   {
+    "words": [
+     "dämpar",
+     "underblåsa"
+    ],
+    "why": "Dämpa betyder att minska, och då förstärks ingenting."
+   }
+  ],
+  "answer": 1,
+  "glossary": [
+   {
+    "word": "vidmakthålla",
+    "meaning": "bevara"
+   },
+   {
+    "word": "underblåsa",
+    "meaning": "elda på, förvärra"
+   }
+  ],
+  "source": "bank"
+ },
+ {
+  "id": "b441",
+  "topic": "Relationer",
+  "level": 3,
+  "text": "Författaren umgicks i de finaste kretsarna men var inte sen att ____ vännernas vanor i sina böcker. Att porträtten väckte ____ bland de avbildade bekom honom föga.",
+  "options": [
+   {
+    "words": [
+     "försköna",
+     "förbittring"
+    ],
+    "why": "Den som blir förskönad har inget skäl att bli förbittrad."
+   },
+   {
+    "words": [
+     "prisa",
+     "anstöt"
+    ],
+    "why": "Den som får beröm tar inte anstöt."
+   },
+   {
+    "words": [
+     "gissla",
+     "harm"
+    ],
+    "why": "Gissla betyder att kritisera hårt, och harm är förtrytelse. Det brydde han sig inte om."
+   },
+   {
+    "words": [
+     "raljera",
+     "förnöjsamhet"
+    ],
+    "why": "Man raljerar över något. ”Raljera vanor” går inte att säga."
+   }
+  ],
+  "answer": 2,
+  "glossary": [
+   {
+    "word": "gissla",
+    "meaning": "piska"
+   },
+   {
+    "word": "harm",
+    "meaning": "förtrytelse"
+   },
+   {
+    "word": "anstöt",
+    "meaning": "förargelse"
+   },
+   {
+    "word": "raljera",
+    "meaning": "skämta retsamt"
+   },
+   {
+    "word": "förnöjsamhet",
+    "meaning": "belåtenhet med litet"
+   }
+  ],
+  "source": "bank"
+ },
+ {
+  "id": "b442",
+  "topic": "Teknik",
+  "level": 1,
+  "text": "Självkörande bilar kan ge säkrare trafik, men tekniken väcker också juridiska frågor. Vem ska hållas ____ om en bil utan förare ____ en olycka?",
+  "options": [
+   {
+    "words": [
+     "skadeslös",
+     "förhindrar"
+    ],
+    "why": "Den som hålls skadeslös slipper betala. Om olyckan förhindras finns inget att reda ut."
+   },
+   {
+    "words": [
+     "underrättad",
+     "bevittnar"
+    ],
+    "why": "Bevittna är att se på, och det kan inte en bil göra."
+   },
+   {
+    "words": [
+     "skyldig",
+     "avvärjer"
+    ],
+    "why": "Avvärja betyder förhindra, och då har ingen gjort något fel."
+   },
+   {
+    "words": [
+     "ansvarig",
+     "vållar"
+    ],
+    "why": "Vålla betyder orsaka. Frågan är vem som får skulden när ingen kör."
+   }
+  ],
+  "answer": 3,
+  "glossary": [
+   {
+    "word": "vålla",
+    "meaning": "orsaka"
+   },
+   {
+    "word": "skadeslös",
+    "meaning": "kompenserad"
+   },
+   {
+    "word": "avvärja",
+    "meaning": "förhindra"
+   }
+  ],
+  "source": "bank"
+ },
+ {
+  "id": "b443",
+  "topic": "Arkeologi",
+  "level": 3,
+  "text": "Glaspärlor från Medelhavsområdet ____ att människorna i trakten hade vittgående kontakter redan under bronsåldern. Hur handeln var organiserad kan man däremot bara ____ om.",
+  "options": [
+   {
+    "words": [
+     "vittnar om",
+     "spekulera"
+    ],
+    "why": "Fynden visar att kontakterna fanns. Ordet ”däremot” visar att resten är gissningar."
+   },
+   {
+    "words": [
+     "vederlägger",
+     "orda"
+    ],
+    "why": "Vederlägga betyder motbevisa, men pärlor långväga ifrån talar för kontakter."
+   },
+   {
+    "words": [
+     "förespeglar",
+     "upplysa"
+    ],
+    "why": "Förespegla är att lova eller inbilla någon något. Om man kan upplysa om handeln försvinner motsättningen."
+   },
+   {
+    "words": [
+     "motsäger",
+     "sia"
+    ],
+    "why": "Pärlorna kommer långt bortifrån och kan därför inte motsäga kontakterna."
+   }
+  ],
+  "answer": 0,
+  "glossary": [
+   {
+    "word": "spekulera",
+    "meaning": "göra osäkra antaganden"
+   },
+   {
+    "word": "vederlägga",
+    "meaning": "bevisa att något är fel"
+   },
+   {
+    "word": "sia",
+    "meaning": "förutsäga"
+   }
+  ],
+  "source": "bank"
+ },
+ {
+  "id": "b444",
+  "topic": "Teater",
+  "level": 2,
+  "text": "Kritikern ____ föreställningen i ordalag som fick teatern att överväga en anmälan. Regissören tog det däremot med ____ och satte upp recensionen i foajén.",
+  "options": [
+   {
+    "words": [
+     "lovordade",
+     "fattning"
+    ],
+    "why": "Lovorda betyder berömma, och för beröm anmäler man ingen."
+   },
+   {
+    "words": [
+     "sågade",
+     "jämnmod"
+    ],
+    "why": "Såga är att kritisera hårt. Regissören tog det lugnt, till skillnad från teatern."
+   },
+   {
+    "words": [
+     "skildrade",
+     "förbittring"
+    ],
+    "why": "Ordet ”däremot” kräver att regissören inte blev arg."
+   },
+   {
+    "words": [
+     "bevistade",
+     "bestörtning"
+    ],
+    "why": "Bevista betyder att besöka. ”I ordalag” kräver att kritikern skrev något."
+   }
+  ],
+  "answer": 1,
+  "glossary": [
+   {
+    "word": "jämnmod",
+    "meaning": "sinneslugn"
+   },
+   {
+    "word": "lovorda",
+    "meaning": "berömma starkt"
+   },
+   {
+    "word": "bevista",
+    "meaning": "närvara vid"
+   },
+   {
+    "word": "bestörtning",
+    "meaning": "förskräckelse"
+   }
+  ],
+  "source": "bank"
+ },
+ {
+  "id": "b445",
+  "topic": "Utbildning",
+  "level": 2,
+  "text": "Betyg har en dubbel funktion. De ska både ge eleven ____ om den egna utvecklingen och ligga till grund för ____ till högre studier, två uppgifter som enligt kritiker är svåra att förena.",
+  "options": [
+   {
+    "words": [
+     "garantier",
+     "ansökan"
+    ],
+    "why": "Betyg lovar ingenting om framtiden."
+   },
+   {
+    "words": [
+     "villfarelser",
+     "antagningen"
+    ],
+    "why": "En villfarelse är en felaktig tro, och det är inte vad betyg ska ge."
+   },
+   {
+    "words": [
+     "besked",
+     "urvalet"
+    ],
+    "why": "Betygen berättar hur det går och avgör vem som antas."
+   },
+   {
+    "words": [
+     "omdömen",
+     "avhoppen"
+    ],
+    "why": "Avhopp är att sluta i förtid, och betygen ligger inte till grund för det."
+   }
+  ],
+  "answer": 2,
+  "glossary": [
+   {
+    "word": "villfarelse",
+    "meaning": "missuppfattning"
+   }
+  ],
+  "source": "bank"
+ },
+ {
+  "id": "b446",
+  "topic": "Religion",
+  "level": 3,
+  "text": "Under reformationen på 1500-talet ____ kronan stora delar av kyrkans egendom. Klostren tömdes, och de munkar och nunnor som fanns kvar utsattes för ____ att lämna sina ordnar.",
+  "options": [
+   {
+    "words": [
+     "donerade",
+     "övertalning"
+    ],
+    "why": "Donera är att ge bort, men egendomen tillhörde kyrkan och inte kronan."
+   },
+   {
+    "words": [
+     "förkovrade",
+     "hot"
+    ],
+    "why": "Förkovra är att utveckla eller öka, men klostren tömdes."
+   },
+   {
+    "words": [
+     "restituerade",
+     "förbud"
+    ],
+    "why": "Restituera är att lämna tillbaka, tvärtemot vad som skedde."
+   },
+   {
+    "words": [
+     "konfiskerade",
+     "påtryckningar"
+    ],
+    "why": "Konfiskera betyder att beslagta, och påtryckningar är försök att tvinga fram något."
+   }
+  ],
+  "answer": 3,
+  "glossary": [
+   {
+    "word": "konfiskera",
+    "meaning": "beslagta"
+   },
+   {
+    "word": "donera",
+    "meaning": "skänka"
+   },
+   {
+    "word": "restituera",
+    "meaning": "återställa"
+   }
+  ],
+  "source": "bank"
+ },
+ {
+  "id": "b447",
+  "topic": "Djur",
+  "level": 3,
+  "text": "Lodjuret är ett ____ rovdjur som sällan visar sig för människor. Förekomsten måste därför ofta uppskattas ____, med hjälp av spår i snön och kameror i skogen.",
+  "options": [
+   {
+    "words": [
+     "skyggt",
+     "indirekt"
+    ],
+    "why": "Skygg betyder rädd för människor. Man räknar spår i stället för djuren själva, alltså indirekt."
+   },
+   {
+    "words": [
+     "frodigt",
+     "ungefärligt"
+    ],
+    "why": "Frodig betyder att något växer kraftigt och sägs mest om växter."
+   },
+   {
+    "words": [
+     "beskedligt",
+     "omsorgsfullt"
+    ],
+    "why": "Beskedlig betyder snäll. Snälla djur håller sig inte undan för det."
+   },
+   {
+    "words": [
+     "sällskapligt",
+     "okulärt"
+    ],
+    "why": "Okulärt betyder med blotta ögat, men lodjuret visar sig ju inte."
+   }
+  ],
+  "answer": 0,
+  "glossary": [
+   {
+    "word": "skygg",
+    "meaning": "rädd, tillbakadragen"
+   },
+   {
+    "word": "frodig",
+    "meaning": "yppig"
+   },
+   {
+    "word": "beskedlig",
+    "meaning": "snäll och foglig"
+   }
+  ],
+  "source": "bank"
+ },
+ {
+  "id": "b448",
+  "topic": "Historia",
+  "level": 3,
+  "text": "När Gustav III genomförde sin statskupp 1772 skedde det utan blodspillan. Kungen hade i förväg ____ sig om officerarnas stöd, och riksdagen, som var försvagad av inre ____, hade inte mycket att ____.",
+  "options": [
+   {
+    "words": [
+     "oroat",
+     "motsättningar",
+     "erbjuda"
+    ],
+    "why": "Att oroa sig gör inte kuppen lättare. Den lyckades för att han hade stödet."
+   },
+   {
+    "words": [
+     "försäkrat",
+     "stridigheter",
+     "sätta emot"
+    ],
+    "why": "Han hade sett till att ha officerarna med sig, och en splittrad riksdag kunde inte göra motstånd."
+   },
+   {
+    "words": [
+     "vinnlagt",
+     "sammanhållning",
+     "invända"
+    ],
+    "why": "En riksdag försvagas inte av sammanhållning."
+   },
+   {
+    "words": [
+     "förvissat",
+     "samförstånd",
+     "tillägga"
+    ],
+    "why": "Samförstånd är enighet, och det gör ingen riksdag svag."
+   }
+  ],
+  "answer": 1,
+  "glossary": [
+   {
+    "word": "förvissa sig",
+    "meaning": "skaffa sig visshet"
+   },
+   {
+    "word": "vinnlägga sig om",
+    "meaning": "bemöda sig om"
+   },
+   {
+    "word": "samförstånd",
+    "meaning": "enighet"
+   }
+  ],
+  "source": "bank"
+ },
+ {
+  "id": "b449",
+  "topic": "Natur",
+  "level": 2,
+  "text": "Skogens svampar lever till största delen ____. Det vi plockar är bara fruktkroppen, medan själva organismen ____ sig som ett finmaskigt nät genom jorden och byter näring med trädens ____.",
+  "options": [
+   {
+    "words": [
+     "isolerade",
+     "drar undan",
+     "kronor"
+    ],
+    "why": "Svampen byter näring med träden och lever alltså inte isolerad."
+   },
+   {
+    "words": [
+     "synligt",
+     "förgrenar",
+     "rotsystem"
+    ],
+    "why": "Bara fruktkroppen syns, resten finns i jorden."
+   },
+   {
+    "words": [
+     "dolda",
+     "breder ut",
+     "rötter"
+    ],
+    "why": "Nätet finns under jorden, alltså dolt, och där möter det rötterna."
+   },
+   {
+    "words": [
+     "ytligt",
+     "livnär",
+     "stammar"
+    ],
+    "why": "Livnär sig ”som ett nät” går inte att säga, och stammarna står ovan jord."
+   }
+  ],
+  "answer": 2,
+  "glossary": [],
+  "source": "bank"
+ },
+ {
+  "id": "b450",
+  "topic": "Ekonomi",
+  "level": 2,
+  "text": "Vid deflation sjunker den allmänna prisnivån. Det kan låta ____ för konsumenterna, men när hushållen ____ sina inköp i väntan på ännu lägre priser minskar efterfrågan, och ekonomin riskerar att ____ i en nedåtgående spiral.",
+  "options": [
+   {
+    "words": [
+     "ödesdigert",
+     "tidigarelägger",
+     "hamna"
+    ],
+    "why": "Ödesdiger betyder katastrofal, och den som väntar på lägre priser tidigarelägger inget."
+   },
+   {
+    "words": [
+     "lockande",
+     "påskyndar",
+     "blomstra"
+    ],
+    "why": "Om alla skyndar sig att handla minskar inte efterfrågan."
+   },
+   {
+    "words": [
+     "betryggande",
+     "fördubblar",
+     "dras in"
+    ],
+    "why": "Fördubblade inköp ökar efterfrågan i stället för att minska den."
+   },
+   {
+    "words": [
+     "gynnsamt",
+     "skjuter upp",
+     "fastna"
+    ],
+    "why": "Lägre priser låter bra, men den som väntar med att handla bromsar ekonomin."
+   }
+  ],
+  "answer": 3,
+  "glossary": [
+   {
+    "word": "gynnsam",
+    "meaning": "fördelaktig"
+   },
+   {
+    "word": "ödesdiger",
+    "meaning": "som får mycket svåra följder"
+   },
+   {
+    "word": "betryggande",
+    "meaning": "tillräckligt säker"
+   }
+  ],
+  "source": "bank"
+ },
+ {
+  "id": "b451",
+  "topic": "Litteratur",
+  "level": 3,
+  "text": "August Strindbergs Röda rummet från 1879 brukar kallas den första moderna svenska romanen. Med ____ satir skildrar han ett samhälle där ämbetsmän, tidningsmän och konstnärer låter sig ____ av pengar, och där idealisten Arvid Falk gång på gång får se sina ____ grusas.",
+  "options": [
+   {
+    "words": [
+     "bitande",
+     "korrumperas",
+     "förhoppningar"
+    ],
+    "why": "Skarp satir över folk som går att köpa. Det som grusas är förhoppningar."
+   },
+   {
+    "words": [
+     "dräpande",
+     "avskräckas",
+     "illusioner"
+    ],
+    "why": "Den som avskräcks av pengar säger nej till dem, men det är girigheten som skildras."
+   },
+   {
+    "words": [
+     "godmodig",
+     "förledas",
+     "misstankar"
+    ],
+    "why": "Misstankar bekräftas eller avfärdas, men de grusas inte."
+   },
+   {
+    "words": [
+     "tandlös",
+     "bestickas",
+     "farhågor"
+    ],
+    "why": "Farhågor är oro för att något dåligt ska hända. Att de inte slår in är inget nederlag."
+   }
+  ],
+  "answer": 0,
+  "glossary": [
+   {
+    "word": "korrumpera",
+    "meaning": "fördärva moraliskt"
+   },
+   {
+    "word": "dräpande",
+    "meaning": "förkrossande träffsäker"
+   },
+   {
+    "word": "godmodig",
+    "meaning": "snäll och lugn"
+   },
+   {
+    "word": "förleda",
+    "meaning": "locka till något dåligt"
+   },
+   {
+    "word": "besticka",
+    "meaning": "muta"
+   },
+   {
+    "word": "farhåga",
+    "meaning": "oro för vad som kan hända"
+   }
+  ],
+  "source": "bank"
+ },
+ {
+  "id": "b452",
+  "topic": "Medicin",
+  "level": 2,
+  "text": "År 1928 ____ Alexander Fleming att en mögelsvamp hade tagit sig in i en av hans bakterieodlingar och att bakterierna runt den hade dött. Det var en slump, men en mindre ____ forskare hade sannolikt ____ odlingen utan att tänka vidare på saken.",
+  "options": [
+   {
+    "words": [
+     "förutspådde",
+     "slarvig",
+     "bevarat"
+    ],
+    "why": "Det var en slump, så han kan inte ha förutspått det."
+   },
+   {
+    "words": [
+     "upptäckte",
+     "uppmärksam",
+     "slängt"
+    ],
+    "why": "Fleming lade märke till något som en annan forskare hade missat och kastat bort."
+   },
+   {
+    "words": [
+     "befarade",
+     "nyfiken",
+     "publicerat"
+    ],
+    "why": "Den som inte är nyfiken publicerar inte en odling utan att tänka vidare."
+   },
+   {
+    "words": [
+     "konstaterade",
+     "tankspridd",
+     "kasserat"
+    ],
+    "why": "En mindre tankspridd forskare är mer vaken och hade inte kastat odlingen."
+   }
+  ],
+  "answer": 1,
+  "glossary": [
+   {
+    "word": "befara",
+    "meaning": "vara rädd för att"
+   },
+   {
+    "word": "kassera",
+    "meaning": "förklara obrukbar"
+   }
+  ],
+  "source": "bank"
+ },
+ {
+  "id": "b453",
+  "topic": "Samhälle",
+  "level": 2,
+  "text": "Ju fler som bevittnar en nödsituation, desto mindre är enligt flera studier sannolikheten att någon enskild person ____. Var och en ____ att någon annan redan har larmat, och ansvaret ____ på så sätt ut tills ingen känner sig manad att agera.",
+  "options": [
+   {
+    "words": [
+     "undkommer",
+     "befarar",
+     "jämnas"
+    ],
+    "why": "Befara säger man om något dåligt, men att någon har larmat är bra."
+   },
+   {
+    "words": [
+     "flyr",
+     "hoppas",
+     "reds"
+    ],
+    "why": "Reda ut är att lösa ett problem, men här försvinner ansvaret."
+   },
+   {
+    "words": [
+     "ingriper",
+     "förmodar",
+     "späds"
+    ],
+    "why": "Alla tror att någon annan har hjälpt till, och då blir det egna ansvaret allt mindre."
+   },
+   {
+    "words": [
+     "reagerar",
+     "betvivlar",
+     "tunnas"
+    ],
+    "why": "Den som betvivlar att någon har larmat har ju skäl att göra det själv."
+   }
+  ],
+  "answer": 2,
+  "glossary": [
+   {
+    "word": "ingripa",
+    "meaning": "gå emellan"
+   },
+   {
+    "word": "befara",
+    "meaning": "vara rädd för att"
+   }
+  ],
+  "source": "bank"
+ },
+ {
+  "id": "b454",
+  "topic": "Juridik",
+  "level": 3,
+  "text": "Den som är misstänkt för brott ska betraktas som oskyldig till dess att ____ har bevisats. Bevisbördan ____ åklagaren, och kvarstår ett rimligt tvivel ska domstolen ____ åtalet.",
+  "options": [
+   {
+    "words": [
+     "motsatsen",
+     "åläggs",
+     "bifalla"
+    ],
+    "why": "Bifaller domstolen åtalet blir den misstänkte dömd, trots tvivlet."
+   },
+   {
+    "words": [
+     "gärningen",
+     "tillfaller",
+     "väcka"
+    ],
+    "why": "Det är åklagaren som väcker åtal, och det sker före rättegången."
+   },
+   {
+    "words": [
+     "alibit",
+     "undfaller",
+     "avslå"
+    ],
+    "why": "Ett alibi talar för att den misstänkte är oskyldig."
+   },
+   {
+    "words": [
+     "skulden",
+     "åvilar",
+     "ogilla"
+    ],
+    "why": "Åvila betyder att vara någons skyldighet. Att ogilla ett åtal är att fria den misstänkte."
+   }
+  ],
+  "answer": 3,
+  "glossary": [
+   {
+    "word": "bifalla",
+    "meaning": "godkänna"
+   },
+   {
+    "word": "alibi",
+    "meaning": "bevis på frånvaro"
+   }
+  ],
+  "source": "bank"
+ },
+ {
+  "id": "b455",
+  "topic": "Medier",
+  "level": 3,
+  "text": "Fotografier har ____ ända sedan teknikens barndom. Det nya är inte själva ____ utan att den numera kan utföras på några sekunder av vem som helst, och med ett resultat som är svårt att ____ från verkligheten.",
+  "options": [
+   {
+    "words": [
+     "retuscherats",
+     "manipulationen",
+     "skilja"
+    ],
+    "why": "Retuschera är att ändra i en bild. Ändringen är gammal, men den har blivit lätt att göra."
+   },
+   {
+    "words": [
+     "beundrats",
+     "avbildningen",
+     "avvika"
+    ],
+    "why": "Beundran är inget man utför på några sekunder, och ”svårt att avvika från” ger ingen mening."
+   },
+   {
+    "words": [
+     "förfalskats",
+     "äktheten",
+     "särskilja"
+    ],
+    "why": "Äktheten är inte något man utför."
+   },
+   {
+    "words": [
+     "misstrotts",
+     "misstron",
+     "urskilja"
+    ],
+    "why": "Misstro är en känsla och inte något som ger ett resultat i bild."
+   }
+  ],
+  "answer": 0,
+  "glossary": [
+   {
+    "word": "retuschera",
+    "meaning": "bättra på bild"
+   },
+   {
+    "word": "urskilja",
+    "meaning": "uppfatta"
+   }
+  ],
+  "source": "bank"
+ },
+ {
+  "id": "b456",
+  "topic": "Filosofi",
+  "level": 2,
+  "text": "Stoikerna lärde att människan inte kan ____ över vad som händer henne, bara över hur hon förhåller sig till det. Den som ____ sitt sinneslugn i med- och motgång var enligt dem ____ än en kung som styrs av sina begär.",
+  "options": [
+   {
+    "words": [
+     "härska",
+     "förlorar",
+     "mäktigare"
+    ],
+    "why": "Den som förlorar sitt lugn styrs av det som händer, precis som kungen."
+   },
+   {
+    "words": [
+     "råda",
+     "bevarar",
+     "friare"
+    ],
+    "why": "Den som behåller lugnet styr sig själv, medan kungen styrs av sina begär."
+   },
+   {
+    "words": [
+     "jubla",
+     "vidmakthåller",
+     "fattigare"
+    ],
+    "why": "Stoikerna hyllar sinneslugnet, så den som har det beskrivs inte som fattigare."
+   },
+   {
+    "words": [
+     "bestämma",
+     "uppger",
+     "lyckligare"
+    ],
+    "why": "Uppge betyder här att ge upp, men lugnet är just det man ska behålla."
+   }
+  ],
+  "answer": 1,
+  "glossary": [
+   {
+    "word": "vidmakthålla",
+    "meaning": "bevara"
+   }
+  ],
+  "source": "bank"
+ },
+ {
+  "id": "b457",
+  "topic": "Politik",
+  "level": 3,
+  "text": "Förslaget om utökad kameraövervakning på allmänna platser har kritiserats av ett flertal remissinstanser. Lagrådet anser att det är bristfälligt ____ och att konsekvenserna för den personliga integriteten inte har ____ tillräckligt, och ____ därför regeringen från att gå vidare utan omarbetning.",
+  "options": [
+   {
+    "words": [
+     "förankrat",
+     "kränkts",
+     "hindrar"
+    ],
+    "why": "Kränkts tillräckligt skulle betyda att integriteten borde kränkas mer."
+   },
+   {
+    "words": [
+     "underbyggt",
+     "beaktats",
+     "friar"
+    ],
+    "why": "Fria från något är att förklara oskyldig, och det har inget med kritiken att göra."
+   },
+   {
+    "words": [
+     "berett",
+     "belysts",
+     "avråder"
+    ],
+    "why": "Berett betyder här förberett. Den som ser brister råder regeringen att vänta."
+   },
+   {
+    "words": [
+     "formulerat",
+     "förbisetts",
+     "avskräcker"
+    ],
+    "why": "Förbise betyder missa. Klagomålet kan inte vara att följderna har missats för lite."
+   }
+  ],
+  "answer": 2,
+  "glossary": [
+   {
+    "word": "avråda",
+    "meaning": "varna för"
+   },
+   {
+    "word": "kränka",
+    "meaning": "såra någons värdighet"
+   },
+   {
+    "word": "underbygga",
+    "meaning": "ge stöd åt"
+   },
+   {
+    "word": "beakta",
+    "meaning": "ta hänsyn till"
+   },
+   {
+    "word": "förbise",
+    "meaning": "missa"
+   }
+  ],
+  "source": "bank"
+ },
+ {
+  "id": "b458",
+  "topic": "Rymden",
+  "level": 1,
+  "text": "Ljuset från de mest avlägsna galaxerna har färdats i miljarder år innan det når våra teleskop. Att ____ ut i rymden är därför att blicka ____ i tiden, och en del av de stjärnor vi ser kan för länge sedan ha ____.",
+  "options": [
+   {
+    "words": [
+     "färdas",
+     "framåt",
+     "tänts"
+    ],
+    "why": "Gammalt ljus visar det som har varit, inte framtiden."
+   },
+   {
+    "words": [
+     "sväva",
+     "inåt",
+     "svalnat"
+    ],
+    "why": "Man kan inte blicka inåt i tiden."
+   },
+   {
+    "words": [
+     "spana",
+     "nedåt",
+     "falnat"
+    ],
+    "why": "Man kan inte blicka nedåt i tiden."
+   },
+   {
+    "words": [
+     "skåda",
+     "bakåt",
+     "slocknat"
+    ],
+    "why": "Ljuset är gammalt, så vi ser hur det var förr. Stjärnan kan ha dött sedan dess."
+   }
+  ],
+  "answer": 3,
+  "glossary": [
+   {
+    "word": "skåda",
+    "meaning": "se"
+   },
+   {
+    "word": "falna",
+    "meaning": "mista sin glöd"
+   }
+  ],
+  "source": "bank"
+ },
+ {
+  "id": "b459",
+  "topic": "Historia",
+  "level": 3,
+  "text": "Visbys ringmur började uppföras under 1200-talet. Enligt många historiker var den inte bara till för att ____ främmande makter utan också ett uttryck för de växande ____ mellan stadens köpmän och landsbygdens bönder, en konflikt som 1288 ____ i öppet krig.",
+  "options": [
+   {
+    "words": [
+     "avvärja",
+     "motsättningarna",
+     "mynnade ut"
+    ],
+    "why": "Avvärja betyder hålla borta. Motsättningarna växte tills det blev krig."
+   },
+   {
+    "words": [
+     "imponera på",
+     "banden",
+     "kulminerade"
+    ],
+    "why": "Växande band är bättre relationer, och de leder inte till krig."
+   },
+   {
+    "words": [
+     "utestänga",
+     "handelsutbytet",
+     "slutade"
+    ],
+    "why": "Ett växande handelsutbyte är ingen konflikt."
+   },
+   {
+    "words": [
+     "blidka",
+     "skiljaktigheterna",
+     "bilades"
+    ],
+    "why": "Blidka är att göra vänligare, och det gör ingen mur. Bilägga är att avsluta en tvist."
+   }
+  ],
+  "answer": 0,
+  "glossary": [
+   {
+    "word": "avvärja",
+    "meaning": "förhindra"
+   },
+   {
+    "word": "blidka",
+    "meaning": "göra någon mildare stämd"
+   },
+   {
+    "word": "bilägga",
+    "meaning": "lösa en konflikt i godo"
+   },
+   {
+    "word": "kulminera",
+    "meaning": "nå sin höjdpunkt"
+   }
+  ],
+  "source": "bank"
  }
 ]

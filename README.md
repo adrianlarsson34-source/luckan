@@ -46,7 +46,7 @@ Målet (`src/core/goal.ts`) är ett antal ord som besökaren väljer själv. Fö
 
 ## MEK
 
-`src/data/bank.json` har 399 uppgifter i 39 korta pass med provets fördelning av en, två och tre luckor. Nya uppgifter läggs sist och får egna pass (`BATCHES` i `src/core/exam.ts`), så att ett pass som någon har gjort behåller sina uppgifter.
+`src/data/bank.json` har 459 uppgifter i 45 korta pass med provets fördelning av en, två och tre luckor. Nya uppgifter läggs sist och får egna pass (`BATCHES` i `src/core/exam.ts`), så att ett pass som någon har gjort behåller sina uppgifter.
 
 ## Normerad poäng
 
