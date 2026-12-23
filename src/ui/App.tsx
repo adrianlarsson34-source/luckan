@@ -369,7 +369,7 @@ export function App() {
         </nav>
       )}
       <main key={`${view} ${challenge} ${day}`} tabIndex={-1}><Broken>
-        {view === "start" && <Home bank={BANK} progress={progress} resume={resume(exam, practice)} due={dueWords(load<Deck>(MEMORY_KEY, {}, isDeck), Date.now()).length} />}
+        {view === "start" && <Home bank={BANK} progress={progress} resume={resume(exam, practice)} />}
         {view === "dagens" && <section className="page"><Daily bank={BANK} onAnswer={answered} /></section>}
         {view === "mek" && (
           <Hub

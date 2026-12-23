@@ -1,20 +1,17 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { cards, fromExams, total } from "virtual:front";
-import { lapName } from "../core/queue.ts";
 import { PARTS, PER_PART } from "../core/reading.ts";
+import type { Days } from "../core/days.ts";
 import { GAP, type MekItem } from "../core/types.ts";
 import { calm, clamp, useScroll } from "./motion.ts";
-import { Agenda, useAgenda } from "./Agenda.tsx";
-import { DailyWord } from "./DailyWord.tsx";
+import { Today } from "./Agenda.tsx";
 import { HomeScreen } from "./HomeScreen.tsx";
-import { Row } from "./Row.tsx";
 import { SignUp } from "./SignUp.tsx";
 import { Example } from "./Example.tsx";
 import { Reasons } from "./How.tsx";
 import type { Pile } from "./pile.ts";
 import { play } from "./sound.ts";
-import type { Days } from "../core/days.ts";
-import type { Progress } from "./store.ts";
+import { DAYS_KEY, isDays, useStored, type Progress } from "./store.ts";
 import { WordPile, type Tile } from "./WordPile.tsx";
 
 /** Easy sentences to warm up with. The first choice is the right one here, and is moved below. */
@@ -84,7 +81,8 @@ const PAUSE = 450;
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 const smooth = (t: number) => t * t * (3 - 2 * t);
 
-function Hero({ resume, due, today, week }: { /** Days with practice and how many there are in a row, for someone who has been here before. */ week: { active: Days; row: number } | null; resume: { href: string; text: string } | null; due: number; /** How much of today is done, for someone who has been here before. */ today: string | null }) {
+/** A game with easy sentences: which word fits? */
+function Hero() {
   const gap = useRef<HTMLSpanElement>(null);
   const pile = useRef<Pile | null>(null);
   const busy = useRef(false);
@@ -154,9 +152,8 @@ function Hero({ resume, due, today, week }: { /** Days with practice and how man
   return (
     <section className="hero">
       <div className="stage">
-        <div className={week ? "lines back-again" : "lines"}>
-          {week && <Row {...week} />}
-          <h1>
+        <div className="lines">
+          <h2>
             {before}{" "}
             <span className="nowrap">
               <span ref={gap} className={shown ? (placed === answer ? "slot full" : "slot full miss") : "slot"}>
@@ -164,15 +161,10 @@ function Hero({ resume, due, today, week }: { /** Days with practice and how man
               </span>
               {after}
             </span>
-          </h1>
+          </h2>
           <p className="answer" role="status">
-            {message ? <><b>{message.lead}</b> {message.text}</> : round ? <><b>Rätt.</b> Vilket ord passar nu?</> : resume ? <a className="resume" href={resume.href}>{resume.text}</a> : today ? <>Välkommen tillbaka. <a className="resume" href="#start/i-dag">{today}</a></> : "Öva gratis till högskoleprovet, utan konto. Tryck på ordet som passar, eller börja här:"}
+            {message ? <><b>{message.lead}</b> {message.text}</> : round ? <><b>Rätt.</b> Vilket ord passar nu?</> : "Så fungerar MEK. Tryck på ordet som passar i luckan, eller dra det dit."}
           </p>
-          <div className="go">
-            {due > 0 && <a className="start sun" href="#ordkort"><b>{lapName(due)}</b><small>Repetera det du har lärt dig</small></a>}
-            <a className={due ? "start" : "start sun"} href="#trana"><b>Öva MEK</b><small>Fyll luckor i texter</small></a>
-            {!due && <a className="start" href="#ordkort"><b>Öva ord</b><small>Lär dig svåra ord</small></a>}
-          </div>
         </div>
         <WordPile key={round} tiles={tiles} label="Ord att lägga i luckan" hidden={pile.current ? placed : null} pressed={placed} pile={pile} onPick={pick} onRelease={release} />
       </div>
@@ -357,16 +349,14 @@ function Compete() {
   );
 }
 
-export function Home({ bank, progress, resume, due }: { progress: Progress; bank: MekItem[]; resume: { href: string; text: string } | null; /** Words to repeat today. */ due: number }) {
-  const agenda = useAgenda(progress);
-  const today = agenda && (agenda.left ? `I dag: ${agenda.tasks.length - agenda.left} av ${agenda.tasks.length} klara` : "Allt klart för i dag");
+export function Home({ bank, progress, resume }: { progress: Progress; bank: MekItem[]; resume: { href: string; text: string } | null }) {
+  const [days] = useStored<Days>(DAYS_KEY, {}, isDays);
   return (
     <>
-      <Hero resume={resume} due={due} today={today} week={agenda} />
-      {agenda && <Agenda {...agenda} />}
-      <DailyWord />
-      {agenda && <HomeScreen />}
+      <Today progress={progress} resume={resume} />
       <SignUp />
+      {Object.keys(days).length > 0 && <HomeScreen />}
+      <Hero />
       <Opening />
       <Solve item={bank.find((item) => item.text.includes(CLUE))!} />
       <Learn />

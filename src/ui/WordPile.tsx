@@ -29,9 +29,16 @@ export function WordPile({ tiles, label, hidden, pressed, pile, onPick, onReleas
     if (calm()) return;
     let made: Pile | null = null;
     let gone = false;
-    Promise.all([import("./pile.ts"), document.fonts.ready]).then(
+    // The words fall when the visitor gets there.
+    let watch: IntersectionObserver | undefined;
+    const reached = new Promise<void>((resolve) => {
+      watch = new IntersectionObserver(([entry]) => entry!.isIntersecting && resolve(), { threshold: 0.35 });
+      watch.observe(stage.current!);
+    });
+    Promise.all([import("./pile.ts"), document.fonts.ready, reached]).then(
       ([{ createPile }]) => {
         const element = stage.current;
+        watch?.disconnect();
         if (gone || !element) return;
         element.classList.add("live");
         made = createPile(element, [...element.querySelectorAll<HTMLElement>("button")], {
@@ -45,6 +52,7 @@ export function WordPile({ tiles, label, hidden, pressed, pile, onPick, onReleas
     );
     return () => {
       gone = true;
+      watch?.disconnect();
       made?.destroy();
       if (pile) pile.current = null;
     };

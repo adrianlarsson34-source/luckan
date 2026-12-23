@@ -1,19 +1,23 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { dayKey, daysInRow, withTraces, type Days } from "../core/days.ts";
 import { dueWords, type Deck } from "../core/memory.ts";
-import { daysLeft } from "../core/exams.ts";
+import { midnight } from "../core/exams.ts";
+import { longestRow } from "../core/milestones.ts";
 import { LAP } from "../core/queue.ts";
 import { calendarFile, googleLink, nextAt } from "../core/reminder.ts";
 import type { WordResults } from "../core/words.ts";
 import { saveCalendar } from "./calendar.ts";
 import { dailyDone } from "./Daily.tsx";
+import { DailyWord } from "./DailyWord.tsx";
 import { useExam } from "./ExamDay.tsx";
 import { firstReadingTries, READING_RESULTS_KEY } from "./run.ts";
 import { ADDRESS } from "./share.ts";
-import { CARDS_KEY, DAYS_KEY, ENOUGH, firstTries, firstWordTries, isDays, isDeck, isWordResults, MEMORY_KEY, TIME_KEY, useStored, WORD_RESULTS_KEY, type Progress } from "./store.ts";
+import { CARDS_KEY, DAYS_KEY, ENOUGH, firstTries, firstWordTries, isDays, isDeck, isWordResults, MEMORY_KEY, useStored, WORD_RESULTS_KEY, type Progress } from "./store.ts";
 
-/** Minutes a day. Low enough to be done on a bad day too, since practising at all matters most. */
-const MINUTES = 10;
+/** Questions a day. Low enough to be done on a bad day too, since practising at all matters most. */
+const OTHERS = 5;
+/** When the first part of the exam starts. */
+const STARTS = "09:00";
 const HOURS = Array.from({ length: 16 }, (_, i) => `${String(i + 7).padStart(2, "0")}:00`);
 
 /** Puts a daily reminder in the visitor's own calendar, so that nothing has to be sent from here. */
@@ -43,20 +47,19 @@ function Remind() {
   );
 }
 
-/** Three small things to do today, for someone who has practised before. Null for a new visitor. */
-export function useAgenda(progress: Progress) {
+/** Three small things to do today, and how many days in a row the visitor has practised. */
+function useAgenda(progress: Progress) {
   const [answers] = useStored<Days>(DAYS_KEY, {}, isDays);
-  const [time] = useStored<Days>(TIME_KEY, {}, isDays);
   const [cardDays] = useStored<Days>(CARDS_KEY, {}, isDays);
   const [deck] = useStored<Deck>(MEMORY_KEY, {}, isDeck);
   const [results] = useStored<WordResults>(WORD_RESULTS_KEY, {}, isWordResults);
   const [reading] = useStored<WordResults>(READING_RESULTS_KEY, {}, isWordResults);
   const now = Date.now();
   const cards = Object.values(deck);
-  if (!cards.length && !Object.keys(answers).length) return null;
   const asked = cardDays[dayKey(now)] ?? 0;
   const due = dueWords(deck, now).length;
-  const minutes = Math.floor((time[dayKey(now)] ?? 0) / 60);
+  // Every card is also an answer, and so is the question of the day.
+  const others = Math.max(0, (answers[dayKey(now)] ?? 0) - asked - Number(dailyDone()));
   const active = withTraces(answers, cards.map(({ last_review }) => last_review));
   const row = daysInRow(active, now);
   const parts = [
@@ -69,32 +72,72 @@ export function useAgenda(progress: Progress) {
   const tasks = [
     { name: `Svara på ${LAP} ordkort`, href: "#ordkort", done: asked >= LAP, text: asked >= LAP ? `${asked} kort i dag${due ? `, ${due} väntar` : ""}` : due ? `${due} ord väntar på dig` : `${asked} av ${LAP} svarade` },
     { name: "Lös dagens lucka", href: "#dagens", done: dailyDone(), text: dailyDone() ? "En ny kommer vid midnatt" : "En uppgift, samma för alla" },
-    { name: `Öva i ${MINUTES} minuter`, href: weakest && other ? weakest.href : "#mek", done: minutes >= MINUTES, text: minutes >= MINUTES ? `${minutes} minuter i dag` : `${minutes} av ${MINUTES}. ${weakest && other ? `Mest att vinna på ${weakest.name}` : "Välj vad du vill öva på"}` },
+    { name: `Gör ${OTHERS} uppgifter`, href: weakest && other ? weakest.href : "#trana", done: others >= OTHERS, text: others >= OTHERS ? `${others} uppgifter i dag` : `${others} av ${OTHERS} klara. ${weakest && other ? `Mest att vinna på ${weakest.name}` : "Börja med MEK"}` },
   ];
-  return { tasks, row, active, left: tasks.filter(({ done }) => !done).length };
+  return { tasks, row, longest: longestRow(active), fresh: !cards.length && !Object.keys(answers).length, practised: Boolean(active[dayKey(now)]) };
 }
 
-/** The part of the start page that says what to do today. Its address is #start/i-dag. */
-export function Agenda({ tasks, left }: NonNullable<ReturnType<typeof useAgenda>>) {
-  const { time: exam, today } = useExam();
-  const now = Date.now();
+const two = (value: number) => String(value).padStart(2, "0");
+
+/** The time left until the first part of the exam starts, second by second. */
+function CountDown() {
+  const { day, today } = useExam();
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const timer = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(timer);
+  }, []);
+  if (today) return <p className="count-down"><b>Provet är i dag. Lycka till!</b></p>;
+  if (!day) return null;
+  const seconds = Math.max(0, Math.floor((new Date(`${day}T${STARTS}`).getTime() - now) / 1000));
+  const days = Math.floor(seconds / 86_400);
+  const parts = [[days, days === 1 ? "dag" : "dagar"], [Math.floor(seconds / 3600) % 24, "tim"], [Math.floor(seconds / 60) % 60, "min"], [seconds % 60, "sek"]] as const;
   return (
-    <section className="agenda" id="i-dag" aria-labelledby="agenda">
+    <div className="count-down" role="timer" aria-label={`${days} ${days === 1 ? "dag" : "dagar"} kvar till högskoleprovet`}>
+      <p>Kvar till högskoleprovet den {new Date(midnight(day)).toLocaleDateString("sv-SE", { day: "numeric", month: "long" })}</p>
+      <ol aria-hidden="true">{parts.map(([value, unit], i) => <li key={unit}><b>{i ? two(value) : value}</b><small>{unit}</small></li>)}</ol>
+    </div>
+  );
+}
+
+/** The top of the start page: days in a row, the time left, the word of the day and what to do today. The list has the address #start/i-dag. */
+export function Today({ progress, resume }: { progress: Progress; resume: { href: string; text: string } | null }) {
+  const { tasks, row, longest, fresh, practised } = useAgenda(progress);
+  const left = tasks.filter(({ done }) => !done).length;
+  return (
+    <section className="now">
       <header>
-        <h2 id="agenda">{left ? "I dag" : "Klart för i dag"}</h2>
-        <p>{today ? "Provet är i dag. Lycka till!" : exam && Object.values(daysLeft(exam, now)).join(" ")}</p>
+        {fresh ? (
+          <div>
+            <h1>Öva till högskole&shy;provet</h1>
+            <p>Gratis och utan konto. Ord, MEK och läsförståelse, med förklaringar till varje svar.</p>
+          </div>
+        ) : (
+          <div>
+            <h1 className="in-row"><b>{row}</b> {row === 1 ? "dag" : "dagar"} i rad</h1>
+            <p>
+              {practised ? `Du har övat i dag. Kom tillbaka i morgon, så blir det ${row + 1}.` : row ? `Öva i dag, så blir det ${row + 1}.` : `Börja om i dag.${longest > 1 ? ` Din längsta svit är ${longest} dagar.` : ""}`}
+              {resume && <> <a href={resume.href}>{resume.text}</a></>}
+            </p>
+          </div>
+        )}
+        <CountDown />
       </header>
-      <ul>
-        {tasks.map(({ name, href, done, text }) => (
-          <li key={href}>
-            <a href={href} className={done ? "done" : undefined}>
-              <i aria-hidden="true">{done && "✓"}</i>
-              <span><b>{name}</b>{done && <span className="sr"> Klart.</span>}<small>{text}</small></span>
-            </a>
-          </li>
-        ))}
-      </ul>
-      <Remind />
+      <DailyWord />
+      <div className="agenda" id="i-dag">
+        <h2>{left ? "Tre mål för i dag" : "Klart för i dag"}</h2>
+        <ul>
+          {tasks.map(({ name, href, done, text }) => (
+            <li key={name}>
+              <a href={href} className={done ? "done" : undefined}>
+                <i aria-hidden="true">{done && "✓"}</i>
+                <span><b>{name}</b>{done && <span className="sr"> Klart.</span>}<small>{text}</small></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        {!fresh && <Remind />}
+      </div>
     </section>
   );
 }

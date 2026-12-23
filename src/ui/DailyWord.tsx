@@ -27,7 +27,7 @@ export function DailyWord() {
           </>
         ) : (
           <>
-            <p>Vet du vad det betyder? Tänk efter först.</p>
+            <p className="wide-only">Vet du vad det betyder?</p>
             <button type="button" className="main" onClick={() => setOpen(true)}>Visa betydelsen</button>
           </>
         )}
