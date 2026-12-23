@@ -25,7 +25,12 @@ export const loadWords = () =>
 /** Renders once the word list is here. Needs a Suspense around it. Challenges also need the words no longer in practice. */
 export function WithWords({ all = false, children }: { all?: boolean; children: (words: Word[]) => ReactNode }) {
   const list = words === undefined ? use(loadWords()) : words;
-  return list ? children(all ? everyWord : list) : <p className="page">Orden kunde inte hämtas. Kontrollera din uppkoppling och ladda om sidan.</p>;
+  return list ? children(all ? everyWord : list) : (
+    <section className="page">
+      <p>Orden kunde inte hämtas. Kontrollera din uppkoppling och försök igen.</p>
+      <div className="go"><button type="button" className="main" onClick={() => location.reload()}>Försök igen</button></div>
+    </section>
+  );
 }
 
 /** The hard words in a question that are in the word list too. */

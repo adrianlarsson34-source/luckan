@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
 import { decimal, estimate } from "../core/scale.ts";
 import { buildExams, gapCount } from "../core/exam.ts";
@@ -19,6 +19,7 @@ import { calm } from "./motion.ts";
 import { How } from "./How.tsx";
 import { Hub } from "./Hub.tsx";
 import { Konto } from "./Konto.tsx";
+import { Loading } from "./Loading.tsx";
 import { OrdTest } from "./OrdTest.tsx";
 import { isSession, newSession, score, secondsLeft, secondsUsed, type Session } from "./session.ts";
 import { Sheet } from "./Sheet.tsx";
@@ -58,6 +59,8 @@ const SECTIONS: { name: string; short?: string; first: View; pages: View[] }[] =
 
 /** Where the time counts as practice. */
 const PRACTISING: readonly View[] = ["trana", "prov", "dagens", "ordkort", "ordtest", "las", "elf", "helprov", "tavla"];
+/** Leads to a round with questions that were missed. */
+const AGAIN = "#trana/missade";
 const READING: readonly View[] = ["las", "elf"];
 const STATISTICS: readonly View[] = ["framsteg", "studietid"];
 
@@ -271,6 +274,15 @@ export function App() {
     location.hash = "trana";
   };
 
+  /** Questions that were wrong the last time they were answered. */
+  const missed = useMemo(() => [...BANK, ...progress.mine].filter(({ id }) => progress.answers[id]?.last === false), [progress]);
+  useLayoutEffect(() => {
+    if (location.hash !== AGAIN) return;
+    history.replaceState(null, "", "#trana");
+    if (missed.length) practise(missed);
+    // Only on the way in. A question that is answered right now leaves the list, but stays in the round.
+  }, [view]);
+
   const pickPractice = (i: number, option: number) => {
     if (!practice || practice.picks[i] !== null) return;
     const item = practice.items[i]!;
@@ -359,6 +371,7 @@ export function App() {
             ]}
             why={<Why title="Varför är flera förslag nästan rätt?" part="forklaringar">Så är det på provet. Därför får du veta varför varje förslag passar eller inte, och svåra ord från uppgifter du missar läggs bland dina repetitioner.</Why>}
             more={[
+              ...(missed.length ? [{ href: AGAIN, title: "Gör om det du missade", text: missed.length === 1 ? "En uppgift som blev fel senast." : `${missed.length} uppgifter som blev fel senast.` }] : []),
               WHOLE,
               { href: "#dagens", title: "Dagens lucka", text: dailyDone() ? "Klar för i dag. En ny kommer vid midnatt." : "En uppgift om dagen, samma för alla." },
               { href: "#tavla", title: "Tävla mot en kompis", text: "Tio ord och tio MEK, samma frågor för er båda." },
@@ -366,7 +379,7 @@ export function App() {
             ]}
           />
         )}
-        <Suspense>
+        <Suspense fallback={<Loading />}>
         {view === "tavla" && <WithWords all>{(words) => (
           <Duel
             code={challenge}
@@ -466,7 +479,7 @@ export function App() {
         )}
 
         {view === "studietid" && <Study progress={progress} />}
-        {view === "framsteg" && <Suspense><WithWords>{(words) => (
+        {view === "framsteg" && <Suspense fallback={<Loading />}><WithWords>{(words) => (
           <Stats
             progress={progress}
             items={allItems}

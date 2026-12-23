@@ -939,3 +939,12 @@ body:has(.timed) .dock { display: none; }
 .milestones .done { background: var(--sun); color: var(--on-sun); }
 /* On a phone the question comes first. The level is on the page before and in the statistics. */
 @media (max-width: 760px) { .at-work .heading .streak { display: none; } }
+/* Three gaps that fill in turn while something is fetched. */
+.loading { display: flex; align-items: center; gap: 14px; min-height: 60svh; justify-content: center; color: var(--soft); font-weight: 600; animation: appear 0.3s 0.6s ease both; }
+.loading span { display: flex; gap: 6px; }
+.loading i { width: 26px; height: 16px; border-radius: 5px; background: var(--groove); animation: filling 1.2s ease infinite; }
+.loading i:nth-child(2) { animation-delay: 0.2s; }
+.loading i:nth-child(3) { animation-delay: 0.4s; }
+@keyframes appear { from { opacity: 0; } }
+@keyframes filling { 30% { background: var(--sun); } }
+@media (prefers-reduced-motion: reduce) { .loading i { animation: none; } }
