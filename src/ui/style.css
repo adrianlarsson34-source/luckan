@@ -396,6 +396,10 @@ select, input { min-height: 48px; font-size: 16px; font-weight: 400; width: 100%
 .score p { max-width: 44ch; font-size: 18px; }
 .score .main { position: relative; z-index: 2; margin: 6px 0; }
 .score .meaning { min-height: 4.7em; }
+/* Above the fade under the buttons of the question before it. */
+.desk .score { position: relative; z-index: 5; }
+.desk > div:has(> .score) { scroll-margin-top: 84px; }
+@media (max-width: 760px) { .desk > div:has(> .score) { scroll-margin-top: 12px; } }
 
 /* Answer form in practice tests */
 .card { background: var(--card); border-radius: 24px; box-shadow: var(--lift); padding: 22px; display: grid; gap: 14px; position: sticky; top: 84px; }
