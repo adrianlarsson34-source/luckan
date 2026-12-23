@@ -28,6 +28,7 @@ import { useSound } from "./sound.ts";
 import { Stats } from "./Stats.tsx";
 import { Study } from "./Study.tsx";
 import { SYNC, useAccount } from "./sync.ts";
+import { useHistory } from "./Weekly.tsx";
 import { Why } from "./Why.tsx";
 import { WordList } from "./WordList.tsx";
 import { repeatWordsFrom, WithWords } from "./words.tsx";
@@ -185,6 +186,7 @@ export function App() {
   useStudyTime(PRACTISING.includes(view));
   const [filtering, setFiltering] = useState(false);
   const [progress, setProgress] = useStored("luckan.progress", emptyProgress, isProgress);
+  useHistory(progress);
   const [filter, setFilter] = useStored<Filter>("luckan.filter", { gaps: 0, level: 0 }, isFilter);
   const [practice, setPractice] = useStored<Session | null>("luckan.practice", null, isSession);
   const [exam, setExam] = useStored<Session | null>("luckan.exam", null, isSession);

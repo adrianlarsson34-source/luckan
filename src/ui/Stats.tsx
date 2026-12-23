@@ -12,6 +12,7 @@ import { firstReadingTries, isPassResults, PASS_RESULTS_KEY, READING_RESULTS_KEY
 import { backup, ENOUGH, firstTries, firstWordTries, forget, isDeck, MEMORY_KEY, restore, useStored, WORD_RESULTS_KEY, WORD_ROUND_KEY, type Progress, type Tries } from "./store.ts";
 import { SYNC, useAccount } from "./sync.ts";
 import { Missed } from "./Missed.tsx";
+import { Weekly } from "./Weekly.tsx";
 import { Why } from "./Why.tsx";
 import { WordStats } from "./WordStats.tsx";
 
@@ -129,17 +130,20 @@ export function Stats({ progress, items, words, practise, reset }: {
       {part === "ord" && (
         <>
           <Level name="ord" tries={ord} unit="ord i ordtestet" one="ord i ordtestet" href="#ordtest" start="Gör ett ordtest" />
+          <Weekly kind="ord" />
           <WordStats deck={deck} words={words} />
         </>
       )}
       {part === "mek" && (
         <>
           <Level name="MEK" tries={mek} unit="MEK-uppgifter" one="MEK-uppgift" href="#mek" start="Öva MEK" />
+          <Weekly kind="mek" />
           <MekStats progress={progress} items={items} practise={practise} />
         </>
       )}
       {part === "las" && <Level name="svensk läsförståelse" tries={las} unit="frågor" one="fråga" href="#las" start="Läs en svensk text" />}
       {part === "elf" && <Level name="engelsk läsförståelse" tries={elf} unit="frågor" one="fråga" href="#elf" start="Läs en engelsk text" />}
+      {(part === "las" || part === "elf") && <Weekly key={part} kind={part} />}
       {(part === "las" || part === "elf") && <Suspense><ReadingStats part={part} results={reading} /></Suspense>}
       {part === "hela" && <Scale />}
       {part === "hela" && <Why title="Varför räknas bara ditt första svar?" part="poang">Annars skulle nivån stiga när du gör om samma uppgifter. Nu visar den hur du klarar uppgifter du inte har sett förut, som på provet.</Why>}
@@ -182,6 +186,7 @@ function Whole({ ord, las, mek, elf, show }: { ord: Tries; las: Tries; mek: Trie
         ]}
         show={show}
       />
+      <Weekly />
       <div className="paper">
         <h2>Hela provpass</h2>
         {passes.length ? (
