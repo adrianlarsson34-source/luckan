@@ -302,7 +302,7 @@ function WholeTest() {
       <div className="tell">
         <h2>Gör ett helt provpass</h2>
         <p className="big">40 uppgifter på 55 minuter, i samma ordning som på riktiga provet.</p>
-        <p className="said">Efteråt ser du vad det motsvarar i normerad poäng, och varför varje svar är rätt. Ny på provet? <a href="#provguide">Läs provguiden</a></p>
+        <p className="said">Efteråt ser du vad det motsvarar i normerad poäng, och varför varje svar är rätt. Ny på provet? <a href="#provguide">Så ser det ut</a></p>
         <div className="go"><a className="main" href="#helprov">Välj ett provpass</a><a className="quiet" href="#lasa">Öva bara läsning</a></div>
       </div>
       <ol className="plan-parts">

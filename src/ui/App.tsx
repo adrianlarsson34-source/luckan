@@ -16,6 +16,7 @@ import { Create } from "./Create.tsx";
 import { Daily, dailyDone } from "./Daily.tsx";
 import { Duel, duelCode, runningDuel } from "./Duel.tsx";
 import { Fresh } from "./Fresh.tsx";
+import { Solving, Studying, Timing } from "./Advice.tsx";
 import { Guide } from "./Guide.tsx";
 import { Home } from "./Home.tsx";
 import { calm } from "./motion.ts";
@@ -46,7 +47,7 @@ const ROUND = 10;
 /** A new version of the site may have replaced the file while the page was open. */
 const English = lazy(() => import("./English.tsx").catch(() => ({ default: () => <p className="page">Sidan kunde inte öppnas. Ladda om och försök igen.</p> })));
 const Reading = lazy(() => import("./Reading.tsx").catch(() => ({ default: () => <p className="page">Sidan kunde inte öppnas. Ladda om och försök igen.</p> })));
-const VIEWS = { start: "Start", mek: "MEK", trana: "Öva", prov: "MEK-pass", dagens: "Dagens lucka", skapa: "Skapa", ord: "Ord", ordkort: "Repetera", ordtest: "Ordtest", ordlista: "Ordlista", ordled: "Ordled", ordpar: "Ordpar", lasa: "Läsförståelse", las: "Svenska", elf: "Engelska", engelska: "Engelska ord", helprov: "Helt provpass", tavla: "Tävla", framsteg: "Resultat", studietid: "Studietid", konto: "Konto", provguide: "Provguide", "sa-funkar": "Så funkar det", om: "Om" } as const;
+const VIEWS = { start: "Start", mek: "MEK", trana: "Öva", prov: "MEK-pass", dagens: "Dagens lucka", skapa: "Skapa", ord: "Ord", ordkort: "Repetera", ordtest: "Ordtest", ordlista: "Ordlista", ordled: "Ordled", ordpar: "Ordpar", lasa: "Läsförståelse", las: "Svenska", elf: "Engelska", engelska: "Engelska ord", helprov: "Helt provpass", tavla: "Tävla", framsteg: "Resultat", studietid: "Studietid", konto: "Konto", uppgifter: "Lös uppgifterna", tiden: "Tiden", plugga: "Plugga", provguide: "Provdagen", "sa-funkar": "Så funkar det", om: "Om" } as const;
 type View = keyof typeof VIEWS;
 
 /** The generator needs either our server or a host page that provides a model. */
@@ -62,6 +63,7 @@ const SECTIONS: { name: string; short?: string; first: View; pages: View[] }[] =
   { name: "Öva läsning", short: "Läs", first: "lasa", pages: ["las", "elf", "engelska"] },
   { name: "Tävla", first: "tavla", pages: [] },
   { name: "Statistik", first: "framsteg", pages: ["framsteg", "studietid"] },
+  { name: "Tips", first: "uppgifter", pages: ["uppgifter", "tiden", "plugga", "provguide"] },
 ];
 
 /** Where the time counts as practice. */
@@ -69,7 +71,8 @@ const PRACTISING: readonly View[] = ["trana", "prov", "dagens", "ordkort", "ordt
 /** Leads to a round with questions that were missed. */
 const AGAIN = "#trana/missade";
 const READING: readonly View[] = ["las", "elf"];
-const STATISTICS: readonly View[] = ["framsteg", "studietid"];
+/** Changing between the pages of one of these should be calm, so there it happens at once. */
+const CALM: readonly (readonly View[])[] = [["framsteg", "studietid"], ["uppgifter", "tiden", "plugga", "provguide"]];
 
 const viewFromHash = (): View => {
   // A challenge from a friend follows after a slash.
@@ -147,7 +150,7 @@ function WordHub() {
 
 /** Shown in every section, since a whole test has all of them. */
 const WHOLE = { href: "#helprov", title: "Gör ett helt provpass", text: "Ord, läsförståelse, MEK och engelska. 40 uppgifter på 55 minuter." };
-const GUIDE = { href: "#provguide", title: "Provguide", text: "Så ser provet ut, och så tänker du på varje del." };
+const GUIDE = { href: "#uppgifter", title: "Tips", text: "Så löser du uppgifterna, delar upp tiden och pluggar till provet." };
 
 function ReadingHub() {
   const [results] = useStored<WordResults>(READING_RESULTS_KEY, {});
@@ -220,14 +223,13 @@ export function App() {
       document.querySelector("main")?.focus({ preventScroll: true });
     };
     // The new page opens like a gap in the old one, where the browser can animate it.
-    // Between the pages of the statistics it should be calm, so there it changes at once.
     let from = viewFromHash();
     const onHash = () => {
       const [old, next] = [from, viewFromHash()];
       from = next;
       // Opening or closing a text stays on the same page, which takes care of it.
       if (old === next && READING.includes(next)) return;
-      if (!document.startViewTransition || calm() || (STATISTICS.includes(old) && STATISTICS.includes(next))) return show();
+      if (!document.startViewTransition || calm() || CALM.some((pages) => pages.includes(old) && pages.includes(next))) return show();
       // A new change of page cuts the animation short, which is not an error.
       const opening = document.startViewTransition(show);
       moving = opening;
@@ -518,6 +520,9 @@ export function App() {
         )}</WithWords></Suspense>}
 
         {view === "konto" && <Konto />}
+        {view === "uppgifter" && <Solving />}
+        {view === "tiden" && <Timing />}
+        {view === "plugga" && <Studying />}
         {view === "provguide" && <Guide />}
         {view === "sa-funkar" && <How />}
         {view === "om" && (
@@ -566,7 +571,7 @@ export function App() {
             <a href="#lasa">Öva läsning</a>
             <a href="#helprov">Helt provpass</a>
             <a href="#tavla">Tävla mot en kompis</a>
-            <a href="#provguide">Provguide</a>
+            <a href="#uppgifter">Tips</a>
             <a href="#sa-funkar">Så funkar Luckan</a>
             <a href="#om">Om Luckan</a>
             <a href="https://www.studera.nu/hogskoleprov/">Högskoleprovet på studera.nu</a>

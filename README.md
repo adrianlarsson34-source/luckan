@@ -30,9 +30,9 @@ Allt utgår från luckan. Orden är fysiska brickor: rätt ord sitter, fel ord f
 
 Målet (`src/core/goal.ts`) är ett antal ord som besökaren väljer själv. Förslaget är alla ord för 2,0, eftersom den poängen bara tål några få fel, och sjunker sedan snabbt för lägre poäng. Det är vår uppskattning, eftersom det inte finns någon statistik som kopplar antal ord till poäng.
 
-## Ordled och provguide
+## Ordled och tips
 
-`src/data/parts.json` har ordled med betydelse, ursprung och exempelord ur ordlistan. De visas på `#ordled` och bredvid svaret för de ord som består av dem (`src/core/parts.ts`). `#provguide` (`src/ui/Guide.tsx`) beskriver provet och provdagen enligt studera.nu. Datumen kommer från `src/core/exams.ts`.
+`src/data/parts.json` har ordled med betydelse, ursprung och exempelord ur ordlistan. De visas på `#ordled` och bredvid svaret för de ord som består av dem (`src/core/parts.ts`). Under Tips finns råden (`src/ui/Advice.tsx`: `#uppgifter`, `#tiden`, `#plugga`). `#provguide` (`src/ui/Guide.tsx`) beskriver provet och provdagen enligt studera.nu. Datumen kommer från `src/core/exams.ts`.
 
 `src/data/pairs.json` har ord som är lätta att blanda ihop, med en mening till varje ord. De övas på `#ordpar` (`src/ui/Pairs.tsx`).
 
