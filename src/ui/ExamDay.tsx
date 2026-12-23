@@ -160,3 +160,17 @@ export function ExamDay({ words }: { words: readonly Card[] }) {
     </div>
   );
 }
+
+/** The page under Statistik where the globe on the start page gets its size. */
+export function GoalPage({ words }: { words: readonly Card[] }) {
+  const [deck] = useStored<Deck>(MEMORY_KEY, {}, isDeck);
+  return (
+    <section className="page">
+      <h1>Ditt mål</h1>
+      <p className="lead">Välj vilken poäng du siktar på. Klotet på startsidan får en kula för varje ord i målet.</p>
+      <ExamDay words={words} />
+      <PacePicker words={words} deck={deck} />
+      <div className="go"><a className="quiet" href="#start">Se klotet</a></div>
+    </section>
+  );
+}

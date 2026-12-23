@@ -56,7 +56,7 @@ export function WordStats({ deck, words }: { deck: Deck; words: readonly Word[] 
           </dl>
         </>
       )}
-      <p>Kartan över alla ord och ditt mål finns under <a href="#ordkort">Repetera ord</a>.</p>
+      <p>Kartan över alla ord finns under <a href="#ordkort">Repetera ord</a>.</p>
     </>
   );
 }

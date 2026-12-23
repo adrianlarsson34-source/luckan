@@ -27,7 +27,7 @@ function Remind() {
   const [told, setTold] = useState(false);
   const reminder = () => ({ from: nextAt(clock, Date.now()), until: day, address: ADDRESS });
   const save = () => {
-    saveCalendar(calendarFile(reminder(), Date.now()), "luckan.ics");
+    saveCalendar(calendarFile(reminder(), Date.now()), "axiom.ics");
     setTold(true);
   };
   return (
@@ -42,7 +42,7 @@ function Remind() {
         <button type="button" className="main" onClick={save}>Kalendern i mobilen eller datorn</button>
         <a className="quiet" href={googleLink(reminder())} target="_blank" rel="noopener">Google Kalender</a>
       </div>
-      <p role="status">{told && "Öppna filen luckan.ics som laddades ner, så läggs påminnelsen in."}</p>
+      <p role="status">{told && "Öppna filen axiom.ics som laddades ner, så läggs påminnelsen in."}</p>
     </details>
   );
 }
@@ -107,7 +107,7 @@ function CountDown() {
 }
 
 /** The time practised since Monday, and the goal for the week. */
-function Week({ active }: { active: Days }) {
+export function Week({ active }: { active: Days }) {
   const [targets, setTargets] = useStored(TARGETS_KEY, FIRST_TARGETS, isTargets);
   const [seconds] = useStored<Days>(TIME_KEY, {}, isDays);
   const spent = sumOf(practisedTime(seconds, active), weekOf(Date.now()));
@@ -141,7 +141,7 @@ function OwnGoals() {
 
 /** What to do today, beside the days left. The list has the address #start/i-dag. */
 export function Today({ agenda }: { agenda: Agenda }) {
-  const { missed, tasks, active, fresh } = agenda;
+  const { missed, tasks, fresh } = agenda;
   const [editing, setEditing] = useState(false);
   const { day } = useExam();
   const left = day ? daysLeft(midnight(day), Date.now()).days : 0;
@@ -171,7 +171,6 @@ export function Today({ agenda }: { agenda: Agenda }) {
               </li>
             ))}
           </ul>
-          <Week active={active} />
           <WeekReady />
           {missed && <a className="to-misses" href="#fel">Gör om dina fel</a>}
           {!fresh && <Remind />}

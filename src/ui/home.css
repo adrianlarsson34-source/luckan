@@ -19,17 +19,16 @@
 
 .globe-top { display: grid; grid-template-rows: 1fr auto; min-height: calc(100svh - 74px); padding-bottom: 28px; }
 .globe-top .two { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); }
+.globe-side { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 14px; height: 100%; }
+/* Sideways the finger turns the globe, up and down it scrolls the page. */
+.globe-side .slot { height: auto; min-height: 0; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.globe-side .slot:active { cursor: grabbing; }
+.filled { display: flex; align-items: center; justify-content: center; gap: 18px; }
+.filled b { flex: none; font: 500 clamp(38px, 3.6vw, 54px)/1 var(--head); letter-spacing: -0.045em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.filled p { font-size: 16px; line-height: 1.4; color: var(--soft); }
+.filled a { display: block; padding: 4px 0; color: var(--ink); }
 .what { margin-bottom: 18px; font-size: clamp(17px, 1.4vw, 20px); }
 .have { margin-top: 18px; color: var(--soft); }
-.aim-line { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 38px; align-items: end; padding-top: 18px; border-top: 1px solid var(--hair); }
-.aim-line b { display: block; font: 500 clamp(28px, 2.8vw, 42px)/1.1 var(--head); letter-spacing: -0.045em; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.aim-line small { font-size: 15px; font-weight: 400; color: var(--soft); }
-.aim-line p { text-align: right; }
-.aim-line input { appearance: none; -webkit-appearance: none; width: 100%; min-height: 44px; margin: 0; padding: 0; border: 0; background: none; cursor: grab; }
-.aim-line input::-webkit-slider-runnable-track { height: 2px; background: var(--line); }
-.aim-line input::-moz-range-track { height: 2px; background: var(--line); }
-.aim-line input::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -13px; border-radius: 50%; background: radial-gradient(circle at 34% 28%, #ffb08a, var(--sun) 48%, #c93606); }
-.aim-line input::-moz-range-thumb { width: 28px; height: 28px; border: 0; border-radius: 50%; background: radial-gradient(circle at 34% 28%, #ffb08a, var(--sun) 48%, #c93606); }
 .bead-tip { position: fixed; z-index: 8; max-width: 280px; padding: 12px 16px; border-radius: var(--r); background: var(--ink); color: var(--ground); font-size: 15px; line-height: 1.4; pointer-events: none; }
 .bead-tip b { display: block; font-size: 20px; font-weight: 500; }
 .bead-tip span { display: block; }
@@ -67,7 +66,7 @@
 .agenda li a > span { display: grid; }
 .agenda li b { font: 500 clamp(21px, 1.8vw, 26px)/1.25 var(--head); letter-spacing: -0.02em; }
 .agenda li small { font-size: 16px; color: var(--soft); }
-.week-goal { margin-top: 6px; }
+.week-goal { max-width: 430px; margin: 18px 0 26px; }
 .week-goal > p { color: var(--soft); font-size: 16px; }
 .week-goal > div { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 16px; }
 .week-goal b { font: 500 24px/1.2 var(--head); }
@@ -151,13 +150,14 @@ body:has(.intro) :is(.top, .foot) { display: none; }
   .slot { height: 200px; }
   .turned .slot { order: -1; }
   .globe-top { min-height: 0; padding-top: 4px; }
-  .globe-top .slot { order: -1; height: clamp(170px, 31svh, 300px); }
+  .globe-side { order: -1; height: auto; gap: 10px; }
+  .filled { justify-content: flex-start; gap: 14px; }
+  .filled b { font-size: 34px; }
+  .filled p { font-size: 15px; }
+  .globe-top .slot { height: clamp(170px, 31svh, 300px); }
   .home h1 { font-size: clamp(36px, 10.4vw, 64px); }
   .home .lead { margin: 12px 0 16px; }
   .what { margin-bottom: 8px; }
-  .aim-line { grid-template-columns: 1fr 1fr; gap: 0 14px; margin-top: 22px; }
-  .aim-line input { grid-column: 1 / -1; order: 3; }
-  .aim-line b { font-size: 24px; }
   .tall { min-height: 0; padding-block: 60px; }
   .until .slot { height: 170px; }
   .agenda { margin-top: 26px; }
@@ -166,6 +166,11 @@ body:has(.intro) :is(.top, .foot) { display: none; }
   .leaders .track-row { grid-column: 1 / -1; grid-row: 2; height: 26px; }
 }
 @media (max-width: 699px) {
+  /* The globe and the numbers side by side, so that the button is in view. */
+  .globe-side { grid-template: auto / minmax(0, 1.05fr) minmax(0, 1fr); gap: 18px; align-items: center; }
+  .globe-side .slot { height: clamp(150px, 27svh, 200px); }
+  .filled { display: grid; gap: 6px; }
+  .week-goal { margin: 10px 0 18px; }
   .gap-line { font-size: clamp(38px, 12.2vw, 64px); }
   .space { min-width: 1.9em; }
   .intro { padding-bottom: 20px; }

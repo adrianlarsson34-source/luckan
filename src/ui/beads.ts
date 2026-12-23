@@ -6,7 +6,7 @@ import { play } from "./sound.ts";
  * One bead per word, drawn with WebGL behind the start page. The beads begin as a globe and rebuild themselves
  * into the next picture as the page is scrolled: the globe rolls there first and then opens. The pictures are ordinary elements on the page:
  *
- *   data-beads="globe"                  the globe, where the beads of the goal are lit
+ *   data-beads="globe"                  the globe: one bead per word in the goal, coloured when the visitor knows it
  *   data-beads="text" data-text="108"   a word or a number
  *   data-beads="rows"                   one row of beads per element with data-share inside it
  *
@@ -33,7 +33,7 @@ const FONT = "'Familjen Grotesk', Arial";
 const VERTEX = `#version 300 es
 precision highp float;
 in vec4 from, to;      // place, and whether it is coloured
-in vec3 look;          // size before and after, and whether the visitor has practised the word
+in vec2 look;          // size before and after
 uniform vec2 view;
 uniform vec3 pointer, centreFrom, centreTo, waveFrom, waveTo;
 uniform vec4 source;   // the tile that the beads fly out of on the first visit
@@ -46,24 +46,24 @@ float rand(float n) { return fract(sin(n * 12.9898) * 43758.5453); }
 void main() {
   float id = float(gl_VertexID);
   float step_ = smoothstep(0., 1., clamp(morph * 1.7 - rand(id) * .7, 0., 1.));
-  float chosen = smoothstep(0., 1., (lit - id) / 140.);
-  vec3 a = centreFrom + turnFrom * (from.xyz * swell * (1. + .035 * max(chosen, look.z) * globe));
+  float known = clamp(lit - id, 0., 1.);
+  vec3 a = centreFrom + turnFrom * (from.xyz * swell * (1. + .02 * known * globe));
   vec3 b = centreTo + turnTo * to.xyz;
 
   // Colour spreads as a ring from what was pressed.
   float farFrom = length((centreFrom + from.xyz).xy - waveFrom.xy);
   float farTo = length((centreTo + to.xyz).xy - waveTo.xy);
   hotness = mix(
-    mix(from.w * smoothstep(0., 50., waveFrom.z - farFrom), chosen, globe),
+    mix(from.w * smoothstep(0., 50., waveFrom.z - farFrom), known, globe),
     to.w * smoothstep(0., 50., waveTo.z - farTo),
     step_);
-  own = look.z * globe * (1. - step_);
+  own = (1. - known) * globe * (1. - step_);
   float ring = mix(exp(-pow((waveFrom.z - farFrom - 25.) / 30., 2.)) * (1. - globe), exp(-pow((waveTo.z - farTo - 25.) / 30., 2.)), step_);
 
   vec3 loose = vec3(rand(id + 1.), rand(id + 2.), rand(id + 3.)) - .5;
   vec3 p = mix(a, b, step_) + loose * sin(step_ * 3.1416) * vec3(260., 200., 300.) * (view.x < 900. ? .4 : 1.);
   p.z += ring * 46.;
-  float size = mix(look.x * swell * mix(1., 1.7, max(chosen, look.z) * globe), look.y, step_);
+  float size = mix(look.x * swell, look.y, step_);
 
   if (burst > .5) {
     float wait = rand(id + 7.) * .42, there = smoothstep(wait, wait + .58, raw);
@@ -150,8 +150,10 @@ const boxOf = (element: Element): Box => {
 };
 
 export interface Beads {
-  /** How many beads belong to the goal, or -1 to leave that as it is, and which words have been practised. */
-  show(goal: number, practised?: Uint8Array): void;
+  /** How many words the goal has, one bead each, and how many of them the visitor knows. */
+  show(goal: number, known: number): void;
+  /** Turns the globe as far as the pointer has moved. */
+  spin(x: number, y: number): void;
   theme(theme: Theme): void;
   /** Colours a dimmed picture, starting from what was pressed. Null takes the colour away. */
   spread(picture: Element, from: Element | null): void;
@@ -185,7 +187,11 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
   let grow = still ? 1 : 0;
   let goal = 0;
   let lit = 0;
-  let practised = new Uint8Array(count);
+  /** The beads in the globe. The others stay hidden until the next picture. */
+  let whole = count;
+  /** How the visitor has turned the globe, and the speed it still has. */
+  let turnedBy = turn(0, 0, 0);
+  let [speedX, speedY, held] = [0, 0, 0];
   let shapes: Shape[] = [];
   /** The picture the beads are leaving, whose points are in the buffers. */
   let loaded = -1;
@@ -198,12 +204,13 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
   const waves = new Map<Element, Vec>();
 
   const fibonacci = (i: number): Vec => {
-    const z = 1 - (2 * (i + 0.5)) / count;
+    const z = 1 - (2 * (i + 0.5)) / whole;
     const r = Math.sqrt(1 - z * z);
     return [r * Math.cos(i * GOLDEN), r * Math.sin(i * GOLDEN), z];
   };
   const radius = ({ w, h }: Box) => Math.min(w, h) * 0.485;
-  const globeTurn = () => times(turn(-0.5, 0.42, 0), turn(0, 0, still ? 0 : time * 0.05));
+  const globeTurn = () => times(turnedBy, times(turn(-0.5, 0.42, 0), turn(0, 0, still ? 0 : time * 0.05)));
+  const roll = (x: number, y: number) => { turnedBy = times(turn(-y, x, 0), turnedBy); };
 
   /** Collects places for the beads. Those left over are hidden. The order is mixed, so that the beads travel in a crowd. */
   function draft() {
@@ -233,8 +240,8 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
     const beads = draft();
     const r = radius(box);
     for (let i = 0; i < count; i++) {
-      const [x, y, z] = fibonacci(i);
-      beads.add(x * r, y * r, z * r, 1, r * 0.019);
+      const [x, y, z] = fibonacci(i % whole);
+      beads.add(x * r, y * r, z * r, 1, i < whole ? r * Math.min(0.15, 0.9 * Math.sqrt((4 * Math.PI) / whole)) : 0);
     }
     return beads.done(false);
   }
@@ -330,30 +337,30 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
     // On a phone it keeps to the side, away from the words it passes.
     const aside = narrow ? Math.sin(travel * Math.PI) * width * 0.34 : 0;
     const centre: Vec = [here.x + (there.x - here.x) * travel + aside, here.y + (there.y - here.y) * travel, 0];
-    const roll = travel * ((there.x - here.x) || 1) / (radius(here) * ((1 + small) / 2) || 1);
+    const rollBy = travel * ((there.x - here.x) || 1) / (radius(here) * ((1 + small) / 2) || 1);
     const tumble = narrow && isGlobe ? travel * 5 : 0;
     rolling = travel > 0;
-    if (Math.abs(roll + tumble - rolled) > 0.16) {
-      rolled = roll + tumble;
+    if (Math.abs(rollBy + tumble - rolled) > 0.16) {
+      rolled = rollBy + tumble;
       if (travel > 0 && travel < 1) play("bead", swell);
     }
     if (loaded !== at) {
       loaded = at;
       send(from, a.picture.points);
       send(to, b.picture.points);
-      const looks = new Float32Array(count * 3);
-      for (let i = 0; i < count; i++) looks.set([a.picture.sizes[i]!, b.picture.sizes[i]!, practised[i]!], i * 3);
+      const looks = new Float32Array(count * 2);
+      for (let i = 0; i < count; i++) looks.set([a.picture.sizes[i]!, b.picture.sizes[i]!], i * 2);
       send(look, looks);
     }
     [from, to, look].forEach((buffer, i) => {
       gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
       gl.enableVertexAttribArray(i);
-      gl.vertexAttribPointer(i, i === 2 ? 3 : 4, gl.FLOAT, false, 0, 0);
+      gl.vertexAttribPointer(i, i === 2 ? 2 : 4, gl.FLOAT, false, 0, 0);
     });
     const number = (name: string, value: number) => gl.uniform1f(place(name), value);
     const vector = (name: string, value: Vec) => gl.uniform3fv(place(name), value);
     const [leanX, leanY] = [press * (pointerX / width - 0.5) * 0.35, press * (pointerY / height - 0.5) * 0.25];
-    const turned = ({ kind }: Shape) => (kind === "globe" ? times(turn(-tumble, 0, roll), globeTurn()) : turn(-leanY * 0.7, still ? 0 : Math.sin(time * 0.5) * 0.1 + leanX, 0));
+    const turned = ({ kind }: Shape) => (kind === "globe" ? times(turn(-tumble, 0, rollBy), globeTurn()) : turn(-leanY * 0.7, still ? 0 : Math.sin(time * 0.5) * 0.1 + leanX, 0));
     gl.uniform2f(place("view"), width, height);
     vector("pointer", [pointerX, pointerY, press]);
     vector("centreFrom", centre);
@@ -408,6 +415,11 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
     }
     grow = Math.min(1, grow + step / (source ? 2300 : 1500));
     lit += (goal - lit) * (1 - Math.exp(-step / 130));
+    if (now - held > 40 && Math.abs(speedX) + Math.abs(speedY) > 0.0002) {
+      roll(speedX, speedY);
+      speedX *= 0.95;
+      speedY *= 0.95;
+    }
     press += (pressing - press) * 0.08;
     for (const kept of waves.values()) kept[2] = Math.min(4000, kept[2] + Math.max(9, kept[2] * 0.045));
     draw();
@@ -430,16 +442,22 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
   if (!still) frame = requestAnimationFrame((now) => { last = now; tick(now); });
 
   return {
-    show(next, words) {
-      if (next >= 0) goal = next;
-      if (words) {
-        practised = words as Uint8Array<ArrayBuffer>;
-        loaded = -1;
+    show(next, known) {
+      goal = known;
+      if (next !== whole) {
+        whole = next;
+        layOut();
       }
       if (still) {
         lit = goal;
         draw();
       }
+    },
+    spin(x, y) {
+      const r = radius(boxOf(shapes[0]?.element ?? canvas)) || 1;
+      [speedX, speedY, held] = [x / r, y / r, performance.now()];
+      roll(speedX, speedY);
+      if (still) draw();
     },
     theme(next) {
       colours = COLOURS[next];
@@ -460,7 +478,7 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
       const m = globeTurn();
       const r = radius(box);
       let [best, nearest] = [-1, 400];
-      for (let i = 0; i < count; i++) {
+      for (let i = 0; i < whole; i++) {
         const [a, b, c] = fibonacci(i);
         const depth = (m[2]! * a + m[5]! * b + m[8]! * c) * r;
         if (depth < 0) continue;

@@ -7,7 +7,7 @@ import type { Card } from "../core/words.ts";
 import { calm } from "./motion.ts";
 import { play } from "./sound.ts";
 import { isDeck, MEMORY_KEY, useStored, type Progress } from "./store.ts";
-import { ExamDay, PacePicker, useExam, usePace } from "./ExamDay.tsx";
+import { PacePicker, useExam, usePace } from "./ExamDay.tsx";
 import { Example } from "./Example.tsx";
 import { countAnswers, countCard } from "./days.ts";
 import { Offer } from "./Offer.tsx";
@@ -376,7 +376,7 @@ export function Cards({ cards, items, answers }: { cards: Card[]; /** The MEK qu
         )}
       </p>
       {left > started && <PacePicker words={cards} deck={deck} />}
-      <ExamDay words={cards} />
+      <p className="to-goal"><a href="#mal">Ditt mål och din provdag</a></p>
       <Why title="Varför kommer orden tillbaka?" part="repetition">Du minns bäst det du repeterar strax innan du hinner glömma det. Minns du ordet dröjer det därför längre till nästa gång. Glömmer du det kommer det tillbaka snart.</Why>
       <Wall deck={deck} words={cards} latest={last?.word} />
     </section>

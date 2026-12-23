@@ -1,15 +1,13 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
 import { total } from "virtual:front";
-import { midnight } from "../core/exams.ts";
-import { HIGHEST, LOWEST, wordsFor } from "../core/goal.ts";
-import { inOrder, type Deck } from "../core/memory.ts";
+import { inOrder, statusOf, type Deck } from "../core/memory.ts";
 import { decimal } from "../core/scale.ts";
 import { GAP, type MekItem } from "../core/types.ts";
 import type { Word } from "../core/words.ts";
-import { Today, useAgenda, type Agenda } from "./Agenda.tsx";
+import { Today, useAgenda, Week, type Agenda } from "./Agenda.tsx";
 import { startBeads, type Beads } from "./beads.ts";
 import { DailyWord } from "./DailyWord.tsx";
-import { useExam, useGoal, usePace } from "./ExamDay.tsx";
+import { useGoal } from "./ExamDay.tsx";
 import { HomeScreen } from "./HomeScreen.tsx";
 import { Intro } from "./Intro.tsx";
 import { Leaders } from "./Leaders.tsx";
@@ -24,12 +22,13 @@ import "./home.css";
 
 const number = (value: number) => value.toLocaleString("sv-SE");
 
-/** Shows the word of the bead under the pointer. */
-function useBeadWords(beads: Beads | null, practised: boolean) {
+/** The words of the globe, those the visitor knows first, so that it fills from one side. */
+function useGlobe(beads: Beads | null, target: number) {
   const [deck] = useStored<Deck>(MEMORY_KEY, {}, isDeck);
   const [words, setWords] = useState<readonly Word[] | null>(null);
   const [tip, setTip] = useState<{ word: Word; x: number; y: number } | null>(null);
   const asked = useRef(false);
+  const grip = useRef<{ x: number; y: number } | null>(null);
   const fetch = () => {
     if (asked.current) return;
     asked.current = true;
@@ -37,11 +36,15 @@ function useBeadWords(beads: Beads | null, practised: boolean) {
   };
   // The list is large, so it is only fetched for those who have words of their own to show, or who point at the globe.
   useEffect(() => {
-    if (practised) fetch();
+    if (Object.keys(deck).length) fetch();
   }, []);
-  useEffect(() => {
-    if (words && beads) beads.show(-1, Uint8Array.from(words, ({ word }) => Number(word in deck)));
-  }, [beads, words, deck]);
+  const isKnown = (word: string) => ["known", "learned"].includes(statusOf(deck[word]));
+  const sorted = useMemo(() => words?.toSorted((a, b) => Number(isKnown(b.word)) - Number(isKnown(a.word))), [words, deck]);
+  // Until the list is here the words are counted from what is saved.
+  const all = words?.map(({ word }) => word) ?? Object.keys(deck);
+  const known = all.filter(isKnown).length;
+  const started = all.filter((word) => deck[word]).length - known;
+  useEffect(() => beads?.show(target, Math.min(target, known)), [beads, target, known]);
   useEffect(() => {
     const hide = () => setTip(null);
     addEventListener("scroll", hide, { passive: true });
@@ -49,24 +52,38 @@ function useBeadWords(beads: Beads | null, practised: boolean) {
   }, []);
   const point = ({ clientX: x, clientY: y }: PointerEvent) => {
     fetch();
-    const word = words?.[beads?.at(x, y) ?? -1];
+    const word = sorted?.[beads?.at(x, y) ?? -1];
     setTip(word ? { word, x, y } : null);
   };
-  return { tip, point, hide: () => setTip(null) };
+  const hands = {
+    onPointerDown(event: PointerEvent) {
+      event.currentTarget.setPointerCapture(event.pointerId);
+      grip.current = { x: event.clientX, y: event.clientY };
+      point(event);
+    },
+    onPointerMove(event: PointerEvent) {
+      const from = grip.current;
+      if (!from) return point(event);
+      if (event.clientX === from.x && event.clientY === from.y) return;
+      setTip(null);
+      beads?.spin(event.clientX - from.x, event.clientY - from.y);
+      grip.current = { x: event.clientX, y: event.clientY };
+    },
+    onPointerUp() { grip.current = null; },
+    onPointerCancel() { grip.current = null; },
+    onPointerLeave(event: PointerEvent) { if (event.pointerType !== "touch") setTip(null); },
+  };
+  return { tip, hands, known, started };
 }
 
 /** The top: what the site is, or how it is going, beside the globe. */
-function Top({ agenda, resume, beads, theme }: { theme: Theme; agenda: Agenda; resume: { href: string; text: string } | null; beads: Beads | null }) {
-  const { fresh, row, longest, practised, tasks } = agenda;
-  const [deck] = useStored<Deck>(MEMORY_KEY, {}, isDeck);
-  const { level, aim, target, setGoal } = useGoal(total);
-  const { pace } = usePace(total, deck);
-  const { day } = useExam();
+function Top({ agenda, resume, beads }: { agenda: Agenda; resume: { href: string; text: string } | null; beads: Beads | null }) {
+  const { fresh, active, row, longest, practised, tasks } = agenda;
+  const { level, aim, target } = useGoal(total);
   const account = useAccount();
-  const { tip, point, hide } = useBeadWords(beads, Object.keys(deck).length > 0);
-  const date = day && new Date(midnight(day)).toLocaleDateString("sv-SE", { day: "numeric", month: "long" });
+  const { tip, hands, known, started } = useGlobe(beads, target);
+  const share = Math.min(100, (100 * known) / target);
   const next = tasks.find(({ done }) => !done);
-  useEffect(() => beads?.show(target), [beads, target]);
   return (
     <section className="globe-top wrap">
       <div className="two">
@@ -75,7 +92,7 @@ function Top({ agenda, resume, beads, theme }: { theme: Theme; agenda: Agenda; r
             <>
               <p className="what">Ord, meningskomplettering och läsning</p>
               <h1>Öva gratis till högskoleprovet.</h1>
-              <p className="lead">Varje kula är ett ord. De orange är de {number(target)} som vi föreslår för {decimal(aim)}{date && ` den ${date}`}.</p>
+              <p className="lead">Varje kula är ett ord att lära sig. När du kan ordet blir kulan orange.</p>
               <div className="go">
                 <a className="main" href="#trana">Börja öva</a>
                 <a className="quiet" href="#ordkort">Öva ord</a>
@@ -86,7 +103,7 @@ function Top({ agenda, resume, beads, theme }: { theme: Theme; agenda: Agenda; r
             <>
               <p className="what">{practised ? "Du har övat i dag." : row ? `Öva i dag, så blir det ${row + 1}.` : longest > 1 ? `Din längsta svit är ${longest} dagar.` : "Roligt att se dig igen."}</p>
               <h1>{row ? `${row} ${row === 1 ? "dag" : "dagar"} i rad.` : "Börja om i dag."}</h1>
-              <p className="lead">Varje kula är ett ord till högskoleprovet. De orange är ditt mål{Object.keys(deck).length > 0 && `, och de ${theme === "light" ? "mörka" : "vita"} har du redan övat`}.</p>
+              <Week active={active} />
               <div className="go">
                 {resume ? <a className="main" href={resume.href}>{resume.text}</a> : <a className="main" href={next?.href ?? "#ordkort"}>{next?.name ?? "Fortsätt öva"}</a>}
                 <a className="quiet" href="#start/i-dag">Dagens mål</a>
@@ -94,15 +111,16 @@ function Top({ agenda, resume, beads, theme }: { theme: Theme; agenda: Agenda; r
             </>
           )}
         </div>
-        <div className="slot" data-beads="globe" onPointerMove={point} onPointerDown={point} onPointerLeave={(event) => { if (event.pointerType !== "touch") hide(); }} />
-      </div>
-      <div className="aim-line">
-        <label htmlFor="aim"><small>Vilken poäng siktar du på?</small><b>{decimal(aim)}</b></label>
-        <input
-          id="aim" type="range" min={LOWEST} max={HIGHEST} step={0.1} value={aim} aria-valuetext={`${decimal(aim)}, ${number(wordsFor(aim, total))} ord`}
-          onChange={(event) => { play("bead"); setGoal({ level: Math.round(Number(event.target.value) * 10) / 10, words: 0 }); }}
-        />
-        <p><b>{number(target)} ord</b><small>{level ? `${pace} nya om dagen${date && ` till den ${date}`}` : `Vi börjar med ${pace} nya om dagen`}</small></p>
+        <div className="globe-side">
+          <div className="slot" data-beads="globe" {...hands} />
+          <div className="filled">
+            <b>{share.toLocaleString("sv-SE", { maximumFractionDigits: share < 10 ? 1 : 0 })} %</b>
+            <p>
+              Du kan {number(known)} av {number(target)} ord{known > 0 && ", de orange kulorna"}.{started > 0 && ` ${number(started)} till är på gång.`}
+              <a href="#mal">{level ? `Ändra ditt mål, ${decimal(aim)}` : "Ställ in ditt mål"}</a>
+            </p>
+          </div>
+        </div>
       </div>
       {tip && (
         <div className="bead-tip" role="status" style={{ left: clamp(tip.x + 22, 8, innerWidth - 288), top: Math.max(84, tip.y - 110) }}>
@@ -195,7 +213,7 @@ function Page({ bank, progress, resume, theme, from }: { bank: MekItem[]; progre
   return (
     <div ref={page} className={`home${plain ? " no-beads" : ""}${from ? " arriving" : ""}`}>
       <canvas ref={canvas} className="beads" aria-hidden="true" />
-      <Top agenda={agenda} resume={resume} beads={beads} theme={theme} />
+      <Top agenda={agenda} resume={resume} beads={beads} />
       {fresh && <Try item={item} beads={beads} />}
       {fresh && <Free />}
       <Today agenda={agenda} />

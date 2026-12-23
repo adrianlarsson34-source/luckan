@@ -60,10 +60,10 @@ function Copy() {
   const keep = () => {
     const link = document.createElement("a");
     link.href = URL.createObjectURL(new Blob([backup()], { type: "application/json" }));
-    link.download = "luckan.json";
+    link.download = "axiom.json";
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 10_000);
-    setTold("Kopian är sparad som luckan.json.");
+    setTold("Kopian är sparad som axiom.json.");
   };
   return (
     <div className="copy">

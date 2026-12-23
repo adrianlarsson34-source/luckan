@@ -5,7 +5,7 @@ import { backup } from "./store.ts";
 export const copy = () => {
   const link = document.createElement("a");
   link.href = URL.createObjectURL(new Blob([backup()], { type: "application/json" }));
-  link.download = "luckan.json";
+  link.download = "axiom.json";
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 60_000);
 };

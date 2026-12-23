@@ -57,7 +57,7 @@ export function Intro({ done }: { done: (level: number | null, from: DOMRect | n
       const pace = paceForAll(words, Date.now(), time);
       return { word: decimal(level), right: true, level, said: `Då föreslår vi ${words.toLocaleString("sv-SE")} ord.${pace ? ` Det blir ${pace} nya om dagen fram till provet.` : ""} Siffran är vår egen uppskattning.` };
     }),
-    { word: "mitt bästa", right: true, said: "Då börjar vi lugnt, med 5 nya ord om dagen. Du kan sätta ett mål när du vill." },
+    { word: "mitt bästa", right: true, said: "Då börjar vi lugnt, med 5 nya ord om dagen. Du kan ställa in ett mål när du vill." },
   ];
   const choices = step ? goals : FIRST;
   const chosen = placed === null ? null : choices[placed]!;

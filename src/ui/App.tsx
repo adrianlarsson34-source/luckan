@@ -1,3 +1,4 @@
+import { GoalPage } from "./ExamDay.tsx";
 import { Name } from "./Name";
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
@@ -63,7 +64,7 @@ const ROUND = 10;
 const English = lazy(() => import("./English.tsx").catch(() => ({ default: () => <p className="page">Sidan kunde inte öppnas. Ladda om och försök igen.</p> })));
 const Reading = lazy(() => import("./Reading.tsx").catch(() => ({ default: () => <p className="page">Sidan kunde inte öppnas. Ladda om och försök igen.</p> })));
 const Misses = lazy(() => import("./Misses.tsx").catch(() => ({ default: () => <p className="page">Sidan kunde inte öppnas. Ladda om och försök igen.</p> })));
-const VIEWS = { start: "Start", verbal: "Verbala delen", kvant: "Kvantitativa delen", mek: "MEK", trana: "Öva", omgang: "Öva", prov: "MEK-pass", dagens: "Dagens lucka", skapa: "Skapa", ord: "Ord", ordkort: "Ordkort", ordtest: "Ordtest", ordlista: "Ordlista", ordled: "Ordled", ordpar: "Ordpar", lasa: "Läsförståelse", las: "Svenska", elf: "Engelska", engelska: "Engelska ord", helprov: "Helt provpass", tavla: "Tävla", framsteg: "Resultat", veckan: "Veckan", studietid: "Studietid", fel: "Dina fel", felomgang: "Dina fel", konto: "Konto", uppgifter: "Lös uppgifterna", tiden: "Tiden", plugga: "Plugga", provguide: "Provdagen", "sa-funkar": "Så funkar det", om: "Om", integritet: "Integritetspolicy", villkor: "Användarvillkor" } as const;
+const VIEWS = { start: "Start", verbal: "Verbala delen", kvant: "Kvantitativa delen", mek: "MEK", trana: "Öva", omgang: "Öva", prov: "MEK-pass", dagens: "Dagens lucka", skapa: "Skapa", ord: "Ord", ordkort: "Ordkort", ordtest: "Ordtest", ordlista: "Ordlista", ordled: "Ordled", ordpar: "Ordpar", lasa: "Läsförståelse", las: "Svenska", elf: "Engelska", engelska: "Engelska ord", helprov: "Helt provpass", tavla: "Tävla", framsteg: "Resultat", mal: "Mål", veckan: "Veckan", studietid: "Studietid", fel: "Dina fel", felomgang: "Dina fel", konto: "Konto", uppgifter: "Lös uppgifterna", tiden: "Tiden", plugga: "Plugga", provguide: "Provdagen", "sa-funkar": "Så funkar det", om: "Om", integritet: "Integritetspolicy", villkor: "Användarvillkor" } as const;
 type View = keyof typeof VIEWS;
 
 /** The generator needs either our server or a host page that provides a model. */
@@ -77,7 +78,7 @@ const SECTIONS: { name: string; part?: "verbal"; first: View; pages: View[] }[] 
   { name: "Ord", part: "verbal", first: "ord", pages: ["ordkort", "ordtest", "ordlista", "ordled", "ordpar"] },
   { name: "Läsning", part: "verbal", first: "lasa", pages: ["las", "elf", "engelska"] },
   { name: "Tävla", first: "tavla", pages: [] },
-  { name: "Statistik", first: "framsteg", pages: ["framsteg", "veckan", "studietid", "fel"] },
+  { name: "Statistik", first: "framsteg", pages: ["framsteg", "mal", "veckan", "studietid", "fel"] },
   { name: "Tips", first: "uppgifter", pages: ["uppgifter", "tiden", "plugga", "provguide"] },
 ];
 
@@ -87,7 +88,7 @@ const PRACTISING: readonly View[] = ["omgang", "prov", "dagens", "ordkort", "ord
 const AGAIN = "#omgang/missade";
 const READING: readonly View[] = ["las", "elf"];
 /** Changing between the pages of one of these should be calm, so there it happens at once. */
-const CALM: readonly (readonly View[])[] = [["framsteg", "veckan", "studietid", "fel"], ["uppgifter", "tiden", "plugga", "provguide"]];
+const CALM: readonly (readonly View[])[] = [["framsteg", "mal", "veckan", "studietid", "fel"], ["uppgifter", "tiden", "plugga", "provguide"]];
 
 const viewFromHash = (): View => {
   // A challenge from a friend follows after a slash.
@@ -573,6 +574,7 @@ export function App() {
           />
         )}
 
+        {view === "mal" && <Suspense fallback={<Loading />}><WithWords>{(words) => <GoalPage words={words} />}</WithWords></Suspense>}
         {view === "veckan" && <WeekPage progress={progress} />}
         {(view === "fel" || view === "felomgang") && <Suspense fallback={<Loading />}><WithWords>{(words) => <Misses words={words} items={allItems} answers={progress.answers} playing={view === "felomgang"} />}</WithWords></Suspense>}
         {view === "studietid" && <Study progress={progress} />}
