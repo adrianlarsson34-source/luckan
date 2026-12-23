@@ -109,6 +109,8 @@ function Week({ active }: { active: Days }) {
   const [targets, setTargets] = useStored(TARGETS_KEY, FIRST_TARGETS, isTargets);
   const [seconds] = useStored<Days>(TIME_KEY, {}, isDays);
   const spent = sumOf(practisedTime(seconds, active), weekOf(Date.now()));
+  // Rounded down, so that it never says 100 before the goal is reached.
+  const percent = Math.floor(spent / (targets.hours * 36));
   return (
     <div className="week-goal">
       <p>Pluggat den här veckan</p>
@@ -117,7 +119,7 @@ function Week({ active }: { active: Days }) {
         <select aria-label="Mål för veckan" value={targets.hours} onChange={(event) => setTargets({ ...targets, hours: Number(event.target.value) })}>
           {WEEK_HOURS.map((hours) => <option key={hours} value={hours}>Mål {hours} {hours === 1 ? "timme" : "timmar"}</option>)}
         </select>
-        <i aria-hidden="true" style={{ "--done": `${Math.min(100, spent / (targets.hours * 36))}%` } as CSSProperties} />
+        <p className="reached"><i aria-hidden="true" style={{ "--done": `${Math.min(100, percent)}%` } as CSSProperties} /><span>{percent} %<span className="sr"> av målet</span></span></p>
       </div>
     </div>
   );
