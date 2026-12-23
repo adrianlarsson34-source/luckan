@@ -358,7 +358,7 @@ export function Home({ bank, progress, resume }: { progress: Progress; bank: Mek
       {SYNC && <Leaders />}
       {Object.keys(days).length > 0 && <HomeScreen />}
       <header className="further">
-        <h2>Så fungerar Luckan</h2>
+        <h2>Det här kan du göra</h2>
         <p>Börja med ett litet spel. Sedan kommer en MEK-uppgift, ordkorten, hela provpass och tävlingen.</p>
       </header>
       <Hero />

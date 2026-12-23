@@ -48,6 +48,7 @@ export function Leaders() {
         <h2 id="leaders">Pluggat mest i veckan</h2>
         <p>Listan börjar om varje måndag.</p>
       </header>
+      <div>
       {top.length > 0 ? (
         <ol>
           {shown.map(({ name, seconds }, i) => (
@@ -57,6 +58,9 @@ export function Leaders() {
         </ol>
       ) : <p>{me ? "Ingen har pluggat än den här veckan. Bli den första." : "Ingen är med än den här veckan. Bli den första."}</p>}
       {top.length > SHOWN && <button type="button" className="quiet" aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Visa färre" : "Visa fler"}</button>}
+      {top.length > 0 && <Remark open="Anmäl ett olämpligt namn" label="Vilket namn gäller det, och vad är fel med det?" note="Vi ser inte vem du är." />}
+      </div>
+      <div>
       {!me || naming ? (
         <form onSubmit={join}>
           <label htmlFor="nick">Ditt användarnamn på listan</label>
@@ -74,7 +78,7 @@ export function Leaders() {
       )}
       {problem && <p role="alert">{problem}</p>}
       {!account && <p className="gain"><a href="#konto">Skapa ett konto</a> så räknas tiden från både mobilen och datorn, och din plats följer med.</p>}
-      {top.length > 0 && <Remark open="Anmäl ett olämpligt namn" label="Vilket namn gäller det, och vad är fel med det?" note="Vi ser inte vem du är." />}
+      </div>
     </section>
   );
 }

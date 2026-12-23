@@ -140,25 +140,30 @@ function OwnGoals() {
   );
 }
 
+/** The word falls into its gap when the site is opened, not every time someone comes back to the start page. */
+let landed = false;
+
 /** The top of the start page: days in a row, the time left, the word of the day and what to do today. The list has the address #start/i-dag. */
 export function Today({ progress, resume }: { progress: Progress; resume: { href: string; text: string } | null }) {
   const { missed, tasks, row, active, longest, fresh, practised } = useAgenda(progress);
   const account = useAccount();
   const [editing, setEditing] = useState(false);
+  const [landing] = useState(() => (landed ? undefined : "landing"));
+  useEffect(() => { landed = true; }, []);
   const left = tasks.filter(({ done }) => !done).length;
   return (
     <section className="welcome">
       <header>
         {fresh ? (
           <div>
-            <h1>Öva till högskole&shy;provet</h1>
+            <h1>Öva till <span className="whole-word">högskole<span className="fits"><i className={landing}>provet</i></span></span></h1>
             {SYNC && !account ? (
               <p>Gratis, med förklaringar till varje svar. Börja direkt, <a href="#konto">skapa konto</a> eller <a href={LOGIN}>logga in</a>.</p>
             ) : <p>Gratis. Ord, MEK och läsförståelse, med förklaringar till varje svar.</p>}
           </div>
         ) : (
           <div>
-            <h1 className="in-row"><b>{row}</b> {row === 1 ? "dag" : "dagar"} i rad</h1>
+            <h1 className="in-row"><b className={landing}>{row}</b> {row === 1 ? "dag" : "dagar"} i rad</h1>
             <p>
               {practised ? `Du har övat i dag. Kom tillbaka i morgon, så blir det ${row + 1}.` : row ? `Öva i dag, så blir det ${row + 1}.` : `Börja om i dag.${longest > 1 ? ` Din längsta svit är ${longest} dagar.` : ""}`}
               {resume && <> <a href={resume.href}>{resume.text}</a></>}

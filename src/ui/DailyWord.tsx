@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { daily } from "virtual:front";
 import { dayNumber } from "../core/daily.ts";
 import { addSeen, type Deck } from "../core/memory.ts";
@@ -15,7 +15,7 @@ export function DailyWord() {
     <section className="day-word" aria-labelledby="day-word">
       <div>
         <h2 id="day-word">Dagens ord</h2>
-        <strong>{word}</strong>
+        <strong style={{ "--letters": Math.max(6, word.length) } as CSSProperties}>{word}</strong>
         <p>Kom på provet {exam}</p>
       </div>
       <div className="told-word" aria-live="polite">
