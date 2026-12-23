@@ -2,6 +2,21 @@
 <html lang="sv">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      // Just after a new version, the server may for a moment give the page from one version and lack the files of it. Then it is tried again.
+      addEventListener("error", function (event) {
+        var failed = event.target;
+        if (!(failed.tagName === "SCRIPT" || failed.rel === "stylesheet") || !document.querySelector(".loading")) return;
+        var first = Date.now();
+        try {
+          var kept = Number(sessionStorage.getItem("luckan-omstart"));
+          if (first - kept < 300000) first = kept;
+          else sessionStorage.setItem("luckan-omstart", first);
+        } catch (_) { return; }
+        if (Date.now() - first < 60000) setTimeout(function () { location.reload(); }, 3000);
+        else document.querySelector(".loading").textContent = "Sidan kunde inte hämtas. Vänta en stund och ladda om.";
+      }, true);
+    </script>
     <title>Luckan, träna inför högskoleprovet</title>
     <meta name="claude:search" content="Övningssida för meningskomplettering (MEK) på högskoleprovet. Man fyller luckor i korta svenska texter, får svaret rättat med förklaringar, gör provpass på tid, Dagens lucka och ordkort. Startsidan är skogsgrön och ord faller ned i en hög som man kan dra till luckan." />
     <meta name="description" content="Öva ord, MEK och läsförståelse inför högskoleprovet. Gratis, med förklaringar till varje svar." />
