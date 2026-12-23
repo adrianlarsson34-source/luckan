@@ -338,7 +338,7 @@ export default function Reading({ view, words, mekTests }: { view: "las" | "elf"
     } else setReading((before) => mark(before, task.id));
   };
   const start = (name: Run["name"], tasks: Task[], seconds?: number) => {
-    setRun(newRun(name, tasks, seconds));
+    setRun(newRun(name, tasks, Date.now(), seconds));
     setLook(true);
     toTop();
   };

@@ -31,7 +31,7 @@ export interface PassResult {
   at: number;
 }
 
-export const newRun = (name: Run["name"], tasks: readonly Task[], seconds?: number, now = Date.now()): Run => ({
+export const newRun = (name: Run["name"], tasks: readonly Task[], now = Date.now(), seconds?: number): Run => ({
   name,
   ...(seconds !== undefined && { seconds }),
   ids: tasks.map(({ id }) => id),
