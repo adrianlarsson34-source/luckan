@@ -1,6 +1,6 @@
 import { DurableObject } from "cloudflare:workers";
 import type { Board, Inbox } from "./board.ts";
-import { isSynced, LONGEST_VALUE, unpack, type Saved, type SyncAnswer, type SyncRequest } from "../src/core/sync.ts";
+import { isSynced, LARGEST_BOX, LONGEST_VALUE, unpack, type Saved, type SyncAnswer, type SyncRequest } from "../src/core/sync.ts";
 import { countVisit, periodsOf, swedishDay, type Visit, type Visits } from "../src/core/visits.ts";
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -11,6 +11,9 @@ const TRIES = 8;
 const LOCKED = 15 * 60 * 1000;
 /** Browsers that can be logged in at once. */
 const MOST_SESSIONS = 20;
+
+/** Ten years of days fit in this many letters. */
+const LONGEST_TIMES = 100_000;
 
 const encoder = new TextEncoder();
 export const hex = (bytes: ArrayBuffer | Uint8Array) => [...new Uint8Array(bytes)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
@@ -42,6 +45,13 @@ export class Box extends DurableObject {
     return key;
   }
 
+  /** Logs out every other browser. */
+  async removeOtherKeys(key: string) {
+    const mine = `key:${await digest(key)}`;
+    const { kv } = this.ctx.storage;
+    for (const [name] of [...kv.list({ prefix: "key:" })]) if (name !== mine) kv.delete(name);
+  }
+
   async removeKey(key: string) {
     this.ctx.storage.kv.delete(`key:${await digest(key)}`);
   }
@@ -60,14 +70,18 @@ export class Box extends DurableObject {
   async times(): Promise<unknown> {
     const saved = this.ctx.storage.kv.get<Saved>("luckan.tid");
     try {
-      return saved && JSON.parse(await unpack(saved.value));
+      return saved && JSON.parse(await unpack(saved.value, LONGEST_TIMES));
     } catch {
       return null;
     }
   }
 
-  setAccount(name: string) {
-    this.ctx.storage.kv.put("meta", { ...this.meta!, account: name });
+  /** Returns false if the box has another account already, or has been deleted. */
+  setAccount(name: string): boolean {
+    const { meta } = this;
+    if (!meta || (meta.account !== null && meta.account !== name)) return false;
+    this.ctx.storage.kv.put("meta", { ...meta, account: name });
+    return true;
   }
 
   /** Saves what has changed and tells what is new. `visit` is there the first time each day. */
@@ -81,8 +95,12 @@ export class Box extends DurableObject {
     const stored = new Map([...kv.list<Saved>({ prefix: "luckan." })]);
 
     if (same) {
+      let size = [...stored.values()].reduce((sum, { value }) => sum + value.length, 0);
       for (const [name, { rev, value }] of Object.entries(changed)) {
         if (rev !== (stored.get(name)?.rev ?? 0)) continue;
+        const after = size - (stored.get(name)?.value.length ?? 0) + value.length;
+        if (after > LARGEST_BOX) continue;
+        size = after;
         const next = { rev: rev + 1, value };
         kv.put(name, next);
         stored.set(name, next);

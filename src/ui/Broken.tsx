@@ -1,7 +1,8 @@
 import { Component, type ReactNode } from "react";
 import { backup } from "./store.ts";
 
-const copy = () => {
+/** Gives the visitor a file with everything they have saved. */
+export const copy = () => {
   const link = document.createElement("a");
   link.href = URL.createObjectURL(new Blob([backup()], { type: "application/json" }));
   link.download = "luckan.json";

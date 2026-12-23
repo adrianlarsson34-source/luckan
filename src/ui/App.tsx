@@ -18,6 +18,7 @@ import { Daily, dailyDone } from "./Daily.tsx";
 import { Duel, duelCode, runningDuel } from "./Duel.tsx";
 import { Fresh } from "./Fresh.tsx";
 import { COUNT, Setup } from "./Setup.tsx";
+import { Privacy, Terms } from "./Privacy.tsx";
 import { CONTACT } from "./share.ts";
 import { Solving, Studying, Timing } from "./Advice.tsx";
 import { Guide } from "./Guide.tsx";
@@ -58,12 +59,12 @@ const ROUND = 10;
 const English = lazy(() => import("./English.tsx").catch(() => ({ default: () => <p className="page">Sidan kunde inte öppnas. Ladda om och försök igen.</p> })));
 const Reading = lazy(() => import("./Reading.tsx").catch(() => ({ default: () => <p className="page">Sidan kunde inte öppnas. Ladda om och försök igen.</p> })));
 const Misses = lazy(() => import("./Misses.tsx").catch(() => ({ default: () => <p className="page">Sidan kunde inte öppnas. Ladda om och försök igen.</p> })));
-const VIEWS = { start: "Start", mek: "MEK", trana: "Öva", omgang: "Öva", prov: "MEK-pass", dagens: "Dagens lucka", skapa: "Skapa", ord: "Ord", ordkort: "Repetera", ordtest: "Ordtest", ordlista: "Ordlista", ordled: "Ordled", ordpar: "Ordpar", lasa: "Läsförståelse", las: "Svenska", elf: "Engelska", engelska: "Engelska ord", helprov: "Helt provpass", tavla: "Tävla", framsteg: "Resultat", veckan: "Veckan", studietid: "Studietid", fel: "Dina fel", felomgang: "Dina fel", konto: "Konto", uppgifter: "Lös uppgifterna", tiden: "Tiden", plugga: "Plugga", provguide: "Provdagen", "sa-funkar": "Så funkar det", om: "Om" } as const;
+const VIEWS = { start: "Start", mek: "MEK", trana: "Öva", omgang: "Öva", prov: "MEK-pass", dagens: "Dagens lucka", skapa: "Skapa", ord: "Ord", ordkort: "Repetera", ordtest: "Ordtest", ordlista: "Ordlista", ordled: "Ordled", ordpar: "Ordpar", lasa: "Läsförståelse", las: "Svenska", elf: "Engelska", engelska: "Engelska ord", helprov: "Helt provpass", tavla: "Tävla", framsteg: "Resultat", veckan: "Veckan", studietid: "Studietid", fel: "Dina fel", felomgang: "Dina fel", konto: "Konto", uppgifter: "Lös uppgifterna", tiden: "Tiden", plugga: "Plugga", provguide: "Provdagen", "sa-funkar": "Så funkar det", om: "Om", integritet: "Integritetspolicy", villkor: "Användarvillkor" } as const;
 type View = keyof typeof VIEWS;
 
 /** The generator needs either our server or a host page that provides a model. */
 const CAN_CREATE = Boolean(import.meta.env.VITE_GENERATOR_API || window.claude?.use);
-const OPEN_VIEWS = Object.entries(VIEWS).filter(([id]) => (id !== "skapa" || CAN_CREATE) && (id !== "konto" || SYNC));
+const OPEN_VIEWS = Object.entries(VIEWS).filter(([id]) => (id !== "skapa" || CAN_CREATE) && (!["konto", "integritet", "villkor"].includes(id) || SYNC));
 const isOpen = (view: View) => OPEN_VIEWS.some(([id]) => id === view);
 
 /** The menu has one entry per section. Pages in the same section share a row of tabs. */
@@ -588,12 +589,14 @@ export function App() {
         {view === "plugga" && <Studying />}
         {view === "provguide" && <Guide />}
         {view === "sa-funkar" && <How />}
+        {view === "integritet" && <Privacy />}
+        {view === "villkor" && <Terms />}
         {view === "om" && (
           <section className="page about">
             <h1>Om Luckan</h1>
             <p className="lead">Luckan är en fri övningssida för högskoleprovet. Du övar på hela den verbala delen: svåra ord, läsförståelse på svenska och engelska, och MEK, där man fyller luckor i korta texter. Den har {BANK.length} MEK-uppgifter, 75 texter att läsa och {total.toLocaleString("sv-SE")} ord{CAN_CREATE && ", och kan skapa fler uppgifter"}.</p>
             <h2>Texterna är nyskrivna</h2>
-            <p>Alla MEK-uppgifter och alla texter med frågor är skrivna av AI i provets stil. Inga meningar kommer från tidningsartiklar eller gamla högskoleprov, eftersom de texterna kan vara skyddade av upphovsrätt. Exempelmeningarna, de flesta synonymerna och {(total - fromExams).toLocaleString("sv-SE")} av orden är också skrivna av AI. En del synonymer bygger på Folkets synonymlexikon Synlex, © Viggo Kann, KTH 2009, i bearbetad form (<a href="synlex.txt">licens</a>).</p>
+            <p>Alla MEK-uppgifter och alla texter med frågor är skrivna av AI i provets stil. Inga meningar kommer från tidningsartiklar eller gamla högskoleprov, eftersom de texterna kan vara skyddade av upphovsrätt. Exempelmeningarna, de flesta synonymerna och {(total - fromExams).toLocaleString("sv-SE")} av orden är också skrivna av AI. En del synonymer bygger på Folkets synonymlexikon Synlex, © Viggo Kann, KTH 2009, i bearbetad form (<a href="synlex.txt">licens</a>). Typsnitten och programdelarna som andra har gjort står i <a href="licenser.txt">listan över licenser</a>.</p>
             <h2>{fromExams.toLocaleString("sv-SE")} ord har kommit på riktiga prov</h2>
             <p>De är märkta med vilket prov de kom på. Orden från 2006 och framåt har oftast kvar provets egna svarsalternativ. De äldre orden, från 54 prov mellan 1977 och 2005, har nya förklaringar och svarsalternativ skrivna av AI. Orden och provens alternativ kommer från tidigare högskoleprov (UHR, <a href="https://www.studera.nu/hogskoleprov/om/forbereda/tidigare/">studera.nu</a>), delvis via SweSAT Synonyms av Yvonne Adesam och Lars Borin, Språkbanken Text, Göteborgs universitet, <a href="https://creativecommons.org/licenses/by/4.0/deed.sv">CC BY 4.0</a>. Urvalet är bearbetat.</p>
             {CAN_CREATE && (
@@ -608,10 +611,8 @@ export function App() {
             <p>Hur orden väljs och hur repetitionen och poängen fungerar står under <a href="#sa-funkar">Så funkar Luckan</a>.</p>
             {SYNC ? (
               <>
-                <h2>Det här sparar vi om dig</h2>
-                <p>När du börjar öva sparas dina svar, dina resultat och dina inställningar, för att du ska kunna fortsätta där du var. De finns i din webbläsare och på en server inom EU hos Cloudflare, som driver servern åt oss. En kaka som bara används till detta känner igen din webbläsare. Skapar du ett konto sparas också namnet du väljer och en omräknad form av lösenordet, som inte går att läsa. Är du med på topplistan sparas och visas ditt användarnamn och hur länge du har pluggat i veckan, tills du lämnar listan. Skickar du in ett fel eller ett tips sparas det du skrev och vilken sida det gällde, men inte vem du är.</p>
-                <p>Vi har ingen reklam, spårar dig inte och lämnar inte ut något. Vi räknar hur många som övar varje dag, men inte vilka. Det du inte har använt på två år raderas av sig självt, och du kan radera allt när du vill under <a href="#konto">Konto</a>. Där ser du också om du är inloggad.</p>
-                <p>Vill du veta vad som är sparat om dig, eller få något rättat eller raderat, skriv till <a href={`mailto:${CONTACT}`}>{CONTACT}</a>. Är du inte nöjd med hur vi sköter det kan du klaga hos <a href="https://www.imy.se/">Integritetsskyddsmyndigheten</a>.</p>
+                <h2>Dina uppgifter</h2>
+                <p>Det du övar sparas i din webbläsare och på en server inom EU, så att du kan fortsätta där du var. Vi har ingen reklam, säljer inga uppgifter och behöver inte veta vem du är. I <a href="#integritet">integritetspolicyn</a> står allt som sparas, varför och hur länge. Du kan radera allt under <a href="#konto">Konto</a>. Här finns också <a href="#villkor">användarvillkoren</a>.</p>
               </>
             ) : (
               <>
@@ -641,6 +642,8 @@ export function App() {
             <a href="#uppgifter">Tips</a>
             <a href="#sa-funkar">Så funkar Luckan</a>
             <a href="#om">Om Luckan</a>
+            {SYNC && <a href="#integritet">Integritetspolicy</a>}
+            {SYNC && <a href="#villkor">Användarvillkor</a>}
             <a href={`mailto:${CONTACT}`}>Kontakt</a>
             <a href="https://www.studera.nu/hogskoleprov/">Högskoleprovet på studera.nu</a>
           </nav>

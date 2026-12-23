@@ -18,6 +18,10 @@ describe("the board", () => {
     expect(tidyName("Åsa_ö")).toBe("Åsa_ö");
     for (const name of ["a", "x".repeat(21), "F1TTA", "h i t l e r", "<b>hej</b>", "🙂🙂", null, 7]) expect(tidyName(name)).toBeNull();
   });
+  it("refuses telephone numbers and addresses, but not ordinary names", () => {
+    for (const name of ["0701234567", "070-123 45 67", "www spel", "Spela.se", "x.com nu"]) expect(tidyName(name)).toBeNull();
+    for (const name of ["J.Seger", "Anna 2026", "St.Olof", "Ord-nörden"]) expect(tidyName(name)).toBe(name);
+  });
   it("cuts long remarks and leaves out empty ones", () => {
     expect(tidyRemark({ text: "  " })).toBeNull();
     expect(tidyRemark({ text: "x".repeat(5000), page: 3 })).toEqual({ text: "x".repeat(1000), page: "" });

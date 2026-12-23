@@ -474,6 +474,10 @@ summary { min-height: 32px; cursor: pointer; }
 summary { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 details p + p { margin-top: 10px; }
 .about .lead { margin-top: 8px; }
+.plain-list { display: grid; gap: 6px; padding-left: 20px; list-style: disc; }
+.kept { display: grid; gap: 24px; }
+.kept li { display: grid; gap: 6px; }
+.kept h3 { font-size: 19px; }
 
 @media (max-width: 880px) {
   .desk { grid-template-columns: minmax(0, 1fr); }

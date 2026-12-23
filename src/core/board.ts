@@ -35,13 +35,17 @@ export const believable = (claimed: number, before: number, since: number, now: 
 const RUDE = ["fitta", "kuk", "hora", "knull", "neger", "nigg", "blatte", "bög", "fuck", "cunt", "bitch", "nazi", "hitler", "porr", "våldt", "rape", "svartskalle", "luder", "runk", "idiot", "mongo", "admin", "luckan"];
 const LOOKALIKES: Record<string, string> = { 0: "o", 1: "i", 3: "e", 4: "a", 5: "s", 7: "t" };
 
+/** The board is not for telling others where to call or what to visit. */
+const PHONE = /\d{6}/;
+const ADDRESS = /www|https?|\.(?:se|nu|com|net|org|io|me|gg|ru|tv|app|dev|link|xyz|shop|online|site|info|eu|fi|no|dk)(?![\p{L}\d])/iu;
+
 /** The name as it is shown, or null if it can't be used. */
 export function tidyName(name: unknown): string | null {
   if (typeof name !== "string") return null;
   const tidy = name.normalize("NFC").replace(/\s+/g, " ").trim();
   if (tidy.length < 2 || tidy.length > LONGEST_NAME || !/^[\p{Script=Latin}\d][\p{Script=Latin}\d _.-]*$/u.test(tidy)) return null;
   const plain = tidy.toLowerCase().replace(/[013457]/g, (sign) => LOOKALIKES[sign]!).replace(/[ _.-]/g, "");
-  return RUDE.some((word) => plain.includes(word)) ? null : tidy;
+  return RUDE.some((word) => plain.includes(word)) || PHONE.test(tidy.replace(/[ _.-]/g, "")) || ADDRESS.test(tidy) ? null : tidy;
 }
 
 /** A remark and where on the site it was written, or null if it is empty. */

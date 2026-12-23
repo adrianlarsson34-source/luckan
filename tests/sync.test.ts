@@ -7,7 +7,8 @@ import { countVisit, type Visits } from "../src/core/visits.ts";
 const SITE = "https://luckan.test";
 const realFetch = globalThis.fetch;
 /** The real server code in Cloudflare's own simulator. */
-const server = createTestHarness({ workers: [{ configPath: "./wrangler.jsonc", vars: { REGION: "" } }] });
+const server = createTestHarness({ workers: [{ configPath: "./wrangler.jsonc", vars: { REGION: "", INBOX_PASSWORD: "testord" } }] });
+const OWNER = { authorization: `Basic ${btoa("x:testord")}` };
 beforeAll(async () => {
   // The settings point at the finished pages, which may not have been built yet.
   mkdirSync("dist", { recursive: true });
@@ -217,13 +218,83 @@ describe("accounts", () => {
 });
 
 it("counts browsers that have practised, once a day", async () => {
-  const total = async () => Number(/och ([\d\s]+) sedan starten/.exec(await (await ask("/antal")).text())![1]!.replace(/\s/g, ""));
+  const total = async () => Number(/och ([\d\s]+) sedan starten/.exec(await (await ask("/antal", { headers: OWNER })).text())![1]!.replace(/\s/g, ""));
   const before = await total();
   a.answer("b001", true);
   await a.save();
   a.answer("b002", true);
   await a.save();
   await vi.waitFor(async () => expect(await total()).toBe(before + 1));
+});
+
+describe("protection", () => {
+  const call = (path: string, body: unknown, cookie = "", from = "") =>
+    ask(`/api/${path}`, { method: "POST", body: JSON.stringify(body), headers: { origin: SITE, "content-type": "application/json", cookie, ...(from && { "cf-connecting-ip": from }) } });
+  const EMPTY = { box: null, create: false, known: {}, changed: {} };
+  const visit = async (cookie: string) => (await (await call("sync", EMPTY, cookie)).json()) as { box: string | null; account: string | null };
+  const join = async () => {
+    const response = await call("sync", { ...EMPTY, create: true });
+    return { cookie: response.headers.get("set-cookie")!.split(";")[0]!, box: ((await response.json()) as { box: string }).box };
+  };
+  const print = (sign: string) => sign.repeat(64);
+
+  it("shows the numbers and the remarks only to the owner, and stops guesses", async () => {
+    for (const path of ["/antal", "/inkorg"]) {
+      expect((await ask(path)).status).toBe(401);
+      expect((await ask(path, { headers: OWNER })).status).toBe(200);
+    }
+    const guess = () => ask("/inkorg", { headers: { authorization: `Basic ${btoa("x:fel")}`, "cf-connecting-ip": "192.0.2.1" } });
+    const answers = [];
+    for (let i = 0; i < 12; i++) answers.push((await guess()).status);
+    expect(answers).toEqual([...Array<number>(10).fill(401), 429, 429]);
+    expect((await ask("/inkorg", { headers: { ...OWNER, "cf-connecting-ip": "192.0.2.1" } })).status).toBe(200);
+  });
+
+  it("stops someone who tries many names from the same place, but nobody else", async () => {
+    const attempt = (i: number, from: string) => call("login", { name: `namn${i}`, password: print("a") }, "", from).then(({ status }) => status);
+    const answers = await Promise.all(Array.from({ length: 70 }, (_, i) => attempt(i, "192.0.2.2")));
+    expect(answers.filter((status) => status === 429)).toHaveLength(10);
+    expect(await attempt(99, "192.0.2.3")).toBe(401);
+  });
+
+  it("logs out other browsers when the password is changed", async () => {
+    const { cookie } = await join();
+    await call("account", { name: "vera", password: print("a") }, cookie);
+    const other = (await call("login", { name: "vera", password: print("a") })).headers.get("set-cookie")!.split(";")[0]!;
+    expect((await visit(other)).account).toBe("vera");
+    await call("account", { name: "vera", password: print("b") }, cookie);
+    expect((await visit(other)).box).toBeNull();
+    expect((await visit(cookie)).account).toBe("vera");
+  });
+
+  it("refuses more than one visitor needs, and texts that are too long", async () => {
+    const { cookie, box } = await join();
+    const put = async (key: string) => ((await (await call("sync", { ...EMPTY, box, changed: { [key]: { rev: 0, value: "x".repeat(1_400_000) } } }, cookie)).json()) as { saved: object }).saved;
+    expect(await put("luckan.progress")).toEqual({ "luckan.progress": 1 });
+    expect(await put("luckan.memory")).toEqual({ "luckan.memory": 1 });
+    expect(await put("luckan.dagar")).toEqual({});
+    expect((await call("sync", "x".repeat(4_100_000), cookie)).status).toBe(413);
+  });
+
+  it("does not open a packed text that grows without end", async () => {
+    a.use();
+    const bomb = await pack(" ".repeat(3_000_000));
+    expect(bomb.length).toBeLessThan(10_000);
+    await expect(unpack(bomb, 100_000)).rejects.toThrow(RangeError);
+  });
+
+  it("does not give away a name again that the owner has taken from the board", async () => {
+    const [one, two] = [await join(), await join()];
+    expect((await call("board", { join: "Olämplig" }, one.cookie)).status).toBe(200);
+    await ask("/inkorg", { method: "POST", body: "name=Ol%C3%A4mplig", headers: { ...OWNER, origin: SITE, "content-type": "application/x-www-form-urlencoded" } });
+    expect((await call("board", { join: "olämplig" }, two.cookie)).status).toBe(409);
+  });
+
+  it("does nothing for other sites", async () => {
+    const { cookie } = await join();
+    expect((await ask("/api/erase", { method: "POST", body: "{}", headers: { origin: "https://example.com", cookie } })).status).toBe(403);
+    expect((await visit(cookie)).box).not.toBeNull();
+  });
 });
 
 it("leaves out only rounds that are under way and the box about the home screen", () => {

@@ -20,7 +20,7 @@ export function Offer() {
     // Keys pressed here must not answer the question above.
     <aside className="offer konto" aria-labelledby="offer" onKeyDown={(event) => event.stopPropagation()}>
       <h2 id="offer">Vill du ha det här på alla dina enheter?</h2>
-      <p>Skapa ett gratis konto, så kan du öva på mobilen och datorn och ha allt samlat. Det räcker med ett namn och ett lösenord. Det du just gjorde följer med.</p>
+      <p>Skapa ett gratis konto, så kan du öva på mobilen och datorn och ha allt samlat. Det räcker med ett användarnamn och ett lösenord. Det du just gjorde följer med.</p>
       {open && <Form path="account" action="Skapa konto" busyText="Skapar kontot" onDone={() => setMade(true)} />}
       <div className="go">
         {!open && <button type="button" className="main" onClick={() => setOpen(true)}>Skapa konto</button>}

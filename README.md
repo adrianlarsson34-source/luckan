@@ -56,15 +56,19 @@ Målet (`src/core/goal.ts`) är ett antal ord som besökaren väljer själv. Fö
 
 Alla texter är nyskrivna. Meningarna i riktiga MEK-uppgifter är hämtade ur publicerade texter som provet använder med tillstånd, och tidningar förbehåller sig ofta rätten till textutvinning. Därför används varken gamla uppgifter eller artiklar.
 
+Varifrån allt innehåll kommer och vilka villkor som gäller står i [KALLOR.md](KALLOR.md).
+
 ## Så sparas framstegen
 
 Webbläsare kan kasta det en sida har sparat, Safari redan efter en vecka. Därför får den som börjar öva en egen låda på servern (`worker/`), och en kaka som servern sätter är nyckeln till den. Sådana kakor omfattas inte av Safaris veckogräns.
 
 - `src/ui/sync.ts` skickar bara det som har ändrats. Har man övat på två ställen samtidigt slås resultaten ihop (`src/core/sync.ts`), så att inget försvinner.
 - Lösenordet räknas om i webbläsaren innan det skickas, och servern sparar bara ett fingeravtryck av det.
-- Allt ligger inom EU och raderas efter två år utan besök. Besökaren kan radera allt själv.
+- Allt ligger inom EU och raderas efter två år utan besök, fel och tips efter ett år. Besökaren kan radera allt själv.
+- Den som byter lösenord loggar ut sina andra enheter. För många försök från samma adress stoppas i en kvart (`MOST` i `worker/index.ts`).
+- `src/ui/Privacy.tsx` är integritetspolicyn och användarvillkoren. Ändras det som sparas måste texten ändras samtidigt.
 - Når sidan inte servern fungerar den ändå och skickar det som väntar senare.
-- `/antal` visar hur många webbläsare som har använts för att öva, utan att veta vilka.
+- `/antal` visar hur många webbläsare som har använts för att öva, utan att veta vilka. `/inkorg` visar fel och tips. Båda kräver lösenordet `INBOX_PASSWORD`, som bara finns i Cloudflare.
 
 `npm run dev:server` kör allt på den egna datorn. På Cloudflare: byggkommando `npm run build:server`, publiceringskommando `npx wrangler deploy`. Utan `VITE_SYNC` byggs sidan som förut, utan server.
 

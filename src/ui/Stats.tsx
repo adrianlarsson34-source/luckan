@@ -37,7 +37,7 @@ function Level({ name, tries, unit, one, href, start }: { name: string; tries: T
       {guess ? (
         <>
           <strong><small>ca </small>{decimal(guess.score)}</strong>
-          <p><b>Din nivå på {name}, i normerad poäng.</b> Du hade rätt på {tries.right} av {tries.total} {unit} första gången du såg dem.{rangeText(guess, " och krymper oftast ju fler du gör")}</p>
+          <p><b>Din nivå på {name}, i uppskattad normerad poäng.</b> Du hade rätt på {tries.right} av {tries.total} {unit} första gången du såg dem.{rangeText(guess, " och krymper oftast ju fler du gör")}</p>
         </>
       ) : (
         <>
@@ -174,7 +174,7 @@ function Whole({ ord, las, mek, elf, show }: { ord: Tries; las: Tries; mek: Trie
         {guess ? (
           <>
             <strong><small>ca </small>{decimal(guess.score)}</strong>
-            <p><b>Din nivå på verbala delen, i normerad poäng.</b> Räknat på {list.format(counted.map(({ name }) => name))}{missing.length > 0 && `, som om ${missing.join(" och ")} gick lika bra`}.{rangeText(guess)} Tabellen är från {VERBAL.name}.</p>
+            <p><b>Din nivå på verbala delen, i uppskattad normerad poäng.</b> Räknat på {list.format(counted.map(({ name }) => name))}{missing.length > 0 && `, som om ${missing.join(" och ")} gick lika bra`}.{rangeText(guess)} Tabellen är från {VERBAL.name}.</p>
           </>
         ) : (
           <p><b>Här visas din nivå på hela verbala delen</b> när du har svarat på minst {ENOUGH} frågor i två av delproven.</p>

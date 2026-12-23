@@ -1,11 +1,12 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { LISTED, LONGEST_NAME, SHOWN, type BoardAnswer } from "../core/board.ts";
 import { durationText } from "../core/days.ts";
+import { Remark } from "./Remark.tsx";
 import { ask, useAccount } from "./sync.ts";
 
 const PROBLEMS: Record<string, string> = {
   taken: "Namnet är upptaget. Välj ett annat.",
-  name: `Det namnet går inte att använda. Välj ett med 2 till ${LONGEST_NAME} bokstäver eller siffror.`,
+  name: `Det namnet går inte att använda. Välj ett med 2 till ${LONGEST_NAME} bokstäver eller siffror, utan telefonnummer och webbadresser.`,
   no_box: "Gör en övning först, så kan du vara med.",
 };
 
@@ -63,7 +64,7 @@ export function Leaders() {
             <input id="nick" name="nick" defaultValue={me?.name} minLength={2} maxLength={LONGEST_NAME} required autoComplete="off" spellCheck={false} />
             <button type="submit" className="main" disabled={busy}>{me ? "Byt namn" : "Var med"}</button>
           </div>
-          <p>Alla kan se namnet och hur länge du har pluggat i veckan. Använd inte ditt riktiga namn om du inte vill synas.</p>
+          <p>Alla kan se namnet och hur länge du har pluggat i veckan. Välj ett smeknamn. Du kan lämna listan när du vill. Är du under 13 år behöver en vårdnadshavare säga ja. <a href="#integritet">Mer om dina uppgifter</a></p>
         </form>
       ) : (
         <p className="own">
@@ -73,6 +74,7 @@ export function Leaders() {
       )}
       {problem && <p role="alert">{problem}</p>}
       {!account && <p className="gain"><a href="#konto">Skapa ett konto</a> så räknas tiden från både mobilen och datorn, och din plats följer med.</p>}
+      {top.length > 0 && <Remark open="Anmäl ett olämpligt namn" label="Vilket namn gäller det, och vad är fel med det?" note="Vi ser inte vem du är." />}
     </section>
   );
 }

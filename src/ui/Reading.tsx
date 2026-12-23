@@ -302,7 +302,7 @@ function PassScore({ right, asked, answered, seconds, late, missed }: { right: n
     <div className="level" role="status">
       <strong><small>ca </small>{decimal(guess.score)}</strong>
       <div>
-        <p><b>{total} av {questions} rätt på {clock(seconds)}.</b> {late && "Tiden tog slut, så passet lämnades in. "}Så mycket motsvarar det i normerad poäng med tabellen från {VERBAL.name}.{rangeText(guess)} {whole ? "På riktiga provet räknas två verbala pass ihop." : "Det gäller om hela verbala delen gick lika bra."}</p>
+        <p><b>{total} av {questions} rätt på {clock(seconds)}.</b> {late && "Tiden tog slut, så passet lämnades in. "}Ungefär så mycket motsvarar det i normerad poäng med tabellen från {VERBAL.name}.{rangeText(guess)} {whole ? "På riktiga provet räknas två verbala pass ihop." : "Det gäller om hela verbala delen gick lika bra."}</p>
         <ul className="by-part">{PARTS.map(({ id, name }, i) => asked[i] && <li key={id}><span>{name}</span> <b>{right[i]} av {PER_PART}</b></li>)}</ul>
         {weak.length === 1 && least < PER_PART && answered.filter(Boolean).length > 1 && <p>Du har mest att vinna på <a href={`#${PRACTICE[weak[0]!.id]}`}>{weak[0]!.name}</a>.</p>}
         {missed > 0 && <p>{missed === 1 ? "Ordet du missade ligger" : `De ${missed} ord du missade ligger`} nu bland <a href="#ordkort">dina repetitioner</a>.</p>}

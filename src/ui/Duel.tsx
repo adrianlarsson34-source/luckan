@@ -73,11 +73,11 @@ function Start({ title, lead, action, name: before, begin, children }: {
             <li><b>{clock(PART_SECONDS[1])}</b><span><strong>Sedan 10 MEK</strong>Fyll luckorna i korta texter.</span></li>
           </ol>
           <label>
-            Ditt namn, om du vill
-            <input id="duel-name" value={name} maxLength={LONGEST_NAME} autoComplete="given-name" enterKeyHint="go" onChange={(event) => setName(event.target.value)} />
+            Smeknamn, om du vill
+            <input id="duel-name" value={name} maxLength={LONGEST_NAME} autoComplete="nickname" enterKeyHint="go" onChange={(event) => setName(event.target.value)} />
           </label>
           <button type="submit" className="main">{action}</button>
-          <p className="fine">Flest rätt vinner. Vid lika många rätt vinner den som var snabbast. Tiderna är de som rekommenderas på riktiga provet.</p>
+          <p className="fine">Flest rätt vinner. Vid lika många rätt vinner den som var snabbast. Tiderna är de som rekommenderas på riktiga provet. Namnet och resultatet följer med i länken, så alla som får den kan se dem.</p>
         </form>
         <div className="duel-show" aria-hidden="true">
           <p>Du</p><Gaps right={SHOWN[0]!} />

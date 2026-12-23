@@ -36,11 +36,13 @@ export const isSynced = (key: string): key is SyncedKey => (SYNCED as readonly s
 
 /** Longest text per key as it is sent, which is packed if it is long. */
 export const LONGEST_VALUE = 1_500_000;
+/** All that one visitor can have on the server. Someone who has learned every word needs about a tenth of it. */
+export const LARGEST_BOX = 3_000_000;
 
 const PACKED = "gz:";
 /** Shorter texts are not worth packing. */
 const WORTH_PACKING = 2_000;
-const through = (bytes: Uint8Array<ArrayBuffer>, change: CompressionStream | DecompressionStream) => new Response(new Blob([bytes]).stream().pipeThrough(change)).arrayBuffer();
+const through = (bytes: Uint8Array<ArrayBuffer>, change: CompressionStream) => new Response(new Blob([bytes]).stream().pipeThrough(change)).arrayBuffer();
 
 /** Makes a long text shorter. With all words learned the plan for them is most of a megabyte. */
 export async function pack(text: string): Promise<string> {
@@ -51,10 +53,25 @@ export async function pack(text: string): Promise<string> {
   return PACKED + btoa(binary);
 }
 
-export async function unpack(value: string): Promise<string> {
+/** The largest text that is worth opening. A small packed text can be made to grow until the memory is full. */
+const LARGEST_TEXT = 20_000_000;
+
+export async function unpack(value: string, largest = LARGEST_TEXT): Promise<string> {
   if (!value.startsWith(PACKED)) return value;
-  const bytes = Uint8Array.from(atob(value.slice(PACKED.length)), (letter) => letter.charCodeAt(0));
-  return new TextDecoder().decode(await through(bytes, new DecompressionStream("gzip")));
+  const packed = Uint8Array.from(atob(value.slice(PACKED.length)), (letter) => letter.charCodeAt(0));
+  const reader = new Blob([packed]).stream().pipeThrough(new DecompressionStream("gzip")).getReader();
+  const decoder = new TextDecoder();
+  let text = "";
+  for (let size = 0; ;) {
+    const { done, value: bytes } = await reader.read();
+    if (done) return text + decoder.decode();
+    size += bytes.length;
+    if (size > largest) {
+      await reader.cancel();
+      throw new RangeError("The text is too long.");
+    }
+    text += decoder.decode(bytes, { stream: true });
+  }
 }
 
 export interface Saved {
