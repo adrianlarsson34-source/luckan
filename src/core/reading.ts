@@ -1,3 +1,4 @@
+import { FIRST_TESTS } from "./exam.ts";
 import { seeded, shuffle, type Random } from "./random.ts";
 import type { MekItem } from "./types.ts";
 import { examYear, type Word } from "./words.ts";
@@ -108,8 +109,8 @@ export function buildPasses(words: readonly Word[], mekTests: readonly MekItem[]
   const elf = sets("ELF");
   // Words from older exams have wrong options of our own, not those of the exam.
   const ord = shuffle(words.filter((word) => examYear(word) >= 2006), seeded(seed));
-  // Taken from the end, since visitors start with the first MEK tests.
-  const mek = mekTests.toReversed();
+  // Taken from the end, since visitors start with the first MEK tests. Newer tests are left out, or old whole tests would change.
+  const mek = mekTests.slice(0, FIRST_TESTS).toReversed();
   const count = Math.min(las.length, elf.length, mek.length, Math.floor(ord.length / PER_PART));
   return Array.from({ length: count }, (_, i) => [
     ...ord.slice(i * PER_PART, (i + 1) * PER_PART).map(wordTask),

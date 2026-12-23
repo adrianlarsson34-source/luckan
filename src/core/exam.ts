@@ -5,11 +5,18 @@ import type { GapCount, MekItem } from "./types.ts";
 export const EXAM_PATTERN: readonly GapCount[] = [1, 2, 3, 1, 2, 1, 2, 3, 1, 2];
 export const EXAM_SECONDS = 8 * 60;
 export const FIRST_QUESTION = 21;
+/** Questions and tests in the first edition of the bank. Newer ones fill tests of their own, so that a test someone has done keeps its questions. */
+const FIRST_ITEMS = 279;
+export const FIRST_TESTS = 27;
 
 export const gapCount = (item: MekItem) => item.options[0]?.words.length ?? 0;
 
 /** Splits the bank into as many full tests as it can fill, without using a question twice. */
 export function buildExams(bank: readonly MekItem[], seed = 2027): MekItem[][] {
+  return [...fillExams(bank.slice(0, FIRST_ITEMS), seed), ...fillExams(bank.slice(FIRST_ITEMS), seed)];
+}
+
+function fillExams(bank: readonly MekItem[], seed: number): MekItem[][] {
   const random = seeded(seed);
   const piles = new Map<number, MekItem[]>();
   for (const gaps of [1, 2, 3]) {
