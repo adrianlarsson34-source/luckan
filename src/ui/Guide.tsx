@@ -148,7 +148,7 @@ export function Guide() {
         <ul className="figures">{FACTS.map(({ figure, text }) => <li key={figure}><b>{figure}</b><span>{text}</span></li>)}</ul>
         <p>Två av passen är verbala och två är kvantitativa, med matematik, logik och diagram. Det femte provar ut uppgifter till framtida prov och räknas inte. Du får inte veta vilket det är, så gör ditt bästa på alla. Här på Luckan övar du på den verbala halvan.</p>
         <p>Ett verbalt pass har 40 uppgifter. Du bestämmer själv hur du lägger tiden, men så här brukar provet rekommendera:</p>
-        <ol className="split" aria-label="Tid per del i ett verbalt pass">
+        <ol className="time-split" aria-label="Tid per del i ett verbalt pass">
           {PARTS.map(({ id, name, minutes }) => <li key={id} style={{ flexGrow: minutes }}><b>{name}</b><span>{minutes} min</span></li>)}
         </ol>
       </section>

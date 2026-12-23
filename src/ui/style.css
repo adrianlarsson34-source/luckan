@@ -825,13 +825,13 @@ body:has(.timed) .dock { display: none; }
 .figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 12px; }
 .figures li { display: grid; align-content: start; gap: 6px; padding: 18px 20px; border-radius: 18px; background: var(--tint); }
 .figures b { font: 700 38px/1 var(--head); letter-spacing: -0.03em; }
-.split { display: flex; gap: 4px; }
-.split li { flex: 1 1 0; display: grid; gap: 2px; min-width: 58px; padding: 12px 10px; border-radius: 6px; background: var(--main); color: var(--on-main); }
-.split li:nth-child(odd) { background: var(--sun); color: var(--on-sun); }
-.split li:first-child { border-radius: 16px 6px 6px 16px; }
-.split li:last-child { border-radius: 6px 16px 16px 6px; }
-.split b { font: 700 20px/1.1 var(--head); }
-.split span { font-size: 14px; white-space: nowrap; }
+.time-split { display: flex; gap: 4px; }
+.time-split li { flex: 1 1 0; display: grid; gap: 2px; min-width: 58px; padding: 12px 10px; border-radius: 6px; background: var(--main); color: var(--on-main); }
+.time-split li:nth-child(odd) { background: var(--sun); color: var(--on-sun); }
+.time-split li:first-child { border-radius: 16px 6px 6px 16px; }
+.time-split li:last-child { border-radius: 6px 16px 16px 6px; }
+.time-split b { font: 700 20px/1.1 var(--head); }
+.time-split span { font-size: 14px; white-space: nowrap; }
 .advice { display: grid; gap: 10px; max-width: 64ch; font-size: 17px; counter-reset: step; }
 .advice li { position: relative; padding-left: 44px; min-height: 30px; }
 ol.advice li::before { counter-increment: step; content: counter(step); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: var(--main); color: var(--on-main); font: 700 16px/1 var(--head); }

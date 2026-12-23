@@ -45,7 +45,7 @@ export function WordStats({ deck, words }: { deck: Deck; words: readonly Word[] 
               <li key={i}><b>{count}</b><i style={{ height: `${(count / most) * 84}px` }} /><span>{day(i)}</span></li>
             ))}
           </ol>
-          <a className="main" href="#ordkort">{due ? `Repetera ${number(due)} ord` : "Lär dig nya ord"}</a>
+          <a className="main" href="#ordkort">{due ? `Repetera ${number(due)} ord nu` : "Lär dig nya ord"}</a>
         </div>
       </div>
       {hard.length > 0 && (
