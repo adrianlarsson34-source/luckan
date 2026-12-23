@@ -229,7 +229,14 @@ function Result({ challenge, players, me }: { challenge: Challenge; players: Pla
       {told.endsWith(":") && <input readOnly aria-label="Länken" value={link} onFocus={(event) => event.target.select()} />}
     </>
   );
-  const again = <a className="quiet" href="#tavla">Ny utmaning</a>;
+  const fell = me ? me.right.slice(0, WORDS).filter((right) => !right).length : 0;
+  const again = (
+    <>
+      <a className="quiet" href="#tavla">Ny utmaning</a>
+      {fell > 0 && <a className="quiet" href="#ordkort">{fell === 1 ? "Öva ordet du missade" : `Öva de ${fell} ord du missade`}</a>}
+      {!me && <a className="quiet" href="#start">Öva själv</a>}
+    </>
+  );
   return (
     <>
       <section className="duel-result" aria-label="Resultat">
