@@ -4,7 +4,7 @@ import { enter, erase, leave, LOGIN, useAccount } from "./sync.ts";
 
 const SHORTEST = 8;
 
-function Form({ path, action, busyText, onDone }: { path: "account" | "login"; action: string; busyText: string; onDone(): void }) {
+export function Form({ path, action, busyText, onDone }: { path: "account" | "login"; action: string; busyText: string; onDone(): void }) {
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const submit = async (event: FormEvent<HTMLFormElement>) => {

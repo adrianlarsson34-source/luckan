@@ -10,6 +10,7 @@ import { WORD_LETTERS, type Word, type WordResults } from "../core/words.ts";
 import rawTexts from "../data/reading.json";
 import { Confirm } from "./Confirm.tsx";
 import { Example } from "./Example.tsx";
+import { Offer } from "./Offer.tsx";
 import { Glosses } from "./Glosses.tsx";
 import { bringUp, calm, isOnward, slotOf } from "./motion.ts";
 import { MARKS, Question } from "./Question.tsx";
@@ -272,6 +273,7 @@ export function Player({ run, tasks, exam, set, answer, finish, leave, onward, r
             {onward && <button type="button" className="main" onClick={onward}>{names.onward}</button>}
             <button type="button" className={onward ? "quiet" : "main"} onClick={leave}>{names.list}</button>
           </div>
+          <Offer />
         </div>
       )}
       {exam && done && <div className="go"><button type="button" className="plain" onClick={leave}>Välj nytt provpass</button></div>}

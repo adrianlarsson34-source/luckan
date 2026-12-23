@@ -10,6 +10,7 @@ import { isDeck, MEMORY_KEY, useStored, type Progress } from "./store.ts";
 import { ExamDay, PacePicker, useExam, usePace } from "./ExamDay.tsx";
 import { Example } from "./Example.tsx";
 import { countAnswers, countCard } from "./days.ts";
+import { Offer } from "./Offer.tsx";
 import { Missed } from "./Missed.tsx";
 import { BuiltOf } from "./Parts.tsx";
 import { Synonyms } from "./Synonyms.tsx";
@@ -365,6 +366,7 @@ export function Cards({ cards, items, answers }: { cards: Card[]; /** The MEK qu
           )}
         </div>
       )}
+      {!card && finished.length > 0 && <Offer />}
       <p className="told" role="status">
         {last && deck[last.word] && (
           <>

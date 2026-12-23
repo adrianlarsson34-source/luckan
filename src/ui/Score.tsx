@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { decimal, estimate, VERBAL } from "../core/scale.ts";
 import type { Card } from "../core/words.ts";
+import { Offer } from "./Offer.tsx";
 import { range } from "./Scale.tsx";
 import { WordPile } from "./WordPile.tsx";
 
@@ -20,6 +21,7 @@ export function Score({ right, total, cards: all, detail, missed, again, againLa
   const guess = estimate(right, total);
   const card = open === null ? null : cards[open]!;
   return (
+    <>
     <section className="score" aria-label="Resultat">
       <strong role="status">
         {right} av {total} rätt
@@ -41,5 +43,7 @@ export function Score({ right, total, cards: all, detail, missed, again, againLa
       </p>
       <WordPile tiles={cards} label="Ord från omgången" pressed={open} onPick={setOpen} />
     </section>
+    <Offer />
+    </>
   );
 }

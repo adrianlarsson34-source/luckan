@@ -4,6 +4,7 @@ import type { DailyAnswer } from "../core/daily.ts";
 import type { Days } from "../core/days.ts";
 import { isHistory } from "../core/history.ts";
 import type { Deck } from "../core/memory.ts";
+import type { Declined } from "../core/offer.ts";
 import { isSynced, merge } from "../core/sync.ts";
 import type { MekItem } from "../core/types.ts";
 import type { WordResults, WordRound } from "../core/words.ts";
@@ -92,6 +93,9 @@ const SOUND_KEY = "luckan.sound";
 export const SIGN_UP_KEY = "luckan.anmalan";
 /** The Monday of the week when the last summary was opened. */
 export const WEEK_KEY = "luckan.veckan";
+/** What the visitor has answered to having an account. */
+export const OFFER_KEY = "luckan.kontofraga";
+export const isDeclined = (declined: Declined) => areNumbers(declined?.times, declined?.days);
 export const isHidden = (mark: string) => typeof mark === "string";
 /** The box about the home screen that the visitor has put away. */
 export const HOME_KEY = "luckan.hemskarm";
@@ -116,6 +120,7 @@ export const KNOWN: Record<string, (value: never) => boolean> = {
   [HOME_KEY]: (hidden: boolean) => typeof hidden === "boolean",
   [SIGN_UP_KEY]: isHidden,
   [WEEK_KEY]: isHidden,
+  [OFFER_KEY]: isDeclined,
   "luckan.provdag": (day: string) => typeof day === "string",
   [RUN_KEY]: isRun,
   [PLAYED_KEY]: isPlayed,

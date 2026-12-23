@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { LISTED, LONGEST_NAME, SHOWN, type BoardAnswer } from "../core/board.ts";
 import { durationText } from "../core/days.ts";
-import { ask } from "./sync.ts";
+import { ask, useAccount } from "./sync.ts";
 
 const PROBLEMS: Record<string, string> = {
   taken: "Namnet är upptaget. Välj ett annat.",
@@ -12,6 +12,7 @@ const PROBLEMS: Record<string, string> = {
 /** Those who have practised most this week. Nobody is shown without having chosen it. */
 export function Leaders() {
   const [board, setBoard] = useState<BoardAnswer | null>(null);
+  const account = useAccount();
   const [all, setAll] = useState(false);
   const [naming, setNaming] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -71,6 +72,7 @@ export function Leaders() {
         </p>
       )}
       {problem && <p role="alert">{problem}</p>}
+      {!account && <p className="gain"><a href="#konto">Skapa ett konto</a> så räknas tiden från både mobilen och datorn, och din plats följer med.</p>}
     </section>
   );
 }

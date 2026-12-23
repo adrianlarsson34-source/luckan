@@ -1287,3 +1287,9 @@ form.remark { padding: 20px; border-radius: 22px; background: var(--card); box-s
 .remark textarea { width: 100%; padding: 12px 14px; border: 1.5px solid var(--hair); border-radius: 12px; background: var(--ground); color: inherit; font: 16px/1.45 var(--sans); resize: vertical; }
 form.remark > p { color: var(--soft); }
 .remark div { display: flex; gap: 8px; }
+
+/* The suggestion of an account after a round */
+.offer { width: 100%; max-width: 640px; margin: 20px auto 0; padding: 22px; border-radius: 24px; background: var(--tint); color: var(--ink); display: grid; gap: 14px; text-align: left; }
+.offer h2 { font-size: 24px; }
+.offer form.paper { max-width: none; }
+.leaders .gain { color: var(--soft); }
