@@ -128,12 +128,16 @@ function Player({ run, tasks, exam, set, answer, finish, leave, onward, result }
   const task = tasks[i]!;
   const done = run.finishedAt !== undefined;
   const revealed = exam ? done : run.picks[i] !== null;
-  const last = i === tasks.length - 1;
   const open = run.picks.filter((pick) => pick === null).length;
   const page = useRef<HTMLElement>(null);
   const shown = useRef(task);
   const handed = useRef(done);
   const go = (next: number) => set({ ...run, current: next });
+  /** After a whole test the visitor can go through only the questions that went wrong. */
+  const [onlyWrong, setOnlyWrong] = useState(false);
+  const misses = done ? tasks.flatMap((_, at) => (run.picks[at] === tasks[at]!.answer ? [] : [at])) : [];
+  const after = onlyWrong ? misses.find((at) => at > i) : i + 1 < tasks.length ? i + 1 : undefined;
+  const back = onlyWrong ? misses.findLast((at) => at < i) : i > 0 ? i - 1 : undefined;
   const parts = PARTS.filter(({ id }) => tasks.some(({ part }) => part === id));
   const right = (at: number) => run.picks[at] === tasks[at]!.answer;
 
@@ -161,12 +165,12 @@ function Player({ run, tasks, exam, set, answer, finish, leave, onward, result }
       if (event.ctrlKey || event.metaKey || event.altKey || (event.target as HTMLElement).closest("input, select")) return;
       const option = run.orders[i]![slotOf(event)];
       if (option !== undefined) pick(option);
-      else if (isOnward(event) && run.picks[i] !== null && !last) {
+      else if (isOnward(event) && run.picks[i] !== null && after !== undefined) {
         event.preventDefault();
-        go(i + 1);
+        go(after);
       }
-      else if (event.key === "ArrowRight" && !last) go(i + 1);
-      else if (event.key === "ArrowLeft" && i > 0) go(i - 1);
+      else if (event.key === "ArrowRight" && after !== undefined) go(after);
+      else if (event.key === "ArrowLeft" && back !== undefined) go(back);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -177,6 +181,12 @@ function Player({ run, tasks, exam, set, answer, finish, leave, onward, result }
   return (
     <div className="desk solo pass">
       {exam && done && result}
+      {exam && done && misses.length > 0 && misses.length < tasks.length && (
+        <div className="chips" role="group" aria-label="Gå igenom">
+          <button type="button" aria-pressed={!onlyWrong} onClick={() => setOnlyWrong(false)}>Alla uppgifter</button>
+          <button type="button" aria-pressed={onlyWrong} onClick={() => { setOnlyWrong(true); go(misses[0]!); }}>{misses.length === 1 ? "Bara felet" : `Bara de ${misses.length} felen`}</button>
+        </div>
+      )}
       <div className={exam && !done ? "pass-bar timed" : "pass-bar"}>
         {exam && (
           <div>
@@ -206,9 +216,9 @@ function Player({ run, tasks, exam, set, answer, finish, leave, onward, result }
         </header>
         <Body key={task.id} task={task} tasks={tasks} run={run} revealed={revealed} title={exam || tasks.some(({ reading }) => reading?.text !== task.reading?.text)} pick={pick} />
         <footer>
-          <button type="button" className="quiet" disabled={i === 0} onClick={() => go(i - 1)}>Föregående</button>
-          {!last ? (
-            <button type="button" className="main" onClick={() => go(i + 1)}>Nästa{run.picks[i] !== null && <kbd aria-hidden="true">Enter</kbd>}</button>
+          <button type="button" className="quiet" disabled={back === undefined} onClick={() => back !== undefined && go(back)}>{onlyWrong ? "Förra felet" : "Föregående"}</button>
+          {after !== undefined ? (
+            <button type="button" className="main" onClick={() => go(after)}>{onlyWrong ? "Nästa fel" : "Nästa"}{run.picks[i] !== null && <kbd aria-hidden="true">Enter</kbd>}</button>
           ) : exam && !done ? (
             <span className="hand-in"><Confirm className="main" label="Lämna in" {...handIn} /></span>
           ) : !exam && open > 0 ? (
@@ -229,7 +239,12 @@ function Player({ run, tasks, exam, set, answer, finish, leave, onward, result }
   );
 }
 
-function PassScore({ right, seconds }: { right: number[]; seconds: number }) {
+/** Where each subtest is practised on its own. */
+const PRACTICE: Record<PartId, string> = { ord: "ordkort", las: "las", mek: "trana", elf: "elf" };
+
+function PassScore({ right, seconds, missed }: { right: number[]; seconds: number; /** Words that went wrong and are now in the repetition. */ missed: number }) {
+  const least = Math.min(...right);
+  const weak = PARTS.filter((_, i) => right[i] === least);
   const total = sum(right);
   const guess = estimate(total, right.length * PER_PART);
   return (
@@ -238,6 +253,8 @@ function PassScore({ right, seconds }: { right: number[]; seconds: number }) {
       <div>
         <p><b>{total} av {right.length * PER_PART} rätt på {clock(seconds)}.</b> Så mycket motsvarar det i normerad poäng med tabellen från {VERBAL.name}.{rangeText(guess)} På riktiga provet räknas två verbala pass ihop.</p>
         <ul className="by-part">{PARTS.map(({ id, name }, i) => <li key={id}><span>{name}</span> <b>{right[i]} av {PER_PART}</b></li>)}</ul>
+        {weak.length === 1 && least < PER_PART && <p>Du har mest att vinna på <a href={`#${PRACTICE[weak[0]!.id]}`}>{weak[0]!.name}</a>.</p>}
+        {missed > 0 && <p>{missed === 1 ? "Ordet du missade ligger" : `De ${missed} ord du missade ligger`} nu bland <a href="#ordkort">dina repetitioner</a>.</p>}
       </div>
     </div>
   );
@@ -346,7 +363,7 @@ export default function Reading({ view, words, mekTests }: { view: "las" | "elf"
         <h1>{exam ? `Helt provpass ${run.name}` : unit!.title}</h1>
         <Player
           run={run} tasks={tasks} exam={exam} set={setRun} answer={answer} finish={finish} leave={leave} onward={following && (() => { start(following.id, following.tasks); history.replaceState(history.state, "", `#${view}/${following.id}`); })}
-          result={exam ? <PassScore right={rightByPart(tasks, run)} seconds={secondsOf(run, run.finishedAt ?? 0)} /> : <p className="verdict" role="status"><b>{right} av {tasks.length} rätt.</b> Tryck på en siffra ovanför texten för att läsa förklaringen igen.</p>}
+          result={exam ? <PassScore right={rightByPart(tasks, run)} seconds={secondsOf(run, run.finishedAt ?? 0)} missed={tasks.filter((task, i) => task.word && run.picks[i] !== null && run.picks[i] !== task.answer).length} /> : <p className="verdict" role="status"><b>{right} av {tasks.length} rätt.</b> Tryck på en siffra ovanför texten för att läsa förklaringen igen.</p>}
         />
       </section>
     );

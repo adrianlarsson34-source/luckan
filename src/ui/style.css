@@ -719,6 +719,11 @@ body:has(.timed) .dock { display: none; }
 .numbers .wrong { background: var(--wrong); border-color: var(--wrong); color: var(--card); }
 .numbers [aria-current] { outline: 3px solid var(--ink); outline-offset: -3px; }
 .by-part { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-top: 14px; font-size: 18px; }
+.by-part ~ p { margin-top: 12px; }
+.pass > .chips { margin: 4px 0; }
+/* The result comes first after a whole test, so the buttons of the first question must not float over it. */
+body .pass:has(> .level) .paper:not(:has(.read)) > footer { position: static; }
+.pass:has(> .level) .paper:not(:has(.read)) > footer::before { content: none; }
 .level > div { flex: 1 1 300px; }
 .texts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 16px; }
 .texts button { width: 100%; height: 100%; display: grid; gap: 8px; align-content: start; justify-items: start; text-align: left; padding: 22px 24px; border: 0; border-radius: 22px; background: var(--card); box-shadow: var(--lift); transition: transform 0.15s; }
