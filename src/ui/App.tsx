@@ -622,7 +622,7 @@ export function App() {
             {SYNC && CAN_CREATE && <p>När du skapar uppgifter skickas ämnet du skriver till en AI-tjänst.</p>}
             <p>När du tävlar mot en kompis finns frågorna, resultaten och namnet du skrev i själva länken. Inget skickas till oss, men den som får länken kan se det.</p>
             <h2>Kontakt</h2>
-            <p>Frågor, fel eller tips? Skriv till <a href={`mailto:${CONTACT}`}>{CONTACT}</a>.</p>
+            <p>Luckan är gjord av Adrian Larsson, som också ansvarar för dina uppgifter. Frågor, fel eller tips? Skriv till <a href={`mailto:${CONTACT}`}>{CONTACT}</a>.</p>
             <p>Luckan är ett fristående projekt utan koppling till UHR. Riktiga prov finns på <a href="https://www.studera.nu/hogskoleprov/om/forbereda/tidigare/">studera.nu</a>.</p>
           </section>
         )}
