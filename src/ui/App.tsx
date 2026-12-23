@@ -23,6 +23,7 @@ import { Hub } from "./Hub.tsx";
 import { Konto } from "./Konto.tsx";
 import { Loading } from "./Loading.tsx";
 import { OrdTest } from "./OrdTest.tsx";
+import { Pairs } from "./Pairs.tsx";
 import { PartsPage } from "./Parts.tsx";
 import { isSession, newSession, score, secondsLeft, secondsUsed, type Session } from "./session.ts";
 import { Sheet } from "./Sheet.tsx";
@@ -43,7 +44,7 @@ const EXAMS = buildExams(BANK);
 const ROUND = 10;
 /** A new version of the site may have replaced the file while the page was open. */
 const Reading = lazy(() => import("./Reading.tsx").catch(() => ({ default: () => <p className="page">Sidan kunde inte öppnas. Ladda om och försök igen.</p> })));
-const VIEWS = { start: "Start", mek: "MEK", trana: "Öva", prov: "Provpass", dagens: "Dagens lucka", skapa: "Skapa", ord: "Ord", ordkort: "Repetera", ordtest: "Ordtest", ordlista: "Ordlista", ordled: "Ordled", lasa: "Läsförståelse", las: "Svenska", elf: "Engelska", helprov: "Helt provpass", tavla: "Tävla", framsteg: "Resultat", studietid: "Studietid", konto: "Konto", provguide: "Provguide", "sa-funkar": "Så funkar det", om: "Om" } as const;
+const VIEWS = { start: "Start", mek: "MEK", trana: "Öva", prov: "Provpass", dagens: "Dagens lucka", skapa: "Skapa", ord: "Ord", ordkort: "Repetera", ordtest: "Ordtest", ordlista: "Ordlista", ordled: "Ordled", ordpar: "Ordpar", lasa: "Läsförståelse", las: "Svenska", elf: "Engelska", helprov: "Helt provpass", tavla: "Tävla", framsteg: "Resultat", studietid: "Studietid", konto: "Konto", provguide: "Provguide", "sa-funkar": "Så funkar det", om: "Om" } as const;
 type View = keyof typeof VIEWS;
 
 /** The generator needs either our server or a host page that provides a model. */
@@ -55,14 +56,14 @@ const isOpen = (view: View) => OPEN_VIEWS.some(([id]) => id === view);
 /** The short name is used in the menu on phones. */
 const SECTIONS: { name: string; short?: string; first: View; pages: View[] }[] = [
   { name: "Öva MEK", short: "MEK", first: "mek", pages: ["trana", "prov", "dagens", "skapa"] },
-  { name: "Öva ord", short: "Ord", first: "ord", pages: ["ordkort", "ordtest", "ordlista", "ordled"] },
+  { name: "Öva ord", short: "Ord", first: "ord", pages: ["ordkort", "ordtest", "ordlista", "ordled", "ordpar"] },
   { name: "Öva läsning", short: "Läs", first: "lasa", pages: ["las", "elf"] },
   { name: "Tävla", first: "tavla", pages: [] },
   { name: "Statistik", first: "framsteg", pages: ["framsteg", "studietid"] },
 ];
 
 /** Where the time counts as practice. */
-const PRACTISING: readonly View[] = ["trana", "prov", "dagens", "ordkort", "ordtest", "ordled", "las", "elf", "helprov", "tavla"];
+const PRACTISING: readonly View[] = ["trana", "prov", "dagens", "ordkort", "ordtest", "ordpar", "ordled", "las", "elf", "helprov", "tavla"];
 /** Leads to a round with questions that were missed. */
 const AGAIN = "#trana/missade";
 const READING: readonly View[] = ["las", "elf"];
@@ -134,6 +135,7 @@ function WordHub() {
       more={[
         WHOLE,
         { href: "#ordled", title: "Ordled", text: "Lär dig delarna som svåra ord är byggda av, så kan du lista ut fler." },
+        { href: "#ordpar", title: "Ordpar", text: "Ord som är lätta att blanda ihop. Vilket passar i meningen?" },
         { href: "#ordlista", title: "Ordlista", text: "Slå upp och läs igenom alla ord." },
         { href: "#tavla", title: "Tävla mot en kompis", text: "Tio ord och tio MEK, samma frågor för er båda." },
       ]}
@@ -409,6 +411,7 @@ export function App() {
         {view === "lasa" && <ReadingHub />}
         {(view === "las" || view === "elf" || view === "helprov") && <WithWords>{(words) => <Reading key={view} view={view} words={words} mekTests={EXAMS} />}</WithWords>}
         {view === "ordlista" && <WithWords>{(words) => <WordList cards={words} />}</WithWords>}
+        {view === "ordpar" && <WithWords>{(words) => <Pairs words={words} />}</WithWords>}
         {view === "ordled" && <WithWords>{(words) => <PartsPage words={words} />}</WithWords>}
         {view === "ord" && <WordHub />}
         {view === "ordkort" && <WithWords>{(words) => <Cards cards={words} items={allItems} answers={progress.answers} />}</WithWords>}

@@ -725,6 +725,14 @@ body:has(.timed) .dock { display: none; }
 .texts strong { font: 700 23px/1.2 var(--head); text-wrap: balance; }
 .texts span { color: var(--soft); }
 .texts b { margin-top: 4px; padding: 3px 12px; border-radius: 12px; background: var(--tint); font-size: 15px; }
+/* On a phone the whole list should not take a long scroll. */
+@media (max-width: 640px) {
+  .texts { gap: 10px; }
+  .texts button { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 14px 18px; border-radius: 18px; }
+  .texts strong { font-size: 20px; }
+  .texts span { grid-column: 1 / -1; font-size: 15px; line-height: 1.4; }
+  .texts b { grid-column: 2; grid-row: 1; margin: 0; align-self: center; white-space: nowrap; }
+}
 @media (min-width: 900px) { .split.four { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .four .part { padding: clamp(18px, 2.4vw, 32px); }
 .four strong { font-size: clamp(48px, 6vw, 80px); }
@@ -820,6 +828,17 @@ body:has(.timed) .dock { display: none; }
 .built b, .back .built b { font: inherit; font-weight: 700; letter-spacing: 0; }
 
 .titled { display: grid; gap: 12px; }
+
+/* Two words that are easy to mix up */
+.pair { max-width: 860px; }
+.pair .passage { font-size: clamp(23px, 3vw, 34px); }
+.pair .option span { display: grid; font-size: 20px; }
+.pair .option small { font-size: 15px; font-weight: 400; }
+.pair .verdict { min-height: 4.5em; }
+.at-work .pair > footer { position: static; margin: 0; padding: 0; background: none; }
+.at-work .pair > footer::before { content: none; }
+.all-pairs summary { min-height: 44px; font-weight: 600; cursor: pointer; }
+.all-pairs dd + dt { margin-top: 8px; }
 
 /* The guide to the exam */
 .figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 12px; }

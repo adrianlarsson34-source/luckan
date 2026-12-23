@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useRef, type ReactNode } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import { Rating, review, type Deck } from "../core/memory.ts";
 import { countAnswers } from "./days.ts";
@@ -303,6 +303,7 @@ export default function Reading({ view, words, mekTests }: { view: "las" | "elf"
     return () => setRun((before) => (before?.finishedAt ? null : before));
   }, [exam]);
 
+  const [length, setLength] = useState<Length>("all");
   const units = UNITS.filter(({ part }) => part === view);
   const open = (id: string) => {
     // Where in the list it was, so that the way back leads there.
@@ -381,15 +382,20 @@ export default function Reading({ view, words, mekTests }: { view: "las" | "elf"
       <h1>{view === "las" ? "Läsförståelse på svenska" : "Läsförståelse på engelska"}</h1>
       <p className="lead">Välj en text och ta den tid du behöver. När du har svarat ser du varför, och var i texten det står. Hur svåra frågorna är har vi själva bedömt.</p>
       {units.some(isRead) && <p><b>{units.filter(isRead).length} av {units.length} texter lästa.</b> De ligger sist i listan.</p>}
+      <div className="chips" role="group" aria-label="Visa">
+        {(Object.keys(LENGTHS) as Length[]).filter((name) => name === "all" || units.some((unit) => lengthOf(unit) === name)).map((name) => (
+          <button key={name} type="button" aria-pressed={length === name} onClick={() => setLength(name)}>{LENGTHS[name]}</button>
+        ))}
+      </div>
       <ul className="texts">
-        {units.toSorted((a, b) => Number(isRead(a)) - Number(isRead(b))).map(({ id, title, topic, tasks }) => {
+        {units.filter((unit) => length === "all" || lengthOf(unit) === length).toSorted((a, b) => Number(isRead(a)) - Number(isRead(b))).map(({ id, title, topic, tasks }) => {
           const answered = tasks.filter((task) => reading[task.id]);
           const right = answered.filter((task) => reading[task.id]!.last).length;
           return (
             <li key={id}>
               <button type="button" onClick={() => open(id)}>
                 <strong lang={view === "elf" && !id.endsWith("korta") ? "en" : undefined}>{title}</strong>
-                <span>{topic}. {tasks.length} frågor, ungefär {minutesFor(tasks)} minuter.</span>
+                <span>{topic}. {tasks.length} frågor, ca {minutesFor(tasks)} min.</span>
                 <span>{levelsIn(tasks)}</span>
                 <b>{answered.length ? `${right} av ${tasks.length} rätt` : "Ny"}</b>
               </button>
@@ -404,6 +410,11 @@ export default function Reading({ view, words, mekTests }: { view: "las" | "elf"
 const LEVEL_NAMES = ["Lätt", "Medel", "Svår"];
 const levelOf = ({ reading }: Task) => reading!.text.questions[reading!.number - 1]!.level;
 /** How hard the questions are, such as "1 lätt, 2 medel, 1 svår". */
+const LENGTHS = { all: "Alla", short: "Korta", long: "Långa", cloze: "Lucktexter" } as const;
+type Length = keyof typeof LENGTHS;
+const lengthOf = ({ id, tasks }: { id: string; tasks: Task[] }): Length =>
+  tasks[0]!.reading!.text.kind === "cloze" ? "cloze" : id.endsWith("korta") || tasks[0]!.reading!.text.kind === "short" ? "short" : "long";
+
 const levelsIn = (tasks: Task[]) =>
   [["lätt", "lätta"], ["medel", "medel"], ["svår", "svåra"]]
     .map(([one, many], i) => [tasks.filter((task) => levelOf(task) === i + 1).length, one, many] as const)
