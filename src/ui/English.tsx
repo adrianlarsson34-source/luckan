@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ENGLISH, englishRound } from "../core/english.ts";
 import type { WordResults } from "../core/words.ts";
+import { Finale } from "./Finale.tsx";
 import { countAnswers } from "./days.ts";
 import { isOnward, slotOf, useStep } from "./motion.ts";
 import { play } from "./sound.ts";
@@ -77,16 +78,16 @@ export default function English() {
           <footer><button type="button" className="main" ref={onward} disabled={chosen === undefined} onClick={next}>{at === round.length - 1 ? "Se resultatet" : "Nästa"}</button></footer>
         </article>
       ) : (
-        <div className="paper pair">
-          <h2 className="big">{round.length - missed.length} av {round.length} rätt</h2>
-          <p>Du har svarat rätt på {known} av {ENGLISH.length} ord.{missed.length > 0 && " De här missade du. De kommer snart tillbaka:"}</p>
+        <>
+          <Finale marks={round.map((one) => !missed.includes(one))} note={<>Du har svarat rätt på {known} av {ENGLISH.length} ord.{missed.length > 0 && " De du missade står här under och kommer snart tillbaka."}</>}>
+            <button type="button" className="main" onClick={again}>Tio till</button><a className="quiet" href="#elf">Läs en engelsk text</a>
+          </Finale>
           {missed.length > 0 && (
-            <dl className="glossary">
+            <dl className="glossary wide">
               {missed.map(({ word: { word, meaning } }) => <div key={word}><dt lang="en">{word}</dt><dd>{meaning}</dd></div>)}
             </dl>
           )}
-          <div className="go"><button type="button" className="main" onClick={again}>Tio till</button><a className="quiet" href="#elf">Läs en engelsk text</a></div>
-        </div>
+        </>
       )}
       {at === 0 && picks.length === 0 && (
         <>

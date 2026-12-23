@@ -68,10 +68,10 @@ export function BeadBar({ share, own }: { share: number; own: boolean }) {
       for (let shade = 0; shade < SHADES; shade++) {
         for (let x = 0, column = 0; x <= long; x += bead * STEP, column++) {
           for (let k = 0; k < AROUND; k++) {
-            const angle = (k / AROUND) * 2 * Math.PI + column * 0.35 + time * 0.9;
+            const angle = (k / AROUND) * 2 * Math.PI + column * 0.35 + time * 0.2;
             const near = (Math.cos(angle) + 1) / 2;
             if (Math.min(SHADES - 1, Math.floor(near * SHADES)) !== shade) continue;
-            const wave = Math.sin(x / (height * 1.5) - time * 2.6) * height * 0.09;
+            const wave = Math.sin(x / (height * 1.5) - time * 0.7) * height * 0.035;
             pen.drawImage(beads[shade]!, x, height / 2 + r * Math.sin(angle) + wave - bead / 2);
           }
         }

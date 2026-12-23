@@ -8,13 +8,17 @@ import { play } from "./sound.ts";
  *
  *   data-beads="globe"                  the globe: one bead per word in the goal, coloured when the visitor knows it
  *   data-beads="text" data-text="108"   a word or a number
- *   data-beads="line"                   a rope from one side to the other, which can be pulled
+ *   data-beads="equal"                  a sign for "not equal" that loses its slash
+ *   data-beads="curve"                  two hills that become a single one, the normal curve
+ *   data-beads="loop"                   an endless band that keeps running
+ *
+ * The last three move by themselves.
  *
  * With data-dim a text is grey until `spread` colours it from the place that was pressed.
  */
 type Vec = [number, number, number];
 interface Box { x: number; y: number; w: number; h: number }
-interface Picture { points: Float32Array; sizes: Float32Array }
+interface Picture { points: Float32Array; sizes: Float32Array; /** Puts the beads where they are at a time in seconds. */ move?(time: number): void }
 interface Shape { kind: string; element: HTMLElement; picture: Picture }
 
 const COLOURS: Record<Theme, { hot: string; cold: string; own: string; ground: string }> = {
@@ -30,6 +34,8 @@ const EYE = 2600;
 const GOLDEN = Math.PI * (3 - Math.sqrt(5));
 /** A prime number, so that every bead gets a place of its own when they are mixed. */
 const MIX = 4049;
+/** The moment that is shown to those who want no motion: the slash has fallen, and the two hills are one. */
+const CALM = 5.5;
 const FONT = "'Familjen Grotesk', Arial";
 
 const VERTEX = `#version 300 es
@@ -38,7 +44,6 @@ in vec4 from, to;      // place, and whether it is coloured
 in vec2 look;          // size before and after
 uniform vec2 view;
 uniform vec3 pointer, centreFrom, centreTo, waveFrom, waveTo;
-uniform vec3 bendFrom, bendTo; // place, distance and half the length of a pulled line
 uniform vec4 source;   // the tile that the beads fly out of on the first visit
 uniform mat3 turnFrom, turnTo;
 uniform float swell, lit, globe, morph, grow, raw, burst, dpr;
@@ -46,21 +51,12 @@ out float hotness, own, depth;
 
 float rand(float n) { return fract(sin(n * 12.9898) * 43758.5453); }
 
-/** How far a pulled line is from its place: most where it is held, nothing at the ends. */
-float bent(float x, vec3 bend) {
-  if (bend.z < 1.) return 0.;
-  float part = x < bend.x ? (x + bend.z) / (bend.x + bend.z) : (bend.z - x) / (bend.z - bend.x);
-  return bend.y * sin(clamp(part, 0., 1.) * 1.5708);
-}
-
 void main() {
   float id = float(gl_VertexID);
   float step_ = smoothstep(0., 1., clamp(morph * 1.7 - rand(id) * .7, 0., 1.));
   float known = clamp(lit - id, 0., 1.);
   vec3 a = centreFrom + turnFrom * (from.xyz * swell * (1. + .02 * known * globe));
   vec3 b = centreTo + turnTo * to.xyz;
-  a.y += bent(from.x, bendFrom);
-  b.y += bent(to.x, bendTo);
 
   // Colour spreads as a ring from what was pressed.
   float farFrom = length((centreFrom + from.xyz).xy - waveFrom.xy);
@@ -169,8 +165,6 @@ export interface Beads {
   theme(theme: Theme): void;
   /** Colours a dimmed picture, starting from what was pressed. Null takes the colour away. */
   spread(picture: Element, from: Element | null): void;
-  /** Pulls the line at a place counted from its middle, so far down. Null lets go of it. */
-  pull(x: number, down: number | null): void;
   /** Call when the pictures on the page have changed. */
   refresh(): void;
   /** The bead of the globe at a point in the window, or -1. */
@@ -206,8 +200,6 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
   /** How the visitor has turned the globe, and the speed it still has. */
   let turnedBy = turn(0, 0, 0);
   let [speedX, speedY, held] = [0, 0, 0];
-  /** Where the line is pulled, how far it is from its place, its speed, and whether somebody holds it. */
-  const bend = { x: 0, y: 0, speed: 0, held: false };
   let shapes: Shape[] = [];
   /** The picture the beads are leaving, whose points are in the buffers. */
   let loaded = -1;
@@ -289,22 +281,128 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
     return beads.done();
   }
 
-  function line({ w, h }: Box): Picture {
-    const beads = draft();
-    const [size, r] = [h * 0.24, h * 0.36];
-    const around = 11;
-    for (let x = size / 2, column = 0; x < w - size / 2; x += size * 0.82, column++) {
-      for (let k = 0; k < around; k++) {
-        const angle = (k / around) * 2 * Math.PI + column * 0.3;
-        beads.add(x - w / 2, r * Math.sin(angle), r * Math.cos(angle), 1, size);
+  /** A picture that moves. `at` gives the place and the colour of a bead at a time. The order is mixed here too. */
+  function living(used: number, size: number, at: (i: number, time: number) => readonly [number, number, number, number]): Picture {
+    const picture = { points: new Float32Array(count * 4), sizes: new Float32Array(count) };
+    const order = Array.from({ length: count }, (_, i) => (i * MIX) % count);
+    order.forEach((j, i) => { picture.sizes[i] = j < used ? size : 0; });
+    const move = (now: number) => order.forEach((j, i) => { if (j < used) picture.points.set(at(j, now), i * 4); });
+    return { ...picture, move };
+  }
+  /** The same number between 0 and 1 for the same bead every time. */
+  const chance = (i: number, salt = 0) => { const n = Math.sin((i + salt * 7919) * 12.9898) * 43758.5453; return n - Math.floor(n); };
+
+  /** Two rods and a slash. The slash falls to the ground bead by bead, and comes back after a while. */
+  function equal({ w, h }: Box): Picture {
+    const long = Math.min(w * 0.86, h * 0.95);
+    const slash = Math.min(h * 0.9, long * 1.05);
+    const r = long * 0.078;
+    const all = Math.floor(count * 0.96);
+    const gap = Math.max(4.4, Math.sqrt((2 * Math.PI * r * (2 * long + slash)) / all));
+    const around = Math.max(8, Math.round((2 * Math.PI * r) / gap));
+    const along = Math.floor(long / gap);
+    const across = Math.floor(slash / gap);
+    const [rods, used] = [2 * along * around, (2 * along + across) * around];
+    const lean = 1.05;
+    const LOOP = 9;
+    return living(Math.min(count, used), gap * 1.2, (i, now) => {
+      const turning = ((i % around) / around) * 2 * Math.PI + now * 0.5;
+      const step = Math.floor(i / around);
+      const angle = turning + step * 0.31;
+      const [up, near] = [r * Math.sin(angle), r * Math.cos(angle)];
+      if (i < rods) return [((step % along) - along / 2) * gap, (step < along ? -1 : 1) * long * 0.19 + up, near, 1];
+      const part = (step - 2 * along) / across;
+      const reach = (part - 0.5) * slash;
+      const [x, y] = [reach * Math.cos(lean) + up * Math.sin(lean), -reach * Math.sin(lean) + up * Math.cos(lean)];
+      const clock = now % LOOP;
+      // It lets go from the top, and is put together from the ground.
+      const fallen = clock - 1.8 - (1 - part) * 0.7 - chance(i) * 0.25;
+      const back = smooth(0, 1, (clock - 7 - part * 0.5 - chance(i, 1) * 0.3) / 1.1);
+      const floor = h * 0.5 - gap * (0.6 + 2 * chance(i, 2));
+      if (fallen <= 0 || back >= 1) return [x, y, near + r * 1.4, 0];
+      const drop = 0.5 * h * 5 * fallen * fallen;
+      const landing = Math.sqrt((2 * Math.max(0, floor - y)) / (h * 5));
+      const after = Math.max(0, fallen - landing);
+      const hop = Math.abs(Math.sin(after * 7)) * Math.exp(-after * 3.4) * h * 0.1 * chance(i, 3);
+      const slide = 1 - Math.exp(-after * 2.4);
+      const [downX, downY, downZ] = [x + (chance(i, 4) - 0.5) * w * 0.62 * slide, Math.min(floor, y + drop) - hop, near + r * 1.4 + (chance(i, 5) - 0.5) * 170 * slide];
+      return [downX + (x - downX) * back, downY + (y - downY) * back, downZ + (near + r * 1.4 - downZ) * back, 0];
+    });
+  }
+
+  /** Two groups in hills of their own, which run together into the normal curve until nobody can tell them apart. */
+  function curve({ w, h }: Box): Picture {
+    const layers = 3;
+    const all = Math.floor(count * 0.94);
+    const [wide, thin, off] = [w * 0.165, w * 0.088, w * 0.27];
+    const top = h * 0.86;
+    const gap = Math.max(4.6, Math.sqrt((top * wide * Math.sqrt(2 * Math.PI) * layers) / all));
+    /** Places under a curve, from the ground and up. */
+    const fill = (middle: number, spread: number, high: number) => {
+      const places: [number, number, number][] = [];
+      for (let x = -w / 2 + gap / 2; x < w / 2; x += gap) {
+        const tall = high * Math.exp(-((x - middle) ** 2) / (2 * spread * spread));
+        for (let y = gap / 2; y < tall; y += gap) for (let layer = 0; layer < layers; layer++) places.push([x, h / 2 - y, (layer - 1) * gap]);
       }
-    }
-    return beads.done();
+      return places;
+    };
+    const together = fill(0, wide, top);
+    const [left, right] = [-off, off].map((middle) => fill(middle, thin, (top * wide) / (2 * thin)));
+    const used = Math.min(count, together.length, 2 * Math.min(left!.length, right!.length));
+    // Mixed, so that both groups end up everywhere in the shared curve.
+    const goal = together.map((place, i) => ({ place, key: chance(i, 9) })).sort((a, b) => a.key - b.key).map(({ place }) => place);
+    const LOOP = 11;
+    return living(used, gap * 1.16, (i, now) => {
+      const mine = i % 2 ? right! : left!;
+      const from = mine[Math.floor(((i >> 1) * mine.length) / Math.ceil(used / 2)) % mine.length]!;
+      const to = goal[i]!;
+      const clock = now % LOOP;
+      const wait = chance(i, 6) * 1.3;
+      const gone = smooth(0, 1, (clock - 2 - wait) / 1.5) - smooth(0, 1, (clock - 8 - wait * 0.7) / 1.4);
+      const arc = Math.sin(gone * Math.PI) * h * (0.1 + 0.3 * chance(i, 7));
+      const breath = Math.sin(now * 1.6 + (from[0] + (to[0] - from[0]) * gone) * 0.018) * gap * 0.45;
+      return [from[0] + (to[0] - from[0]) * gone, from[1] + (to[1] - from[1]) * gone - arc + breath, from[2] + (to[2] - from[2]) * gone + (chance(i, 8) - 0.5) * 200 * Math.sin(gone * Math.PI), i % 2];
+    });
+  }
+
+  /** A band in the shape of the sign for infinity. A light runs along it without end. */
+  function loop({ w, h }: Box): Picture {
+    const a = Math.min(w * 0.44, h * 0.95);
+    const r = a * 0.115;
+    const path = Array.from({ length: 721 }, (_, i) => {
+      const t = (i / 720) * 2 * Math.PI;
+      const k = 1 + Math.sin(t) ** 2;
+      return [(a * Math.cos(t)) / k, (a * 1.25 * Math.sin(t) * Math.cos(t)) / k, Math.sin(t) * r * 1.5] as const;
+    });
+    const lengths = path.map(() => 0);
+    for (let i = 1; i < path.length; i++) lengths[i] = lengths[i - 1]! + Math.hypot(...path[i]!.map((value, k) => value - path[i - 1]![k]!));
+    const total = lengths.at(-1)!;
+    const gap = Math.max(4.4, Math.sqrt((2 * Math.PI * r * total) / (count * 0.96)));
+    const around = Math.max(8, Math.round((2 * Math.PI * r) / gap));
+    const along = Math.floor(total / gap);
+    /** The path in even steps, with its direction. */
+    const even = Array.from({ length: along }, (_, i) => {
+      const at = Math.max(1, lengths.findIndex((length) => length >= (i / along) * total));
+      const part = ((i / along) * total - lengths[at - 1]!) / (lengths[at]! - lengths[at - 1]!);
+      const [p, q] = [path[at - 1]!, path[at]!];
+      const long = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1;
+      return { x: p[0] + (q[0] - p[0]) * part, y: p[1] + (q[1] - p[1]) * part, z: p[2] + (q[2] - p[2]) * part, nx: -(q[1] - p[1]) / long, ny: (q[0] - p[0]) / long };
+    });
+    return living(Math.min(count, along * around), gap * 1.2, (i, now) => {
+      const step = Math.floor(i / around);
+      const moved = step + now * 9;
+      const [low, part] = [Math.floor(moved) % along, moved % 1];
+      const [p, q] = [even[low]!, even[(low + 1) % along]!];
+      const angle = ((i % around) / around) * 2 * Math.PI + step * 0.31 + now * 0.4;
+      const swell = r * (1 + 0.16 * Math.sin((step / along) * 6 * Math.PI - now * 1.4));
+      const out = swell * Math.cos(angle);
+      return [p.x + (q.x - p.x) * part + p.nx * out, p.y + (q.y - p.y) * part + p.ny * out, p.z + (q.z - p.z) * part + swell * Math.sin(angle), 1];
+    });
   }
 
   const pictureOf = (element: HTMLElement, box: Box): Picture => {
     const { beads: kind, text: words } = element.dataset;
-    return kind === "globe" ? globe(box) : kind === "line" ? line(box) : text(words!, box);
+    return kind === "globe" ? globe(box) : kind === "equal" ? equal(box) : kind === "curve" ? curve(box) : kind === "loop" ? loop(box) : text(words!, box);
   };
 
   const send = (buffer: WebGLBuffer, data: Float32Array) => {
@@ -350,9 +448,7 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
     const [a, b] = [shapes[at]!, shapes[at + 1]!];
     const isGlobe = a.kind === "globe";
     const [leave, arrive] = narrow ? [isGlobe ? 0.3 : 0.62, 0.96] : [isGlobe ? 0.08 : 0.26, isGlobe ? 0.9 : 0.74];
-    // The question stands above the line, so the beads have to be there earlier.
-    const early = narrow && b.kind === "line" ? 0.76 : arrive;
-    const part = clamp((way - leave) / (early - leave));
+    const part = clamp((way - leave) / (arrive - leave));
     // The globe uses the first part of the way to roll, whole, and the rest to become the next picture.
     const travel = isGlobe && !still ? smooth(0, 0.62, part) : 0;
     const morph = still ? Number(way > 0.5) : isGlobe ? smooth(0.56, 1, part) : smooth(0, 1, part);
@@ -381,6 +477,11 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
       for (let i = 0; i < count; i++) looks.set([a.picture.sizes[i]!, b.picture.sizes[i]!], i * 2);
       send(look, looks);
     }
+    for (const [{ picture }, buffer] of [[a, from], [b, to]] as const) {
+      if (!picture.move) continue;
+      picture.move(still ? CALM : time);
+      send(buffer, picture.points);
+    }
     [from, to, look].forEach((buffer, i) => {
       gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
       gl.enableVertexAttribArray(i);
@@ -389,16 +490,12 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
     const number = (name: string, value: number) => gl.uniform1f(place(name), value);
     const vector = (name: string, value: Vec) => gl.uniform3fv(place(name), value);
     const [leanX, leanY] = [press * (pointerX / width - 0.5) * 0.35, press * (pointerY / height - 0.5) * 0.25];
-    const turned = ({ kind }: Shape) => (kind === "globe" ? times([1 - dent, 0, 0, 0, 1 + dent * 0.6, 0, 0, 0, 1], times(turn(-tumble, 0, rollBy), globeTurn())) : kind === "line" ? turn(0, 0, 0) : turn(-leanY * 0.7, still ? 0 : Math.sin(time * 0.5) * 0.1 + leanX, 0));
+    const turned = ({ kind }: Shape) => (kind === "globe" ? times([1 - dent, 0, 0, 0, 1 + dent * 0.6, 0, 0, 0, 1], times(turn(-tumble, 0, rollBy), globeTurn())) : turn(-leanY * 0.7, still ? 0 : Math.sin(time * 0.5) * 0.1 + leanX, 0));
     gl.uniform2f(place("view"), width, height);
-    // A held line stays whole under the pointer.
-    vector("pointer", [pointerX, pointerY, bend.held ? 0 : press]);
+    vector("pointer", [pointerX, pointerY, press]);
     vector("centreFrom", centre);
     number("swell", swell);
     vector("centreTo", [there.x, there.y, 0]);
-    const bendOf = ({ kind }: Shape, { w }: Box): Vec => (kind === "line" ? [bend.x, bend.y, w / 2] : [0, 0, 0]);
-    vector("bendFrom", bendOf(a, here));
-    vector("bendTo", bendOf(b, there));
     vector("waveFrom", wave(a));
     vector("waveTo", wave(b));
     gl.uniformMatrix3fv(place("turnFrom"), false, turned(a));
@@ -455,14 +552,6 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
       speedX *= 0.95;
       speedY *= 0.95;
     }
-    if (!bend.held && (bend.y || bend.speed)) {
-      // A spring, in short steps so that it stays steady on a slow screen.
-      for (let left = step; left > 0; left -= 4) {
-        bend.speed += (-bend.y * 900 - bend.speed * 5.5) * 0.004;
-        bend.y += bend.speed * 0.004;
-      }
-      if (Math.abs(bend.y) < 0.2 && Math.abs(bend.speed) < 5) bend.y = bend.speed = 0;
-    }
     press += (pressing - press) * 0.08;
     for (const kept of waves.values()) kept[2] = Math.min(4000, kept[2] + Math.max(9, kept[2] * 0.045));
     draw();
@@ -511,12 +600,6 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
       if (!pressed) return void waves.delete(picture);
       const { x, y } = boxOf(pressed);
       waves.set(picture, [x, y + scrollY, still ? 4000 : 1]);
-      if (still) draw();
-    },
-    pull(x, down) {
-      bend.held = down !== null;
-      if (down !== null) Object.assign(bend, { x, y: down, speed: 0 });
-      else if (still) bend.y = 0;
       if (still) draw();
     },
     refresh: fit,

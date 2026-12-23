@@ -1,6 +1,7 @@
 import { DayWordMenu } from "./DailyWord.tsx";
 import { Leaders } from "./Leaders.tsx";
 import { GoalPage } from "./ExamDay.tsx";
+import { Moon, Speaker, Sun } from "./Icons.tsx";
 import { Name } from "./Name";
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
@@ -432,8 +433,8 @@ export function App() {
         {!PRACTISING.includes(view) && <DayWordMenu />}
         <div className="corner">
           <span id={LEAVE_PLACE} />
-          <button type="button" className="sound" onClick={toggleTheme} aria-label={theme === "dark" ? "Byt till ljus bakgrund" : "Byt till mörk bakgrund"}>{theme === "dark" ? "Ljust" : "Mörkt"}</button>
-          <button type="button" className="sound noise" aria-pressed={sound} onClick={toggleSound}>Ljud {sound ? "på" : "av"}</button>
+          <button type="button" className="sound" onClick={toggleTheme} aria-label={theme === "dark" ? "Byt till ljus bakgrund" : "Byt till mörk bakgrund"} title={theme === "dark" ? "Ljust" : "Mörkt"}>{theme === "dark" ? <Sun /> : <Moon />}</button>
+          <button type="button" className="sound noise" aria-label="Ljud" title={sound ? "Ljudet är på" : "Ljudet är av"} aria-pressed={sound} onClick={toggleSound}><Speaker on={sound} /></button>
           {SYNC && <a className={account ? "sound" : "sound join"} href="#konto" aria-current={view === "konto" ? "page" : undefined}>{account ? "Konto" : "Skapa konto"}</a>}
         </div>
       </header>

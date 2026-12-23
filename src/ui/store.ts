@@ -125,6 +125,7 @@ export const KNOWN: Record<string, (value: never) => boolean> = {
   [INTRO_KEY]: (shown: boolean) => typeof shown === "boolean",
   [OLD_RUN_KEY]: isOldRun,
   [OLD_RESULTS_KEY]: isOldResults,
+  "luckan.ord-stilla": (still: boolean) => typeof still === "boolean",
   "luckan.forlangd-tid": (extended: boolean) => typeof extended === "boolean",
   "luckan.tema": (theme: string) => theme === "dark" || theme === "light",
   [SIGN_UP_KEY]: isHidden,

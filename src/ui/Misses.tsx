@@ -6,6 +6,7 @@ import type { Word, WordResults } from "../core/words.ts";
 import rawTexts from "../data/reading.json";
 import { Choose } from "./Choose.tsx";
 import { Player, useAnswer } from "./Reading.tsx";
+import { Doors } from "./Menu.tsx";
 import { isSavedRun, MISSED_KEY, newRun, READING_RESULTS_KEY, type Run } from "./run.ts";
 import { Choice, COUNT } from "./Setup.tsx";
 import { isWordResults, useStored, WORD_RESULTS_KEY, type Progress } from "./store.ts";
@@ -48,20 +49,14 @@ export default function Misses({ words, items, answers, playing }: { words: Word
 
   if (playing && run?.ids.length) {
     const tasks = run.ids.map((id) => byId.get(id)!);
-    const right = tasks.filter((task, i) => run.picks[i] === task.answer).length;
     return (
       <section className="page at-work">
         <h1>Dina fel</h1>
         <Player
           key={run.startedAt} run={run} tasks={tasks} exam={false} set={setRun} answer={answer} finish={() => {}} leave={back}
-          home="fel" names={{ onward: "Ta fler fel", list: "Till dina fel", leave: "Till dina fel" }}
-          onward={missed.length ? () => start(pickMissed(missed, COUNT)) : undefined}
-          result={(
-            <p className="verdict" role="status">
-              <b className="big">{right} av {tasks.length} rätt</b>
-              {missed.length ? `Du har ${missed.length} fel kvar att göra om.` : "Nu har du inga fel kvar."}
-            </p>
-          )}
+          home="fel" names={missed.length ? { onward: "Ta fler fel", list: "Till dina fel", leave: "Till dina fel" } : { onward: "Öva mer", list: "", leave: "Till dina fel" }}
+          onward={() => (missed.length ? start(pickMissed(missed, COUNT)) : void (location.hash = "verbal"))}
+          note={missed.length ? `Du har ${missed.length} fel kvar att göra om.` : "Nu har du inga fel kvar."}
         />
       </section>
     );
@@ -97,7 +92,7 @@ export default function Misses({ words, items, answers, playing }: { words: Word
       ) : (
         <>
           <p className="lead">Här samlas uppgifter som du svarar fel på, från alla delar. Just nu finns det inga.</p>
-          <div className="go"><a className="main" href="#mek">Öva MEK</a><a className="quiet" href="#ordtest">Gör ett ordtest</a></div>
+          <Doors />
         </>
       )}
     </section>

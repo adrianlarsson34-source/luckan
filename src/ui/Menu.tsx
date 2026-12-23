@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Today, useAgenda } from "./Agenda.tsx";
 import type { Progress } from "./store.ts";
 
@@ -88,21 +88,45 @@ export function Drop({ href, name, short, current, groups }: { href: string; nam
   );
 }
 
-/** The verbal part: the same choices as in the menu, for those who have no pointer. */
+/** What each part is about, and a small picture of a task in it. */
+const DOORS: Record<string, { text: string; action: string; art: ReactNode }> = {
+  Ord: { text: "Svåra ord som kommer tillbaka innan du glömmer dem.", action: "Öva ord", art: <p className="art-word"><s>?</s> koncis</p> },
+  MEK: { text: "Fyll luckorna i korta texter och se varför svaret passar.", action: "Öva MEK", art: <p className="art-gap">Ingen <i /> utan eld.</p> },
+  Läsning: { text: "Läs en text på svenska eller engelska och svara på frågor.", action: "Läs en svensk text", art: <p className="art-text"><i /><i /><i /><i /></p> },
+};
+
+/** The three parts to practise, each with one clear way in. */
+export function Doors() {
+  return (
+    <div className="doors">
+      {VERBAL_PARTS.filter(({ title }) => DOORS[title]).map(({ title, href, entries: [first, ...others] }) => {
+        const { text, action, art } = DOORS[title]!;
+        return (
+          <section key={title}>
+            <div className="door-art" aria-hidden="true">{art}</div>
+            <h2><a href={href}>{title}</a></h2>
+            <p>{text}</p>
+            <a className="main" href={first!.href}>{action}</a>
+            <ul>{others.map((entry) => <li key={entry.href}><a href={entry.href}>{entry.title}</a></li>)}</ul>
+          </section>
+        );
+      })}
+    </div>
+  );
+}
+
+/** The verbal part: one clear way in to each part, and the other choices in small. */
 export function Verbal({ progress }: { progress: Progress }) {
   const agenda = useAgenda(progress);
   return (
     <section className="page">
       <h1>Verbala delen</h1>
-      <p className="lead">Ord, meningskomplettering och läsning. Välj vad du vill öva.</p>
       {!agenda.fresh && <Today agenda={agenda} />}
-      <div className="part-groups">
-        {VERBAL_PARTS.map(({ title, href, entries }) => (
-          <section key={title}>
-            <h2><a href={href}>{title}</a></h2>
-            <ul className="lines-list">{entries.map((entry) => <li key={entry.href}><a href={entry.href}><b>{entry.title}</b><span>{entry.text}</span></a></li>)}</ul>
-          </section>
-        ))}
+      <Doors />
+      <div className="whole-pass">
+        <div><h2>Helt provpass</h2><p>Allt på en gång, som på provdagen. 40 uppgifter på 55 minuter.</p></div>
+        <a className="main" href="#helprov">Välj provpass</a>
+        <a className="quiet" href="#provpass">Gamla högskoleprov</a>
       </div>
       {agenda.fresh && <Today agenda={agenda} />}
     </section>

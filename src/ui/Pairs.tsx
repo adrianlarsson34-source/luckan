@@ -3,6 +3,7 @@ import { Rating, review, type Deck } from "../core/memory.ts";
 import { shuffle } from "../core/random.ts";
 import type { Word } from "../core/words.ts";
 import raw from "../data/pairs.json";
+import { Finale } from "./Finale.tsx";
 import { countAnswers } from "./days.ts";
 import { Example } from "./Example.tsx";
 import { isOnward, slotOf, useStep } from "./motion.ts";
@@ -94,16 +95,16 @@ export function Pairs({ words }: { words: Word[] }) {
           <footer><button type="button" className="main" ref={onward} disabled={chosen === undefined} onClick={next}>{at === round.length - 1 ? "Se resultatet" : "Nästa"}</button></footer>
         </article>
       ) : (
-        <div className="paper pair">
-          <h2 className="big">{right} av {round.length} rätt</h2>
-          <p>{right === round.length ? "Du höll isär alla." : "Här är orden du blandade ihop:"}</p>
+        <>
+          <Finale marks={round.map((one, i) => picks[i] === one.right)} note={right === round.length ? "Du höll isär alla." : "Här under är orden du blandade ihop."}>
+            <button type="button" className="main" onClick={again}>Tio nya</button><a className="quiet" href="#ord">Tillbaka till ord</a>
+          </Finale>
           {right < round.length && (
-            <dl className="glossary">
+            <dl className="glossary wide">
               {round.filter((missed, i) => picks[i] !== missed.right).flatMap(({ pair }) => pair).map(({ word, meaning }) => <div key={word}><dt>{word}</dt><dd>{meaning}</dd></div>)}
             </dl>
           )}
-          <div className="go"><button type="button" className="main" onClick={again}>Tio nya</button><a className="quiet" href="#ord">Tillbaka till ord</a></div>
-        </div>
+        </>
       )}
       {at === 0 && picks.length === 0 && (
         <details className="all-pairs">

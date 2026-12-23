@@ -119,7 +119,14 @@ export function Konto() {
             <a href="#konto" aria-current={path === "account" ? "page" : undefined}>Skapa konto</a>
             <a href={LOGIN} aria-current={path === "login" ? "page" : undefined}>Logga in</a>
           </nav>
+          <div className="two-up">
           <Form path={path} action={path === "account" ? "Skapa konto" : "Logga in"} busyText={path === "account" ? "Skapar kontot" : "Loggar in"} onDone={() => setGreeting(true)} />
+          <aside className="follows">
+            <h2>Det här följer med dig</h2>
+            <ul><li>Orden du har lärt dig</li><li>Dina resultat och dina fel</li><li>Dagar i rad och dina mål</li></ul>
+            <p>Du behöver bara namn och lösenord. Vi frågar inte efter din mejl.</p>
+          </aside>
+          </div>
           <p className="lead">Du kan också <a href="#start">öva utan konto</a>. Då sparas det du övar här i webbläsaren och på vår server, men du kommer bara åt det från den här webbläsaren.</p>
         </>
       )}

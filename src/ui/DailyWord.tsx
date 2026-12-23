@@ -1,4 +1,6 @@
 import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
+import { daysLeft, midnight } from "../core/exams.ts";
+import { useExam } from "./ExamDay.tsx";
 import { daily } from "virtual:front";
 import { dayNumber } from "../core/daily.ts";
 import { addSeen, type Deck } from "../core/memory.ts";
@@ -41,10 +43,16 @@ export function DailyWord() {
   );
 }
 
-/** The word of the day in the menu, where there is room for it. Elsewhere it stands on the start page. */
+/** Whether the visitor has stopped the letters. */
+export const STILL_KEY = "luckan.ord-stilla";
+
+/** The word of the day and the days left in the menu, where there is room for them. Elsewhere they stand on the start page. */
 export function DayWordMenu() {
   const [open, setOpen] = useState(false);
   const [{ word }] = useState(today);
+  const [quiet, setQuiet] = useStored(STILL_KEY, false);
+  const { day } = useExam();
+  const left = day ? daysLeft(midnight(day), Date.now()).days : 0;
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!open) return;
@@ -54,8 +62,10 @@ export function DayWordMenu() {
     return () => { for (const kind of kinds) removeEventListener(kind, close); };
   }, [open]);
   return (
-    <div ref={box} className="word-menu" onKeyDown={(event) => { if (event.key === "Escape") { setOpen(false); box.current!.querySelector("button")!.focus(); } }}>
+    <div ref={box} className={quiet ? "word-menu quiet-word" : "word-menu"} onKeyDown={(event) => { if (event.key === "Escape") { setOpen(false); box.current!.querySelector("button")!.focus(); } }}>
       <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}>Dagens ord <b><span className="sr">{word}</span><span aria-hidden="true">{[...word].map((letter, i) => <i key={i} style={{ "--i": i } as CSSProperties}>{letter === " " ? "\u00a0" : letter}</i>)}</span></b></button>
+      <button type="button" className="stopper" aria-pressed={quiet} aria-label="Stoppa bokstäverna" onClick={() => setQuiet(!quiet)} />
+      {left > 0 && <a className={word.length > 9 ? "left roomy" : "left"} href="#mal"><b>{left}</b> {left === 1 ? "dag" : "dagar"} <span className="to-exam">till provet</span><span className="to-go">kvar</span></a>}
       {open && <div className="word-panel"><DailyWord /></div>}
     </div>
   );

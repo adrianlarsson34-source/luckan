@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import { Rating, review, type Deck } from "../core/memory.ts";
+import { Finale } from "./Finale.tsx";
 import { Leave } from "./Leave.tsx";
 import { countAnswers } from "./days.ts";
 import { aroundGap, buildPasses, buildUnits, mekTask, PARTS, PER_PART, readingTasks, wordTask, type PartId, type ReadingText, type Task } from "../core/reading.ts";
@@ -130,7 +131,7 @@ function Body({ task, tasks, run, revealed, known, title, pick }: { task: Task; 
 }
 
 /** The questions one at a time. A whole test shows the answers when it is handed in, a text shows them at once. */
-export function Player({ run, tasks, exam, set, answer, finish, leave, onward, result, home, names = { onward: "Läs nästa text", list: "Till alla texter", leave: "Välj en annan text" } }: {
+export function Player({ run, tasks, exam, set, answer, finish, leave, onward, note, result, home, names = { onward: "Läs nästa text", list: "Till alla texter", leave: "Välj en annan text" } }: {
   run: Run;
   tasks: Task[];
   exam: boolean;
@@ -140,7 +141,10 @@ export function Player({ run, tasks, exam, set, answer, finish, leave, onward, r
   leave(): void;
   /** Opens the next text, if there is one left to read. */
   onward?: (() => void) | undefined;
-  result: ReactNode;
+  /** What to say under the number of right answers. */
+  note?: ReactNode;
+  /** The result of a whole test, or what else belongs to the result of a text. */
+  result?: ReactNode;
   /** The page to go back to, when it is not the one for the part. */
   home?: string;
   /** What the buttons say that lead away from the questions. */
@@ -268,11 +272,11 @@ export function Player({ run, tasks, exam, set, answer, finish, leave, onward, r
       </article>
       {!exam && !open && (
         <div className="outcome" ref={outcome}>
-          {result}
-          <div className="go">
+          <Finale marks={tasks.map((_, at) => right(at))} note={note}>
             {onward && <button type="button" className="main" onClick={onward}>{names.onward}</button>}
-            <button type="button" className={onward ? "quiet" : "main"} onClick={leave}>{names.list}</button>
-          </div>
+            {names.list && <button type="button" className={onward ? "quiet" : "main"} onClick={leave}>{names.list}</button>}
+          </Finale>
+          {result}
           <Offer />
         </div>
       )}
@@ -428,17 +432,14 @@ export default function Reading({ view, words, mekTests }: { view: "las" | "elf"
     const at = units.indexOf(unit!);
     const following = exam ? undefined : [...units.slice(at + 1), ...units.slice(0, at)].find((other) => !isRead(other));
     const tasks = run.ids.map((id) => byId.get(id)!);
-    const right = tasks.filter((task, i) => run.picks[i] === task.answer).length;
     return (
       <section className="page at-work">
         <h1>{exam ? `Helt provpass ${run.name}` : unit!.title}</h1>
         <Player
           run={run} tasks={tasks} exam={exam} set={setRun} answer={answer} finish={finish} leave={leave} onward={following && (() => { start(following.id, following.tasks); history.replaceState(history.state, "", `#${view}/${following.id}`); })}
+          note="Tryck på en siffra ovanför texten för att läsa förklaringen igen."
           result={exam ? <PassScore asked={PARTS.map(({ id }) => tasks.some((task) => task.part === id))} late={secondsOf(run, run.finishedAt ?? 0) >= passLimit(run)} right={rightByPart(tasks, run)} seconds={secondsOf(run, run.finishedAt ?? 0)} answered={PARTS.map(({ id }) => tasks.some((task, i) => task.part === id && run.picks[i] !== null))} missed={tasks.filter((task, i) => task.word && run.picks[i] !== null && run.picks[i] !== task.answer).length} /> : (
-            <>
-              <p className="verdict" role="status"><b className="big">{right} av {tasks.length} rätt</b> Tryck på en siffra ovanför texten för att läsa förklaringen igen.</p>
-              <Glosses texts={[...new Set(tasks.map((task) => task.reading!.text))]} words={words} />
-            </>
+            <Glosses texts={[...new Set(tasks.map((task) => task.reading!.text))]} words={words} />
           )}
         />
       </section>

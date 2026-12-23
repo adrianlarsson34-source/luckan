@@ -304,7 +304,7 @@ describe("protection", () => {
 
 it("leaves out only rounds that are under way and what is about this browser", () => {
   const local = Object.keys(a.store.KNOWN).filter((key) => !(SYNCED as readonly string[]).includes(key));
-  expect(local.sort()).toEqual(["luckan.duel", "luckan.exam", "luckan.felomgang", "luckan.forlangd-tid", "luckan.helprov", "luckan.hemskarm", "luckan.lasning", "luckan.ordround", "luckan.practice", "luckan.provpass-pagar", "luckan.tema", "luckan.valkommen"]);
+  expect(local.sort()).toEqual(["luckan.duel", "luckan.exam", "luckan.felomgang", "luckan.forlangd-tid", "luckan.helprov", "luckan.hemskarm", "luckan.lasning", "luckan.ord-stilla", "luckan.ordround", "luckan.practice", "luckan.provpass-pagar", "luckan.tema", "luckan.valkommen"]);
   expect(SYNCED.every((key) => key in a.store.KNOWN)).toBe(true);
 });
 
