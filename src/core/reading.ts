@@ -68,6 +68,13 @@ export interface Unit {
   tasks: Task[];
 }
 
+/** The sentence a gap stands in, cut into what comes before and after the gap. */
+export function aroundGap(text: string, gap: number): [string, string] {
+  const sentences = text.split("\n\n").flatMap((paragraph) => paragraph.split(/(?<=[.!?][’”]?)\s+(?=[\p{Lu}‘“[])/u));
+  const [before = "", after = ""] = (sentences.find((sentence) => sentence.includes(`[${gap}]`)) ?? "").split(`[${gap}]`);
+  return [before, after];
+}
+
 export function buildUnits(texts: readonly ReadingText[]): Unit[] {
   const units: Unit[] = [];
   const grouped = new Map<string, Unit>();
@@ -96,10 +103,10 @@ export function buildUnits(texts: readonly ReadingText[]): Unit[] {
  * Only words that have been in real exams are used.
  */
 export function buildPasses(words: readonly Word[], mekTests: readonly MekItem[][], texts: readonly ReadingText[], seed = 2027): Task[][] {
-  /** Texts written for the same test share the first part of the id. */
+  /** Texts written for the same test share the first part of the id. Those that start with ex are extra practice. */
   const sets = (part: ReadingText["part"]) => {
     const all = new Map<string, Task[]>();
-    for (const text of texts.filter((other) => other.part === part)) {
+    for (const text of texts.filter((other) => other.part === part && !other.id.startsWith("ex"))) {
       const set = text.id.slice(0, -1);
       all.set(set, [...(all.get(set) ?? []), ...readingTasks(text)]);
     }

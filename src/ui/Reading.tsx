@@ -2,7 +2,7 @@ import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "
 import { flushSync } from "react-dom";
 import { Rating, review, type Deck } from "../core/memory.ts";
 import { countAnswers } from "./days.ts";
-import { buildPasses, buildUnits, mekTask, PARTS, PASS_SECONDS, PER_PART, readingTasks, wordTask, type PartId, type ReadingText, type Task } from "../core/reading.ts";
+import { aroundGap, buildPasses, buildUnits, mekTask, PARTS, PASS_SECONDS, PER_PART, readingTasks, wordTask, type PartId, type ReadingText, type Task } from "../core/reading.ts";
 import { decimal, estimate, VERBAL } from "../core/scale.ts";
 import type { MekItem } from "../core/types.ts";
 import { WORD_LETTERS, type Word, type WordResults } from "../core/words.ts";
@@ -59,6 +59,16 @@ function Text({ task, tasks, picks, revealed, title }: { task: Task; tasks: Task
   );
 }
 
+/** On a phone the options are far from the gap, so the sentence is shown again above them. */
+function Near({ text, gap, word, right }: { text: string; gap: number; word: string | undefined; right: boolean }) {
+  const [before, after] = aroundGap(text, gap).map((part) => part.replace(/\[\d\]/g, "…"));
+  return (
+    <p className="near" lang="en" aria-hidden="true">
+      {before}<span className={`hole here${right ? " right" : ""}`}>{word ?? "\u200b"}</span>{after}
+    </p>
+  );
+}
+
 function Options({ task, order, chosen, revealed, pick }: { task: Task; order: number[]; chosen: number | null; revealed: boolean; pick(option: number): void }) {
   const question = task.reading && task.reading.text.questions[task.reading.number - 1]!;
   return (
@@ -103,6 +113,7 @@ function Body({ task, tasks, run, revealed, title, pick }: { task: Task; tasks: 
       <Text task={task} tasks={tasks} picks={run.picks} revealed={revealed} title={title} />
       <div className="ask">
         <h3 lang={question && text.part === "ELF" ? "en" : undefined}>{question || `Vad passar i lucka ${number}?`}</h3>
+        {!question && <Near text={text.text} gap={number} word={revealed ? task.options[task.answer] : chosen === null ? undefined : task.options[chosen]} right={revealed} />}
         <Options task={task} order={order} chosen={chosen} revealed={revealed} pick={pick} />
         <button type="button" className="plain" onClick={() => show(revealed ? "mark" : ".text")}>{revealed ? "Visa stället i texten" : "Till början av texten"}</button>
         {status}

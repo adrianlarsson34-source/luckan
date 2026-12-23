@@ -34,7 +34,7 @@ Målet (`src/core/goal.ts`) är ett antal ord som besökaren väljer själv. Fö
 
 ## Läsförståelse och hela provpass
 
-`src/data/reading.json` har 70 texter med 200 frågor. Varje fråga har ett citat, `quote`, som markeras i texten när besökaren har svarat. `src/core/reading.ts` sätter ihop hela provpass med 10 ord, 10 LÄS, 10 MEK och 10 ELF, i provets ordning. Texterna hämtas först när någon öppnar dem, eftersom de är långa.
+`src/data/reading.json` har 75 texter med 225 frågor. Varje fråga har ett citat, `quote`, som markeras i texten när besökaren har svarat. `src/core/reading.ts` sätter ihop hela provpass med 10 ord, 10 LÄS, 10 MEK och 10 ELF, i provets ordning. Texterna hämtas först när någon öppnar dem, eftersom de är långa.
 
 ## Normerad poäng
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildExams } from "../src/core/exam.ts";
-import { buildPasses, buildUnits, PARTS, readingTasks, taskOrders, type ReadingText } from "../src/core/reading.ts";
+import { aroundGap, buildPasses, buildUnits, PARTS, readingTasks, taskOrders, type ReadingText } from "../src/core/reading.ts";
 import { seeded } from "../src/core/random.ts";
 import type { MekItem } from "../src/core/types.ts";
 import type { Word } from "../src/core/words.ts";
@@ -26,8 +26,21 @@ describe("reading texts", () => {
   });
   it("puts every question in one unit", () => {
     const ids = buildUnits(TEXTS).flatMap(({ tasks }) => tasks.map(({ id }) => id));
-    expect(ids).toHaveLength(200);
-    expect(new Set(ids).size).toBe(200);
+    expect(ids).toHaveLength(225);
+    expect(new Set(ids).size).toBe(225);
+  });
+});
+
+describe("the sentence above the options", () => {
+  it("is found for every gap and is one sentence", () => {
+    for (const { id, kind, text } of TEXTS.filter(({ kind }) => kind === "cloze")) {
+      for (const gap of [1, 2, 3, 4, 5]) {
+        const [before, after] = aroundGap(text, gap);
+        expect(before.length + after.length, `${id} ${kind} ${gap}`).toBeGreaterThanOrEqual(20);
+        expect(before.length + after.length, `${id} ${gap}`).toBeLessThan(330);
+        expect(text).toContain(`${before}[${gap}]${after}`);
+      }
+    }
   });
 });
 

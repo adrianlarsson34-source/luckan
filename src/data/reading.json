@@ -4538,5 +4538,530 @@
     "level": 1
    }
   ]
+ },
+ {
+  "id": "ex1a",
+  "part": "ELF",
+  "kind": "cloze",
+  "title": "The Smell of Bread",
+  "topic": "Psykologi",
+  "text": "Anyone who has walked past a bakery on an empty stomach knows how little the will has to do with it. Supermarkets know it too. Many of them place their ovens near the entrance, where the bread that is baked is of less importance than the smell it [1]. Customers who are made hungry on arrival tend to buy more, and not only of bread.\n\nIt would be easy to call this manipulation, and in a sense it is. Nobody has been lied to, however. The bread is real, the smell is real, and so is the hunger. What has been arranged is merely the order in which they [2]. This is what makes such methods so difficult to object to: every single part of the arrangement is perfectly honest. [3], few customers would be pleased to see it drawn on a plan, with arrows.\n\nThe usual advice is to eat before one goes shopping and to take a list. It is sound advice, but widely [4]. A list is written by a sensible person at a kitchen table, and has to be obeyed by somebody else entirely, who is standing in front of warm cinnamon buns. The two have the same name and the same wallet but not, at that moment, the same interests. To know that one is being tempted does not make the temptation any [5]. It only means that one gives in with one’s eyes open.",
+  "questions": [
+   {
+    "question": "",
+    "options": [
+     "gives off",
+     "takes in",
+     "gives up",
+     "sets up"
+    ],
+    "answer": 0,
+    "why": "”Give off” betyder att avge, till exempel en doft. Det är doften som ska locka in kunderna.",
+    "wrong": [
+     "",
+     "”Take in” betyder att ta in eller uppfatta. Brödet tar inte in någon doft.",
+     "”Give up” betyder att ge upp eller sluta med något, inte att avge en doft.",
+     "”Set up” betyder att ordna eller inrätta och används inte om dofter."
+    ],
+    "quote": "the bread that is baked is of less importance than the smell it [1]",
+    "level": 1
+   },
+   {
+    "question": "",
+    "options": [
+     "occur",
+     "remain",
+     "agree",
+     "matter"
+    ],
+    "answer": 0,
+    "why": "”Occur” betyder att inträffa. Det butiken styr är i vilken ordning saker händer: först doften, sedan hungern.",
+    "wrong": [
+     "",
+     "”Remain” betyder att vara kvar. Man talar inte om ordningen som saker är kvar i.",
+     "”Agree” betyder att hålla med. Doft, bröd och hunger kan inte vara överens i en viss ordning.",
+     "”Matter” betyder att vara viktig. Texten handlar om vad som kommer först, inte om vad som är viktigast."
+    ],
+    "quote": "What has been arranged is merely the order in which they [2].",
+    "level": 2
+   },
+   {
+    "question": "",
+    "options": [
+     "Therefore",
+     "Similarly",
+     "Even so",
+     "For instance"
+    ],
+    "answer": 2,
+    "why": "”Even so” betyder ändå. Allt är ärligt, men kunderna skulle ändå inte tycka om att se planen.",
+    "wrong": [
+     "”Therefore” (därför) skulle betyda att kunderna ogillar det eftersom det är ärligt.",
+     "”Similarly” (på samma sätt) inleder något liknande, men här kommer en motsats.",
+     "",
+     "”For instance” (till exempel) inleder ett exempel på det som just har sagts, men här sägs något som går emot det."
+    ],
+    "quote": "every single part of the arrangement is perfectly honest. [3], few customers would be pleased to see it drawn on a plan, with arrows.",
+    "level": 2
+   },
+   {
+    "question": "",
+    "options": [
+     "followed",
+     "ignored",
+     "requested",
+     "understood"
+    ],
+    "answer": 1,
+    "why": "Resten av stycket förklarar varför rådet inte hjälper: den som skrev listan är inte den som står framför bullarna. Rådet är bra, men få följer det.",
+    "wrong": [
+     "”But” visar att det kommer en motsats till ”sound advice”. Att många följer ett gott råd är ingen motsats.",
+     "",
+     "”Requested” betyder efterfrågad. Det passar inte ihop med förklaringen som följer.",
+     "Att ett gott råd är lätt att förstå är ingen motsats, och ”but” kräver en."
+    ],
+    "quote": "A list is written by a sensible person at a kitchen table, and has to be obeyed by somebody else entirely",
+    "level": 3
+   },
+   {
+    "question": "",
+    "options": [
+     "stronger",
+     "clearer",
+     "rarer",
+     "weaker"
+    ],
+    "answer": 3,
+    "why": "Att man vet att man blir lockad hjälper inte: man ger ändå efter, men med öppna ögon.",
+    "wrong": [
+     "Att vetskap inte gör frestelsen starkare är ingen nyhet, och det förklarar inte varför man ger efter.",
+     "Den som vet om frestelsen ser den tvärtom klarare.",
+     "Hur ofta frestelsen kommer hör inte till saken.",
+     ""
+    ],
+    "quote": "It only means that one gives in with one’s eyes open.",
+    "level": 2
+   }
+  ]
+ },
+ {
+  "id": "ex2a",
+  "part": "ELF",
+  "kind": "cloze",
+  "title": "Counting Sparrows",
+  "topic": "Biologi",
+  "text": "Once a year, on a weekend in winter, several hundred thousand people in Britain sit down by a window and count the birds in their gardens for exactly one hour. They are asked to note only the largest number of each kind that they see at any one time, so that a single busy robin is not [1] for a whole family. The results are sent to a bird charity, which has been collecting them since 1979.\n\nProfessional scientists used to smile at this sort of thing. An amateur may confuse one small brown bird with another, or be [2] to report the woodpecker that left just before the hour began. Such errors are real. But they have been made in much the same way every year, and that is what saves the whole enterprise. A clock that is always five minutes slow is a poor guide to the time but an excellent guide to how much time has [3]. In the same way, the figures say little about exactly how many sparrows there are, but a great deal about whether there are fewer of them than before. There are, by more than half.\n\nNo university could afford to place an observer in every other street. The amateurs do it for nothing, and in their slippers. It would be wrong, [4], to see them simply as unpaid measuring instruments. Someone who has counted the starlings in January is likely to wonder in June where they have gone. The survey was set up to find out something about birds. It may be that its most lasting [5] has been on the people behind the curtains.",
+  "questions": [
+   {
+    "question": "",
+    "options": [
+     "blamed",
+     "mistaken",
+     "exchanged",
+     "prepared"
+    ],
+    "answer": 1,
+    "why": "”Mistake A for B” betyder att förväxla A med B. En fågel som kommer flera gånger ska inte tas för en hel familj.",
+    "wrong": [
+     "”Blame for” betyder att beskylla för något.",
+     "",
+     "”Exchange for” betyder att byta mot. Ingen byter ut fågeln.",
+     "”Prepare for” betyder att förbereda för."
+    ],
+    "quote": "note only the largest number of each kind that they see at any one time",
+    "level": 1
+   },
+   {
+    "question": "",
+    "options": [
+     "tempted",
+     "forbidden",
+     "ashamed",
+     "unable"
+    ],
+    "answer": 0,
+    "why": "”Be tempted to” betyder att lockas att göra något. Den som nästan hann räkna hackspetten vill gärna ta med den, och det blir ett fel.",
+    "wrong": [
+     "",
+     "Den som är förbjuden att rapportera den gör inget fel genom att låta bli.",
+     "Den som skäms skulle låta bli, och då uppstår inget fel.",
+     "Den som inte kan rapportera den gör inte det fel som texten talar om."
+    ],
+    "quote": "Such errors are real.",
+    "level": 2
+   },
+   {
+    "question": "",
+    "options": [
+     "stopped",
+     "saved",
+     "passed",
+     "improved"
+    ],
+    "answer": 2,
+    "why": "”Time has passed” betyder att tid har gått. Klockan visar fel tid men visar rätt hur lång tid som har gått.",
+    "wrong": [
+     "Tiden kan inte ha stannat, och det är inte det en klocka mäter.",
+     "Hur mycket tid som har sparats kan en klocka inte visa.",
+     "",
+     "Tid förbättras inte."
+    ],
+    "quote": "A clock that is always five minutes slow is a poor guide to the time",
+    "level": 1
+   },
+   {
+    "question": "",
+    "options": [
+     "moreover",
+     "however",
+     "for example",
+     "as a result"
+    ],
+    "answer": 1,
+    "why": "”However” betyder däremot. Först sägs att amatörerna är billiga, sedan att de är mer än gratis mätinstrument.",
+    "wrong": [
+     "”Moreover” (dessutom) lägger till något i samma riktning, men här kommer en invändning.",
+     "",
+     "Meningen är inget exempel på det som just har sagts.",
+     "Att det är fel att se dem så är ingen följd av att de arbetar gratis."
+    ],
+    "quote": "It would be wrong, [4], to see them simply as unpaid measuring instruments.",
+    "level": 2
+   },
+   {
+    "question": "",
+    "options": [
+     "demand",
+     "doubt",
+     "view",
+     "effect"
+    ],
+    "answer": 3,
+    "why": "”Effect on” betyder verkan på. Räkningen har förändrat dem som räknar: de börjar undra vart fåglarna tar vägen.",
+    "wrong": [
+     "”Demand on” betyder krav på. Texten handlar om vad människorna har fått ut av det.",
+     "”Doubt” betyder tvivel och passar inte med ”on the people” här.",
+     "”View on” betyder åsikt om. En undersökning har ingen åsikt om dem som räknar.",
+     ""
+    ],
+    "quote": "Someone who has counted the starlings in January is likely to wonder in June where they have gone.",
+    "level": 2
+   }
+  ]
+ },
+ {
+  "id": "ex3a",
+  "part": "ELF",
+  "kind": "cloze",
+  "title": "A Firm Handshake",
+  "topic": "Kultur",
+  "text": "We are often told that a handshake reveals character. Books on how to succeed at interviews devote whole pages to it: not too limp, not too hard, two or three seconds, look the other person in the eye. If the advice is taken seriously, it [1] itself. Once every applicant has read the same book, the firm handshake reveals only that its owner can read.\n\nNobody knows for certain how the custom began. The most popular explanation is that an open right hand showed that one was not [2] a weapon. It is a neat story, which may be why it is repeated so often, but there is little solid evidence for it. What is clear is that the gesture is old. Greek stone carvings show people clasping hands, sometimes with the dead, and there it can hardly have been a [3] of checking for knives.\n\nDuring the pandemic of 2020 the handshake disappeared almost overnight, and a number of commentators announced that it would never return. Elbows were tried, and feet, and a kind of embarrassed wave. None of them [4]. As soon as it was allowed, and in many places before, the hands came out again. The reason may be that a greeting has to cost something. A nod can be given to anybody, and at any distance. To hand over a part of oneself, [5] briefly, and to receive a part of somebody else in return, is a very small act of trust. It was missed because it was not quite safe.",
+  "questions": [
+   {
+    "question": "",
+    "options": [
+     "proves",
+     "defeats",
+     "repeats",
+     "improves"
+    ],
+    "answer": 1,
+    "why": "”Defeat itself” betyder att motverka sig själv. När alla gör likadant säger handslaget inget om vem man är.",
+    "wrong": [
+     "Rådet bevisar inte sig självt. Tvärtom slutar det att fungera när alla följer det.",
+     "",
+     "”Repeat itself” betyder att upprepas, och det förklarar inte nästa mening.",
+     "Rådet blir sämre, inte bättre, när alla har läst samma bok."
+    ],
+    "quote": "Once every applicant has read the same book, the firm handshake reveals only that its owner can read.",
+    "level": 3
+   },
+   {
+    "question": "",
+    "options": [
+     "carrying",
+     "missing",
+     "fearing",
+     "selling"
+    ],
+    "answer": 0,
+    "why": "En öppen hand visar att man inte bär något vapen.",
+    "wrong": [
+     "",
+     "”Missing a weapon” betyder att sakna ett vapen. Då skulle handen visa motsatsen.",
+     "En öppen hand visar inte vad man är rädd för.",
+     "Det handlar om att visa sig fredlig, inte om handel."
+    ],
+    "quote": "an open right hand showed that one was not [2] a weapon",
+    "level": 1
+   },
+   {
+    "question": "",
+    "options": [
+     "lack",
+     "fear",
+     "matter",
+     "sign"
+    ],
+    "answer": 2,
+    "why": "”A matter of” betyder en fråga om. Att hålla en död i handen kan knappast ha handlat om att leta efter knivar.",
+    "wrong": [
+     "”Lack of” betyder brist på, och det ger ingen mening här.",
+     "”Fear of” betyder rädsla för. Gesten var ingen rädsla.",
+     "",
+     "”A sign of” betyder ett tecken på. Handslaget skulle vara själva kontrollen, inte ett tecken på den."
+    ],
+    "quote": "Greek stone carvings show people clasping hands, sometimes with the dead",
+    "level": 3
+   },
+   {
+    "question": "",
+    "options": [
+     "gave in",
+     "caught on",
+     "broke down",
+     "ran out"
+    ],
+    "answer": 1,
+    "why": "”Catch on” betyder att slå igenom. Inget av de nya sätten att hälsa blev populärt, och händerna kom tillbaka.",
+    "wrong": [
+     "”Give in” betyder att ge efter. Hälsningar kan inte ge efter.",
+     "",
+     "”Break down” betyder att gå sönder. Att inget av dem gick sönder förklarar inte varför handslaget kom tillbaka.",
+     "”Run out” betyder att ta slut."
+    ],
+    "quote": "As soon as it was allowed, and in many places before, the hands came out again.",
+    "level": 2
+   },
+   {
+    "question": "",
+    "options": [
+     "whenever",
+     "whatever",
+     "however",
+     "wherever"
+    ],
+    "answer": 2,
+    "why": "”However briefly” betyder hur kort det än är.",
+    "wrong": [
+     "”Whenever” betyder när som helst och kan inte stå så här före ett adverb.",
+     "”Whatever” kan inte stå före ett adverb som ”briefly”.",
+     "",
+     "”Wherever” betyder var som helst. Meningen handlar om tid, inte om plats."
+    ],
+    "quote": "To hand over a part of oneself, [5] briefly, and to receive a part of somebody else in return, is a very small act of trust.",
+    "level": 3
+   }
+  ]
+ },
+ {
+  "id": "ex4a",
+  "part": "ELF",
+  "kind": "cloze",
+  "title": "The Unfinished Shelf",
+  "topic": "Böcker",
+  "text": "There is a particular kind of guilt that comes from a book left with a marker at page ninety. We started it with good intentions, perhaps on the [1] of a friend, and we have not disliked it exactly. We have merely stopped. It lies on the bedside table for a month, then moves to a shelf, where its spine continues to look at us.\n\nThe guilt is odd, for we feel nothing of the kind about other things. Nobody apologises for leaving a party before the end or for changing the channel. But we were taught to read by people who praised us for finishing, and somewhere on the way reading became an [2] rather than a pleasure. A chapter was something one got through.\n\nSamuel Johnson, who read more than most, was once asked whether he had read a new book to the end. He was [3] by the question, and asked sharply whether the other man read books through. The answer is usually quoted as a joke. It might also be taken as advice. There are more good books than anyone will have time for, and every hour spent on one that has gone dead is an hour [4] from one that has not.\n\nThe advice needs a limit, though. Some books are slow to open their doors, and the reader who always leaves at page ninety will never find out which. [5] a rule, then, one might try a question: am I tired of this book, or merely tired? In the second case the remedy is not another book but sleep.",
+  "questions": [
+   {
+    "question": "",
+    "options": [
+     "condition",
+     "recommendation",
+     "behalf",
+     "account"
+    ],
+    "answer": 1,
+    "why": "”On the recommendation of a friend” betyder på en väns inrådan. Vännen hade tipsat om boken.",
+    "wrong": [
+     "”Condition” betyder villkor. Man säger ”on condition that”, men inte ”on the condition of a friend” om ett tips.",
+     "",
+     "”On behalf of” betyder för någons räkning, och då skrivs det utan ”the”.",
+     "”On account of” betyder på grund av. Även det skrivs utan ”the”."
+    ],
+    "quote": "We started it with good intentions, perhaps on the [1] of a friend",
+    "level": 2
+   },
+   {
+    "question": "",
+    "options": [
+     "adventure",
+     "accident",
+     "achievement",
+     "excuse"
+    ],
+    "answer": 2,
+    "why": "”Achievement” betyder prestation. Vi fick beröm för att läsa färdigt, så läsningen blev något man klarade av.",
+    "wrong": [
+     "Ett äventyr är snarare ett nöje, och här ställs ordet mot ”pleasure”.",
+     "”Accident” betyder olycka eller slump och passar inte ihop med beröm.",
+     "",
+     "”Excuse” betyder ursäkt. Texten säger inte att läsning var en förevändning för något."
+    ],
+    "quote": "we were taught to read by people who praised us for finishing",
+    "level": 2
+   },
+   {
+    "question": "",
+    "options": [
+     "offended",
+     "flattered",
+     "comforted",
+     "convinced"
+    ],
+    "answer": 0,
+    "why": "”Offended” betyder stött eller förnärmad. Johnson svarade med en skarp motfråga: läser du själv böcker från början till slut?",
+    "wrong": [
+     "",
+     "”Flattered” betyder smickrad, men den som är smickrad svarar inte skarpt.",
+     "”Comforted” betyder tröstad. Frågan gav ingen tröst.",
+     "”Convinced” betyder övertygad. Man blir inte övertygad av en fråga om man har läst en bok."
+    ],
+    "quote": "asked sharply whether the other man read books through",
+    "level": 2
+   },
+   {
+    "question": "",
+    "options": [
+     "borrowed",
+     "protected",
+     "stolen",
+     "learnt"
+    ],
+    "answer": 2,
+    "why": "Den timme man lägger på en död bok tas från en bok som lever.",
+    "wrong": [
+     "Det man lånar lämnar man tillbaka, men timmen är borta.",
+     "”Protected from” betyder skyddad från, och det säger motsatsen till vad författaren menar.",
+     "",
+     "”Learnt from” betyder att man lär sig av något. En timme lär man sig inte."
+    ],
+    "quote": "There are more good books than anyone will have time for",
+    "level": 2
+   },
+   {
+    "question": "",
+    "options": [
+     "Unless",
+     "Instead of",
+     "Because of",
+     "Apart from"
+    ],
+    "answer": 1,
+    "why": "”Instead of” betyder i stället för. Författaren föreslår en fråga i stället för en fast regel.",
+    "wrong": [
+     "”Unless” betyder om inte och inleder en bisats. Det kan inte stå så här framför bara ”a rule”.",
+     "",
+     "”Because of” betyder på grund av. Regeln är inte skälet till frågan.",
+     "”Apart from” betyder bortsett från. Då skulle det redan finnas en regel, men författaren vill undvika en."
+    ],
+    "quote": "one might try a question: am I tired of this book, or merely tired?",
+    "level": 2
+   }
+  ]
+ },
+ {
+  "id": "ex5a",
+  "part": "ELF",
+  "kind": "cloze",
+  "title": "Everybody Else Is Late",
+  "topic": "Samhälle",
+  "text": "Ask a room full of drivers whether they are better than average, and a clear majority will raise their hands. The same holds for teachers, lovers and people with a sense of humour. Psychologists have studied the phenomenon for decades, and it is commonly [1] as proof that human beings are vain.\n\nThere is a kinder explanation. The word ‘good’ does not mean the same thing to everyone. One driver prides herself on never having had an accident, another on being able to park in a space the size of a sofa. Each of them has practised what he or she [2], and each is quite right to think that most others do it less well. When the researchers instead ask about something that can be measured exactly, the illusion tends to [3]. Very few people believe that they are taller than they are, at least by any great amount.\n\nIt is also worth noticing when the effect goes into reverse. Asked how good they are at something obviously difficult, such as juggling, most people place themselves [4] average, although if everyone does it the average must be very low indeed. Apparently we forget that others find it hard as well. In both cases the mistake is the same. We know a good deal about ourselves and next to nothing about everybody else, and we answer the question as if it had only been about the former.\n\nThis does not mean that vanity has no part in it. But it does suggest a [5] when one is next stuck behind an idiot in traffic. Somewhere in the queue there is probably a driver who thinks the same about us, and with exactly as much evidence.",
+  "questions": [
+   {
+    "question": "",
+    "options": [
+     "dismissed",
+     "quoted",
+     "forgotten",
+     "forbidden"
+    ],
+    "answer": 1,
+    "why": "”Quoted as proof” betyder anförd som bevis. Resultatet brukar användas för att visa att människan är fåfäng.",
+    "wrong": [
+     "”Dismissed as” betyder avfärdad som, men man avfärdar inte något som bevis för något.",
+     "",
+     "Det som är bortglömt används inte som bevis.",
+     "”Forbidden” betyder förbjuden och passar inte alls."
+    ],
+    "quote": "it is commonly [1] as proof that human beings are vain",
+    "level": 2
+   },
+   {
+    "question": "",
+    "options": [
+     "fears",
+     "avoids",
+     "denies",
+     "values"
+    ],
+    "answer": 3,
+    "why": "”Value” betyder att sätta värde på. Var och en har övat på det som hen själv tycker är viktigt.",
+    "wrong": [
+     "Man är inte stolt över det man är rädd för.",
+     "Man övar inte på det man undviker.",
+     "”Deny” betyder att förneka, och det går inte ihop med att öva på något.",
+     ""
+    ],
+    "quote": "One driver prides herself on never having had an accident, another on being able to park in a space the size of a sofa.",
+    "level": 2
+   },
+   {
+    "question": "",
+    "options": [
+     "spread",
+     "return",
+     "shrink",
+     "begin"
+    ],
+    "answer": 2,
+    "why": "”Shrink” betyder att krympa. När saken går att mäta exakt överskattar vi oss mindre, som exemplet med längden visar.",
+    "wrong": [
+     "Exemplet med längden visar att felet blir mindre, inte att det sprider sig.",
+     "”Return” betyder att komma tillbaka, men exemplet visar att felet nästan försvinner.",
+     "",
+     "Felet börjar inte när saken kan mätas. Det är då det nästan upphör."
+    ],
+    "quote": "Very few people believe that they are taller than they are",
+    "level": 2
+   },
+   {
+    "question": "",
+    "options": [
+     "below",
+     "above",
+     "beside",
+     "near"
+    ],
+    "answer": 0,
+    "why": "Effekten är omvänd: på svåra saker tror de flesta att de är sämre än genomsnittet.",
+    "wrong": [
+     "",
+     "Det vore samma fel som förut, men texten säger att det blir tvärtom.",
+     "”Beside average” är inget man säger.",
+     "Den som placerar sig nära genomsnittet gör inget fel, men texten talar om ett misstag."
+    ],
+    "quote": "It is also worth noticing when the effect goes into reverse.",
+    "level": 1
+   },
+   {
+    "question": "",
+    "options": [
+     "route",
+     "punishment",
+     "competition",
+     "thought"
+    ],
+    "answer": 3,
+    "why": "”Suggest a thought” leder fram till det som följer: någon annan tänker nog likadant om oss.",
+    "wrong": [
+     "Texten föreslår ingen annan väg utan ett annat sätt att se på saken.",
+     "Det som följer är ingen bestraffning.",
+     "Ingen tävling föreslås. Poängen är att alla dömer på lika lösa grunder.",
+     ""
+    ],
+    "quote": "Somewhere in the queue there is probably a driver who thinks the same about us, and with exactly as much evidence.",
+    "level": 2
+   }
+  ]
  }
 ]
