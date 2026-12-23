@@ -25,6 +25,7 @@ export const SYNCED = [
   "luckan.dolj-klocka",
   "luckan.helprov-resultat",
   "luckan.lasresultat",
+  "luckan.engelska",
 ] as const;
 export type SyncedKey = (typeof SYNCED)[number];
 export const isSynced = (key: string): key is SyncedKey => (SYNCED as readonly string[]).includes(key);
@@ -112,6 +113,7 @@ export function merge(key: SyncedKey, ours: unknown, theirs: unknown): unknown {
     }
     case "luckan.ordresults":
     case "luckan.lasresultat":
+    case "luckan.engelska":
       return { ...(theirs as WordResults), ...(ours as WordResults) };
     case "luckan.dagar":
     case "luckan.tid": {

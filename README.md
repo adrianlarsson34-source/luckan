@@ -32,6 +32,8 @@ Målet (`src/core/goal.ts`) är ett antal ord som besökaren väljer själv. Fö
 
 `src/data/pairs.json` har ord som är lätta att blanda ihop, med en mening till varje ord. De övas på `#ordpar` (`src/ui/Pairs.tsx`).
 
+`src/data/english.json` har engelska ord för ELF, med svensk betydelse och en mening till varje. `apart` är par som aldrig får stå i samma fråga, eftersom båda betydelserna skulle kunna passa (`src/core/english.ts`, `#engelska`).
+
 ## Läsförståelse och hela provpass
 
 `src/data/reading.json` har 75 texter med 225 frågor. Varje fråga har ett citat, `quote`, som markeras i texten när besökaren har svarat. `src/core/reading.ts` sätter ihop hela provpass med 10 ord, 10 LÄS, 10 MEK och 10 ELF, i provets ordning. Texterna hämtas först när någon öppnar dem, eftersom de är långa.

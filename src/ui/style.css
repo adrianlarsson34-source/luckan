@@ -843,6 +843,7 @@ body .pass:has(> .level) .paper:not(:has(.read)) > footer { position: static; }
 .pair .option span { display: grid; font-size: 20px; }
 .pair .option small { font-size: 15px; font-weight: 400; }
 .pair .verdict { min-height: 4.5em; }
+.english .passage b { padding: 0 6px; border-radius: 6px; background: var(--sun-soft, #fbe8c8); font-weight: 600; }
 .at-work .pair > footer { position: static; margin: 0; padding: 0; background: none; }
 .at-work .pair > footer::before { content: none; }
 .all-pairs summary { min-height: 44px; font-weight: 600; cursor: pointer; }

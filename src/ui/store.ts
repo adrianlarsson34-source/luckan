@@ -16,6 +16,7 @@ export const TIME_KEY = "luckan.tid";
 /** How many answers were right, as it stood each day. */
 export const HISTORY_KEY = "luckan.utveckling";
 export const WORD_RESULTS_KEY = "luckan.ordresults";
+export const ENGLISH_KEY = "luckan.engelska";
 export const WORD_ROUND_KEY = "luckan.ordround";
 /** Fewer answers than this say too little to be turned into a score. */
 export const ENOUGH = 10;
@@ -93,6 +94,7 @@ export const KNOWN: Record<string, (value: never) => boolean> = {
   [PLAYED_KEY]: isPlayed,
   [MEMORY_KEY]: isDeck,
   [WORD_RESULTS_KEY]: isWordResults,
+  [ENGLISH_KEY]: isWordResults,
   [WORD_ROUND_KEY]: isWordRound,
   [PASS_KEY]: isSavedRun,
   [PASS_RESULTS_KEY]: isPassResults,

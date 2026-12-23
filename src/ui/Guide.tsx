@@ -90,7 +90,7 @@ const TIPS: { id: PartId; title: string; steps: [string, string][]; trap: string
         { text: "calmer", why: "Lugnare köer hade varit en förbättring. Då passar varken instead eller att affärerna förlorade kunder." },
       ],
     },
-    practise: [{ href: "#elf", text: "Öva engelska texter" }],
+    practise: [{ href: "#elf", text: "Öva engelska texter" }, { href: "#engelska", text: "Öva engelska ord" }],
   },
 ];
 

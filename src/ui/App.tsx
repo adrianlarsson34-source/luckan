@@ -43,8 +43,9 @@ const BANK = rawBank as MekItem[];
 const EXAMS = buildExams(BANK);
 const ROUND = 10;
 /** A new version of the site may have replaced the file while the page was open. */
+const English = lazy(() => import("./English.tsx").catch(() => ({ default: () => <p className="page">Sidan kunde inte öppnas. Ladda om och försök igen.</p> })));
 const Reading = lazy(() => import("./Reading.tsx").catch(() => ({ default: () => <p className="page">Sidan kunde inte öppnas. Ladda om och försök igen.</p> })));
-const VIEWS = { start: "Start", mek: "MEK", trana: "Öva", prov: "Provpass", dagens: "Dagens lucka", skapa: "Skapa", ord: "Ord", ordkort: "Repetera", ordtest: "Ordtest", ordlista: "Ordlista", ordled: "Ordled", ordpar: "Ordpar", lasa: "Läsförståelse", las: "Svenska", elf: "Engelska", helprov: "Helt provpass", tavla: "Tävla", framsteg: "Resultat", studietid: "Studietid", konto: "Konto", provguide: "Provguide", "sa-funkar": "Så funkar det", om: "Om" } as const;
+const VIEWS = { start: "Start", mek: "MEK", trana: "Öva", prov: "Provpass", dagens: "Dagens lucka", skapa: "Skapa", ord: "Ord", ordkort: "Repetera", ordtest: "Ordtest", ordlista: "Ordlista", ordled: "Ordled", ordpar: "Ordpar", lasa: "Läsförståelse", las: "Svenska", elf: "Engelska", engelska: "Engelska ord", helprov: "Helt provpass", tavla: "Tävla", framsteg: "Resultat", studietid: "Studietid", konto: "Konto", provguide: "Provguide", "sa-funkar": "Så funkar det", om: "Om" } as const;
 type View = keyof typeof VIEWS;
 
 /** The generator needs either our server or a host page that provides a model. */
@@ -57,13 +58,13 @@ const isOpen = (view: View) => OPEN_VIEWS.some(([id]) => id === view);
 const SECTIONS: { name: string; short?: string; first: View; pages: View[] }[] = [
   { name: "Öva MEK", short: "MEK", first: "mek", pages: ["trana", "prov", "dagens", "skapa"] },
   { name: "Öva ord", short: "Ord", first: "ord", pages: ["ordkort", "ordtest", "ordlista", "ordled", "ordpar"] },
-  { name: "Öva läsning", short: "Läs", first: "lasa", pages: ["las", "elf"] },
+  { name: "Öva läsning", short: "Läs", first: "lasa", pages: ["las", "elf", "engelska"] },
   { name: "Tävla", first: "tavla", pages: [] },
   { name: "Statistik", first: "framsteg", pages: ["framsteg", "studietid"] },
 ];
 
 /** Where the time counts as practice. */
-const PRACTISING: readonly View[] = ["trana", "prov", "dagens", "ordkort", "ordtest", "ordpar", "ordled", "las", "elf", "helprov", "tavla"];
+const PRACTISING: readonly View[] = ["trana", "prov", "dagens", "ordkort", "ordtest", "ordpar", "ordled", "las", "elf", "engelska", "helprov", "tavla"];
 /** Leads to a round with questions that were missed. */
 const AGAIN = "#trana/missade";
 const READING: readonly View[] = ["las", "elf"];
@@ -161,7 +162,7 @@ function ReadingHub() {
         { href: "#elf", title: "Engelska texter", text: "Delprovet ELF. Långa texter, korta texter och texter med luckor.", action: "Välj en text", art: "ELF" },
       ]}
       why={<Why title="Varför visar vi stället i texten?" part="forklaringar">På provet ska svaret ha stöd i texten. Därför ser du efter varje fråga var stödet finns, och varför de andra svaren faller.</Why>}
-      more={[WHOLE, GUIDE]}
+      more={[{ href: "#engelska", title: "Engelska ord", text: "Ord som ofta avgör om man hänger med i texterna i ELF. Tio åt gången." }, WHOLE, GUIDE]}
     />
   );
 }
@@ -411,6 +412,7 @@ export function App() {
         {view === "lasa" && <ReadingHub />}
         {(view === "las" || view === "elf" || view === "helprov") && <WithWords>{(words) => <Reading key={view} view={view} words={words} mekTests={EXAMS} />}</WithWords>}
         {view === "ordlista" && <WithWords>{(words) => <WordList cards={words} />}</WithWords>}
+        {view === "engelska" && <English />}
         {view === "ordpar" && <WithWords>{(words) => <Pairs words={words} />}</WithWords>}
         {view === "ordled" && <WithWords>{(words) => <PartsPage words={words} />}</WithWords>}
         {view === "ord" && <WordHub />}
