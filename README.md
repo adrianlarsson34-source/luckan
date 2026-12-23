@@ -2,6 +2,10 @@
 
 En fri övningssida för den verbala delen av högskoleprovet: ord, läsförståelse på svenska (LÄS) och engelska (ELF) och meningskomplettering (MEK). Besökaren övar i egen takt med en förklaring till varje svar, gör hela provpass på tid, repeterar ord med kort, tävlar mot en kompis genom en länk och ser sin nivå i normerad poäng. Med en API-nyckel kan AI skapa nya MEK-uppgifter.
 
+**Prova sidan:** https://adrianlarsson34-source.github.io/luckan/
+
+![Tre skärmar på en telefon: startsidan, en besvarad MEK-uppgift och baksidan av ett ordkort](docs/luckan.png)
+
 Byggd med TypeScript, React och Claude. Resultaten sparas i webbläsaren och, när sidan ligger på Cloudflare, även på en server. Konto behövs bara för att fortsätta på en annan enhet.
 
 ## Så skapas en uppgift
@@ -39,6 +43,10 @@ Målet (`src/core/goal.ts`) är ett antal ord som besökaren väljer själv. Fö
 ## Läsförståelse och hela provpass
 
 `src/data/reading.json` har 75 texter med 225 frågor. Varje fråga har ett citat, `quote`, som markeras i texten när besökaren har svarat. `src/core/reading.ts` sätter ihop hela provpass med 10 ord, 10 LÄS, 10 MEK och 10 ELF, i provets ordning. Texterna hämtas först när någon öppnar dem, eftersom de är långa.
+
+## MEK
+
+`src/data/bank.json` har 399 uppgifter i 39 korta pass med provets fördelning av en, två och tre luckor. Nya uppgifter läggs sist och får egna pass (`BATCHES` i `src/core/exam.ts`), så att ett pass som någon har gjort behåller sina uppgifter.
 
 ## Normerad poäng
 

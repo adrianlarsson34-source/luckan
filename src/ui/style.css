@@ -971,6 +971,7 @@ ul.advice li::before { content: ""; position: absolute; left: 0; top: 9px; width
   .flip > .missed { inset: auto 12px 142px; }
   .flip:has(> .missed) .back { padding-bottom: 184px; }
 }
+@media (max-width: 350px) { .at-work .heading .narrow { position: static; min-height: 32px; padding: 0; } .heading:has(> .folded) { margin-bottom: 0; } }
 @media (max-width: 640px) and (max-height: 700px) {
   .at-work .desk .passage { font-size: 20px; line-height: 1.35; }
   .at-work .question { gap: 12px; }
