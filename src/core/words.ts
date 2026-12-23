@@ -21,6 +21,9 @@ export interface Word extends Card {
   retired?: boolean;
 }
 
+/** The year of the latest exam that asked for the word. 0 if none did. */
+export const examYear = ({ exam }: Card) => (exam ? Number(exam.slice(-4)) : 0);
+
 export const WORD_LETTERS = ["A", "B", "C", "D", "E"] as const;
 
 /** Words explained in some MEK questions, each word once. */

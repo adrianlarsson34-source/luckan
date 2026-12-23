@@ -40,7 +40,7 @@ describe("daily question", () => {
 
 describe("word test", () => {
   it("has five different meanings for every word", () => {
-    expect(words.filter(({ retired }) => !retired).length).toBeGreaterThanOrEqual(9476);
+    expect(words.filter(({ retired }) => !retired).length).toBeGreaterThanOrEqual(9982);
     expect(words.filter(({ retired, exam }) => retired && exam)).toEqual([]);
     expect(new Set(words.map(({ word }) => word)).size).toBe(words.length);
     for (const { meaning, wrong } of words) expect(new Set([meaning, ...wrong]).size).toBe(5);
@@ -191,8 +191,8 @@ describe("spaced repetition", () => {
     expect(newToday(deck, start)).toBe(1);
     expect(session(words, deck, start, -3)).toEqual(["koncis"]);
 
-    const kinds = [{ word: "a", meaning: "" }, { word: "b", meaning: "", likely: true }, { word: "c", meaning: "", exam: "våren 2026" }];
-    expect(session(kinds, {}, start, 3)).toEqual(["c", "b", "a"]);
+    const kinds = [{ word: "a", meaning: "" }, { word: "b", meaning: "", likely: true }, { word: "c", meaning: "", exam: "våren 1977" }, { word: "d", meaning: "", exam: "hösten 2026" }];
+    expect(session(kinds, {}, start, 4)).toEqual(["d", "c", "b", "a"]);
   });
 
   it("counts what is due on the coming days", () => {

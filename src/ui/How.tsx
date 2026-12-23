@@ -16,7 +16,7 @@ export const REASONS = [
   { id: "forklaringar", question: "Varför förklaras även fel svar?", answer: "På provet är flera förslag nästan rätt. När du vet varför de faller är det lättare att se det nästa gång." },
 ] as const;
 
-/** How common 959 single words from real exams are, in percent, by their Zipf frequency in wordfreq. */
+/** How common 959 single words from the exams since 2006 are, in percent, by their Zipf frequency in wordfreq. */
 const RARE = [["Vardagliga", 1], ["Ganska vanliga", 21], ["Ovanliga", 43], ["Mycket ovanliga", 29], ["Extremt ovanliga", 6]] as const;
 
 const WORD = "exempel";
@@ -98,8 +98,8 @@ export function How() {
       </nav>
 
       <Part id="orden" title="Varför just de här orden?">
-        <p>{number(fromExams)} av orden har kommit på riktiga högskoleprov mellan 2006 och 2026. De är märkta med vilket prov de kom på, och du får dem först när du repeterar.</p>
-        <p>Vi har mätt hur vanliga provorden är i svenska texter. Nästan inget av dem är ett vardagsord, men de flesta är inte heller extremt ovanliga:</p>
+        <p>{number(fromExams)} av orden har kommit på riktiga högskoleprov mellan 1977 och 2026. De är märkta med vilket prov de kom på. Du får dem först när du repeterar, och orden från de senaste proven kommer allra först. Fem av de äldre proven saknas.</p>
+        <p>Vi har mätt hur vanliga orden från proven sedan 2006 är i svenska texter. Nästan inget av dem är ett vardagsord, men de flesta är inte heller extremt ovanliga:</p>
         <ul className="rare">
           {RARE.map(([name, share]) => <li key={name}><span>{name}</span><i style={{ width: `${(100 * share) / 43}%` }} /><b>{share} %</b></li>)}
         </ul>

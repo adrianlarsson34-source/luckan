@@ -1,6 +1,6 @@
 import { seeded, shuffle, type Random } from "./random.ts";
 import type { MekItem } from "./types.ts";
-import type { Word } from "./words.ts";
+import { examYear, type Word } from "./words.ts";
 
 export interface ReadingQuestion {
   /** Empty for a gap in a cloze text. */
@@ -106,7 +106,8 @@ export function buildPasses(words: readonly Word[], mekTests: readonly MekItem[]
   };
   const las = sets("LÄS");
   const elf = sets("ELF");
-  const ord = shuffle(words.filter(({ exam }) => exam), seeded(seed));
+  // Words from older exams have wrong options of our own, not those of the exam.
+  const ord = shuffle(words.filter((word) => examYear(word) >= 2006), seeded(seed));
   // Taken from the end, since visitors start with the first MEK tests.
   const mek = mekTests.toReversed();
   const count = Math.min(las.length, elf.length, mek.length, Math.floor(ord.length / PER_PART));

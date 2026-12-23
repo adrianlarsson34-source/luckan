@@ -1,6 +1,6 @@
 import { createEmptyCard, fsrs, Rating, State, type Grade } from "ts-fsrs";
 import { shuffle, type Random } from "./random.ts";
-import type { Card } from "./words.ts";
+import { examYear, type Card } from "./words.ts";
 
 /**
  * Spaced repetition with FSRS, an open model of forgetting. It estimates how firmly each word is
@@ -171,9 +171,10 @@ export function newPerDay(unseen: number, now: number, exam: number | null): num
   return Math.min(25, Math.max(NEW_PER_DAY, paceForAll(unseen, now, exam) ?? 0));
 }
 
-const turn = ({ exam, likely }: Card) => (exam ? 0 : likely ? 1 : 2);
+/** Low numbers first. */
+const turn = (card: Card) => -examYear(card) || (card.likely ? 1 : 2);
 
-/** Words to go through now: everything that is due, then new words up to the limit. Words from real exams come first, then the likely ones. */
+/** Words to go through now: everything that is due, then new words up to the limit. Words from real exams come first, the latest exams before older ones, then the likely words. */
 export function session(cards: readonly Card[], deck: Deck, now: number, newLimit: number, random: Random = Math.random): string[] {
   const known = new Set(cards.map(({ word }) => word));
   const fresh = shuffle(cards.filter(({ word }) => !deck[word]), random)
