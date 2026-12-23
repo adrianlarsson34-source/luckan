@@ -220,7 +220,7 @@ function MekStats({ progress, items, practise }: { progress: Progress; items: Me
           <Bars rows={["Lätt", "Medel", "Svår"].map((name, i) => row(name, seen.filter((item) => item.level === i + 1)))} />
         </div>
         <div className="paper">
-          <h2>MEK: dina provpass</h2>
+          <h2>Dina MEK-pass</h2>
           {progress.exams.length ? (
             <ul className="exams">
               {progress.exams.slice(-8).reverse().map((exam) => (
@@ -231,7 +231,7 @@ function MekStats({ progress, items, practise }: { progress: Progress; items: Me
               ))}
             </ul>
           ) : (
-            <p>Du har inte gjort något provpass än. <a href="#prov">Välj ett</a>.</p>
+            <p>Du har inte gjort något MEK-pass än. <a href="#prov">Välj ett</a>.</p>
           )}
         </div>
       </div>

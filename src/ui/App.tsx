@@ -385,9 +385,9 @@ export function App() {
               },
               {
                 href: "#prov",
-                title: "Gör ett provpass",
+                title: "Gör ett MEK-pass",
                 text: `Tio uppgifter på åtta minuter, som på riktiga provet. Du får svaren när du har lämnat in. ${EXAMS.length} pass att välja på.`,
-                action: examRuns ? `Fortsätt MEK-pass ${exam.exam}` : "Välj provpass",
+                action: examRuns ? `Fortsätt MEK-pass ${exam.exam}` : "Välj MEK-pass",
                 art: "8:00",
               },
             ]}
