@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Rating, review, type Deck } from "../core/memory.ts";
 import { countAnswers } from "./days.ts";
 import { newWordRound, pickWords, WORD_LETTERS, type Word, type WordResults, type WordRound } from "../core/words.ts";
@@ -58,6 +58,11 @@ export function OrdTest({ words }: { words: Word[] }) {
     setAt(0);
     window.scrollTo({ top: 0, behavior: "instant" });
   };
+
+  // Whoever comes back wants a new test, not the one that was finished last time.
+  useLayoutEffect(() => {
+    if (complete) again();
+  }, []);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {

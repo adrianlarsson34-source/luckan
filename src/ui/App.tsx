@@ -25,7 +25,7 @@ import { Loading } from "./Loading.tsx";
 import { OrdTest } from "./OrdTest.tsx";
 import { Pairs } from "./Pairs.tsx";
 import { PartsPage } from "./Parts.tsx";
-import { isSession, newSession, score, secondsLeft, secondsUsed, type Session } from "./session.ts";
+import { isComplete, isSession, newSession, score, secondsLeft, secondsUsed, type Session } from "./session.ts";
 import { Sheet } from "./Sheet.tsx";
 import { firstReadingTries, isRunning, isSavedRun, PASS_KEY, READING_RESULTS_KEY, type Run } from "./run.ts";
 import { useSound } from "./sound.ts";
@@ -278,6 +278,11 @@ export function App() {
   useEffect(() => {
     if (!practice) newRound(filter);
   }, [practice, filter, newRound]);
+
+  // Whoever comes back wants new questions, not the round that was finished last time.
+  useLayoutEffect(() => {
+    if (view === "trana" && practice && isComplete(practice)) newRound(filter);
+  }, [view]);
 
   const answered = (item: MekItem, right: boolean) => {
     countAnswers();
