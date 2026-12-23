@@ -933,9 +933,9 @@ ul.advice li::before { content: ""; position: absolute; left: 0; top: 9px; width
   .flip:has(> .missed) .back { padding-bottom: 184px; }
 }
 /* On a short phone the sentence from the question takes the place of the example. */
-@media (max-width: 760px) and (max-height: 740px) { .flip:has(> .missed) .example, .back .built { display: none; } }
+@media (max-width: 760px) and (max-height: 740px) { .flip:has(> .missed) .example, .back.long .built { display: none; } }
 /* The word, its meaning, synonyms and an example have to share a small card there. */
-@media (max-width: 760px) and (max-height: 740px) {
+@media (max-width: 760px) and (max-height: 800px) {
   .back { gap: 6px; }
   .back > span:first-child { font-size: 20px; }
   .back > b { font-size: 23px; }

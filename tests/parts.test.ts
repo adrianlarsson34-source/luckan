@@ -7,9 +7,10 @@ const active = new Set((raw as Word[]).filter(({ retired }) => !retired).map(({ 
 
 describe("word parts", () => {
   it("only uses words that are practised, and gives every part at least one", () => {
-    for (const { part, words, known } of PARTS) {
+    for (const { part, words, known, more = [] } of PARTS) {
       expect(words.length + (known?.length ?? 0), part).toBeGreaterThan(0);
-      expect(words.filter((word) => !active.has(word)), part).toEqual([]);
+      expect([...words, ...more].filter((word) => !active.has(word)), part).toEqual([]);
+      expect(new Set([...words, ...more]).size, part).toBe(words.length + more.length);
     }
   });
 
@@ -24,9 +25,9 @@ describe("word parts", () => {
   });
 
   it("finds every part written in the words it is said to be in", () => {
-    for (const part of PARTS) for (const word of part.words) {
+    for (const part of PARTS) for (const word of [...part.words, ...(part.more ?? [])]) {
       expect(part.part.split(", ").some((name) => word.includes(name.replaceAll("-", ""))), `${part.part} ${word}`).toBe(true);
     }
-    expect(partsOf("attrahera").map((part) => variantIn(part, "attrahera"))).toEqual(["at-"]);
+    expect(partsOf("attrahera").map((part) => variantIn(part, "attrahera"))).toEqual(["at-", "trah"]);
   });
 });

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { comesBack, comesBackSoon, dueWords, finishedToday, NEW_PER_DAY, newToday, Rating, review, session, type Deck, type Grade, type Memory } from "../core/memory.ts";
 import { afterAnswer, LAP, lapName, stillWaiting } from "../core/queue.ts";
+import { partsOf } from "../core/parts.ts";
 import type { MekItem } from "../core/types.ts";
 import type { Card } from "../core/words.ts";
 import { calm } from "./motion.ts";
@@ -14,6 +15,10 @@ import { BuiltOf } from "./Parts.tsx";
 import { Synonyms } from "./Synonyms.tsx";
 import { Wall } from "./Wall.tsx";
 import { Why } from "./Why.tsx";
+
+/** With this much on the back, a short phone has no room for the word parts as well. */
+const isLong = ({ word, meaning, synonyms = [], example = "" }: Card) =>
+  [meaning, ...synonyms, ...partsOf(word).map(({ part, meaning: means }) => `${part} ${means}`), example].join(", ").length > 100;
 
 const GRADES: { grade: Grade; name: string; hint: string }[] = [
   { grade: Rating.Again, name: "Minns inte", hint: "fel eller nästan" },
@@ -293,7 +298,7 @@ export function Cards({ cards, items, answers }: { cards: Card[]; /** The MEK qu
                   <span className="blank">{!last && "Säg vad det betyder"}</span>
                   <span className="reveal">Visa svaret</span>
                 </span>
-                <span className="back">
+                <span className={isLong(card) ? "back long" : "back"}>
                   <span>{card.word}</span>
                   <b>{card.meaning}</b>
                   <Synonyms of={card.synonyms} />

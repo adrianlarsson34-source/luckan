@@ -9,6 +9,8 @@ export interface WordPart {
   origin: string;
   /** Words in the word list that contain it. */
   words: string[];
+  /** More words in the list that are built of it. They are shown on the cards but not on the page about word parts. */
+  more?: string[];
   /** Well-known words that are not in the list. */
   known?: { word: string; meaning: string }[];
   note?: string;
@@ -18,7 +20,7 @@ export const PARTS = raw as WordPart[];
 
 const byWord = new Map<string, WordPart[]>();
 // Endings say more about grammar than about what the word means, so they are left out.
-for (const part of PARTS) if (part.kind !== "slut") for (const word of part.words) byWord.set(word, [...(byWord.get(word) ?? []), part]);
+for (const part of PARTS) if (part.kind !== "slut") for (const word of [...part.words, ...(part.more ?? [])]) byWord.set(word, [...(byWord.get(word) ?? []), part]);
 
 /** The variant of the part that is used in a word: im- in implicera. */
 export const variantIn = ({ part }: WordPart, word: string) =>
