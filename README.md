@@ -32,6 +32,8 @@ Målet (`src/core/goal.ts`) är ett antal ord som besökaren väljer själv. Fö
 
 `src/data/pairs.json` har ord som är lätta att blanda ihop, med en mening till varje ord. De övas på `#ordpar` (`src/ui/Pairs.tsx`).
 
+`src/data/glosses.json` har svåra ord per text, som visas när alla frågor är besvarade (`src/ui/Glosses.tsx`). Svenska ord hämtar betydelsen ur `words.json`, och engelska ord har den betydelse de har i texten.
+
 `src/data/english.json` har engelska ord för ELF, med svensk betydelse och en mening till varje. `apart` är par som aldrig får stå i samma fråga, eftersom båda betydelserna skulle kunna passa (`src/core/english.ts`, `#engelska`).
 
 ## Läsförståelse och hela provpass

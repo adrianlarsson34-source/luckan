@@ -9,6 +9,7 @@ import { WORD_LETTERS, type Word, type WordResults } from "../core/words.ts";
 import rawTexts from "../data/reading.json";
 import { Confirm } from "./Confirm.tsx";
 import { Example } from "./Example.tsx";
+import { Glosses } from "./Glosses.tsx";
 import { bringUp, calm, isOnward, slotOf } from "./motion.ts";
 import { Question } from "./Question.tsx";
 import { isPassResults, isSavedRun, newRun, PASS_KEY, PASS_RESULTS_KEY, READING_KEY, READING_RESULTS_KEY, sum, type PassResult, type Run } from "./run.ts";
@@ -374,7 +375,12 @@ export default function Reading({ view, words, mekTests }: { view: "las" | "elf"
         <h1>{exam ? `Helt provpass ${run.name}` : unit!.title}</h1>
         <Player
           run={run} tasks={tasks} exam={exam} set={setRun} answer={answer} finish={finish} leave={leave} onward={following && (() => { start(following.id, following.tasks); history.replaceState(history.state, "", `#${view}/${following.id}`); })}
-          result={exam ? <PassScore right={rightByPart(tasks, run)} seconds={secondsOf(run, run.finishedAt ?? 0)} missed={tasks.filter((task, i) => task.word && run.picks[i] !== null && run.picks[i] !== task.answer).length} /> : <p className="verdict" role="status"><b>{right} av {tasks.length} rätt.</b> Tryck på en siffra ovanför texten för att läsa förklaringen igen.</p>}
+          result={exam ? <PassScore right={rightByPart(tasks, run)} seconds={secondsOf(run, run.finishedAt ?? 0)} missed={tasks.filter((task, i) => task.word && run.picks[i] !== null && run.picks[i] !== task.answer).length} /> : (
+            <>
+              <p className="verdict" role="status"><b>{right} av {tasks.length} rätt.</b> Tryck på en siffra ovanför texten för att läsa förklaringen igen.</p>
+              <Glosses texts={[...new Set(tasks.map((task) => task.reading!.text))]} words={words} />
+            </>
+          )}
         />
       </section>
     );

@@ -704,6 +704,9 @@ html:has(.queue[open]) { overflow: hidden; }
 .timed + .paper .ask { top: 98px; }
 /* The clock takes the place of the menu, which would only be in the way. */
 body:has(.timed) .dock { display: none; }
+.glosses { display: grid; justify-items: start; gap: 18px; margin-top: 10px; }
+.glosses h2 { font-size: 24px; }
+.glosses .glossary { width: 100%; grid-template-columns: repeat(auto-fill, minmax(min(100%, 146px), 1fr)); gap: 12px 20px; }
 .ask h3 { margin: 0; font: 600 21px/1.35 var(--sans); }
 .ask .options, .options.one { width: 100%; grid-template-columns: minmax(0, 1fr); gap: 10px; }
 .ask .option { font-size: 17px; line-height: 1.35; min-height: 58px; }
