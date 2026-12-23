@@ -47,7 +47,7 @@ export function Stopwatch({ round, minutes, done }: { /** Tells the rounds apart
     let last = Date.now();
     let total = used()[round] ?? 0;
     setSpent(total);
-    const timer = setInterval(() => {
+    const count = () => {
       const now = Date.now();
       if (!document.hidden) total += Math.min(now - last, 1500);
       last = now;
@@ -57,8 +57,13 @@ export function Stopwatch({ round, minutes, done }: { /** Tells the rounds apart
       } catch {
         // The clock still works, but starts over after a reload.
       }
-    }, 500);
-    return () => clearInterval(timer);
+    };
+    const timer = setInterval(count, 500);
+    return () => {
+      clearInterval(timer);
+      // The last part of a second, which adds up when every question stops the clock.
+      count();
+    };
   }, [round, done]);
   return <Face time={`${clock(Math.floor(spent / 1000))} av ${minutes} min`} />;
 }
