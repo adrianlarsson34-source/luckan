@@ -48,7 +48,8 @@ describe("word test", () => {
   });
 
   it("marks the word in every example sentence", () => {
-    for (const { word, example } of words) if (example) expect(example.split("*"), word).toHaveLength(3);
+    for (const { word, example } of words) if (example) expect([3, 5, 7], word).toContain(example.split("*").length);
+    expect(words.filter(({ exam, retired, example }) => exam && !retired && !example)).toEqual([]);
   });
 
   it("explains a word the same way in the MEK questions", () => {
