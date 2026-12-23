@@ -139,7 +139,7 @@ export function Sheet(props: {
           right={score(session)}
           total={session.items.length}
           cards={words}
-          detail={`Du använde ${clock(secondsUsed(session))} av 8:00. Välj en uppgift nedan för att läsa förklaringen.`}
+          detail={`${secondsUsed(session) >= EXAM_SECONDS ? "Tiden tog slut, så passet lämnades in." : `Du använde ${clock(secondsUsed(session))} av 8:00.`} Välj en uppgift nedan för att läsa förklaringen.`}
           missed={session.items.some((_, at) => session.picks[at] !== null && !isRight(session, at))}
           again={again}
           againLabel={againLabel}

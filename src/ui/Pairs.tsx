@@ -6,6 +6,7 @@ import raw from "../data/pairs.json";
 import { countAnswers } from "./days.ts";
 import { Example } from "./Example.tsx";
 import { isOnward, slotOf, useStep } from "./motion.ts";
+import { MARKS } from "./Question.tsx";
 import { play } from "./sound.ts";
 import { isDeck, MEMORY_KEY, useStored } from "./store.ts";
 
@@ -72,8 +73,8 @@ export function Pairs({ words }: { words: Word[] }) {
           <header><h2>{at + 1} av {round.length}</h2><span>Vilket ord passar?</span></header>
           <p className="passage">
             {before}
-            <span className={chosen === undefined ? "gap" : "gap filled"} role={chosen === undefined ? "img" : undefined} aria-label={chosen === undefined ? "lucka" : undefined}>{chosen !== undefined && form}</span>
-            {after}
+            <span className="nowrap"><span className={chosen === undefined ? "gap" : "gap filled"} role={chosen === undefined ? "img" : undefined} aria-label={chosen === undefined ? "lucka" : undefined}>{chosen !== undefined && form}</span>{MARKS.exec(after!)?.[0]}</span>
+            {after!.replace(MARKS, "")}
           </p>
           <ol className="options">
             {question.pair.map(({ word, meaning }, slot) => {

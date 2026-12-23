@@ -11,7 +11,7 @@ import { Confirm } from "./Confirm.tsx";
 import { Example } from "./Example.tsx";
 import { Glosses } from "./Glosses.tsx";
 import { bringUp, calm, isOnward, slotOf } from "./motion.ts";
-import { Question } from "./Question.tsx";
+import { MARKS, Question } from "./Question.tsx";
 import { isPassResults, isSavedRun, newRun, PASS_KEY, PASS_RESULTS_KEY, READING_KEY, READING_RESULTS_KEY, sum, type PassResult, type Run } from "./run.ts";
 import { rangeText } from "./Scale.tsx";
 import { clock } from "./session.ts";
@@ -27,7 +27,8 @@ const UNITS = buildUnits(TEXTS);
 const toTop = () => window.scrollTo({ top: 0, behavior: "instant" });
 /** The text named in the address, after a slash. */
 const openText = () => location.hash.split("/")[1] ?? "";
-const GAPS = /(\[\d\])/;
+/** A gap, together with a comma or full stop that must not end up alone on the next line. */
+const GAPS = /(\[\d\][.,;:!?)”’]*)/;
 
 /** The text, with the deciding place marked once the question is answered. */
 function Text({ task, tasks, picks, revealed, title }: { task: Task; tasks: Task[]; picks: Run["picks"]; revealed: boolean; title: boolean }) {
@@ -43,7 +44,7 @@ function Text({ task, tasks, picks, revealed, title }: { task: Task; tasks: Task
       const pick = picks[at] ?? null;
       const here = gap === number;
       const shown = !other ? null : here && revealed ? other.options[other.answer] : pick === null ? null : other.options[pick];
-      return <span key={i} className={`hole${here ? " here" : ""}${here && revealed ? " right" : ""}`}><small>{gap}</small>{shown ?? <>{"\u200b"}<span className="sr">lucka</span></>}</span>;
+      return <span key={i} className="nowrap"><span className={`hole${here ? " here" : ""}${here && revealed ? " right" : ""}`}><small>{gap}</small>{shown ?? <>{"\u200b"}<span className="sr">lucka</span></>}</span>{piece.slice(3)}</span>;
     });
   return (
     <div className="text" lang={text.part === "ELF" ? "en" : undefined}>
@@ -65,7 +66,7 @@ function Near({ text, gap, word, right }: { text: string; gap: number; word: str
   const [before, after] = aroundGap(text, gap).map((part) => part.replace(/\[\d\]/g, "…"));
   return (
     <p className="near" lang="en" aria-hidden="true">
-      {before}<span className={`hole here${right ? " right" : ""}`}>{word ?? "\u200b"}</span>{after}
+      {before}<span className="nowrap"><span className={`hole here${right ? " right" : ""}`}>{word ?? "\u200b"}</span>{MARKS.exec(after!)?.[0]}</span>{after!.replace(MARKS, "")}
     </p>
   );
 }
@@ -288,7 +289,7 @@ function PassScore({ right, answered, seconds, missed }: { right: number[]; /** 
     <div className="level" role="status">
       <strong><small>ca </small>{decimal(guess.score)}</strong>
       <div>
-        <p><b>{total} av {right.length * PER_PART} rätt på {clock(seconds)}.</b> Så mycket motsvarar det i normerad poäng med tabellen från {VERBAL.name}.{rangeText(guess)} På riktiga provet räknas två verbala pass ihop.</p>
+        <p><b>{total} av {right.length * PER_PART} rätt på {clock(seconds)}.</b> {seconds >= PASS_SECONDS && "Tiden tog slut, så passet lämnades in. "}Så mycket motsvarar det i normerad poäng med tabellen från {VERBAL.name}.{rangeText(guess)} På riktiga provet räknas två verbala pass ihop.</p>
         <ul className="by-part">{PARTS.map(({ id, name }, i) => <li key={id}><span>{name}</span> <b>{right[i]} av {PER_PART}</b></li>)}</ul>
         {weak.length === 1 && least < PER_PART && answered.filter(Boolean).length > 1 && <p>Du har mest att vinna på <a href={`#${PRACTICE[weak[0]!.id]}`}>{weak[0]!.name}</a>.</p>}
         {missed > 0 && <p>{missed === 1 ? "Ordet du missade ligger" : `De ${missed} ord du missade ligger`} nu bland <a href="#ordkort">dina repetitioner</a>.</p>}

@@ -82,7 +82,7 @@ const TIPS: { id: PartId; title: string; steps: [string, string][]; trap: string
     ],
     trap: "Ett förslag som använder samma ord som texten känns tryggt, men rätt svar är ofta omskrivet med andra ord.",
     example: {
-      text: <>The new bridge was meant to ease traffic in the town centre. Instead, queues became <span className="gap" role="img" aria-label="gap" />, and shops began to lose customers.</>, lang: "en", answer: 0,
+      text: <>The new bridge was meant to ease traffic in the town centre. Instead, queues became <span className="nowrap"><span className="gap" role="img" aria-label="gap" />,</span> and shops began to lose customers.</>, lang: "en", answer: 0,
       options: [
         { text: "longer", why: "Instead visar att det blev tvärtom mot planen, och att affärerna förlorade kunder stämmer med längre köer." },
         { text: "shorter", why: "Det var planen, men instead säger att det inte blev så." },

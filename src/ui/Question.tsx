@@ -5,7 +5,7 @@ import { play } from "./sound.ts";
 import { Repeated } from "./words.tsx";
 
 /** A full stop or comma after a gap must not end up alone on the next line. */
-const MARKS = /^[.,;:!?)”]+/;
+export const MARKS = /^[.,;:!?)”]+/;
 
 export function Passage({ item, pick, revealed }: { item: MekItem; pick: number | null; revealed: boolean }) {
   const shown = revealed ? item.answer : pick;
