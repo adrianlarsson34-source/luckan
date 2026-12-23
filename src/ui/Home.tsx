@@ -7,7 +7,6 @@ import { calm, clamp, useScroll } from "./motion.ts";
 import { Today } from "./Agenda.tsx";
 import { HomeScreen } from "./HomeScreen.tsx";
 import { Leaders } from "./Leaders.tsx";
-import { SignUp } from "./SignUp.tsx";
 import { Example } from "./Example.tsx";
 import { Reasons } from "./How.tsx";
 import type { Pile } from "./pile.ts";
@@ -357,7 +356,6 @@ export function Home({ bank, progress, resume }: { progress: Progress; bank: Mek
     <>
       <Today progress={progress} resume={resume} />
       {SYNC && <Leaders />}
-      <SignUp />
       {Object.keys(days).length > 0 && <HomeScreen />}
       <header className="further">
         <h2>Så fungerar Luckan</h2>

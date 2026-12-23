@@ -1170,6 +1170,7 @@ ul.advice li::before { content: ""; position: absolute; left: 0; top: 9px; width
 
 /* How to put the site on the home screen of a phone. */
 .home-screen { width: calc(100% - 2 * var(--gutter)); max-width: 1160px; margin: 0 auto 24px; padding: 22px; border-radius: 24px; background: var(--tint); display: grid; gap: 12px; }
+.leaders + .home-screen { margin-top: 24px; }
 .home-screen h2 { font-size: 24px; }
 .home-screen ol { display: grid; gap: 8px; padding-left: 1.3em; list-style: decimal; }
 
@@ -1233,13 +1234,6 @@ ul.advice li::before { content: ""; position: absolute; left: 0; top: 9px; width
 @keyframes appear { from { opacity: 0; } }
 @keyframes filling { 30% { background: var(--sun); } }
 @media (prefers-reduced-motion: reduce) { .loading i { animation: none; } }
-/* When to sign up for the exam. Only there in the weeks when it matters. */
-.sign-up { width: calc(100% - 2 * var(--gutter)); max-width: 1160px; margin: clamp(20px, 3vw, 36px) auto; padding: clamp(20px, 3vw, 32px); border-radius: 24px; background: var(--card); box-shadow: var(--lift); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 14px 40px; }
-.sign-up h2 { font-size: clamp(26px, 3vw, 34px); letter-spacing: -0.02em; }
-.sign-up p { max-width: 52ch; margin-top: 6px; text-wrap: pretty; }
-.sign-up [role="status"] { grid-column: 1 / -1; }
-.sign-up [role="status"]:empty { display: none; }
-@media (max-width: 900px) { .sign-up { grid-template-columns: minmax(0, 1fr); } }
 /* The menu lies at the bottom on a phone. What gets focus from a keyboard or a screen reader must not end up behind it. */
 @media (max-width: 760px) { html { scroll-padding-bottom: 96px; } }
 

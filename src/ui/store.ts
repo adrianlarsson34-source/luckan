@@ -89,7 +89,7 @@ export const isProgress = ({ answers, exams, mine }: Progress) =>
 
 const SOUND_KEY = "luckan.sound";
 
-/** The sign-up that the visitor has put away. */
+/** The sign-up that the visitor put away, from when the start page told about it. Some still have it saved. */
 export const SIGN_UP_KEY = "luckan.anmalan";
 /** The Monday of the week when the last summary was opened. */
 export const WEEK_KEY = "luckan.veckan";

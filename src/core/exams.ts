@@ -1,5 +1,4 @@
 import { daysTo } from "./memory.ts";
-import { dayKey } from "./days.ts";
 
 export interface Exam {
   day: string;
@@ -15,16 +14,6 @@ export const EXAMS: readonly Exam[] = [
 ];
 
 export const midnight = (day: string) => new Date(`${day}T00:00`).getTime();
-
-/** How long before it opens a visitor hears about the sign-up. */
-const EARLY = 21;
-
-/** The exam to sign up for now or soon. Null the rest of the year, which is most of it. */
-export function signUp(now: number): (Exam & { open: boolean; last: boolean }) | null {
-  const today = dayKey(now);
-  const exam = EXAMS.find(({ opens, closes }) => today <= closes && (today >= opens || daysTo(midnight(opens), now) <= EARLY));
-  return exam ? { ...exam, open: today >= exam.opens, last: today === exam.closes } : null;
-}
 
 export const daysLeft = (exam: number, now: number) => {
   const days = daysTo(exam, now);
