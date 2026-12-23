@@ -31,12 +31,12 @@ export function WordStats({ deck, words }: { deck: Deck; words: readonly Word[] 
           <h2>Så många ord minns du</h2>
           {row("I dag", today, seen)}
           {row(time ? "Provdagen" : "Om en månad", later, seen)}
-          <p>Av de {number(seen)} ord du har övat på. Den andra stapeln visar hur det går om du slutar repetera nu. Båda är uppskattningar från samma modell som väljer när orden kommer tillbaka.</p>
+          <p>Av de {number(seen)} ord du har övat på. Den andra stapeln visar hur det går om du slutar repetera nu. Båda är uppskattningar från samma modell som väljer när orden kommer tillbaka. Talet kan vara lägre än ”Kan” på kartan, eftersom chansen att du minns sjunker medan ett ord väntar.</p>
         </div>
         <div className="paper">
           <h2>Ord från riktiga prov</h2>
           {row("Övade", practised, fromExams.length)}
-          <p>{practised === fromExams.length ? "Du har övat på alla." : `${number(fromExams.length - practised)} är kvar. De kommer först när du tar nya ord.`}</p>
+          <p>{practised === fromExams.length ? "Du har övat på alla." : `${number(fromExams.length - practised)} är kvar. När du tar nya ord kommer de före alla andra.`}</p>
         </div>
         <div className="paper">
           <h2>Ord att repetera de närmaste dagarna</h2>

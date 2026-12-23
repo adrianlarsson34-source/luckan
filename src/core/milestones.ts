@@ -1,4 +1,4 @@
-import type { Days } from "./days.ts";
+import { rowBack, type Days } from "./days.ts";
 
 export interface Milestones {
   name: string;
@@ -10,17 +10,12 @@ export interface Milestones {
 
 /** The longest row of days with practice, also when it has been broken since. */
 export function longestRow(days: Days): number {
-  let best = 0;
-  let length = 0;
-  let before = 0;
-  for (const day of Object.keys(days).filter((key) => days[key]).sort()) {
+  const numbers = Object.keys(days).filter((key) => days[key]).map((day) => {
     const [year, month, date] = day.split("-").map(Number) as [number, number, number];
-    const at = Date.UTC(year, month - 1, date) / 86_400_000;
-    length = at === before + 1 ? length + 1 : 1;
-    before = at;
-    best = Math.max(best, length);
-  }
-  return best;
+    return Date.UTC(year, month - 1, date) / 86_400_000;
+  });
+  const practised = new Set(numbers);
+  return Math.max(0, ...numbers.filter((at) => !practised.has(at + 1)).map((at) => rowBack((back) => practised.has(at - back))));
 }
 
 export function milestones({ row, seconds, answers, known }: { row: number; seconds: number; answers: number; known: number }): Milestones[] {

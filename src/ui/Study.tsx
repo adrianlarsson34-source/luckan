@@ -22,7 +22,7 @@ type Shown = keyof typeof SHOWN;
 /** How much the visitor has practised. How well it went is on the other page of the statistics. */
 export function Study({ progress }: { progress: Progress }) {
   const [answers] = useStored<Days>(DAYS_KEY, {}, isDays);
-  const [time] = useStored<Days>(TIME_KEY, {}, isDays);
+  const [seconds] = useStored<Days>(TIME_KEY, {}, isDays);
   const [deck] = useStored<Deck>(MEMORY_KEY, {}, isDeck);
   useEffect(fillOldTime, []);
   const now = Date.now();
@@ -30,6 +30,8 @@ export function Study({ progress }: { progress: Progress }) {
   const words = cards.reduce<Days>((all, { added }) => addAnswers(all, added), {});
   // Visitors from before the days were counted have left traces of when they practised.
   const active = withTraces(answers, [...cards.flatMap(({ added, last_review }) => [added, last_review]), ...progress.exams.map(({ at }) => at)]);
+  // A short look at a page without an answer is not a day of practice.
+  const time = Object.fromEntries(Object.entries(seconds).filter(([day, spent]) => spent >= 60 || active[day]));
   const today = time[dayKey(now)] ?? 0;
   const row = daysInRow(active, now);
   return (
@@ -37,7 +39,7 @@ export function Study({ progress }: { progress: Progress }) {
       <h1>Din studietid</h1>
       <div className="level">
         <strong>{duration(today).map(([value, unit]) => <span key={unit}>{value}<small> {unit} </small></span>)}</strong>
-        <p><b>Så länge har du övat i dag.</b> {durationText(sumOf(time, weekOf(now)))} den här veckan. {row > 1 && `Du har övat ${row} dagar i rad.`}</p>
+        <p><b>Så länge har du övat i dag.</b> {durationText(sumOf(time, weekOf(now)))} den här veckan. {row > 1 && `Du har övat ${row} dagar i rad. En vilodag i veckan bryter inte raden.`}</p>
       </div>
       <Calendar numbers={{ time, answers, words }} active={active} now={now} />
       <Milestones active={active} time={time} answers={answers} deck={deck} />

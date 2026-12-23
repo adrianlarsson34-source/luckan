@@ -35,7 +35,8 @@ describe("daily question", () => {
     expect(streak({}, 9)).toBe(0);
     expect(streak({ 7: 0, 8: 1 }, 9)).toBe(2);
     expect(streak({ 7: 0, 8: 1, 9: 2 }, 9)).toBe(3);
-    expect(streak({ 6: 0, 7: 0 }, 9)).toBe(0);
+    expect(streak({ 6: 0, 7: 0 }, 9)).toBe(2);
+    expect(streak({ 5: 0, 6: 0 }, 9)).toBe(0);
   });
 });
 

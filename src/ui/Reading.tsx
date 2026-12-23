@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import { Rating, review, type Deck } from "../core/memory.ts";
 import { countAnswers } from "./days.ts";
@@ -31,10 +31,10 @@ const openText = () => location.hash.split("/")[1] ?? "";
 const GAPS = /(\[\d\][.,;:!?)”’]*)/;
 
 /** The text, with the deciding place marked once the question is answered. */
-function Text({ task, tasks, picks, revealed, title }: { task: Task; tasks: Task[]; picks: Run["picks"]; revealed: boolean; title: boolean }) {
+function Text({ task, tasks, picks, revealed, known, title }: { task: Task; tasks: Task[]; picks: Run["picks"]; revealed: boolean; /** Whether the answer to a question has been shown. */ known(at: number): boolean; title: boolean }) {
   const { text, number } = task.reading!;
   const quote = revealed ? text.questions[number - 1]!.quote : "";
-  /** Gaps show their number, or the chosen word. */
+  /** Gaps show their number, or the chosen word. Once the answer has been shown they hold the right word, so that the text can be read. */
   const fill = (part: string) =>
     part.split(GAPS).map((piece, i) => {
       if (!GAPS.test(piece)) return <Fragment key={i}>{piece}</Fragment>;
@@ -43,8 +43,9 @@ function Text({ task, tasks, picks, revealed, title }: { task: Task; tasks: Task
       const other = tasks[at];
       const pick = picks[at] ?? null;
       const here = gap === number;
-      const shown = !other ? null : here && revealed ? other.options[other.answer] : pick === null ? null : other.options[pick];
-      return <span key={i} className="nowrap"><span className={`hole${here ? " here" : ""}${here && revealed ? " right" : ""}`}><small>{gap}</small>{shown ?? <>{"\u200b"}<span className="sr">lucka</span></>}</span>{piece.slice(3)}</span>;
+      const told = other && known(at);
+      const shown = !other ? null : told ? other.options[other.answer] : pick === null ? null : other.options[pick];
+      return <span key={i} className="nowrap"><span className={`hole${here ? " here" : ""}${here && revealed ? " right" : ""}${told && pick !== other.answer ? " missed" : ""}`}><small>{gap}</small>{shown ?? <>{"\u200b"}<span className="sr">lucka</span></>}</span>{piece.slice(3)}</span>;
     });
   return (
     <div className="text" lang={text.part === "ELF" ? "en" : undefined}>
@@ -91,7 +92,7 @@ function Options({ task, order, chosen, revealed, pick }: { task: Task; order: n
   );
 }
 
-function Body({ task, tasks, run, revealed, title, pick }: { task: Task; tasks: Task[]; run: Run; revealed: boolean; /** Whether the text needs its own heading. */ title: boolean; pick(option: number): void }) {
+function Body({ task, tasks, run, revealed, known, title, pick }: { task: Task; tasks: Task[]; run: Run; revealed: boolean; known(at: number): boolean; /** Whether the text needs its own heading. */ title: boolean; pick(option: number): void }) {
   const order = run.orders[run.current]!;
   const chosen = run.picks[run.current]!;
   if (task.mek) return <Question item={task.mek} order={order} chosen={chosen} revealed={revealed} pick={pick} />;
@@ -112,7 +113,7 @@ function Body({ task, tasks, run, revealed, title, pick }: { task: Task; tasks: 
   const show = (selector: string) => document.querySelector(`.read ${selector}`)?.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: selector === "mark" ? "center" : "start" });
   return (
     <div className="read">
-      <Text task={task} tasks={tasks} picks={run.picks} revealed={revealed} title={title} />
+      <Text task={task} tasks={tasks} picks={run.picks} revealed={revealed} known={known} title={title} />
       <div className="ask">
         <h3 lang={question && text.part === "ELF" ? "en" : undefined}>{question || `Vad passar i lucka ${number}?`}</h3>
         {!question && <Near text={text.text} gap={number} word={revealed ? task.options[task.answer] : chosen === null ? undefined : task.options[chosen]} right={revealed} />}
@@ -240,7 +241,7 @@ function Player({ run, tasks, exam, set, answer, finish, leave, onward, result }
           {!exam && <Stopwatch round={`${run.name} ${run.startedAt}`} minutes={minutesFor(tasks)} done={!open} />}
           <span>{exam && !done ? `${part.name}: ungefär ${part.minutes} min` : task.mek?.topic ?? (task.reading ? `${task.reading.text.topic} · ${LEVEL_NAMES[levelOf(task) - 1]}` : part.name)}</span>
         </header>
-        <Body key={task.id} task={task} tasks={tasks} run={run} revealed={revealed} title={exam || tasks.some(({ reading }) => reading?.text !== task.reading?.text)} pick={pick} />
+        <Body key={task.id} task={task} tasks={tasks} run={run} revealed={revealed} known={(at) => done || (!exam && run.picks[at] !== null)} title={exam || tasks.some(({ reading }) => reading?.text !== task.reading?.text)} pick={pick} />
         <footer>
           <button type="button" className="quiet" disabled={back === undefined} onClick={() => back !== undefined && go(back)}>{onlyWrong ? "Förra felet" : "Föregående"}</button>
           {below && (after !== undefined || !exam) ? (
@@ -369,6 +370,10 @@ export default function Reading({ view, words, mekTests }: { view: "las" | "elf"
     start(id, units.find((unit) => unit.id === id)!.tasks);
     history.pushState({ fromList: true }, "", `#${view}/${id}`);
   };
+  // A text that is finished has nothing left to come back to, unless its address was opened.
+  useLayoutEffect(() => {
+    if (!exam && !openText() && run?.picks.every((pick) => pick !== null)) setRun(null);
+  }, [exam, view]);
   // Each text has an address, so that the back button of the browser leads to the list and a text can be shared.
   useEffect(() => {
     if (exam) return;

@@ -25,6 +25,8 @@ export const runningDuel = () => load<Run | null>(RUN_KEY, null, isRun);
 /** The part of the address after the page name: the challenge itself. */
 export const duelCode = () => location.hash.split("/")[1] ?? "";
 
+/** Ends the address when the challenger sends the standings to those who have already answered. */
+const STANDINGS = "stallning";
 const linkOf = (key: string, players: Player[]) => `${ADDRESS}#tavla/${writeChallenge(key, players)}`;
 const listed = (names: string[]) => (names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} och ${names.at(-1)}`);
 
@@ -199,16 +201,19 @@ function verdict(players: Player[], names: string[], me?: Player) {
   if (points(best) === points(second) && best.seconds === second.seconds) return { title: "Oavgjort", text: "Lika många rätt på samma tid. Det kräver en ny omgång." };
   const won = me && same(best, me);
   const other = names[players.indexOf(second)]!;
+  const place = me ? ranking(players).findIndex((player) => same(player, me)) : 0;
   return {
     title: won ? "Du vann!" : `${name} vann`,
-    text: points(best) === points(second)
+    text: `${points(best) === points(second)
       ? `Lika många rätt, men ${won ? "du" : name} var ${time(second.seconds - best.seconds)} snabbare.`
-      : `${name} fick ${points(best)} rätt och ${other === "Du" ? "du" : other} ${points(second)}.`,
+      : `${name} fick ${points(best)} rätt och ${other === "Du" ? "du" : other} ${points(second)}.`}${place > 1 ? ` Du kom på plats ${place + 1} med ${points(me!)} rätt.` : ""}`,
   };
 }
 
 function Result({ challenge, players, me }: { challenge: Challenge; players: Player[]; me?: Player }) {
   const [told, setTold] = useState("");
+  /** The address that was shared last. */
+  const [copied, setCopied] = useState("");
   const names = namesOf(players, me);
   const alone = players.length === 1;
   const challenger = me !== undefined && same(players[0]!, me);
@@ -217,17 +222,28 @@ function Result({ challenge, players, me }: { challenge: Challenge; players: Pla
     : verdict(players, names, me);
   const link = linkOf(challenge.key, players);
   /** The friend who answers has one thing left to do, and the challenger sees nothing until it is done. */
-  const answering = me !== undefined && !alone && !challenger;
+  const answering = me !== undefined && !alone && !challenger && !location.hash.endsWith(`/${STANDINGS}`);
+  /** With three or more, only the challenger has everyone's answers. */
+  const gathered = challenger && players.length > 2;
   const to = players[0]!.name || "din kompis";
-  const send = async () =>
-    setTold(await share(
-      alone || challenger ? "Jag utmanar dig! Först 10 ord och sedan 10 MEK, samma frågor för oss båda. Skicka tillbaka länken du får på slutet, så ser jag hur det gick." : "Jag har svarat på utmaningen. Här ser du vem som vann:",
+  const pass = async (text: string, url: string) => {
+    setCopied(url);
+    setTold(await share(text, url));
+  };
+  const send = () =>
+    pass(
+      !answering ? `Jag utmanar dig! Först 10 ord och sedan 10 MEK, samma frågor för ${alone ? "oss båda" : "alla"}. Skicka tillbaka länken du får på slutet, så ser jag hur det gick.` : "Jag har svarat på utmaningen. Här ser du vem som vann:",
       link,
-    ));
+    );
+  const tell = () =>
+    pass(
+      `Så gick det i tävlingen: ${ranking(players).map((player) => `${player.name || (me && same(player, me) ? "jag" : names[players.indexOf(player)])} ${points(player)}`).join(", ")}.`,
+      `${link}/${STANDINGS}`,
+    );
   const sent = (
     <>
       <p role="status">{told}</p>
-      {told.endsWith(":") && <input readOnly aria-label="Länken" value={link} onFocus={(event) => event.target.select()} />}
+      {told.endsWith(":") && <input readOnly aria-label="Länken" value={copied} onFocus={(event) => event.target.select()} />}
     </>
   );
   const fell = me ? me.right.slice(0, WORDS).filter((right) => !right).length : 0;
@@ -268,7 +284,8 @@ function Result({ challenge, players, me }: { challenge: Challenge; players: Pla
         {me && !answering ? (
           <>
             <div className="go">
-              <button type="button" className="main sun" onClick={send}>{alone ? "Skicka utmaningen" : "Utmana en till"}</button>
+              {gathered && <button type="button" className="main sun" onClick={tell}>Skicka ställningen till alla</button>}
+              <button type="button" className={gathered ? "quiet" : "main sun"} onClick={send}>{alone ? "Skicka utmaningen" : "Utmana en till"}</button>
               {again}
             </div>
             {alone && <p>När kompisen har spelat får du en länk tillbaka. Öppna den, så ser du vem som vann. Får du ingen, be om den.</p>}

@@ -1,3 +1,4 @@
+import { rowBack } from "./days.ts";
 import { seeded, shuffle } from "./random.ts";
 import type { MekItem } from "./types.ts";
 
@@ -30,11 +31,6 @@ export function dailyState(bank: readonly MekItem[], day: number, saved: DailyAn
 
 /** Days in a row with an answer, up to today, or up to yesterday if today is still open. */
 export function streak(days: Record<string, unknown>, today: number): number {
-  let day = today in days ? today : today - 1;
-  let length = 0;
-  while (day in days) {
-    length++;
-    day--;
-  }
-  return length;
+  const last = today in days ? today : today - 1;
+  return rowBack((back) => last - back in days);
 }

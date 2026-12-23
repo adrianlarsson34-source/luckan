@@ -3,6 +3,7 @@ import type { DailyAnswer } from "../core/daily.ts";
 import type { Days } from "../core/days.ts";
 import { isHistory } from "../core/history.ts";
 import type { Deck } from "../core/memory.ts";
+import { isSynced, merge } from "../core/sync.ts";
 import type { MekItem } from "../core/types.ts";
 import type { WordResults, WordRound } from "../core/words.ts";
 import { isPlayed, isRun, PLAYED_KEY, RUN_KEY } from "./duels.ts";
@@ -200,7 +201,10 @@ export function backup(): string {
   return JSON.stringify(saved);
 }
 
-/** Puts back what can be used in a backup. Returns false, and changes nothing, if that is nothing at all. */
+/**
+ * Puts back what can be used in a backup, joined with what is already here, so that nothing practised in either place is lost.
+ * Returns false, and changes nothing, if nothing in it can be used.
+ */
 export function restore(text: string): boolean {
   let saved: unknown;
   try {
@@ -212,7 +216,10 @@ export function restore(text: string): boolean {
   const entries = Object.entries(saved).filter((entry): entry is [string, string] => fits(...entry));
   if (!entries.length) return false;
   for (const [name, value] of entries) {
-    if (name !== SOUND_KEY) save(name, JSON.parse(value));
+    const here = readText(name);
+    if (fits(name, here)) {
+      if (isSynced(name)) save(name, merge(name, JSON.parse(here), JSON.parse(value)));
+    } else if (name !== SOUND_KEY) save(name, JSON.parse(value));
     else try { localStorage.setItem(name, value); } catch { /* Then the sound stays as it is. */ }
   }
   return true;

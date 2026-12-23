@@ -88,13 +88,25 @@ export function durationShort(seconds: number): string {
   return `${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, "0")}`;
 }
 
+/** One missed day in a week does not break a row. */
+const WEEK = 7;
+
+/**
+ * How many days with practice there are in a row, counted back from a day. `has` tells whether there was any practice so many days before it.
+ * A single missed day is a day of rest: it is not counted, but the row goes on, at most once in seven days.
+ */
+export function rowBack(has: (back: number) => boolean): number {
+  let length = 0;
+  let rested = -WEEK;
+  for (let back = 0; ; back++) {
+    if (has(back)) length++;
+    else if (back - rested >= WEEK && has(back + 1)) rested = back;
+    else return length;
+  }
+}
+
 /** Days in a row, up to today, or up to yesterday if today is still open. */
 export function daysInRow(days: Days, now: number): number {
-  let back = days[dayKey(now)] ? 0 : 1;
-  let length = 0;
-  while (days[dayKey(shift(now, -back))]) {
-    length++;
-    back++;
-  }
-  return length;
+  const open = days[dayKey(now)] ? 0 : 1;
+  return rowBack((back) => Boolean(days[dayKey(shift(now, -back - open))]));
 }

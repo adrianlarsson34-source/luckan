@@ -57,6 +57,17 @@ describe("saved values", () => {
     expect(storage.data.get("luckan.dagar")).toBe('{"2026-12-22":40}');
   });
 
+  it("joins a copy with what has been practised here", () => {
+    const copy = JSON.stringify({ "luckan.dagar": '{"2026-12-21":10,"2026-12-22":5}', "luckan.ordresults": '{"koncis":{"first":true,"last":true}}', "luckan.name": '"Bo"' });
+    store.save("luckan.dagar", { "2026-12-22": 40 });
+    store.save("luckan.ordresults", { sirlig: { first: false, last: true } });
+    storage.data.set("luckan.name", "trasig");
+    expect(store.restore(copy)).toBe(true);
+    expect(JSON.parse(storage.data.get("luckan.dagar")!)).toEqual({ "2026-12-21": 10, "2026-12-22": 40 });
+    expect(Object.keys(JSON.parse(storage.data.get("luckan.ordresults")!)).sort()).toEqual(["koncis", "sirlig"]);
+    expect(storage.data.get("luckan.name")).toBe('"Bo"');
+  });
+
   it("keeps values for the visit when storage is blocked", () => {
     storage.blocked = true;
     store.save("n", { a: 1 });

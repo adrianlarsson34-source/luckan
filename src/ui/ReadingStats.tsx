@@ -1,9 +1,11 @@
-import { readingTasks, type ReadingText, type Task } from "../core/reading.ts";
+import { buildUnits, readingTasks, type ReadingText, type Task } from "../core/reading.ts";
 import type { WordResults } from "../core/words.ts";
 import rawTexts from "../data/reading.json";
 import { Bars } from "./Bars.tsx";
 
 const TEXTS = rawTexts as ReadingText[];
+/** Counted as in the lists, where five short texts are one. */
+const UNITS = buildUnits(TEXTS);
 const KINDS = {
   las: [["Korta texter", "short"], ["Långa texter", "long"]],
   elf: [["Lucktexter", "cloze"], ["Korta texter", "short"], ["Långa texter", "long"]],
@@ -17,7 +19,8 @@ export default function ReadingStats({ part, results }: { part: "las" | "elf"; r
     const seen = tasks.filter((task) => results[task.id] && fits(task));
     return { name, right: seen.filter(({ id }) => results[id]!.first).length, total: seen.length };
   };
-  const read = texts.filter((text) => readingTasks(text).some(({ id }) => results[id])).length;
+  const units = UNITS.filter((unit) => unit.part === part);
+  const read = units.filter((unit) => unit.tasks.every(({ id }) => results[id])).length;
   return (
     <div className="split">
       <div className="paper">
@@ -28,8 +31,8 @@ export default function ReadingStats({ part, results }: { part: "las" | "elf"; r
         <Bars rows={["Lätt", "Medel", "Svår"].map((name, i) => row(name, ({ reading }) => reading!.text.questions[reading!.number - 1]!.level === i + 1))} />
       </div>
       <div className="paper">
-        <h2>{read === texts.length ? "Du har läst alla texter" : `${texts.length - read} texter kvar att läsa`}</h2>
-        <p>Du har svarat på frågor till {read} av {texts.length}.</p>
+        <h2>{read === units.length ? "Du har läst alla texter" : `${units.length - read} ${units.length - read === 1 ? "text" : "texter"} kvar att läsa`}</h2>
+        <p>{read} av {units.length} texter lästa.{part === "elf" && " Fem korta texter räknas som en, precis som i listan."}</p>
         <a className="main" href={`#${part}`}>Välj en text</a>
       </div>
     </div>

@@ -50,8 +50,8 @@ function Level({ name, tries, unit, one, href, start }: { name: string; tries: T
 }
 
 /** Asks once more before anything is deleted. */
-const Reset = ({ what, onReset }: { what: string; onReset(): void }) => (
-  <div className="go"><Confirm className="quiet" label={`Nollställ ${what}`} sure={`Ja, radera ${what}`} keep="Behåll" onConfirm={onReset} /></div>
+const Reset = ({ what, question, onReset }: { what: string; /** What else the visitor should know before saying yes. */ question?: string; onReset(): void }) => (
+  <div className="go"><Confirm className="quiet" label={`Nollställ ${what}`} sure={`Ja, radera ${what}`} keep="Behåll" question={question} onConfirm={onReset} /></div>
 );
 
 /** Everything is kept in this browser only, so the visitor can take a copy along. */
@@ -76,7 +76,7 @@ function Copy() {
           <input type="file" accept=".json,application/json" className="sr" onChange={async (event) => {
             const file = event.target.files?.[0];
             event.target.value = "";
-            if (file) setTold(restore(await file.text()) ? "Kopian är inläst." : "Filen är inte en kopia från Luckan.");
+            if (file) setTold(restore(await file.text()) ? "Kopian är inläst. Det du redan hade övat här finns kvar." : "Filen är inte en kopia från Luckan.");
           }} />
         </label>
       </div>
@@ -147,8 +147,11 @@ export function Stats({ progress, items, words, practise, reset }: {
       {(part === "las" || part === "elf") && <Suspense><ReadingStats part={part} results={reading} /></Suspense>}
       {part === "hela" && <Scale />}
       {part === "hela" && <Why title="Varför räknas bara ditt första svar?" part="poang">Annars skulle nivån stiga när du gör om samma uppgifter. Nu visar den hur du klarar uppgifter du inte har sett förut, som på provet.</Why>}
-      {part === "ord" && ord.total + Object.keys(deck).length > 0 && (
-        <Reset key="ord" what="ordstatistiken" onReset={() => { setDeck({}); setResults({}); forget(WORD_ROUND_KEY); }} />
+      {part === "ord" && Object.keys(results).length > 0 && (
+        <Reset key="ord" what="ordtesterna" question="Dina ordkort finns kvar." onReset={() => { setResults({}); forget(WORD_ROUND_KEY); }} />
+      )}
+      {part === "ord" && Object.keys(deck).length > 0 && (
+        <Reset key="kort" what="ordkorten" question={`Du har övat på ${Object.keys(deck).length.toLocaleString("sv-SE")} ord. Alla blir nya igen.`} onReset={() => setDeck({})} />
       )}
       {part === "mek" && mek.total > 0 && <Reset key="mek" what="MEK-statistiken" onReset={reset} />}
       {(part === "las" || part === "elf") && { las, elf }[part].total > 0 && (

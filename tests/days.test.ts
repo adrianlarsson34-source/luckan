@@ -13,7 +13,16 @@ describe("the days someone has practised", () => {
     expect(two[dayKey(now - DAY)]).toBe(4);
     expect(daysInRow(two, now)).toBe(2);
     expect(daysInRow(addAnswers(two, now), now)).toBe(3);
-    expect(daysInRow(two, now + DAY)).toBe(0);
+    expect(daysInRow(two, now + 2 * DAY)).toBe(0);
+  });
+  it("lets one missed day a week pass without breaking the row", () => {
+    const on = (...backs: number[]) => backs.reduce((days, back) => addAnswers(days, now - back * DAY), {});
+    expect(daysInRow(on(1, 2), now + DAY)).toBe(2);
+    expect(daysInRow(on(0, 1, 3, 4), now)).toBe(4);
+    expect(daysInRow(on(0, 1, 4, 5), now)).toBe(2);
+    expect(daysInRow(on(0, 2, 4), now)).toBe(2);
+    expect(daysInRow(on(0, 2, 3, 4, 5, 6, 7, 9), now)).toBe(8);
+    expect(daysInRow(on(0, 2, 3, 4, 5, 6, 8), now)).toBe(6);
   });
   it("shows a whole month that starts on the right weekday, and leaves the days to come open", () => {
     const { before, days } = monthOf(addAnswers({}, now, 3), now, 0);
