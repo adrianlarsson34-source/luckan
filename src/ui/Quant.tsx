@@ -94,7 +94,7 @@ export function Quant() {
       })}
       <section className="quant-more">
         <h2>Vill du öva mer redan nu?</h2>
-        <p>Riktiga prov med facit finns på <a href="https://www.studera.nu/hogskoleprov/om/forbereda/tidigare/">studera.nu</a>. Säg gärna vad du vill ha här: <a href={`mailto:${CONTACT}`}>{CONTACT}</a>.</p>
+        <p>Gör den kvantitativa delen av <a href="#provpass">gamla högskoleprov</a>. Du får svarshäfte, klocka och normerad poäng. Säg gärna vad du vill ha här: <a href={`mailto:${CONTACT}`}>{CONTACT}</a>.</p>
       </section>
     </section>
   );

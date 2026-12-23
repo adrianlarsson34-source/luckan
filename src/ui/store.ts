@@ -1,3 +1,4 @@
+import { isOldResults, isOldRun, OLD_RESULTS_KEY, OLD_RUN_KEY } from "./oldRun.ts";
 import { useCallback, useSyncExternalStore } from "react";
 import { ADAPTED } from "../core/adapt.ts";
 import type { DailyAnswer } from "../core/daily.ts";
@@ -50,6 +51,7 @@ export interface Filter {
   /** Only questions that were wrong the last time. */
   missed?: boolean;
   /** The time in a test, compared with the exam. Zero means no clock. */
+  /** Zero without a clock. Older choices are 1 or 1.5. */
   pace?: number;
 }
 
@@ -121,6 +123,9 @@ export const KNOWN: Record<string, (value: never) => boolean> = {
   "luckan.mal": ({ level, words }: { level: number; words: number }) => areNumbers(level, words),
   [HOME_KEY]: (hidden: boolean) => typeof hidden === "boolean",
   [INTRO_KEY]: (shown: boolean) => typeof shown === "boolean",
+  [OLD_RUN_KEY]: isOldRun,
+  [OLD_RESULTS_KEY]: isOldResults,
+  "luckan.forlangd-tid": (extended: boolean) => typeof extended === "boolean",
   "luckan.tema": (theme: string) => theme === "dark" || theme === "light",
   [SIGN_UP_KEY]: isHidden,
   [WEEK_KEY]: isHidden,

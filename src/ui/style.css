@@ -117,7 +117,7 @@ button:disabled { cursor: default; }
 .word-panel .word { font-size: 40px; }
 .word-panel .told-word { min-height: 0; font-size: 17px; }
 .word-panel .told-word .means { font-size: 23px; }
-@media (min-width: 1240px) { .word-menu { display: block; } .word-menu + .corner { margin-left: 0; } .day .day-word { display: none; } .day .two { grid-template-columns: minmax(0, 1fr); } .tall.day { min-height: 0; } }
+@media (min-width: 1340px) { .word-menu { display: block; } .word-menu + .corner { margin-left: 0; } .day .day-word { display: none; } .day .two { grid-template-columns: minmax(0, 1fr); } .tall.day { min-height: 0; } }
 
 .corner { display: flex; align-items: center; gap: 4px; margin-left: auto; }
 .sound { min-height: 44px; padding: 0 12px; border: 0; border-radius: var(--r); background: none; color: var(--soft); font-size: 16px; font-weight: 500; white-space: nowrap; }
@@ -1196,3 +1196,43 @@ form.remark > p { color: var(--soft); }
 .small-chart i { width: 100%; border-radius: 3px 3px 0 0; background: var(--act); }
 .small-chart small { font-size: 15px; letter-spacing: 0; }
 @media (max-width: 760px) { .quant-part { grid-template-columns: minmax(0, 1fr); padding: 30px 0; scroll-margin-top: 0; } }
+
+/* Real exams: the list, one part, and the answer sheet */
+.old-exams { display: grid; gap: 0; }
+.old-exams > li { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 12px 28px; align-items: center; padding: 20px 0; border-top: 1px solid var(--hair); }
+.old-exams h2 { font-size: 24px; }
+.old-exams header p { color: var(--soft); font-size: 16px; }
+.old-exams header b { color: var(--ink); }
+.old-exams ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.old-exams a { display: grid; gap: 2px; min-height: 44px; padding: 13px 16px; border: 1.5px solid var(--hair); border-radius: var(--r); color: var(--ink); text-decoration: none; }
+.old-exams a:hover { border-color: var(--ink); }
+.old-exams a.done { background: var(--tint); border-color: transparent; }
+.old-exams a b { font: 500 19px/1.25 var(--head); }
+.old-exams small, .old-exams a span { font-size: 14px; color: var(--soft); }
+.old-parts { display: flex; flex-wrap: wrap; gap: 6px 26px; }
+.old-parts b { margin-right: 4px; }
+.old-result { display: grid; gap: 12px; max-width: 44em; }
+.old-result .big { font: 500 clamp(34px, 4.4vw, 56px)/1.1 var(--head); letter-spacing: -0.035em; }
+.old-pass .quiet, .old-pass .main { text-decoration: none; }
+.answer-sheet { display: grid; gap: 18px; }
+.answer-sheet > header { position: sticky; z-index: 3; top: 72px; display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 56px; padding: 8px 0; background: var(--ground); font: 500 20px/1.2 var(--head); }
+.answer-sheet > footer { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.answers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 26px 40px; align-items: start; }
+.answers fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.answers legend { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; width: 100%; padding: 0 0 6px; font: 500 20px/1.3 var(--head); }
+.answers legend small { font: 500 15px/1.3 var(--body, inherit); color: var(--soft); }
+.answer { display: grid; grid-template-columns: 34px repeat(5, minmax(0, 1fr)); align-items: center; gap: 6px; border-top: 1px solid var(--hair); }
+.answer b { font-variant-numeric: tabular-nums; font-weight: 600; font-size: 16px; }
+.answer .bubble { height: 34px; margin: 5px 0; font-size: 15px; color: var(--ink); opacity: 1; }
+.answer .bubble.chosen { color: var(--on-act); }
+.answer .bubble.right, .answer .bubble.wrong { color: var(--card); }
+/* The answer sheet in a small window of its own, on top of the booklet */
+.floating { height: 100dvh; overflow-y: auto; padding: 0 16px 16px; }
+.floating .answer-sheet > header { top: 0; }
+.floating .answers { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 760px) {
+  .old-exams > li { grid-template-columns: minmax(0, 1fr); }
+  .old-exams ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .answer-sheet > header { top: 0; }
+  .answer .bubble { height: 40px; }
+}

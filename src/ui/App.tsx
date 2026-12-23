@@ -53,6 +53,7 @@ import { Why } from "./Why.tsx";
 import { WordList } from "./WordList.tsx";
 import { repeatWordsFrom, WithWords } from "./words.tsx";
 import { fromExams, total } from "virtual:front";
+import { useTime } from "./Pace.tsx";
 import { PaceSelect, usePace } from "./ExamDay.tsx";
 import { bestScore, isFilter, isProgress, type Filter, load, emptyProgress, ENOUGH, firstTries, firstWordTries, isDeck, MEMORY_KEY, recordAnswer, useStored, WORD_RESULTS_KEY, type Progress, type Tries } from "./store.ts";
 
@@ -65,8 +66,9 @@ const ROUND = 10;
 /** A new version of the site may have replaced the file while the page was open. */
 const English = lazy(() => import("./English.tsx").catch(() => ({ default: () => <p className="page">Sidan kunde inte öppnas. Ladda om och försök igen.</p> })));
 const Reading = lazy(() => import("./Reading.tsx").catch(() => ({ default: () => <p className="page">Sidan kunde inte öppnas. Ladda om och försök igen.</p> })));
+const Provpass = lazy(() => import("./Provpass.tsx").catch(() => ({ default: () => <p className="page">Sidan kunde inte öppnas. Ladda om och försök igen.</p> })));
 const Misses = lazy(() => import("./Misses.tsx").catch(() => ({ default: () => <p className="page">Sidan kunde inte öppnas. Ladda om och försök igen.</p> })));
-const VIEWS = { start: "Start", verbal: "Verbala delen", kvant: "Kvantitativa delen", mek: "MEK", trana: "Öva", omgang: "Öva", prov: "MEK-pass", dagens: "Dagens lucka", skapa: "Skapa", ord: "Ord", ordkort: "Ordkort", ordtest: "Ordtest", ordlista: "Ordlista", ordled: "Ordled", ordpar: "Ordpar", lasa: "Läsförståelse", las: "Svenska", elf: "Engelska", engelska: "Engelska ord", helprov: "Helt provpass", tavla: "Utmana en kompis", topplista: "Topplista", framsteg: "Resultat", mal: "Mål", veckan: "Veckan", studietid: "Studietid", fel: "Dina fel", felomgang: "Dina fel", konto: "Konto", uppgifter: "Lös uppgifterna", tiden: "Tiden", plugga: "Plugga", provguide: "Provdagen", "sa-funkar": "Så funkar det", om: "Om", integritet: "Integritetspolicy", villkor: "Användarvillkor" } as const;
+const VIEWS = { start: "Start", verbal: "Verbala delen", kvant: "Kvantitativa delen", provpass: "Provpass", mek: "MEK", trana: "Öva", omgang: "Öva", prov: "MEK-pass", dagens: "Dagens lucka", skapa: "Skapa", ord: "Ord", ordkort: "Ordkort", ordtest: "Ordtest", ordlista: "Ordlista", ordled: "Ordled", ordpar: "Ordpar", lasa: "Läsförståelse", las: "Svenska", elf: "Engelska", engelska: "Engelska ord", helprov: "Helt provpass", tavla: "Utmana en kompis", topplista: "Topplista", framsteg: "Resultat", mal: "Mål", veckan: "Veckan", studietid: "Studietid", fel: "Dina fel", felomgang: "Dina fel", konto: "Konto", uppgifter: "Lös uppgifterna", tiden: "Tiden", plugga: "Plugga", provguide: "Provdagen", "sa-funkar": "Så funkar det", om: "Om", integritet: "Integritetspolicy", villkor: "Användarvillkor" } as const;
 type View = keyof typeof VIEWS;
 
 /** The generator needs either our server or a host page that provides a model. */
@@ -85,7 +87,7 @@ const SECTIONS: { name: string; part?: "verbal"; first: View; pages: View[] }[] 
 ];
 
 /** Where the time counts as practice. */
-const PRACTISING: readonly View[] = ["omgang", "prov", "dagens", "ordkort", "ordtest", "ordpar", "ordled", "las", "elf", "engelska", "helprov", "tavla", "felomgang"];
+const PRACTISING: readonly View[] = ["omgang", "prov", "dagens", "ordkort", "ordtest", "ordpar", "ordled", "las", "elf", "engelska", "helprov", "provpass", "tavla", "felomgang"];
 /** Leads to a round with questions that were missed. */
 const AGAIN = "#omgang/missade";
 const READING: readonly View[] = ["las", "elf"];
@@ -376,7 +378,7 @@ export function App() {
     const all = adapted ? adapt(progress, filter, [], [], BANK.length) : ranked(progress, filter);
     const count = filter.count ?? COUNT;
     const items = filter.gaps ? all.slice(0, count) : likeExam(all, count);
-    setExam(newSession({ mode: "exam", title: "Svarsformulär", items, seconds: Math.round((items.length * EXAM_SECONDS * (filter.pace ?? 1)) / EXAM_PATTERN.length) }));
+    setExam(newSession({ mode: "exam", title: "Svarsformulär", items, seconds: Math.round((items.length * EXAM_SECONDS * (filter.pace === 0 ? 0 : times)) / EXAM_PATTERN.length) }));
     setLook(true);
     toTop();
   };
@@ -410,6 +412,7 @@ export function App() {
   const section = SECTIONS.find(({ first, pages }) => first === view || pages.includes(tab));
   const [sound, toggleSound] = useSound();
   const [theme, toggleTheme] = useTheme();
+  const { times } = useTime();
   const account = useAccount();
   const allItems = useMemo(() => [...BANK, ...progress.mine], [progress.mine]);
 
@@ -421,6 +424,7 @@ export function App() {
           <a href="#start" aria-current={view === "start" ? "page" : undefined}><i className="bead" aria-hidden="true" />Start</a>
           <Drop href="#verbal" name="Verbalt" short="Verbalt" current={view === "verbal" ? "page" : section?.part || view === "helprov" ? "true" : undefined} groups={VERBAL_PARTS} />
           <Drop href="#kvant" name="Kvantitativt" short="Kvant" current={view === "kvant" ? "page" : undefined} groups={[{ title: "Fyra delprov", href: "#kvant", entries: QUANT_PARTS }]} />
+          <a href="#provpass" aria-current={view === "provpass" ? "page" : undefined}><span className="long">Provpass</span><span className="short">Prov</span></a>
           {SECTIONS.filter(({ part }) => !part).map((entry) => (
             <a key={entry.first} href={`#${entry.first}`} aria-current={view === entry.first ? "page" : entry === section ? "true" : undefined}>{entry.name}</a>
           ))}
@@ -478,6 +482,7 @@ export function App() {
           />
         )}
         <Suspense fallback={<Loading />}>
+          {view === "provpass" && <Provpass />}
         {view === "topplista" && <Leaders />}
         {view === "tavla" && <WithWords all>{(words) => (
           <Duel
@@ -556,7 +561,7 @@ export function App() {
                 <ul className="tests">
                   {SHOWN_EXAMS.map(({ items, i }) => (
                     <li key={i}>
-                      <button type="button" onClick={() => { setExam(newSession({ mode: "exam", title: "Svarsformulär", exam: i + 1, items })); setLook(true); toTop(); }}>
+                      <button type="button" onClick={() => { setExam(newSession({ mode: "exam", title: "Svarsformulär", exam: i + 1, items, seconds: Math.round(EXAM_SECONDS * times) })); setLook(true); toTop(); }}>
                         <b aria-hidden="true">{i + 1}</b>
                         <strong>MEK-pass {i + 1}</strong>
                         <span>{best(items) >= 0 ? `Bäst: ${best(items)} av 10` : "Inte gjort"}</span>

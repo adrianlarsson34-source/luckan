@@ -1,10 +1,9 @@
 import type { ReactNode } from "react";
 import { ADAPTED } from "../core/adapt.ts";
 import { Choose } from "./Choose.tsx";
+import { TimeChoice, useTime } from "./Pace.tsx";
 import type { Filter } from "./store.ts";
 
-/** How much time there is, compared with the exam. Zero means no clock. */
-export const PACES = [{ id: 1, name: "Som på provet" }, { id: 1.5, name: "Halva tiden till" }, { id: 0, name: "Ingen klocka" }];
 export const COUNT = 10;
 
 export const Choice = ({ name, children }: { name: string; children: ReactNode }) => <div className="choice"><h2>{name}</h2>{children}</div>;
@@ -20,7 +19,9 @@ export function Setup({ filter, set, found, missed, timed = false, start }: {
   timed?: boolean;
   start(): void;
 }) {
-  const { gaps, level, count = COUNT, missed: onlyMissed = false, pace = 1 } = filter;
+  const { gaps, level, count = COUNT, missed: onlyMissed = false } = filter;
+  const { times } = useTime();
+  const off = filter.pace === 0;
   const size = Math.min(count, found);
   return (
     <div className="setup">
@@ -34,11 +35,9 @@ export function Setup({ filter, set, found, missed, timed = false, start }: {
       <Choice name="Luckor per uppgift">
         <Choose label="Luckor per uppgift" options={[timed ? "Som på provet" : "Blandat", "En", "Två", "Tre"].map((name, id) => ({ id, name }))} chosen={gaps} onChoose={(id) => set({ ...filter, gaps: id })} />
       </Choice>
-      {timed && (
-        <Choice name="Tid">
-          <Choose label="Tid" options={PACES} chosen={pace} onChoose={(id) => set({ ...filter, pace: id })} />
-        </Choice>
-      )}
+      <Choice name="Tid">
+        <TimeChoice {...(timed && { off, setOff: (none: boolean) => set({ ...filter, pace: none ? 0 : 1 }) })} />
+      </Choice>
       {(missed > 0 || onlyMissed) && (
         <Choice name="Vilka uppgifter">
           <Choose label="Vilka uppgifter" options={[{ id: "nya", name: "Nya först" }, { id: "missade", name: "Bara de jag missat" }]} chosen={onlyMissed ? "missade" : "nya"} onChoose={(id) => set({ ...filter, missed: id === "missade" })} />
@@ -47,7 +46,7 @@ export function Setup({ filter, set, found, missed, timed = false, start }: {
       <div className="begin">
         <button type="button" className="main" disabled={!size} onClick={start}>Börja</button>
         <p role="status">
-          {!size ? "Det finns inga sådana uppgifter. Ändra ett av valen." : `${size === 1 ? "1 uppgift" : `${size} uppgifter`}${timed ? (pace ? ` på ${minutesText(size * 48 * pace)}` : " utan klocka") : ""}.${size < count ? " Fler finns inte med de valen." : ""}`}
+          {!size ? "Det finns inga sådana uppgifter. Ändra ett av valen." : `${size === 1 ? "1 uppgift" : `${size} uppgifter`}${timed ? (!off ? ` på ${minutesText(size * 48 * times)}` : " utan klocka") : ""}.${size < count ? " Fler finns inte med de valen." : ""}`}
         </p>
       </div>
     </div>

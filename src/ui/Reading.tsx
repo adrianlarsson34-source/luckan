@@ -14,8 +14,8 @@ import { Offer } from "./Offer.tsx";
 import { Glosses } from "./Glosses.tsx";
 import { bringUp, calm, isOnward, slotOf } from "./motion.ts";
 import { MARKS, Question } from "./Question.tsx";
-import { Choose } from "./Choose.tsx";
-import { Choice, minutesText, PACES } from "./Setup.tsx";
+import { TimeChoice, useTime } from "./Pace.tsx";
+import { Choice, minutesText } from "./Setup.tsx";
 import { isPassResults, isSavedRun, newRun, PASS_KEY, passLimit, PASS_RESULTS_KEY, READING_KEY, READING_RESULTS_KEY, sum, type PassResult, type Run } from "./run.ts";
 import { rangeText } from "./Scale.tsx";
 import { clock } from "./session.ts";
@@ -382,7 +382,9 @@ export default function Reading({ view, words, mekTests }: { view: "las" | "elf"
   useEffect(() => () => setLook(false), [exam]);
 
   const [chosen, setChosen] = useState<PartId[]>(() => PARTS.map(({ id }) => id));
-  const [pace, setPace] = useState(1);
+  const [off, setOff] = useState(false);
+  const { times } = useTime();
+  const pace = off ? 0 : times;
   const picked = PARTS.filter(({ id }) => chosen.includes(id));
   const seconds = Math.round(picked.reduce((all, { minutes }) => all + minutes * 60, 0) * pace);
   const [length, setLength] = useState<Length>("all");
@@ -455,7 +457,7 @@ export default function Reading({ view, words, mekTests }: { view: "las" | "elf"
               {PARTS.map(({ id, name }) => <button key={id} type="button" aria-pressed={chosen.includes(id)} disabled={chosen.length === 1 && chosen[0] === id} onClick={() => setChosen(chosen.includes(id) ? chosen.filter((other) => other !== id) : [...chosen, id])}>{name}</button>)}
             </div>
           </Choice>
-          <Choice name="Tid"><Choose label="Tid" options={PACES} chosen={pace} onChoose={setPace} /></Choice>
+          <Choice name="Tid"><TimeChoice off={off} setOff={setOff} /></Choice>
         </div>
         <h2 className="ready">Välj ett pass</h2>
         <p role="status"><b>{picked.length * PER_PART} uppgifter {pace ? `på ${minutesText(seconds)}` : "utan klocka"}.</b></p>
@@ -489,6 +491,7 @@ export default function Reading({ view, words, mekTests }: { view: "las" | "elf"
           <button key={name} type="button" aria-pressed={length === name} onClick={() => setLength(name)}>{LENGTHS[name]}</button>
         ))}
       </div>
+      <Choice name="Tid"><TimeChoice /></Choice>
       <ul className="texts">
         {units.filter((unit) => length === "all" || lengthOf(unit) === length).toSorted((a, b) => Number(isRead(a)) - Number(isRead(b))).map(({ id, title, topic, tasks }) => {
           const answered = tasks.filter((task) => reading[task.id]);
@@ -497,7 +500,7 @@ export default function Reading({ view, words, mekTests }: { view: "las" | "elf"
             <li key={id}>
               <button type="button" onClick={() => open(id)}>
                 <strong lang={view === "elf" && !id.endsWith("korta") ? "en" : undefined}>{title}</strong>
-                <span>{topic}. {tasks.length} frågor, ca {minutesFor(tasks)} min.</span>
+                <span>{topic}. {tasks.length} frågor, ca {Math.round(minutesFor(tasks) * times)} min.</span>
                 <span>{levelsIn(tasks)}</span>
                 <b>{answered.length ? `${right} av ${tasks.length} rätt` : "Ny"}</b>
               </button>

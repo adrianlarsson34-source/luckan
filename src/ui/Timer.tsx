@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useTime } from "./Pace.tsx";
 import { clock } from "./session.ts";
 import { useStored } from "./store.ts";
 
@@ -41,6 +42,7 @@ function used(): Record<string, number> {
 
 /** Counts up while the visitor practises, and stands still when the page is not in view. */
 export function Stopwatch({ round, minutes, done }: { /** Tells the rounds apart. */ round: string; /** The time the exam gives for as many questions. */ minutes: number; done: boolean }) {
+  const { times } = useTime();
   const [spent, setSpent] = useState(() => used()[round] ?? 0);
   useEffect(() => {
     if (done) return;
@@ -65,5 +67,5 @@ export function Stopwatch({ round, minutes, done }: { /** Tells the rounds apart
       count();
     };
   }, [round, done]);
-  return <Face time={`${clock(Math.floor(spent / 1000))} av ${minutes} min`} />;
+  return <Face time={`${clock(Math.floor(spent / 1000))} av ${Math.round(minutes * times)} min`} />;
 }
