@@ -45,6 +45,18 @@ describe("saved values", () => {
     expect(store.load("n", {})).toEqual({ a: 1, b: 2 });
   });
 
+  it("makes a copy that can be read back, also when storage is blocked", () => {
+    storage.blocked = true;
+    store.save("luckan.dagar", { "2026-12-22": 40 });
+    const copy = store.backup();
+    storage.blocked = false;
+    storage.data.set("luckan.sound", "on");
+    expect(JSON.parse(store.backup())).toEqual({ "luckan.dagar": '{"2026-12-22":40}', "luckan.sound": "on" });
+    store.forget("luckan.dagar");
+    expect(store.restore(copy)).toBe(true);
+    expect(storage.data.get("luckan.dagar")).toBe('{"2026-12-22":40}');
+  });
+
   it("keeps values for the visit when storage is blocked", () => {
     storage.blocked = true;
     store.save("n", { a: 1 });

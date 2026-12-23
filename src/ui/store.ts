@@ -62,6 +62,8 @@ export const isProgress = ({ answers, exams, mine }: Progress) =>
   Array.isArray(exams) && exams.every((entry) => areNumbers(entry?.exam, entry?.score, entry?.seconds, entry?.at) && (entry.items === undefined || areTexts(entry.items))) &&
   Array.isArray(mine) && mine.every(isItem);
 
+const SOUND_KEY = "luckan.sound";
+
 /** What a backup may hold. A key that is missing here is not read back. */
 export const KNOWN: Record<string, (value: never) => boolean> = {
   "luckan.progress": isProgress,
@@ -91,7 +93,7 @@ export const KNOWN: Record<string, (value: never) => boolean> = {
 function fits(key: string, text: unknown): text is string {
   if (typeof text !== "string") return false;
   // The only value that is not saved as JSON.
-  if (key === "luckan.sound") return text === "on" || text === "off";
+  if (key === SOUND_KEY) return text === "on" || text === "off";
   try {
     return KNOWN[key]?.(JSON.parse(text) as never) ?? false;
   } catch {
@@ -173,10 +175,14 @@ export function useStored<T>(key: string, fallback: T | (() => T), valid?: (valu
   return [value, set] as const;
 }
 
-/** Everything the visitor has saved, as text to keep or move to another browser. */
+/** Everything the visitor has saved, as text to keep or move to another browser. Also covers values that only last for this visit. */
 export function backup(): string {
-  const names = Object.keys(localStorage).filter((name) => name.startsWith("luckan."));
-  return JSON.stringify(Object.fromEntries(names.map((name) => [name, localStorage.getItem(name)])));
+  const saved: Record<string, string> = {};
+  for (const name of [...Object.keys(KNOWN), SOUND_KEY]) {
+    const text = readText(name);
+    if (text !== null) saved[name] = text;
+  }
+  return JSON.stringify(saved);
 }
 
 /** Puts back what can be used in a backup. Returns false, and changes nothing, if that is nothing at all. */
@@ -190,9 +196,10 @@ export function restore(text: string): boolean {
   if (!isObject(saved)) return false;
   const entries = Object.entries(saved).filter((entry): entry is [string, string] => fits(...entry));
   if (!entries.length) return false;
-  for (const [name, value] of entries) localStorage.setItem(name, value);
-  cache.clear();
-  listeners.forEach((listener) => listener());
+  for (const [name, value] of entries) {
+    if (name !== SOUND_KEY) save(name, JSON.parse(value));
+    else try { localStorage.setItem(name, value); } catch { /* Then the sound stays as it is. */ }
+  }
   return true;
 }
 
