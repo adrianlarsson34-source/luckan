@@ -1008,3 +1008,5 @@ ul.advice li::before { content: ""; position: absolute; left: 0; top: 9px; width
 .sign-up [role="status"] { grid-column: 1 / -1; }
 .sign-up [role="status"]:empty { display: none; }
 @media (max-width: 900px) { .sign-up { grid-template-columns: minmax(0, 1fr); } }
+/* The menu lies at the bottom on a phone. What gets focus from a keyboard or a screen reader must not end up behind it. */
+@media (max-width: 760px) { html { scroll-padding-bottom: 96px; } }
