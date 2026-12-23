@@ -10,7 +10,7 @@ import { dailyDone } from "./Daily.tsx";
 import { useExam } from "./ExamDay.tsx";
 import { firstReadingTries, READING_RESULTS_KEY } from "./run.ts";
 import { ADDRESS } from "./share.ts";
-import { DAYS_KEY, ENOUGH, firstTries, firstWordTries, isDays, isDeck, isWordResults, MEMORY_KEY, TIME_KEY, useStored, WORD_RESULTS_KEY, type Progress } from "./store.ts";
+import { CARDS_KEY, DAYS_KEY, ENOUGH, firstTries, firstWordTries, isDays, isDeck, isWordResults, MEMORY_KEY, TIME_KEY, useStored, WORD_RESULTS_KEY, type Progress } from "./store.ts";
 
 /** Minutes a day. Low enough to be done on a bad day too, since practising at all matters most. */
 const MINUTES = 10;
@@ -47,14 +47,14 @@ function Remind() {
 export function useAgenda(progress: Progress) {
   const [answers] = useStored<Days>(DAYS_KEY, {}, isDays);
   const [time] = useStored<Days>(TIME_KEY, {}, isDays);
+  const [cardDays] = useStored<Days>(CARDS_KEY, {}, isDays);
   const [deck] = useStored<Deck>(MEMORY_KEY, {}, isDeck);
   const [results] = useStored<WordResults>(WORD_RESULTS_KEY, {}, isWordResults);
   const [reading] = useStored<WordResults>(READING_RESULTS_KEY, {}, isWordResults);
   const now = Date.now();
   const cards = Object.values(deck);
   if (!cards.length && !Object.keys(answers).length) return null;
-  const morning = new Date(now).setHours(0, 0, 0, 0);
-  const asked = cards.filter(({ last_review }) => last_review >= morning).length;
+  const asked = cardDays[dayKey(now)] ?? 0;
   const due = dueWords(deck, now).length;
   const minutes = Math.floor((time[dayKey(now)] ?? 0) / 60);
   const row = daysInRow(withTraces(answers, cards.map(({ last_review }) => last_review)), now);
@@ -66,7 +66,7 @@ export function useAgenda(progress: Progress) {
   ];
   const [weakest, other] = parts.filter(({ tries }) => tries.total >= ENOUGH).toSorted((a, b) => a.tries.right / a.tries.total - b.tries.right / b.tries.total);
   const tasks = [
-    { name: `Repetera ${LAP} ord`, href: "#ordkort", done: asked >= LAP, text: asked >= LAP ? `${asked} ord i dag${due ? `, ${due} väntar` : ""}` : due ? `${due} ord väntar på dig` : `${asked} av ${LAP} klara` },
+    { name: `Repetera ${LAP} ord`, href: "#ordkort", done: asked >= LAP, text: asked >= LAP ? `${asked} kort i dag${due ? `, ${due} väntar` : ""}` : due ? `${due} ord väntar på dig` : `${asked} av ${LAP} klara` },
     { name: "Lös dagens lucka", href: "#dagens", done: dailyDone(), text: dailyDone() ? "En ny kommer vid midnatt" : "En uppgift, samma för alla" },
     { name: `Öva i ${MINUTES} minuter`, href: weakest && other ? weakest.href : "#mek", done: minutes >= MINUTES, text: minutes >= MINUTES ? `${minutes} minuter i dag` : `${minutes} av ${MINUTES}. ${weakest && other ? `Mest att vinna på ${weakest.name}` : "Välj vad du vill öva på"}` },
   ];

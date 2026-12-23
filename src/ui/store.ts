@@ -13,6 +13,8 @@ export const MEMORY_KEY = "luckan.memory";
 export const DAYS_KEY = "luckan.dagar";
 /** Seconds practised per day. */
 export const TIME_KEY = "luckan.tid";
+/** Word cards answered per day. */
+export const CARDS_KEY = "luckan.kort";
 /** How many answers were right, as it stood each day. */
 export const HISTORY_KEY = "luckan.utveckling";
 export const WORD_RESULTS_KEY = "luckan.ordresults";
@@ -81,6 +83,7 @@ export const KNOWN: Record<string, (value: never) => boolean> = {
   "luckan.daily": isDaily,
   [DAYS_KEY]: isDays,
   [TIME_KEY]: isDays,
+  [CARDS_KEY]: isDays,
   [HISTORY_KEY]: isHistory,
   "luckan.extra": ({ day, words }: { day: number; words: number }) => areNumbers(day, words),
   "luckan.part": (part: string) => typeof part === "string",

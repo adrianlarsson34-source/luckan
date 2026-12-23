@@ -679,6 +679,8 @@ html:has(.queue[open]) { overflow: hidden; }
   .counts span { font-size: 14px; }
   .queue { width: 100vw; height: 94dvh; margin: auto 0 0; border-radius: 28px 28px 0 0; }
 }
+.paper > footer:has(.hand-in) { align-items: end; }
+.paper > footer:has(.hand-in) > .quiet { flex-shrink: 0; }
 .hand-in { display: flex; flex-wrap: wrap; justify-content: end; align-items: center; gap: 8px 16px; }
 @media (max-width: 380px) { .today { flex-wrap: wrap; gap: 6px 14px; } .today .slots { flex: 1 1 100%; } }
 @media (max-width: 380px) { .exam-day .days span { white-space: normal; } }
@@ -704,6 +706,9 @@ html:has(.queue[open]) { overflow: hidden; }
 .timed + .paper .ask { top: 98px; }
 /* The clock takes the place of the menu, which would only be in the way. */
 body:has(.timed) .dock { display: none; }
+.outcome { position: relative; z-index: 5; display: grid; gap: 18px; scroll-margin-top: 90px; }
+@media (max-width: 760px) { .outcome { scroll-margin-top: 20px; } }
+.outcome .verdict .big { display: block; font: 700 34px/1.2 var(--head); letter-spacing: -0.03em; }
 .glosses { display: grid; justify-items: start; gap: 18px; margin-top: 10px; }
 .glosses h2 { font-size: 24px; }
 .glosses .glossary { width: 100%; grid-template-columns: repeat(auto-fill, minmax(min(100%, 146px), 1fr)); gap: 12px 20px; }
@@ -931,6 +936,7 @@ ul.advice li::before { content: ""; position: absolute; left: 0; top: 9px; width
   .at-work .options { gap: 6px; }
   .at-work .option { min-height: 50px; padding-block: 5px; }
   /* The tab above already says that this is a test. */
+  .at-work > h1:has(+ .desk > .track),
   .at-work > h1:has(+ .pair), .at-work > h1:has(+ .desk:not(.solo)) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .flip > .missed { inset: auto 12px 142px; }
   .flip:has(> .missed) .back { padding-bottom: 184px; }

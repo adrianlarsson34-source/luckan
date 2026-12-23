@@ -98,7 +98,7 @@ const levelOf = (tries: Tries) => (tries.total >= ENOUGH ? decimal(estimate(trie
 function resume(exam: Session | null, practice: Session | null) {
   const whole = load<Run | null>(PASS_KEY, null, isSavedRun);
   if (isRunning(whole)) return { href: "#helprov", text: `Fortsätt helt provpass ${whole.name}` };
-  if (exam && !exam.finishedAt && secondsLeft(exam, Date.now()) > 0) return { href: "#prov", text: `Fortsätt provpass ${exam.exam}` };
+  if (exam && !exam.finishedAt && secondsLeft(exam, Date.now()) > 0) return { href: "#prov", text: `Fortsätt MEK-pass ${exam.exam}` };
   if (runningDuel()) return { href: "#tavla", text: "Fortsätt tävlingen" };
   const answered = practice?.picks.filter((pick) => pick !== null).length ?? 0;
   if (practice && answered && answered < practice.items.length) {
@@ -262,11 +262,12 @@ export function App() {
   useEffect(() => {
     document.title = view === "start" ? "Luckan, träna inför högskoleprovet" : `${view === "framsteg" ? "Statistik" : VIEWS[view]} | Luckan`;
   }, [view]);
+  const [look, setLook] = useState(false);
   useEffect(() => {
     if (view !== "prov") return;
-    // A finished test is shown until the visitor leaves it. Another open tab must not take it away.
-    return () => setExam((before) => (before?.finishedAt ? null : before));
-  }, [view, setExam]);
+    // A test that is handed in is kept, so that the visitor can come back to the answers, but it does not open by itself.
+    return () => setLook(false);
+  }, [view]);
 
   const best = (test: MekItem[]) => bestScore(progress, test);
   const examRuns = exam && !exam.finishedAt && secondsLeft(exam, Date.now()) > 0;
@@ -313,6 +314,7 @@ export function App() {
     if (running.picks.every((pick) => pick === null)) return setExam(null);
     const done = { ...running, finishedAt: Date.now(), current: 0 };
     setExam(done);
+    setLook(true);
     countAnswers(done.picks.filter((pick) => pick !== null).length);
     void repeatWordsFrom(done.items.filter((item, i) => done.picks[i] !== null && done.picks[i] !== item.answer));
     setProgress((before) => {
@@ -380,7 +382,7 @@ export function App() {
                 href: "#prov",
                 title: "Gör ett provpass",
                 text: `Tio uppgifter på åtta minuter, som på riktiga provet. Du får svaren när du har lämnat in. ${EXAMS.length} pass att välja på.`,
-                action: examRuns ? `Fortsätt provpass ${exam.exam}` : "Välj provpass",
+                action: examRuns ? `Fortsätt MEK-pass ${exam.exam}` : "Välj provpass",
                 art: "8:00",
               },
             ]}
@@ -454,30 +456,31 @@ export function App() {
         )}
 
         {view === "prov" && (
-          <section className={exam ? "page at-work" : "page"}>
-            {exam ? (
+          <section className={exam && (!exam.finishedAt || look) ? "page at-work" : "page"}>
+            {exam && (!exam.finishedAt || look) ? (
               <>
-                <h1>Provpass {exam.exam}</h1>
+                <h1>MEK-pass {exam.exam}</h1>
                 <Sheet
                   session={exam}
                   go={(current) => setExam({ ...exam, current })}
                   pick={(i, option) => setExam((before) => (before && !before.finishedAt ? { ...before, current: i, picks: before.picks.with(i, option) } : before))}
                   finish={finishExam}
                   leave={() => { setExam(null); toTop(); }}
-                  again={() => { setExam(null); toTop(); }}
-                  againLabel="Välj nytt provpass"
+                  again={() => { setLook(false); toTop(); }}
+                  againLabel="Välj nytt pass"
                 />
               </>
             ) : (
               <>
-                <h1>Provpass på tid</h1>
+                <h1>MEK-pass på tid</h1>
                 <p className="lead">Tio uppgifter på åtta minuter, med lika många luckor per uppgift som i provet hösten 2024. Svaren visas när du har lämnat in.</p>
+                {exam?.finishedAt && <div className="go"><button type="button" className="quiet" onClick={() => { setLook(true); toTop(); }}>Se svaren från MEK-pass {exam.exam} igen</button></div>}
                 <ul className="tests">
                   {EXAMS.map((items, i) => (
                     <li key={i}>
-                      <button type="button" onClick={() => { setExam(newSession({ mode: "exam", title: "Svarsformulär", exam: i + 1, items })); toTop(); }}>
+                      <button type="button" onClick={() => { setExam(newSession({ mode: "exam", title: "Svarsformulär", exam: i + 1, items })); setLook(true); toTop(); }}>
                         <b aria-hidden="true">{i + 1}</b>
-                        <strong>Provpass {i + 1}</strong>
+                        <strong>MEK-pass {i + 1}</strong>
                         <span>{best(items) >= 0 ? `Bäst: ${best(items)} av 10` : "Inte gjort"}</span>
                       </button>
                     </li>

@@ -3,12 +3,15 @@ import { addAnswers, estimatedTime, TIMED_SINCE, type Days } from "../core/days.
 import type { Deck } from "../core/memory.ts";
 import { isPlayed, PLAYED_KEY, type Played } from "./duels.ts";
 import { isPassResults, PASS_RESULTS_KEY, type PassResult } from "./run.ts";
-import { DAYS_KEY, emptyProgress, isDays, isDeck, isProgress, load, MEMORY_KEY, save, TIME_KEY } from "./store.ts";
+import { CARDS_KEY, DAYS_KEY, emptyProgress, isDays, isDeck, isProgress, load, MEMORY_KEY, save, TIME_KEY } from "./store.ts";
 
 /** Remembers that the visitor has answered something today. */
 export const countAnswers = (count = 1) => {
   if (count > 0) save(DAYS_KEY, addAnswers(load<Days>(DAYS_KEY, {}, isDays), Date.now(), count));
 };
+
+/** Remembers that a word card was answered today. Words that only were put among the repetitions do not count. */
+export const countCard = () => save(CARDS_KEY, addAnswers(load<Days>(CARDS_KEY, {}, isDays), Date.now(), 1));
 
 /** Fills in the days before the time was measured. Saved, since the traces disappear as the words are repeated. */
 export function fillOldTime() {

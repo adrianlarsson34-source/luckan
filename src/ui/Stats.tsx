@@ -225,7 +225,7 @@ function MekStats({ progress, items, practise }: { progress: Progress; items: Me
             <ul className="exams">
               {progress.exams.slice(-8).reverse().map((exam) => (
                 <li key={exam.at}>
-                  <span>Provpass {exam.exam}, {new Date(exam.at).toLocaleDateString("sv-SE", { day: "numeric", month: "short" })}</span>
+                  <span>MEK-pass {exam.exam}, {new Date(exam.at).toLocaleDateString("sv-SE", { day: "numeric", month: "short" })}</span>
                   <strong>{exam.score} av 10</strong>
                 </li>
               ))}

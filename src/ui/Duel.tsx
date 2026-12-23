@@ -13,6 +13,7 @@ import { clock } from "./session.ts";
 import { ADDRESS, share } from "./share.ts";
 import { play } from "./sound.ts";
 import { Countdown } from "./Timer.tsx";
+import { countAnswers } from "./days.ts";
 import { isDeck, load, MEMORY_KEY, useStored, WORD_RESULTS_KEY } from "./store.ts";
 
 const MOST_KEPT = 30;
@@ -401,6 +402,7 @@ export function Duel({ code, words, bank, seen, onAnswers }: {
 
     const asked = questions.words.map((word, i) => ({ word: word.word, retired: word.retired, right: right[i]!, answered: now.picks[i] !== null }));
     setResults((before) => asked.reduce((results, one) => (one.answered ? { ...results, [one.word]: { first: results[one.word]?.first ?? one.right, last: one.right } } : results), before));
+    countAnswers(asked.filter(({ answered }) => answered).length);
     // A missed word goes straight into the repetition, unless it has been taken out of practice since the link was made.
     setDeck((before) => asked.reduce((deck, one) => (one.right || one.retired ? deck : review(deck, one.word, Rating.Again, Date.now())), before));
     onAnswers(questions.items.flatMap((item, i) => (now.picks[WORDS + i] === null ? [] : [{ item, right: right[WORDS + i]! }])));
@@ -460,7 +462,7 @@ export function Duel({ code, words, bank, seen, onAnswers }: {
         title={code ? "Länken fungerar inte" : "Tävla mot en kompis"}
         lead={code
           ? "Den är inte hel, eller så finns frågorna inte längre. Be din kompis skicka den igen, eller starta en egen utmaning."
-          : "Spela först själv och skicka sedan en länk. Kompisen får samma 20 frågor, och efteråt ser ni vem som vann. Ingen behöver logga in."}
+          : "Spela själv och skicka sedan länken. Kompisen får samma 20 frågor. Ingen behöver logga in."}
         action="Starta"
         name={name}
         begin={(given) => begin(newKey(words, bank, seen), [], given)}

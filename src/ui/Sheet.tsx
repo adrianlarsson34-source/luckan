@@ -85,7 +85,8 @@ export function Sheet(props: {
   const answered = session.picks.filter((value) => value !== null).length;
   const firstOpen = session.picks.indexOf(null);
 
-  const words = useMemo(() => glossaryOf(session.items), [session.items]);
+  // The missed ones first, since only the first words get a place in the pile.
+  const words = useMemo(() => glossaryOf(session.items.toSorted((a, b) => Number(isRight(session, session.items.indexOf(a))) - Number(isRight(session, session.items.indexOf(b))))), [session.items, complete]);
   const result = useRef<HTMLDivElement>(null);
   const page = useStep<HTMLElement>(i);
   const onward = useRef<HTMLButtonElement>(null);

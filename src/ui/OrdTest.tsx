@@ -46,6 +46,8 @@ export function OrdTest({ words }: { words: Word[] }) {
     if (!correct) setDeck((before) => review(before, item.word, Rating.Again, Date.now()));
     onward.current?.focus({ preventScroll: true });
   };
+  // The missed ones first, since only the first words get a place in the pile.
+  const pile = useMemo(() => asked.toSorted((a, b) => Number(right(asked.indexOf(a))) - Number(right(asked.indexOf(b)))), [round]);
   const next = () => {
     if (!last) setAt(at + 1);
     else if (complete) result.current?.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "start" });
@@ -123,7 +125,7 @@ export function OrdTest({ words }: { words: Word[] }) {
             <Score
               right={asked.filter((_, i) => right(i)).length}
               total={asked.length}
-              cards={asked}
+              cards={pile}
               detail={asked.every((_, i) => right(i)) ? "Full pott!" : "Orden du missade kommer tillbaka när du repeterar."}
               again={again}
               againLabel="Nytt ordtest"

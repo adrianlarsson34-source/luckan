@@ -12,6 +12,7 @@ export const SYNCED = [
   "luckan.daily",
   "luckan.dagar",
   "luckan.tid",
+  "luckan.kort",
   "luckan.utveckling",
   "luckan.duels",
   "luckan.filter",
@@ -116,7 +117,8 @@ export function merge(key: SyncedKey, ours: unknown, theirs: unknown): unknown {
     case "luckan.engelska":
       return { ...(theirs as WordResults), ...(ours as WordResults) };
     case "luckan.dagar":
-    case "luckan.tid": {
+    case "luckan.tid":
+    case "luckan.kort": {
       const [a, b] = [ours as Days, theirs as Days];
       return Object.fromEntries([...new Set([...Object.keys(a), ...Object.keys(b)])].map((day) => [day, Math.max(a[day] ?? 0, b[day] ?? 0)]));
     }

@@ -9,7 +9,7 @@ import { play } from "./sound.ts";
 import { isDeck, MEMORY_KEY, useStored, type Progress } from "./store.ts";
 import { ExamDay, PacePicker, useExam, usePace } from "./ExamDay.tsx";
 import { Example } from "./Example.tsx";
-import { countAnswers } from "./days.ts";
+import { countAnswers, countCard } from "./days.ts";
 import { Missed } from "./Missed.tsx";
 import { BuiltOf } from "./Parts.tsx";
 import { Synonyms } from "./Synonyms.tsx";
@@ -141,6 +141,7 @@ export function Cards({ cards, items, answers }: { cards: Card[]; /** The MEK qu
     // Saved at once, in case the visitor leaves while the card is still moving.
     setDeck((before) => review(before, card.word, grade, now, exam));
     countAnswers();
+    countCard();
     await gone;
     play(grade === Rating.Again ? "wrong" : "right");
     const first = !(card.word in recalled);
@@ -324,7 +325,7 @@ export function Cards({ cards, items, answers }: { cards: Card[]; /** The MEK qu
       ) : queue.length ? (
         <div className="paper">
           <h2 className="big">{lapDone.length} ord klara</h2>
-          <p>{right === lapDone.length ? "Du mindes alla direkt." : right ? `Du mindes ${right} direkt. De andra kommer tillbaka om ungefär en timme.` : "De kommer tillbaka om ungefär en timme, så att de fastnar."}</p>
+          <p>{right === lapDone.length ? "Du mindes alla direkt." : right ? `Du mindes ${right} direkt.` : "De var svåra, men de kommer tillbaka tills de sitter."}</p>
           <p>{queue.length} ord till väntar i dag. Du kan ta dem nu eller senare.</p>
           <div className="go">
             <button type="button" className="main" ref={onward} onClick={() => nextLap(LAP)}>Ta {Math.min(LAP, queue.length)} till</button>
