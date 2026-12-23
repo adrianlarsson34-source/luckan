@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import { daily } from "virtual:front";
 import { dayNumber } from "../core/daily.ts";
 import { addSeen, type Deck } from "../core/memory.ts";
@@ -41,11 +41,21 @@ export function DailyWord() {
   );
 }
 
+/** The day whose word has been opened, so that it stops calling for attention. */
+const SEEN_KEY = "luckan-dagens-ord";
+const seenToday = () => { try { return sessionStorage.getItem(SEEN_KEY) === String(dayNumber(new Date())); } catch { return false; } };
+
 /** The word of the day in the menu, where there is room for it. Elsewhere it stands on the start page. */
 export function DayWordMenu() {
   const [open, setOpen] = useState(false);
   const [{ word }] = useState(today);
+  const [seen, setSeen] = useState(seenToday);
   const box = useRef<HTMLDivElement>(null);
+  const press = () => {
+    setOpen(!open);
+    setSeen(true);
+    try { sessionStorage.setItem(SEEN_KEY, String(dayNumber(new Date()))); } catch { /* It may be called for again. */ }
+  };
   useEffect(() => {
     if (!open) return;
     const close = (event: Event) => { if (event.type === "hashchange" || !box.current!.contains(event.target as Node)) setOpen(false); };
@@ -54,8 +64,8 @@ export function DayWordMenu() {
     return () => { for (const kind of kinds) removeEventListener(kind, close); };
   }, [open]);
   return (
-    <div ref={box} className="word-menu" onKeyDown={(event) => { if (event.key === "Escape") { setOpen(false); box.current!.querySelector("button")!.focus(); } }}>
-      <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}>Dagens ord <b>{word}</b></button>
+    <div ref={box} className={seen ? "word-menu" : "word-menu lively"} onKeyDown={(event) => { if (event.key === "Escape") { setOpen(false); box.current!.querySelector("button")!.focus(); } }}>
+      <button type="button" aria-expanded={open} onClick={press}>Dagens ord <b><span className="sr">{word}</span><span aria-hidden="true">{[...word].map((letter, i) => <i key={i} style={{ "--i": i } as CSSProperties}>{letter === " " ? "\u00a0" : letter}</i>)}</span></b></button>
       {open && <div className="word-panel"><DailyWord /></div>}
     </div>
   );

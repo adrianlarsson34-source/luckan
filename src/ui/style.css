@@ -99,6 +99,16 @@ button:disabled { cursor: default; }
 .word-menu > button b { margin-left: 4px; font-weight: 600; color: var(--ink); }
 .word-menu > button[aria-expanded="true"] { background: var(--tint); }
 @media (hover: hover) { .word-menu > button:hover b { text-decoration: underline; text-decoration-color: var(--sun); text-decoration-thickness: 2px; text-underline-offset: 5px; } }
+.word-menu i { display: inline-block; font-style: normal; }
+/* Until it has been opened: an orange tile where the letters land one by one, and hop again a few times. */
+.word-menu.lively > button { padding-right: 6px; }
+.word-menu.lively b { display: inline-block; margin-left: 8px; padding: 5px 12px; border-radius: var(--r); background: var(--sun); color: var(--on-sun); font-size: 18px; animation: tile 0.5s 0.5s both cubic-bezier(0.3, 1.5, 0.5, 1); }
+.word-menu.lively i { animation: land 0.45s calc(0.75s + var(--i) * 0.06s) both cubic-bezier(0.3, 1.6, 0.5, 1), hop 7s calc(4s + var(--i) * 0.07s) 4; }
+.word-menu.lively > button:hover b { text-decoration: none; }
+@keyframes tile { from { opacity: 0; transform: scale(0.6) rotate(-5deg); } }
+@keyframes land { from { opacity: 0; transform: translateY(-24px) rotate(-14deg); } }
+@keyframes hop { 0%, 9%, 100% { transform: none; } 4% { transform: translateY(-7px) rotate(-6deg); } }
+@media (prefers-reduced-motion: reduce) { .word-menu.lively :is(b, i) { animation: none; } }
 .word-panel { position: absolute; z-index: 30; top: calc(100% + 4px); left: 50%; width: 380px; margin-left: -190px; padding: 24px; border: 1px solid var(--hair); border-radius: var(--r); background: var(--card); color: var(--ink); animation: unfold 0.18s ease both; }
 .word-panel h2 { display: none; }
 .word-panel .word { font-size: 40px; }

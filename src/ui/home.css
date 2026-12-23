@@ -7,7 +7,7 @@
 .home h3 { font-weight: 500; font-size: clamp(23px, 2vw, 30px); letter-spacing: -0.025em; }
 .home .lead { margin: 22px 0 28px; font-size: clamp(17px, 1.4vw, 20px); max-width: 27em; }
 .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 5vw; align-items: center; }
-.tall { display: grid; align-items: center; min-height: min(100svh, 900px); padding-block: 90px; scroll-margin-top: 60px; }
+.tall { display: grid; align-items: center; min-height: min(76svh, 700px); padding-block: 44px; scroll-margin-top: 60px; }
 .slot { position: relative; height: min(62vh, 600px); display: grid; place-items: center; }
 
 /* The words that the beads draw. They are read aloud, but only seen where the beads cannot be drawn. */
@@ -17,7 +17,7 @@
 .no-beads .slot:empty { display: none; }
 .huge { font: 500 clamp(76px, 17vw, 270px)/1.05 var(--head); letter-spacing: -0.045em; padding-bottom: 0.12em; white-space: nowrap; text-align: center; overflow: clip; }
 
-.globe-top { display: grid; grid-template-rows: 1fr auto; min-height: calc(100svh - 74px); padding-bottom: 28px; }
+.globe-top { display: grid; grid-template-rows: 1fr auto; min-height: calc(100svh - 74px); padding-bottom: 20px; }
 .globe-top .two { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); }
 .globe-side { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 14px; height: 100%; }
 /* Sideways the finger turns the globe, up and down it scrolls the page. */
@@ -111,7 +111,7 @@
 .leaders form div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
 .leaders .own { display: flex; gap: 20px; }
 .leaders .remark { width: 100%; margin: 0; text-align: left; }
-.ending { display: grid; justify-items: center; gap: 22px; padding-block: 60px 90px; }
+.ending { display: grid; justify-items: center; gap: 22px; padding-block: 40px 70px; }
 .ending .huge { width: 100%; font-size: clamp(92px, 25vw, 400px); line-height: 1; }
 .ending .lead { max-width: 34ch; margin: 0; text-align: center; }
 .ending .main { justify-self: center; min-height: 58px; padding: 0 34px; font-size: 19px; }
@@ -161,7 +161,7 @@ body:has(.intro) :is(.top, .foot) { display: none; }
   .home h1 { font-size: clamp(36px, 10.4vw, 64px); }
   .home .lead { margin: 12px 0 16px; }
   .what { margin-bottom: 8px; }
-  .tall { min-height: 0; padding-block: 60px; }
+  .tall { min-height: 0; padding-block: 40px; }
   .until .slot { height: 170px; }
   .agenda { margin-top: 26px; }
   .agenda li a { min-height: 74px; }

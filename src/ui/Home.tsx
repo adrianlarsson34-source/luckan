@@ -234,12 +234,11 @@ function Page({ bank, progress, resume, theme, from }: { bank: MekItem[]; progre
     <div ref={page} className={`home${plain ? " no-beads" : ""}${from ? " arriving" : ""}`}>
       <canvas ref={canvas} className="beads" aria-hidden="true" />
       <Top agenda={agenda} resume={resume} beads={beads} />
-      {fresh && <Free />}
+      <Free />
+      <Daily />
       {fresh && <Try item={item} beads={beads} />}
       {SYNC && <Leaders onChange={beads?.refresh} />}
-      <Daily />
       {!fresh && <HomeScreen />}
-      {!fresh && <Free />}
       <section className="ending wrap">
         <p className="huge" data-beads="text" data-text="Axiom"><span className="plain-text">Axiom</span></p>
         <p className="lead">Ett axiom är något man utgår från. Vårt är att utbildning inte ska vara en klassfråga.</p>
