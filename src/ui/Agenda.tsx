@@ -66,7 +66,7 @@ export function useAgenda(progress: Progress) {
   ];
   const [weakest, other] = parts.filter(({ tries }) => tries.total >= ENOUGH).toSorted((a, b) => a.tries.right / a.tries.total - b.tries.right / b.tries.total);
   const tasks = [
-    { name: `Repetera ${LAP} ord`, href: "#ordkort", done: asked >= LAP, text: asked >= LAP ? `${asked} kort i dag${due ? `, ${due} väntar` : ""}` : due ? `${due} ord väntar på dig` : `${asked} av ${LAP} klara` },
+    { name: `Svara på ${LAP} ordkort`, href: "#ordkort", done: asked >= LAP, text: asked >= LAP ? `${asked} kort i dag${due ? `, ${due} väntar` : ""}` : due ? `${due} ord väntar på dig` : `${asked} av ${LAP} svarade` },
     { name: "Lös dagens lucka", href: "#dagens", done: dailyDone(), text: dailyDone() ? "En ny kommer vid midnatt" : "En uppgift, samma för alla" },
     { name: `Öva i ${MINUTES} minuter`, href: weakest && other ? weakest.href : "#mek", done: minutes >= MINUTES, text: minutes >= MINUTES ? `${minutes} minuter i dag` : `${minutes} av ${MINUTES}. ${weakest && other ? `Mest att vinna på ${weakest.name}` : "Välj vad du vill öva på"}` },
   ];

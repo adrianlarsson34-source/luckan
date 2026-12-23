@@ -227,8 +227,8 @@ function Player({ run, tasks, exam, set, answer, finish, leave, onward, result }
           {tasks.map((other, at) => {
             if (other.part !== task.part) return null;
             const known = exam ? done : run.picks[at] !== null;
-            const state = known ? (right(at) ? "right" : "wrong") : run.picks[at] === null ? "" : "given";
-            const label = { right: "rätt", wrong: run.picks[at] === null ? "obesvarad" : "fel", given: "besvarad", "": "obesvarad" }[state];
+            const state = known ? (right(at) ? "right" : run.picks[at] === null ? "skipped" : "wrong") : run.picks[at] === null ? "" : "given";
+            const label = { right: "rätt", wrong: "fel", skipped: "obesvarad", given: "besvarad", "": "obesvarad" }[state];
             return <button key={other.id} type="button" className={state} aria-current={at === i ? "step" : undefined} aria-label={`Uppgift ${at + 1}, ${label}`} onClick={() => go(at)}>{at + 1}</button>;
           })}
         </div>

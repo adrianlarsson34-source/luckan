@@ -43,8 +43,8 @@ export function Weekly({ kind }: { kind?: Kind }) {
       <Bars rows={weeks} />
       <p>
         {change === null ? "Räknat på frågor du såg för första gången. När du har övat i två veckor kan du jämföra dem här." :
-          change > 0 ? `Upp ${change} procentenheter jämfört med ${before!.name}. Räknat på frågor du såg för första gången.` :
-          change < 0 ? `Ner ${-change} procentenheter jämfört med ${before!.name}. Det svänger ofta, särskilt med få svar.` :
+          change > 0 ? `Upp ${change} ${change === 1 ? "procentenhet" : "procentenheter"} jämfört med ${before!.name}. Räknat på frågor du såg för första gången.` :
+          change < 0 ? `Ner ${-change} ${change === -1 ? "procentenhet" : "procentenheter"} jämfört med ${before!.name}. Det svänger ofta, särskilt med få svar.` :
           `Samma andel rätt som ${before!.name}. Räknat på frågor du såg för första gången.`}
       </p>
     </div>

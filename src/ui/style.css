@@ -712,6 +712,8 @@ html:has(.queue[open]) { overflow: hidden; }
 body:has(.timed) .dock, body:has(.card.running) .dock { display: none; }
 .outcome { position: relative; z-index: 5; display: grid; gap: 18px; scroll-margin-top: 90px; }
 @media (max-width: 760px) { .outcome { scroll-margin-top: 20px; } }
+/* As tall as the window, so that every sentence and the result end up at the same height. */
+@media (max-width: 760px) { .page > .pair { min-height: calc(100svh - 8px); align-content: start; } }
 .outcome .verdict .big { display: block; font: 700 34px/1.2 var(--head); letter-spacing: -0.03em; }
 .glosses { display: grid; justify-items: start; gap: 18px; margin-top: 10px; }
 .glosses h2 { font-size: 24px; }
@@ -730,6 +732,8 @@ body:has(.timed) .dock, body:has(.card.running) .dock { display: none; }
 .numbers .given { background: var(--chosen); border-color: var(--act); }
 .numbers .right { background: var(--right); border-color: var(--right); color: var(--card); }
 .numbers .wrong { background: var(--wrong); border-color: var(--wrong); color: var(--card); }
+/* Never answered, which is not the same as wrong. */
+.numbers .skipped { background: var(--card); border: 2px dashed var(--wrong); color: var(--wrong); }
 .numbers [aria-current] { outline: 3px solid var(--ink); outline-offset: -3px; }
 .by-part { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-top: 14px; font-size: 18px; }
 .by-part ~ p { margin-top: 12px; }
@@ -782,6 +786,15 @@ body .pass:has(> .level) .paper:not(:has(.read)) > footer { position: static; }
   body:has(.card.running) .paper > footer::before { bottom: -12px; }
   .card.running > header { padding-block: 4px; }
 }
+/* The strokes above a question stay in view below the menu, and so do the numbers in a whole test. */
+@media (min-width: 761px) {
+  .desk > .track ~ article { scroll-margin-top: 122px; }
+  .desk > .track ~ .paper { min-height: calc(100svh - 138px); }
+  .desk > .pass-bar:not(.timed) ~ article { scroll-margin-top: 142px; }
+  .desk > .pass-bar:not(.timed) ~ .paper { min-height: calc(100svh - 158px); }
+  .page > .pair { scroll-margin-top: 90px; }
+}
+@media (min-width: 761px) and (min-height: 800px) { .desk > .pass-bar:not(.timed) ~ article { scroll-margin-top: 216px; } }
 /* On a laptop the whole question should fit between the menu and the buttons. */
 @media (min-width: 761px) and (max-height: 860px) {
   .desk.solo > .paper { gap: 16px; padding-block: 0; }
@@ -792,6 +805,10 @@ body .pass:has(> .level) .paper:not(:has(.read)) > footer { position: static; }
   .desk.solo .why { padding-block: 5px 0; }
   .page:has(> .desk.solo) { padding-top: 14px; gap: 14px; }
   .page:has(> .desk.solo) h1 { font-size: 32px; }
+  body:has(.card.running) .tabs { display: none; }
+  .desk:not(.solo) > .paper { gap: 18px; padding-block: 20px 0; }
+  .desk:not(.solo) .passage { font-size: clamp(20px, 3.5vh, 29px); }
+  .desk:not(.solo) .option { min-height: 52px; padding-block: 6px; }
   .hub { gap: 14px; }
   .choice-card { padding-block: 20px; }
   .choice-card .art { height: 96px; font-size: 96px; }

@@ -326,7 +326,7 @@ export function Cards({ cards, items, answers }: { cards: Card[]; /** The MEK qu
         <div className="paper">
           <h2 className="big">{lapDone.length} ord klara</h2>
           <p>{right === lapDone.length ? "Du mindes alla direkt." : right ? `Du mindes ${right} direkt.` : "De var svåra, men de kommer tillbaka tills de sitter."}</p>
-          <p>{queue.length} ord till väntar i dag. Du kan ta dem nu eller senare.</p>
+          <p>{queue.length} ord till ligger i dagens hög, dagens nya inräknade. Du kan ta dem nu eller senare.</p>
           <div className="go">
             <button type="button" className="main" ref={onward} onClick={() => nextLap(LAP)}>Ta {Math.min(LAP, queue.length)} till</button>
             {queue.length > LAP && <button type="button" className="quiet" onClick={() => nextLap(Infinity)}>Ta alla {queue.length}</button>}

@@ -143,7 +143,7 @@ export function Stats({ progress, items, words, practise, reset }: {
       )}
       {part === "las" && <Level name="svensk läsförståelse" tries={las} unit="frågor" one="fråga" href="#las" start="Läs en svensk text" />}
       {part === "elf" && <Level name="engelsk läsförståelse" tries={elf} unit="frågor" one="fråga" href="#elf" start="Läs en engelsk text" />}
-      {(part === "las" || part === "elf") && <Weekly key={part} kind={part} />}
+      {(part === "las" || part === "elf") && <Weekly key={`week-${part}`} kind={part} />}
       {(part === "las" || part === "elf") && <Suspense><ReadingStats part={part} results={reading} /></Suspense>}
       {part === "hela" && <Scale />}
       {part === "hela" && <Why title="Varför räknas bara ditt första svar?" part="poang">Annars skulle nivån stiga när du gör om samma uppgifter. Nu visar den hur du klarar uppgifter du inte har sett förut, som på provet.</Why>}
@@ -152,7 +152,7 @@ export function Stats({ progress, items, words, practise, reset }: {
       )}
       {part === "mek" && mek.total > 0 && <Reset key="mek" what="MEK-statistiken" onReset={reset} />}
       {(part === "las" || part === "elf") && { las, elf }[part].total > 0 && (
-        <Reset key={part} what={part === "las" ? "läsförståelsen" : "ELF"} onReset={() => setReading((before) => Object.fromEntries(Object.entries(before).filter(([id]) => !id.startsWith(part[0]!))))} />
+        <Reset key={`reset-${part}`} what={part === "las" ? "läsförståelsen" : "ELF"} onReset={() => setReading((before) => Object.fromEntries(Object.entries(before).filter(([id]) => !id.startsWith(part[0]!))))} />
       )}
       {part === "hela" && (SYNC ? <Kept /> : <Copy />)}
     </section>

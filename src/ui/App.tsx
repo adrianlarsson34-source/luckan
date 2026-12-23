@@ -3,6 +3,7 @@ import { flushSync } from "react-dom";
 import { decimal, estimate } from "../core/scale.ts";
 import { buildExams, gapCount } from "../core/exam.ts";
 import { dueWords, type Deck } from "../core/memory.ts";
+import { wentBack } from "./back.ts";
 import { Broken } from "./Broken.tsx";
 import { countAnswers, useStudyTime } from "./days.ts";
 import { lapName } from "../core/queue.ts";
@@ -281,7 +282,7 @@ export function App() {
 
   // Whoever comes back wants new questions, not the round that was finished last time.
   useLayoutEffect(() => {
-    if (view === "trana" && practice && isComplete(practice)) newRound(filter);
+    if (view === "trana" && practice && isComplete(practice) && !wentBack()) newRound(filter);
   }, [view]);
 
   const answered = (item: MekItem, right: boolean) => {
@@ -299,7 +300,7 @@ export function App() {
   const missed = useMemo(() => [...BANK, ...progress.mine].filter(({ id }) => progress.answers[id]?.last === false), [progress]);
   useLayoutEffect(() => {
     if (location.hash !== AGAIN) return;
-    history.replaceState(null, "", "#trana");
+    history.replaceState(history.state, "", "#trana");
     if (missed.length) practise(missed);
     // Only on the way in. A question that is answered right now leaves the list, but stays in the round.
   }, [view]);

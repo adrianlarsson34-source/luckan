@@ -128,7 +128,7 @@ export function ExamDay({ words }: { words: readonly Card[] }) {
           <p>
             {decimal(aim)} krävde minst {neededFor(aim)} rätt av {VERBAL.questions} på verbala delen {VERBAL.name}.{" "}
             {suggested === words.length ? "Då har du råd med högst några få fel, så vi föreslår alla ord." : `Vi föreslår ${count(suggested)} ord.`}{" "}
-            {time && left > 0 && `Det blir ungefär ${count(needed)} nya ord om dagen fram till provet. `}
+            {time && left > 0 && `Med det målet blir det ungefär ${count(needed)} nya ord om dagen fram till provet${level || needed === pace ? "" : `, i stället för ${pace}`}. `}
             Det är vår uppskattning och inget löfte. Orden som har kommit på riktiga prov kommer först.
           </p>
           <button type="button" className="main" onClick={() => { setGoal((before) => ({ ...before, level: aim })); setEditing(false); }}>{level ? "Klar" : "Sätt målet"}</button>
