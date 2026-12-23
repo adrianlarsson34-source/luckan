@@ -10,7 +10,7 @@ export function Row({ active, row }: { active: Days; row: number }) {
   const week = NAMES.map((name, i) => ({ name, done: Boolean(active[dayKey(new Date(now.getFullYear(), now.getMonth(), now.getDate() + i - today, 12).getTime())]) }));
   const longest = longestRow(active);
   const text = week[today]!.done
-    ? row === 1 ? "Första dagen är klar. Kom tillbaka i morgon." : `Dagen är klar. Fortsätt i morgon, så blir det ${row + 1}.`
+    ? row === 1 ? "Bra start. Kom tillbaka i morgon, så blir det 2." : `Du har övat i dag. Kom tillbaka i morgon, så blir det ${row + 1}.`
     : row ? `Öva i dag, så blir det ${row + 1}.` : `Börja om i dag.${longest > 1 ? ` Din längsta svit är ${longest} dagar.` : ""}`;
   return (
     <a className="week-row" href="#start/i-dag">
