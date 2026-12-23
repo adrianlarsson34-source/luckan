@@ -1,0 +1,76 @@
+import { useEffect, useState, type FormEvent } from "react";
+import { LISTED, LONGEST_NAME, SHOWN, type BoardAnswer } from "../core/board.ts";
+import { durationText } from "../core/days.ts";
+import { ask } from "./sync.ts";
+
+const PROBLEMS: Record<string, string> = {
+  taken: "Namnet är upptaget. Välj ett annat.",
+  name: `Det namnet går inte att använda. Välj ett med 2 till ${LONGEST_NAME} bokstäver eller siffror.`,
+  no_box: "Gör en övning först, så kan du vara med.",
+};
+
+/** Those who have practised most this week. Nobody is shown without having chosen it. */
+export function Leaders() {
+  const [board, setBoard] = useState<BoardAnswer | null>(null);
+  const [all, setAll] = useState(false);
+  const [naming, setNaming] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [problem, setProblem] = useState<string | null>(null);
+  useEffect(() => {
+    let here = true;
+    void ask<BoardAnswer>("board", {}).then((answer) => { if (here && "top" in answer) setBoard(answer); });
+    return () => { here = false; };
+  }, []);
+  // Without a connection there is nothing to show.
+  if (!board) return null;
+  const { top, me } = board;
+
+  const send = async (body: { join: string } | { leave: true }) => {
+    setBusy(true);
+    setProblem(null);
+    const answer = await ask<BoardAnswer>("board", body, true);
+    setBusy(false);
+    if (!("top" in answer)) return setProblem(PROBLEMS[answer.error ?? ""] ?? "Det gick inte just nu. Försök igen om en stund.");
+    setBoard(answer);
+    setNaming(false);
+  };
+  const join = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    void send({ join: String(new FormData(event.currentTarget).get("nick")) });
+  };
+  const shown = top.slice(0, all ? LISTED : SHOWN);
+  const outside = me && (me.place === null || me.place > shown.length);
+  return (
+    <section className="leaders" aria-labelledby="leaders">
+      <header>
+        <h2 id="leaders">Pluggat mest i veckan</h2>
+        <p>Listan börjar om varje måndag.</p>
+      </header>
+      {top.length > 0 ? (
+        <ol>
+          {shown.map(({ name, seconds }, i) => (
+            <li key={name} className={name === me?.name ? "mine" : undefined}><i>{i + 1}</i><b>{name}</b><span>{durationText(seconds)}</span></li>
+          ))}
+          {outside && <li className="mine"><i>{me.place ?? "–"}</i><b>{me.name}</b><span>{durationText(me.seconds)}</span></li>}
+        </ol>
+      ) : <p>{me ? "Ingen har pluggat än den här veckan. Bli den första." : "Ingen är med än den här veckan. Bli den första."}</p>}
+      {top.length > SHOWN && <button type="button" className="quiet" aria-expanded={all} onClick={() => setAll(!all)}>{all ? "Visa färre" : "Visa fler"}</button>}
+      {!me || naming ? (
+        <form onSubmit={join}>
+          <label htmlFor="nick">Ditt användarnamn på listan</label>
+          <div>
+            <input id="nick" name="nick" defaultValue={me?.name} minLength={2} maxLength={LONGEST_NAME} required autoComplete="off" spellCheck={false} />
+            <button type="submit" className="main" disabled={busy}>{me ? "Byt namn" : "Var med"}</button>
+          </div>
+          <p>Alla kan se namnet och hur länge du har pluggat i veckan. Använd inte ditt riktiga namn om du inte vill synas.</p>
+        </form>
+      ) : (
+        <p className="own">
+          <button type="button" className="plain" onClick={() => { setNaming(true); setProblem(null); }}>Byt namn</button>
+          <button type="button" className="plain" disabled={busy} onClick={() => void send({ leave: true })}>Lämna listan</button>
+        </p>
+      )}
+      {problem && <p role="alert">{problem}</p>}
+    </section>
+  );
+}

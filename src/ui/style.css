@@ -1254,3 +1254,30 @@ ul.advice li::before { content: ""; position: absolute; left: 0; top: 9px; width
 .misses li small { color: var(--soft); font-size: 15px; }
 .to-misses { justify-self: start; display: flex; align-items: center; min-height: 44px; color: inherit; font-weight: 600; text-underline-offset: 4px; }
 @media (max-width: 560px) { .week-parts li { grid-template-columns: 4em minmax(0, 1fr); } .week-parts small { grid-column: 1 / -1; } }
+
+.choice .hint { grid-column: 1 / -1; color: var(--soft); }
+
+/* Those who have practised most this week. */
+.leaders { width: calc(100% - 2 * var(--gutter)); max-width: 1160px; margin: clamp(20px, 3vw, 36px) auto 0; padding: clamp(20px, 3vw, 32px); border-radius: 24px; background: var(--card); box-shadow: var(--lift); display: grid; gap: 16px; justify-items: start; }
+.leaders header { width: 100%; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 20px; }
+.leaders h2 { font-size: clamp(26px, 3vw, 34px); letter-spacing: -0.02em; }
+.leaders header p, .leaders form p { color: var(--soft); }
+.leaders ol { width: 100%; display: grid; gap: 6px; }
+.leaders li { display: grid; grid-template-columns: 2em minmax(0, 1fr) auto; align-items: baseline; gap: 10px; min-height: 48px; padding: 11px 16px; border-radius: 14px; background: var(--ground); }
+.leaders li i { font: 700 20px/1.2 var(--head); }
+.leaders li b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.leaders li span { font-variant-numeric: tabular-nums; }
+.leaders li.mine { background: var(--sun); color: var(--on-sun); }
+.leaders form { width: 100%; max-width: 560px; display: grid; gap: 8px; }
+.leaders label { font-weight: 600; }
+.leaders form div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+.leaders .own { display: flex; gap: 20px; }
+
+/* Errors and ideas from visitors, under every exercise. */
+.remark { width: calc(100% - 2 * var(--gutter)); max-width: 640px; margin: 0 auto 32px; }
+p.remark { text-align: center; }
+form.remark { padding: 20px; border-radius: 22px; background: var(--card); box-shadow: var(--lift); display: grid; gap: 10px; }
+.remark label { font-weight: 600; }
+.remark textarea { width: 100%; padding: 12px 14px; border: 1.5px solid var(--hair); border-radius: 12px; background: var(--ground); color: inherit; font: 16px/1.45 var(--sans); resize: vertical; }
+form.remark > p { color: var(--soft); }
+.remark div { display: flex; gap: 8px; }

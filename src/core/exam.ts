@@ -12,11 +12,11 @@ export const FIRST_TESTS = 27;
 
 export const gapCount = (item: MekItem) => item.options[0]?.words.length ?? 0;
 
-/** Takes questions in order of preference, with the gaps the exam has as long as there are any. */
-export function likeExam(ranked: readonly MekItem[], count: number): MekItem[] {
+/** Takes questions in order of preference, with the gaps the exam has as long as there are any. `from` is how many the test already has. */
+export function likeExam(ranked: readonly MekItem[], count: number, from = 0): MekItem[] {
   const left = [...ranked];
   return Array.from({ length: Math.min(count, left.length) }, (_, i) => {
-    const at = left.findIndex((item) => gapCount(item) === EXAM_PATTERN[i % EXAM_PATTERN.length]);
+    const at = left.findIndex((item) => gapCount(item) === EXAM_PATTERN[(from + i) % EXAM_PATTERN.length]);
     return left.splice(Math.max(0, at), 1)[0]!;
   });
 }

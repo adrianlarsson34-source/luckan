@@ -1,7 +1,10 @@
+import { tidyName, tidyRemark, weekSeconds } from "../src/core/board.ts";
 import type { SyncAnswer } from "../src/core/sync.ts";
 import { periodsOf, swedishDay } from "../src/core/visits.ts";
-import { type Count, type Env, inEurope, isSyncRequest } from "./objects.ts";
+import type { Remark } from "./board.ts";
+import { type Count, digest, type Env, inEurope, isSyncRequest } from "./objects.ts";
 
+export { Board, Inbox } from "./board.ts";
 export { Account, Box, Tally } from "./objects.ts";
 
 const COOKIE = "__Host-luckan";
@@ -21,6 +24,14 @@ const accountNamed = (env: Env, name: string) => {
 };
 const tally = (env: Env) => {
   const eu = inEurope(env, env.TALLY);
+  return eu.get(eu.idFromName("all"));
+};
+const board = (env: Env) => {
+  const eu = inEurope(env, env.BOARD);
+  return eu.get(eu.idFromName("all"));
+};
+const inbox = (env: Env) => {
+  const eu = inEurope(env, env.INBOX);
   return eu.get(eu.idFromName("all"));
 };
 const boxWith = (env: Env, id: string) => {
@@ -52,8 +63,67 @@ async function sync(request: Request, env: Env, ctx: ExecutionContext, body: unk
     who = await newBox(env);
     result = (await boxWith(env, who.id).sync(who.key, body))!;
   }
+  if (body.changed["luckan.tid"]) ctx.waitUntil(count(env, who!.id));
   if (result.visit) ctx.waitUntil(tally(env).add(result.visit));
   return answer(result.answer, 200, setCookie(who!.cookie));
+}
+
+/** Tells the board how long someone has practised this week. */
+const count = async (env: Env, id: string) => board(env).report(id, weekSeconds(await boxWith(env, id).times(), swedishDay(Date.now())));
+
+/** The board, after joining, changing name or leaving if that was asked for. */
+async function leaders(request: Request, env: Env, body: unknown): Promise<Response> {
+  const asked = (body ?? {}) as { join?: unknown; leave?: unknown };
+  const who = visitor(request);
+  // Only someone with the right key may act for a box.
+  const known = who && (asked.join !== undefined || asked.leave) ? (await boxWith(env, who.id).accountOf(who.key)) !== undefined : false;
+  if (asked.join !== undefined) {
+    if (!who || !known) return refuse("no_box", 409);
+    const name = tidyName(asked.join);
+    if (!name) return refuse("name");
+    if (!(await board(env).join(who.id, name))) return refuse("taken", 409);
+    await count(env, who.id);
+  } else if (asked.leave && who && known) await board(env).leave(who.id);
+  return answer(await board(env).read(who?.id ?? null));
+}
+
+async function remark(request: Request, env: Env, body: unknown): Promise<Response> {
+  const tidy = tidyRemark(body);
+  if (!tidy) return refuse("invalid");
+  const from = await digest(request.headers.get("cf-connecting-ip") ?? "");
+  return (await inbox(env).add(from, tidy.text, tidy.page)) ? answer({}) : refuse("full", 429);
+}
+
+const escaped = (text: string) => text.replace(/[&<>"]/g, (sign) => `&#${sign.charCodeAt(0)};`);
+const STYLE = "body{font:18px/1.5 system-ui;margin:40px auto;max-width:640px;padding:0 20px;color:#16312a;background:#f6f3ea}li{list-style:none;padding:16px 0;border-top:1px solid #0002}ul{padding:0}p{margin:0 0 6px;white-space:pre-wrap;overflow-wrap:anywhere}small{color:#53635c;display:block}button,input{font:inherit;padding:6px 14px}";
+
+/** What visitors have written, and a way to take away a name from the board. Asks for the password from the settings of the server. */
+async function remarks(request: Request, env: Env): Promise<Response> {
+  const locked = () => new Response("Fel lösenord.", { status: 401, headers: { "www-authenticate": 'Basic realm="Luckan"', "content-type": "text/plain; charset=utf-8" } });
+  const [, given] = /^Basic (.+)$/.exec(request.headers.get("authorization") ?? "") ?? [];
+  if (!env.INBOX_PASSWORD) return refuse("not_found", 404);
+  if (!given) return locked();
+  let password = "";
+  try {
+    password = atob(given).split(":").slice(1).join(":");
+  } catch {
+    return locked();
+  }
+  // Fingerprints take equally long to compare whatever was typed.
+  if ((await digest(password)) !== (await digest(env.INBOX_PASSWORD))) return locked();
+  if (request.method === "POST") {
+    if (request.headers.get("origin") !== new URL(request.url).origin) return refuse("origin", 403);
+    const form = await request.formData();
+    if (form.get("id")) await inbox(env).remove(Number(form.get("id")));
+    if (form.get("name")) await board(env).removeName(String(form.get("name")));
+    return new Response(null, { status: 303, headers: { location: "/inkorg" } });
+  }
+  const list = (await inbox(env).read()) as Remark[];
+  const { top } = await board(env).read(null);
+  const page = `<!DOCTYPE html><html lang="sv"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Fel och tips | Luckan</title><style>${STYLE}</style>
+<h1>Fel och tips</h1><ul>${list.map(({ id, at, text, page }) => `<li><p>${escaped(text)}</p><small>${escaped(page)}</small><small>${new Date(at).toLocaleString("sv-SE", { timeZone: "Europe/Stockholm" })}</small><form method="post"><button name="id" value="${id}">Ta bort</button></form>`).join("") || "<li>Inget än."}</ul>
+<h2>Namn på topplistan</h2><ul>${top.map(({ name }) => `<li><form method="post">${escaped(name)} <button name="name" value="${escaped(name)}">Ta bort</button></form>`).join("") || "<li>Ingen än."}</ul></html>`;
+  return new Response(page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'" } });
 }
 
 /** The name and the stretched password from a form. */
@@ -131,6 +201,7 @@ export default {
   async fetch(request, env, ctx): Promise<Response> {
     const { pathname, origin } = new URL(request.url);
     if (pathname === "/antal") return numbers(env);
+    if (pathname === "/inkorg") return remarks(request, env);
     if (request.method !== "POST") return refuse("not_found", 404);
     // Other sites must not be able to act for a visitor.
     if (request.headers.get("origin") !== origin) return refuse("origin", 403);
@@ -142,6 +213,8 @@ export default {
       case "/api/login": return login(request, env, body);
       case "/api/logout": return logout(request, env);
       case "/api/erase": return erase(request, env);
+      case "/api/board": return leaders(request, env, body);
+      case "/api/remark": return remark(request, env, body);
       default: return refuse("not_found", 404);
     }
   },

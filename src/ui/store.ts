@@ -1,4 +1,5 @@
 import { useCallback, useSyncExternalStore } from "react";
+import { ADAPTED } from "../core/adapt.ts";
 import type { DailyAnswer } from "../core/daily.ts";
 import type { Days } from "../core/days.ts";
 import { isHistory } from "../core/history.ts";
@@ -39,7 +40,7 @@ export interface Progress {
 
 export const emptyProgress: Progress = { answers: {}, exams: [], mine: [] };
 
-/** Which questions to practise. Zero means all. */
+/** Which questions to practise. Zero means all, and level can also be ADAPTED. */
 export interface Filter {
   gaps: number;
   level: number;
@@ -79,7 +80,7 @@ export const isDays = (days: Days) => eachValue(days, (count) => typeof count ==
 export const isDaily = (answers: Record<string, DailyAnswer>) =>
   eachValue(answers, (answer) => typeof answer === "number" || (typeof answer?.id === "string" && typeof answer.option === "number"));
 export const isFilter = ({ gaps, level, count, missed, pace }: Filter) =>
-  [gaps, level].every((value) => [0, 1, 2, 3].includes(value)) && [undefined, 5, 10, 20, 30].includes(count) && [undefined, true, false].includes(missed) && [undefined, 0, 1, 1.5].includes(pace);
+  [0, 1, 2, 3].includes(gaps) && [0, 1, 2, 3, ADAPTED].includes(level) && [undefined, 5, 10, 20, 30].includes(count) && [undefined, true, false].includes(missed) && [undefined, 0, 1, 1.5].includes(pace);
 export const isProgress = ({ answers, exams, mine }: Progress) =>
   eachValue(answers, (answer) => areNumbers(answer?.right, answer?.wrong)) &&
   Array.isArray(exams) && exams.every((entry) => areNumbers(entry?.exam, entry?.score, entry?.seconds, entry?.at) && (entry.items === undefined || areTexts(entry.items))) &&

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { ADAPTED } from "../core/adapt.ts";
 import { Choose } from "./Choose.tsx";
 import type { Filter } from "./store.ts";
 
@@ -27,7 +28,8 @@ export function Setup({ filter, set, found, missed, timed = false, start }: {
         <Choose label="Antal uppgifter" options={[5, 10, 20, 30].map((id) => ({ id, name: String(id) }))} chosen={count} onChoose={(id) => set({ ...filter, count: id })} />
       </Choice>
       <Choice name="Svårighet">
-        <Choose label="Svårighet" options={["Blandat", "Lätt", "Medel", "Svår"].map((name, id) => ({ id, name }))} chosen={level} onChoose={(id) => set({ ...filter, level: id })} />
+        <Choose label="Svårighet" options={["Blandat", "Lätt", "Medel", "Svår", "Anpassa efter mig"].map((name, id) => ({ id, name }))} chosen={level} onChoose={(id) => set({ ...filter, level: id })} />
+        {level === ADAPTED && <p className="hint">{timed ? "Uppgifterna väljs efter hur det har gått för dig hittills." : "Svarar du rätt väljs svårare uppgifter. Svarar du fel väljs lättare."}</p>}
       </Choice>
       <Choice name="Luckor per uppgift">
         <Choose label="Luckor per uppgift" options={[timed ? "Som på provet" : "Blandat", "En", "Två", "Tre"].map((name, id) => ({ id, name }))} chosen={gaps} onChoose={(id) => set({ ...filter, gaps: id })} />

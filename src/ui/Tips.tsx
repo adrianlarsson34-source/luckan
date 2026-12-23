@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { TIPS_KEY } from "./tips.ts";
+import { pageName, short, TIPS_KEY } from "./tips.ts";
 import "./tips.css";
 
 /** A remark about the site and where on the site it belongs. */
@@ -25,10 +25,6 @@ const read = (): Tip[] => {
     return [];
   }
 };
-const short = (text: string, length: number) => {
-  const clean = text.replace(/\s+/g, " ").trim();
-  return clean.length > length ? `${clean.slice(0, length)}…` : clean;
-};
 const nameOf = (element: Element) => [element.tagName.toLowerCase(), ...element.classList].join(".");
 
 function targetAt(x: number, y: number): Target {
@@ -37,13 +33,6 @@ function targetAt(x: number, y: number): Target {
   const path: string[] = [];
   for (let at: Element | null = element; at && at.id !== "root" && path.length < 4; at = at.parentElement) path.unshift(nameOf(at));
   return { box: element.getBoundingClientRect(), place: path.join(" > "), words: short((element as HTMLElement).innerText ?? element.textContent ?? "", 140) };
-}
-
-/** Which page it is, and which question if there is one. */
-function pageName() {
-  const heading = document.querySelector("main h1")?.textContent ?? "";
-  const question = document.querySelector<HTMLElement>("main .paper")?.innerText ?? "";
-  return [location.hash || "#start", short(heading, 60), question && `uppgiften ”${short(question, 160)}”`].filter(Boolean).join(", ");
 }
 
 const asText = (tips: Tip[]) =>

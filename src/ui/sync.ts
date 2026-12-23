@@ -247,3 +247,17 @@ export async function erase(): Promise<string | null> {
   clean();
   return null;
 }
+
+/** What went wrong, as the server names it, or null when there was no answer. */
+export type Refusal = { error: string | null };
+
+/** The board and the remarks. Anything new here is saved first when the board should count it. */
+export async function ask<T>(path: "board" | "remark", body: unknown, first = false): Promise<T | Refusal> {
+  try {
+    if (first && !(await sync())) return { error: null };
+    const response = await send(path, body);
+    return (await response.json()) as T | Refusal;
+  } catch {
+    return { error: null };
+  }
+}

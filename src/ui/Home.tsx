@@ -6,12 +6,14 @@ import { GAP, type MekItem } from "../core/types.ts";
 import { calm, clamp, useScroll } from "./motion.ts";
 import { Today } from "./Agenda.tsx";
 import { HomeScreen } from "./HomeScreen.tsx";
+import { Leaders } from "./Leaders.tsx";
 import { SignUp } from "./SignUp.tsx";
 import { Example } from "./Example.tsx";
 import { Reasons } from "./How.tsx";
 import type { Pile } from "./pile.ts";
 import { play } from "./sound.ts";
 import { DAYS_KEY, isDays, useStored, type Progress } from "./store.ts";
+import { SYNC } from "./sync.ts";
 import { WordPile, type Tile } from "./WordPile.tsx";
 
 /** Easy sentences to warm up with. The first choice is the right one here, and is moved below. */
@@ -354,6 +356,7 @@ export function Home({ bank, progress, resume }: { progress: Progress; bank: Mek
   return (
     <>
       <Today progress={progress} resume={resume} />
+      {SYNC && <Leaders />}
       <SignUp />
       {Object.keys(days).length > 0 && <HomeScreen />}
       <header className="further">

@@ -1,5 +1,6 @@
 import { DurableObject } from "cloudflare:workers";
-import { isSynced, LONGEST_VALUE, type Saved, type SyncAnswer, type SyncRequest } from "../src/core/sync.ts";
+import type { Board, Inbox } from "./board.ts";
+import { isSynced, LONGEST_VALUE, unpack, type Saved, type SyncAnswer, type SyncRequest } from "../src/core/sync.ts";
 import { countVisit, periodsOf, swedishDay, type Visit, type Visits } from "../src/core/visits.ts";
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -55,6 +56,16 @@ export class Box extends DurableObject {
     return (await this.opens(key)) ? this.meta!.account : undefined;
   }
 
+  /** The time practised per day, as the visitor's browser saved it. */
+  async times(): Promise<unknown> {
+    const saved = this.ctx.storage.kv.get<Saved>("luckan.tid");
+    try {
+      return saved && JSON.parse(await unpack(saved.value));
+    } catch {
+      return null;
+    }
+  }
+
   setAccount(name: string) {
     this.ctx.storage.kv.put("meta", { ...this.meta!, account: name });
   }
@@ -91,6 +102,9 @@ export class Box extends DurableObject {
   }
 
   async destroy() {
+    const env = this.env as Env;
+    const eu = inEurope(env, env.BOARD);
+    await eu.get(eu.idFromName("all")).leave(this.ctx.id.toString());
     await this.ctx.storage.deleteAlarm();
     await this.ctx.storage.deleteAll();
   }
@@ -197,6 +211,10 @@ export interface Env {
   BOXES: DurableObjectNamespace<Box>;
   ACCOUNTS: DurableObjectNamespace<Account>;
   TALLY: DurableObjectNamespace<Tally>;
+  BOARD: DurableObjectNamespace<Board>;
+  INBOX: DurableObjectNamespace<Inbox>;
+  /** The password to the page with remarks. Without it nobody can open the page. */
+  INBOX_PASSWORD?: string;
 }
 
 /** All data is kept within the EU. */

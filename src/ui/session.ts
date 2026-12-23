@@ -13,12 +13,14 @@ export interface Session {
   startedAt: number;
   /** The time for a test the visitor has put together. Zero means no clock. */
   seconds?: number;
+  /** Questions left are changed after each answer, so that they suit the visitor. */
+  adapted?: boolean;
   /** Set when a test has been handed in. */
   finishedAt?: number;
 }
 
 export function newSession(
-  start: { mode: Session["mode"]; title: string; items: MekItem[]; exam?: number; seconds?: number },
+  start: { mode: Session["mode"]; title: string; items: MekItem[]; exam?: number; seconds?: number; adapted?: boolean },
   now = Date.now(),
 ): Session {
   return {

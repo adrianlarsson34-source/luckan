@@ -1,7 +1,8 @@
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
 import { decimal, estimate } from "../core/scale.ts";
-import { buildExams, EXAM_PATTERN, EXAM_SECONDS, gapCount, likeExam } from "../core/exam.ts";
+import { abilityOf, ADAPTED, suited } from "../core/adapt.ts";
+import { buildExams, EXAM_PATTERN, EXAM_SECONDS, gapCount, likeExam, optionOrders } from "../core/exam.ts";
 import { dueWords, finishedToday, type Deck } from "../core/memory.ts";
 import { wentBack } from "./back.ts";
 import { Broken } from "./Broken.tsx";
@@ -32,6 +33,7 @@ import { PartsPage } from "./Parts.tsx";
 import { isComplete, isSession, newSession, score, secondsLeft, secondsUsed, type Session } from "./session.ts";
 import { Sheet } from "./Sheet.tsx";
 import { firstReadingTries, isRunning, isSavedRun, PASS_KEY, READING_RESULTS_KEY, type Run } from "./run.ts";
+import { Remark } from "./Remark.tsx";
 import { useSound } from "./sound.ts";
 import { Stats } from "./Stats.tsx";
 import { Study } from "./Study.tsx";
@@ -92,11 +94,27 @@ function ranked(progress: Progress, { gaps, level, missed }: Filter): MekItem[] 
     return !answer ? 0 : answer.last ? 2 : 1;
   };
   return shuffle([...BANK, ...progress.mine])
-    .filter((item) => (!gaps || gapCount(item) === gaps) && (!level || item.level === level) && (!missed || progress.answers[item.id]?.last === false))
+    .filter((item) => (!gaps || gapCount(item) === gaps) && (!level || level === ADAPTED || item.level === level) && (!missed || progress.answers[item.id]?.last === false))
     .sort((a, b) => rank(a) - rank(b));
 }
 
+/** First answers say most about how good someone is. */
+const earlier = ({ answers, mine }: Progress) => [...BANK, ...mine].flatMap((item) => (answers[item.id] ? [{ item, right: answers[item.id]!.first ?? answers[item.id]!.last }] : []));
+
+/** The questions for the ones left in a round, after how the round has gone. New questions go before old ones. */
+function adapt(progress: Progress, filter: Filter, done: Session["items"], picks: Session["picks"], count: number): MekItem[] {
+  const answered = done.flatMap((item, i) => (picks[i] === null ? [] : [{ item, right: picks[i] === item.answer }]));
+  const used = new Set(answered.map(({ item }) => item.id));
+  const free = ranked(progress, filter).filter(({ id }) => !used.has(id));
+  const fresh = free.filter(({ id }) => !progress.answers[id]);
+  const ability = abilityOf(earlier(progress).filter(({ item }) => !used.has(item.id)), answered);
+  return likeExam(suited(fresh.length >= FRESH ? fresh : free, ability), count, done.length);
+}
+/** With fewer new questions than this, old ones may suit better. */
+const FRESH = 40;
+
 function pickRound(progress: Progress, filter: Filter): MekItem[] {
+  if (filter.level === ADAPTED && !filter.missed) return adapt(progress, filter, [], [], filter.count ?? COUNT);
   const all = ranked(progress, filter);
   // Someone may have answered all the missed ones right since then.
   const picked = (all.length ? all : ranked(progress, { ...filter, missed: false })).slice(0, filter.count ?? COUNT);
@@ -294,7 +312,7 @@ export function App() {
   const best = (test: MekItem[]) => bestScore(progress, test);
   const examRuns = exam && !exam.finishedAt && secondsLeft(exam, Date.now()) > 0;
   const newRound = useCallback(
-    (wanted: Filter) => setPractice(practiceRound(pickRound(progress, wanted), "Övning")),
+    (wanted: Filter) => setPractice({ ...practiceRound(pickRound(progress, wanted), "Övning"), ...(wanted.level === ADAPTED && !wanted.missed && { adapted: true }) }),
     [progress, setPractice],
   );
   useEffect(() => {
@@ -329,13 +347,20 @@ export function App() {
   const pickPractice = (i: number, option: number) => {
     if (!practice || practice.picks[i] !== null) return;
     const item = practice.items[i]!;
-    setPractice({ ...practice, picks: practice.picks.with(i, option) });
+    const picks = practice.picks.with(i, option);
+    // Only the ones after this can be changed. The visitor has already seen the others.
+    const later = practice.adapted && picks.slice(i + 1).every((pick) => pick === null) ? practice.items.length - i - 1 : 0;
+    const next = later ? adapt(progress, filter, practice.items.slice(0, i + 1), picks, later) : [];
+    setPractice(next.length && next.length === later
+      ? { ...practice, picks, items: [...practice.items.slice(0, i + 1), ...next], orders: [...practice.orders.slice(0, i + 1), ...optionOrders(next)] }
+      : { ...practice, picks });
     answered(item, option === item.answer);
   };
 
   /** A test with the questions and the time the visitor has chosen. */
   const startOwn = () => {
-    const all = ranked(progress, filter);
+    const adapted = filter.level === ADAPTED && !filter.missed;
+    const all = adapted ? adapt(progress, filter, [], [], BANK.length) : ranked(progress, filter);
     const count = filter.count ?? COUNT;
     const items = filter.gaps ? all.slice(0, count) : likeExam(all, count);
     setExam(newSession({ mode: "exam", title: "Svarsformulär", items, seconds: Math.round((items.length * EXAM_SECONDS * (filter.pace ?? 1)) / EXAM_PATTERN.length) }));
@@ -578,7 +603,7 @@ export function App() {
             {SYNC ? (
               <>
                 <h2>Det här sparar vi om dig</h2>
-                <p>När du börjar öva sparas dina svar, dina resultat och dina inställningar, för att du ska kunna fortsätta där du var. De finns i din webbläsare och på en server inom EU hos Cloudflare, som driver servern åt oss. En kaka som bara används till detta känner igen din webbläsare. Skapar du ett konto sparas också namnet du väljer och en omräknad form av lösenordet, som inte går att läsa.</p>
+                <p>När du börjar öva sparas dina svar, dina resultat och dina inställningar, för att du ska kunna fortsätta där du var. De finns i din webbläsare och på en server inom EU hos Cloudflare, som driver servern åt oss. En kaka som bara används till detta känner igen din webbläsare. Skapar du ett konto sparas också namnet du väljer och en omräknad form av lösenordet, som inte går att läsa. Är du med på topplistan sparas och visas ditt användarnamn och hur länge du har pluggat i veckan, tills du lämnar listan. Skickar du in ett fel eller ett tips sparas det du skrev och vilken sida det gällde, men inte vem du är.</p>
                 <p>Vi har ingen reklam, spårar dig inte och lämnar inte ut något. Vi räknar hur många som övar varje dag, men inte vilka. Det du inte har använt på två år raderas av sig självt, och du kan radera allt när du vill under <a href="#konto">Konto</a>. Där ser du också om du är inloggad.</p>
               </>
             ) : (
@@ -592,6 +617,7 @@ export function App() {
             <p>Luckan är ett fristående projekt utan koppling till UHR. Riktiga prov finns på <a href="https://www.studera.nu/hogskoleprov/om/forbereda/tidigare/">studera.nu</a>.</p>
           </section>
         )}
+        {SYNC && PRACTISING.includes(view) && <Remark />}
       </Broken></main>
       <Fresh />
       <footer className="foot">
