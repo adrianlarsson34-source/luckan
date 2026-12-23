@@ -161,7 +161,7 @@ function Hero({ resume, due, today }: { resume: { href: string; text: string } |
             </span>
           </h1>
           <p className="answer" role="status">
-            {message ? <><b>{message.lead}</b> {message.text}</> : round ? <><b>Rätt.</b> Vilket ord passar nu?</> : resume ? <a className="resume" href={resume.href}>{resume.text}</a> : today ? <>Välkommen tillbaka. <a className="resume" href="#start/i-dag">{today}</a></> : "Öva gratis till högskoleprovet. Tryck på ordet som passar i luckan, eller börja här:"}
+            {message ? <><b>{message.lead}</b> {message.text}</> : round ? <><b>Rätt.</b> Vilket ord passar nu?</> : resume ? <a className="resume" href={resume.href}>{resume.text}</a> : today ? <>Välkommen tillbaka. <a className="resume" href="#start/i-dag">{today}</a></> : "Öva gratis till högskoleprovet, utan konto. Tryck på ordet som passar, eller börja här:"}
           </p>
           <div className="go">
             {due > 0 && <a className="start sun" href="#ordkort"><b>{lapName(due)}</b><small>Repetera det du har lärt dig</small></a>}
