@@ -5,6 +5,9 @@ import { readText, subscribe, writeText } from "./store.ts";
 /** Only the copy that is published together with worker/ can save on a server. */
 export const SYNC = Boolean(import.meta.env.VITE_SYNC);
 
+/** Where someone who already has an account goes. */
+export const LOGIN = "#konto/logga-in";
+
 const BASE_KEY = "luckan-sync";
 /**
  * Saves this long after the last answer, but at least this often while someone is practising, and always when

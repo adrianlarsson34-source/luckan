@@ -12,6 +12,7 @@ import { DailyWord } from "./DailyWord.tsx";
 import { PaceSelect, useExam, usePace } from "./ExamDay.tsx";
 import { firstReadingTries, READING_RESULTS_KEY } from "./run.ts";
 import { ADDRESS } from "./share.ts";
+import { LOGIN, SYNC, useAccount } from "./sync.ts";
 import { CARDS_KEY, DAYS_KEY, ENOUGH, FIRST_TARGETS, firstTries, firstWordTries, isDays, isDeck, isTargets, isWordResults, MEMORY_KEY, TARGETS_KEY, TIME_KEY, useStored, WORD_RESULTS_KEY, type Progress } from "./store.ts";
 import { WeekReady } from "./Week.tsx";
 
@@ -142,6 +143,7 @@ function OwnGoals() {
 /** The top of the start page: days in a row, the time left, the word of the day and what to do today. The list has the address #start/i-dag. */
 export function Today({ progress, resume }: { progress: Progress; resume: { href: string; text: string } | null }) {
   const { missed, tasks, row, active, longest, fresh, practised } = useAgenda(progress);
+  const account = useAccount();
   const [editing, setEditing] = useState(false);
   const left = tasks.filter(({ done }) => !done).length;
   return (
@@ -150,7 +152,9 @@ export function Today({ progress, resume }: { progress: Progress; resume: { href
         {fresh ? (
           <div>
             <h1>Öva till högskole&shy;provet</h1>
-            <p>Gratis och utan konto. Ord, MEK och läsförståelse, med förklaringar till varje svar.</p>
+            {SYNC && !account ? (
+              <p>Gratis, med förklaringar till varje svar. Börja direkt, <a href="#konto">skapa konto</a> eller <a href={LOGIN}>logga in</a>.</p>
+            ) : <p>Gratis. Ord, MEK och läsförståelse, med förklaringar till varje svar.</p>}
           </div>
         ) : (
           <div>

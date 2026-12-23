@@ -416,7 +416,7 @@ export function App() {
           <button type="button" className="sound" aria-pressed={sound} onClick={toggleSound}>
             Ljud {sound ? "på" : "av"}
           </button>
-          {SYNC && <a className="sound" href="#konto" aria-current={view === "konto" ? "page" : undefined}>{account ? "Konto" : "Logga in"}</a>}
+          {SYNC && <a className={account ? "sound" : "sound join"} href="#konto" aria-current={view === "konto" ? "page" : undefined}>{account ? "Konto" : "Skapa konto"}</a>}
         </div>
       </header>
       <nav className="dock" aria-label="Huvudmeny">
