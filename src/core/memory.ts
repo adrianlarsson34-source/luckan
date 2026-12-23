@@ -209,6 +209,9 @@ export function newPerDay(unseen: number, now: number, exam: number | null): num
 /** Low numbers first. */
 const turn = (card: Card) => -examYear(card) || (card.likely ? 1 : 2);
 
+/** Every word in the order it is taught: words from the latest exams first, then the likely ones. */
+export const inOrder = <T extends Card>(cards: readonly T[]) => cards.toSorted((a, b) => turn(a) - turn(b));
+
 /** Words to go through now: everything that is due, then new words up to the limit. Words from real exams come first, the latest exams before older ones, then the likely words. */
 export function session(cards: readonly Card[], deck: Deck, now: number, newLimit: number, random: Random = Math.random): string[] {
   const known = new Set(cards.map(({ word }) => word));

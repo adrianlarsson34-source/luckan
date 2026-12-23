@@ -28,7 +28,7 @@ export const GOAL_KEY = "luckan.mal";
 export const isGoal = (goal: Goal) => typeof goal?.level === "number" && (goal.level === 0 || isLevel(goal.level)) && typeof goal.words === "number" && goal.words >= 0;
 const DEFAULT_LEVEL = 1.5;
 
-function useGoal(available: number) {
+export function useGoal(available: number) {
   const [goal, setGoal] = useStored<Goal>(GOAL_KEY, { level: 0, words: 0 }, isGoal);
   const suggested = wordsFor(goal.level || DEFAULT_LEVEL, available);
   return { level: goal.level, aim: goal.level || DEFAULT_LEVEL, suggested, target: Math.min(available, goal.words || suggested), setGoal };

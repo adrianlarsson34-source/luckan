@@ -45,7 +45,7 @@ export function Guide() {
       <section className="why-part" id="provet">
         <h2>Provet i korthet</h2>
         <ul className="figures">{FACTS.map(({ figure, text }) => <li key={figure}><b>{figure}</b><span>{text}</span></li>)}</ul>
-        <p>Två av passen är verbala och två är kvantitativa, med matematik, logik och diagram. Det femte provar ut uppgifter till framtida prov och räknas inte. Du får inte veta vilket det är, så gör ditt bästa på alla. Här på Luckan övar du på den verbala halvan.</p>
+        <p>Två av passen är verbala och två är kvantitativa, med matematik, logik och diagram. Det femte provar ut uppgifter till framtida prov och räknas inte. Du får inte veta vilket det är, så gör ditt bästa på alla. Här på Luckan övar du än så länge mest på den verbala halvan.</p>
       </section>
 
       <section className="why-part" id="dagen">

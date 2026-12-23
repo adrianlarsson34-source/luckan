@@ -142,20 +142,3 @@ export function How() {
     </section>
   );
 }
-
-/** The same questions in short on the start page. */
-export function Reasons() {
-  return (
-    <section className="band reasons">
-      <div className="tell">
-        <h2>Så funkar Luckan</h2>
-        <p className="big">Därför är sidan gjord så här.</p>
-      </div>
-      <ul>
-        {REASONS.map(({ id, question, answer }) => (
-          <li key={id}><a href={`#sa-funkar/${id}`}><strong>{question}</strong><span>{answer}</span><b>Läs mer</b></a></li>
-        ))}
-      </ul>
-    </section>
-  );
-}

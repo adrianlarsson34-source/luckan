@@ -1,373 +1,229 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { cards, fromExams, total } from "virtual:front";
-import { PARTS, PER_PART } from "../core/reading.ts";
-import type { Days } from "../core/days.ts";
+import { useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
+import { total } from "virtual:front";
+import { midnight } from "../core/exams.ts";
+import { HIGHEST, LOWEST, wordsFor } from "../core/goal.ts";
+import { inOrder, type Deck } from "../core/memory.ts";
+import { decimal } from "../core/scale.ts";
 import { GAP, type MekItem } from "../core/types.ts";
-import { calm, clamp, useScroll } from "./motion.ts";
-import { Today } from "./Agenda.tsx";
+import type { Word } from "../core/words.ts";
+import { Today, useAgenda, type Agenda } from "./Agenda.tsx";
+import { startBeads, type Beads } from "./beads.ts";
+import { DailyWord } from "./DailyWord.tsx";
+import { useExam, useGoal, usePace } from "./ExamDay.tsx";
 import { HomeScreen } from "./HomeScreen.tsx";
+import { Intro } from "./Intro.tsx";
 import { Leaders } from "./Leaders.tsx";
-import { Example } from "./Example.tsx";
-import { Reasons } from "./How.tsx";
-import type { Pile } from "./pile.ts";
+import { clamp } from "./motion.ts";
+import { CONTACT } from "./share.ts";
 import { play } from "./sound.ts";
-import { DAYS_KEY, isDays, useStored, type Progress } from "./store.ts";
-import { SYNC } from "./sync.ts";
-import { WordPile, type Tile } from "./WordPile.tsx";
+import { INTRO_KEY, isDeck, MEMORY_KEY, useStored, type Progress } from "./store.ts";
+import { LOGIN, SYNC, useAccount } from "./sync.ts";
+import type { Theme } from "./theme.ts";
+import { loadWords } from "./words.tsx";
+import "./home.css";
 
-/** Easy sentences to warm up with. The first choice is the right one here, and is moved below. */
-const SENTENCES: { before: string; after: string; choices: { word: string; why: string }[] }[] = [
-  {
-    before: "Med rätt ord faller allt på", after: ".",
-    choices: [
-      { word: "plats", why: "Falla på plats betyder att allt till slut stämmer." },
-      { word: "måfå", why: "På måfå betyder utan plan, men man faller inte på måfå." },
-      { word: "kant", why: "Hamna på kant betyder att bli osams." },
-      { word: "spel", why: "Stå på spel betyder att riskera att gå förlorad." },
-    ],
-  },
-  {
-    before: "Övning ger", after: ".",
-    choices: [
-      { word: "färdighet", why: "Den som övar blir skicklig." },
-      { word: "semester", why: "Ledigt får man av andra skäl." },
-      { word: "kvitto", why: "Det får man i affären." },
-      { word: "regn", why: "Vädret bryr sig inte om hur mycket du övar." },
-    ],
-  },
-  {
-    before: "Borta bra men hemma", after: ".",
-    choices: [
-      { word: "bäst", why: "Det är roligt att resa, men skönast hemma." },
-      { word: "sist", why: "Ordet men visar att hemma ska vinna över borta." },
-      { word: "blött", why: "Då har du nog en vattenläcka." },
-      { word: "dyrt", why: "Ordet men kräver något ännu bättre än bra." },
-    ],
-  },
-  {
-    before: "Ingen rök utan", after: ".",
-    choices: [
-      { word: "eld", why: "Ett rykte har oftast en orsak." },
-      { word: "moln", why: "Moln kan likna rök, men de orsakar den inte." },
-      { word: "skor", why: "Det går utmärkt att röka fisk barfota." },
-      { word: "mjölk", why: "Mjölk och rök hör inte ihop." },
-    ],
-  },
-  {
-    before: "Bättre sent än", after: ".",
-    choices: [
-      { word: "aldrig", why: "Hellre försenat än inte alls." },
-      { word: "gratis", why: "Sent är en tid, gratis är ett pris." },
-      { word: "gult", why: "En tid går inte att jämföra med en färg." },
-      { word: "lagom", why: "Lagom är bra, så det behöver ingen tröst." },
-    ],
-  },
-  {
-    before: "Man lär så länge man", after: ".",
-    choices: [
-      { word: "lever", why: "Man blir aldrig färdiglärd. Nu är du redo för MEK." },
-      { word: "sover", why: "Sömn hjälper minnet, men talesättet är längre än en natt." },
-      { word: "fryser", why: "Kyla gör ingen klokare." },
-      { word: "betalar", why: "Här är det gratis." },
-    ],
-  },
-];
-const PLACES = [0, 2, 1, 3, 2, 1];
-const ROUNDS = SENTENCES.map(({ choices: [answer, ...others], ...sentence }, i) => {
-  const right = PLACES[i]!;
-  return { ...sentence, right, choices: others.toSpliced(right, 0, answer!) };
-});
-/** Just long enough to see the word land in the gap before the next sentence. */
-const PAUSE = 450;
-const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
-const smooth = (t: number) => t * t * (3 - 2 * t);
+const number = (value: number) => value.toLocaleString("sv-SE");
 
-/** A game with easy sentences: which word fits? */
-function Hero() {
-  const gap = useRef<HTMLSpanElement>(null);
-  const pile = useRef<Pile | null>(null);
-  const busy = useRef(false);
-  const [round, setRound] = useState(0);
-  const { before, after, choices, right: answer } = ROUNDS[round]!;
-  const [placed, setPlaced] = useState<number | null>(null);
-  const [message, setMessage] = useState<{ lead: string; text: string } | null>(null);
-
-  const words = useMemo(() => cards.slice(0, innerWidth >= 640 ? cards.length : innerHeight >= 760 ? 5 : innerHeight >= 620 ? 2 : 0), []);
-  const tiles = useMemo<Tile[]>(
-    () => [...choices.map(({ word }) => ({ word, kind: "choice" as const })), ...words.map(({ word }) => ({ word }))],
-    [words, choices],
-  );
-
-  const attempt = async (i: number) => {
-    if (busy.current || placed === i) return;
-    const choice = choices[i];
-    const right = i === answer;
-    const extra = words[i - choices.length];
-    const text = choice?.why ?? `Ordet betyder ${extra!.meaning}.`;
-    const lead = right ? "Rätt." : choice ? "Inte riktigt." : "Passar inte här.";
-    const moving = pile.current;
-    if (!moving) {
-      setPlaced(i);
-      setMessage({ lead, text });
-      play(right ? "right" : "wrong");
-      return;
-    }
-    busy.current = true;
-    if (placed !== null) {
-      setPlaced(null);
-      moving.drop(placed);
-    }
-    await moving.fly(i, gap.current!.getBoundingClientRect());
-    setMessage({ lead, text });
-    play(right ? "right" : "wrong");
-    if (right) setPlaced(i);
-    else {
-      await wait(520);
-      moving.drop(i);
-    }
-    busy.current = false;
+/** Shows the word of the bead under the pointer. */
+function useBeadWords(beads: Beads | null, practised: boolean) {
+  const [deck] = useStored<Deck>(MEMORY_KEY, {}, isDeck);
+  const [words, setWords] = useState<readonly Word[] | null>(null);
+  const [tip, setTip] = useState<{ word: Word; x: number; y: number } | null>(null);
+  const asked = useRef(false);
+  const fetch = () => {
+    if (asked.current) return;
+    asked.current = true;
+    void loadWords().then((list) => list && setWords(inOrder(list)));
   };
-
+  // The list is large, so it is only fetched for those who have words of their own to show, or who point at the globe.
   useEffect(() => {
-    if (placed !== answer) return;
-    const timer = setTimeout(() => {
-      setPlaced(null);
-      setMessage(null);
-      setRound((round + 1) % ROUNDS.length);
-    }, PAUSE);
-    return () => clearTimeout(timer);
-  }, [placed, round, answer]);
-
-  const pick = (i: number) => {
-    if (i < choices.length) return void attempt(i);
-    const { word, meaning } = words[i - choices.length]!;
-    setMessage({ lead: `${word}:`, text: meaning });
-  };
-
-  const release = (i: number, x: number, y: number) => {
-    const box = gap.current!.getBoundingClientRect();
-    if (x > box.left - 50 && x < box.right + 50 && y > box.top - 50 && y < box.bottom + 50) void attempt(i);
-  };
-
-  const shown = placed === null ? null : tiles[placed]!.word;
-  return (
-    <section className="hero">
-      <div className="stage">
-        <div className="lines">
-          <h2>
-            {before}{" "}
-            <span className="nowrap">
-              <span ref={gap} className={shown ? (placed === answer ? "slot full" : "slot full miss") : "slot"}>
-                {shown ?? <>{"\u200b"}<span className="sr">lucka</span></>}
-              </span>
-              {after}
-            </span>
-          </h2>
-          <p className="answer" role="status">
-            {message ? <><b>{message.lead}</b> {message.text}</> : round ? <><b>Rätt.</b> Vilket ord passar nu?</> : "Så fungerar MEK. Tryck på ordet som passar i luckan, eller dra det dit."}
-          </p>
-        </div>
-        <WordPile key={round} tiles={tiles} label="Ord att lägga i luckan" hidden={pile.current ? placed : null} pressed={placed} pile={pile} onPick={pick} onRelease={release} />
-      </div>
-    </section>
-  );
-}
-
-/** A small gap that opens to the full width as it is scrolled up the window. The page never stops for it. */
-function Opening() {
-  const band = useRef<HTMLElement>(null);
-  const flood = useRef<HTMLDivElement>(null);
-  useScroll(band, (progress) => {
-    if (calm()) return;
-    const layer = flood.current!;
-    const open = smooth(clamp((progress - 0.2) / 0.28));
-    const { width, height } = band.current!.getBoundingClientRect();
-    const side = Math.max(0, (width - 150) / 2) * (1 - open);
-    const edge = Math.max(0, (height - 76) / 2) * (1 - open);
-    layer.style.clipPath = `inset(${edge}px ${side}px round ${16 * (1 - open)}px)`;
-    layer.style.setProperty("--shown", String(clamp((open - 0.5) / 0.4)));
-  });
-  return (
-    <section className="opening" ref={band}>
-      <div className="flood" ref={flood}>
-        <p>Rätt ord sitter.<br />Fel ord faller.</p>
-      </div>
-    </section>
-  );
-}
-
-const LAST_STEP = 4;
-const CLUE = "båda parter kunde hävda att det gav just dem rätt";
-
-/** One real question, solved a step at a time while it is in view. */
-function Solve({ item }: { item: MekItem }) {
-  const section = useRef<HTMLElement>(null);
-  const [step, setStep] = useState(() => (calm() ? LAST_STEP : 0));
-  const [seen, setSeen] = useState(false);
-  useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => setSeen(entry!.isIntersecting), { threshold: 0.4 });
-    observer.observe(section.current!);
-    return () => observer.disconnect();
+    if (practised) fetch();
   }, []);
   useEffect(() => {
-    if (!seen || step === LAST_STEP) return;
-    const timer = setTimeout(() => setStep(step + 1), 2600);
-    return () => clearTimeout(timer);
-  }, [seen, step]);
-  const order = [1, 2, 0, 3];
-  const wrong = [1, 3, 2];
-  const [start, end] = item.text.split(GAP) as [string, string];
-  const [before, after] = end.split(CLUE) as [string, string];
-  const done = step === LAST_STEP;
-  const said = step === 0
-    ? "Leta först efter ledtråden i texten."
-    : item.options[done ? item.answer : wrong[step - 1]!]!.why;
-  return (
-    <section className="solve" ref={section}>
-        <h2>Så löser du en MEK-uppgift</h2>
-        <p className="passage">
-          {start}
-          <span className={done ? "gap filled" : "gap"}>{done && item.options[item.answer]!.words[0]}</span>
-          {before}<mark>{CLUE}</mark>{after}
-        </p>
-        <ul className="falling">
-          {order.map((option) => {
-            const fallen = wrong.indexOf(option) >= 0 && wrong.indexOf(option) < step;
-            return (
-              <li key={option} className={fallen ? "gone" : done ? "home" : ""}>{item.options[option]!.words[0]}</li>
-            );
-          })}
-        </ul>
-        <p className="said" key={step}>{said}</p>
-        <div className="go">
-          <a className="main" href="#trana">Prova själv</a>
-          {done && !calm() && <button type="button" className="quiet" onClick={() => setStep(0)}>Visa igen</button>}
-        </div>
-    </section>
-  );
+    if (words && beads) beads.show(-1, Uint8Array.from(words, ({ word }) => Number(word in deck)));
+  }, [beads, words, deck]);
+  useEffect(() => {
+    const hide = () => setTip(null);
+    addEventListener("scroll", hide, { passive: true });
+    return () => removeEventListener("scroll", hide);
+  }, []);
+  const point = ({ clientX: x, clientY: y }: PointerEvent) => {
+    fetch();
+    const word = words?.[beads?.at(x, y) ?? -1];
+    setTip(word ? { word, x, y } : null);
+  };
+  return { tip, point, hide: () => setTip(null) };
 }
 
-const SHOWN = cards.filter(({ word }) => ["tradera", "godtycklig", "avhängig"].includes(word));
-/** How long the front, the back and the chosen answer are shown. */
-const TURNS = [2200, 3200, 1500];
-const TOLD = ["Säg först vad ordet betyder.", "Vänd kortet och se om du hade rätt.", "Du mindes ordet, så det dröjer längre till nästa gång."];
-
-/** Word cards that turn by themselves while they are in view. */
-function Learn() {
-  const section = useRef<HTMLElement>(null);
-  const [at, setAt] = useState(() => (calm() ? 1 : 0));
-  const [seen, setSeen] = useState(false);
-  const card = SHOWN[Math.floor(at / TURNS.length) % SHOWN.length]!;
-  const turn = at % TURNS.length;
-  useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => setSeen(entry!.isIntersecting), { threshold: 0.4 });
-    observer.observe(section.current!);
-    return () => observer.disconnect();
-  }, []);
-  useEffect(() => {
-    if (!seen || calm()) return;
-    const timer = setTimeout(() => setAt(at + 1), TURNS[turn]);
-    return () => clearTimeout(timer);
-  }, [seen, at, turn]);
+/** The top: what the site is, or how it is going, beside the globe. */
+function Top({ agenda, resume, beads, theme }: { theme: Theme; agenda: Agenda; resume: { href: string; text: string } | null; beads: Beads | null }) {
+  const { fresh, row, longest, practised, tasks } = agenda;
+  const [deck] = useStored<Deck>(MEMORY_KEY, {}, isDeck);
+  const { level, aim, target, setGoal } = useGoal(total);
+  const { pace } = usePace(total, deck);
+  const { day } = useExam();
+  const account = useAccount();
+  const { tip, point, hide } = useBeadWords(beads, Object.keys(deck).length > 0);
+  const date = day && new Date(midnight(day)).toLocaleDateString("sv-SE", { day: "numeric", month: "long" });
+  const next = tasks.find(({ done }) => !done);
+  useEffect(() => beads?.show(target), [beads, target]);
   return (
-    <section className="band learn" ref={section}>
-      <div className="tell">
-        <h2>Lär dig svåra ord</h2>
-        <p className="big">{total.toLocaleString("sv-SE")} ord. {fromExams.toLocaleString("sv-SE")} av dem har kommit på riktiga prov.</p>
-        <p className="said" key={turn}>{TOLD[turn]}</p>
-        <div className="go"><a className="main" href="#ordkort">Öva med ordkort</a><a className="quiet" href="#ordtest">Gör ett ordtest</a></div>
-      </div>
-      <a className="stack" href="#ordkort" aria-label="Öva med ordkort">
-        <span className="sheet" style={{ rotate: "4deg" }} />
-        <span className="sheet" style={{ rotate: "2deg" }} />
-        <span key={card.word} className={turn ? "flip open" : "flip"}>
-          <span className="inner">
-            <span className="front"><b>{card.word}</b><span className="blank" /><span className="reveal">Visa svaret</span></span>
-            <span className="back"><span>{card.word}</span><b>{card.meaning}</b>{card.example && <Example text={card.example} />}</span>
-          </span>
-          {turn > 0 && (
-            <span className="grades">
-              {["Minns inte", "Svårt", "Minns", "Lätt"].map((name) => <span key={name} className={turn === 2 && name === "Minns" ? "picked" : undefined}><b>{name}</b></span>)}
-            </span>
+    <section className="globe-top wrap">
+      <div className="two">
+        <div>
+          {fresh ? (
+            <>
+              <p className="what">Ord, meningskomplettering och läsning</p>
+              <h1>Öva gratis till högskoleprovet.</h1>
+              <p className="lead">Varje kula är ett ord. De orange är de {number(target)} som vi föreslår för {decimal(aim)}{date && ` den ${date}`}.</p>
+              <div className="go">
+                <a className="main" href="#trana">Börja öva</a>
+                <a className="quiet" href="#ordkort">Öva ord</a>
+              </div>
+              {SYNC && !account && <p className="have">Har du redan ett konto? <a href={LOGIN}>Logga in</a></p>}
+            </>
+          ) : (
+            <>
+              <p className="what">{practised ? "Du har övat i dag." : row ? `Öva i dag, så blir det ${row + 1}.` : longest > 1 ? `Din längsta svit är ${longest} dagar.` : "Roligt att se dig igen."}</p>
+              <h1>{row ? `${row} ${row === 1 ? "dag" : "dagar"} i rad.` : "Börja om i dag."}</h1>
+              <p className="lead">Varje kula är ett ord till högskoleprovet. De orange är ditt mål{Object.keys(deck).length > 0 && `, och de ${theme === "light" ? "mörka" : "vita"} har du redan övat`}.</p>
+              <div className="go">
+                {resume ? <a className="main" href={resume.href}>{resume.text}</a> : <a className="main" href={next?.href ?? "#ordkort"}>{next?.name ?? "Fortsätt öva"}</a>}
+                <a className="quiet" href="#start/i-dag">Dagens mål</a>
+              </div>
+            </>
           )}
-        </span>
-      </a>
-    </section>
-  );
-}
-
-/** What a whole test holds, in the order of the exam. */
-function WholeTest() {
-  return (
-    <section className="band whole">
-      <div className="tell">
-        <h2>Gör ett helt provpass</h2>
-        <p className="big">40 uppgifter på 55 minuter, i samma ordning som på riktiga provet.</p>
-        <p className="said">Efteråt ser du vad det motsvarar i normerad poäng, och varför varje svar är rätt. Ny på provet? <a href="#provguide">Så ser det ut</a></p>
-        <div className="go"><a className="main" href="#helprov">Välj ett provpass</a><a className="quiet" href="#lasa">Öva bara läsning</a></div>
+        </div>
+        <div className="slot" data-beads="globe" onPointerMove={point} onPointerDown={point} onPointerLeave={(event) => { if (event.pointerType !== "touch") hide(); }} />
       </div>
-      <ol className="plan-parts">
-        {PARTS.map(({ id, name, minutes }) => (
-          <li key={id} style={{ flexGrow: minutes }}><b>{name}</b><span>{PER_PART} uppgifter, {minutes} min</span></li>
-        ))}
-      </ol>
+      <div className="aim-line">
+        <label htmlFor="aim"><small>Vilken poäng siktar du på?</small><b>{decimal(aim)}</b></label>
+        <input
+          id="aim" type="range" min={LOWEST} max={HIGHEST} step={0.1} value={aim} aria-valuetext={`${decimal(aim)}, ${number(wordsFor(aim, total))} ord`}
+          onChange={(event) => { play("bead"); setGoal({ level: Math.round(Number(event.target.value) * 10) / 10, words: 0 }); }}
+        />
+        <p><b>{number(target)} ord</b><small>{level ? `${pace} nya om dagen${date && ` till den ${date}`}` : `Vi börjar med ${pace} nya om dagen`}</small></p>
+      </div>
+      {tip && (
+        <div className="bead-tip" role="status" style={{ left: clamp(tip.x + 22, 8, innerWidth - 288), top: Math.max(84, tip.y - 110) }}>
+          <b>{tip.word.word}</b>
+          <span>{tip.word.meaning}</span>
+          {tip.word.synonyms?.length ? <span>Liknande ord: {tip.word.synonyms.slice(0, 3).join(", ")}</span> : null}
+        </div>
+      )}
     </section>
   );
 }
 
-/** An example of how a match can end: which of the twenty questions each player got right. */
-const MATCH = [
-  { name: "Du", right: [1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1] },
-  { name: "Kompis", right: [1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1] },
-];
+/** The question that a new visitor can try at once. It is not counted among the answers. */
+const TRY = "b402";
 
-/** The challenge between friends. The squares fill in once, when the section comes into view. */
-function Compete() {
-  const section = useRef<HTMLElement>(null);
-  const [seen, setSeen] = useState(calm);
+/** One question. The question mark turns into a tick when it is solved. */
+function Try({ item, beads }: { item: MekItem; beads: Beads | null }) {
+  const [picks, setPicks] = useState<readonly number[]>([]);
+  const picture = useRef<HTMLDivElement>(null);
+  const [before, after] = item.text.split(GAP) as [string, string];
+  const solved = picks.includes(item.answer);
+  const latest = picks.at(-1);
   useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => entry!.isIntersecting && setSeen(true), { threshold: 0.4 });
-    observer.observe(section.current!);
-    return () => observer.disconnect();
-  }, []);
+    if (solved) beads?.refresh();
+  }, [solved]);
   return (
-    <section className={seen ? "band compete seen" : "band compete"} ref={section}>
-      <div className="tell">
-        <h2>Tävla mot en kompis</h2>
-        <p className="big">Tio ord och tio MEK. Samma frågor och samma tid.</p>
-        <p className="said">Spela först själv och skicka sedan länken. Ingen behöver logga in.</p>
-        <div className="go"><a className="main sun" href="#tavla">Skapa en utmaning</a></div>
-      </div>
-      <div className="match" role="img" aria-label="Exempel: du får 16 rätt och din kompis 15 av 20">
-        {MATCH.map(({ name, right }) => (
-          <div key={name}>
-            <p><span>{name}</span> <b>{right.filter(Boolean).length}</b></p>
-            <div>{right.map((ok, i) => <i key={i} className={ok ? "ok" : ""} style={{ transitionDelay: `${i * 70}ms` }} />)}</div>
+    <section className="tall wrap" id="prova">
+      <div className="two">
+        <div className="slot" ref={picture} data-beads="text" data-text={solved ? "✓" : "?"} data-dim=""><span className="plain-text" aria-hidden="true">{solved ? "✓" : "?"}</span></div>
+        <div>
+          <h2>Prova en uppgift</h2>
+          <p className="try-text">{before}<span className={solved ? "gap filled" : "gap"}>{solved ? item.options[item.answer]!.words[0] : <span className="sr">lucka</span>}</span>{after}</p>
+          <div className="try-options">
+            {item.options.map(({ words }, i) => (
+              <button
+                key={i} type="button" className={!picks.includes(i) ? undefined : i === item.answer ? "yes" : "no"} disabled={solved && i !== item.answer}
+                onClick={(event) => {
+                  if (solved) return;
+                  if (i === item.answer) beads?.spread(picture.current!, event.currentTarget);
+                  play(i === item.answer ? "right" : "wrong");
+                  setPicks([...picks, i]);
+                }}
+              >{words[0]}</button>
+            ))}
           </div>
-        ))}
+          <p className="because-line" role="status">{latest === undefined ? "Välj ordet som passar i luckan. Du får veta varför." : `${solved ? "Rätt! " : ""}${item.options[latest]!.why}`}</p>
+          {solved && <a className="main" href="#trana">Fler uppgifter</a>}
+        </div>
       </div>
     </section>
   );
 }
 
-export function Home({ bank, progress, resume }: { progress: Progress; bank: MekItem[]; resume: { href: string; text: string } | null }) {
-  const [days] = useStored<Days>(DAYS_KEY, {}, isDays);
+/** What the site stands for. */
+function Free() {
   return (
-    <>
-      <Today progress={progress} resume={resume} />
-      {SYNC && <Leaders />}
-      {Object.keys(days).length > 0 && <HomeScreen />}
-      <header className="further">
-        <h2>Det här kan du göra</h2>
-        <p>Börja med ett litet spel. Sedan kommer en MEK-uppgift, ordkorten, hela provpass och tävlingen.</p>
-      </header>
-      <Hero />
-      <Opening />
-      <Solve item={bank.find((item) => item.text.includes(CLUE))!} />
-      <Learn />
-      <WholeTest />
-      <Compete />
-      <Reasons />
-    </>
+    <section className="tall wrap" id="gratis">
+      <div className="two turned">
+        <div>
+          <h2>Utbildning ska inte vara en klassfråga</h2>
+          <p className="lead">Därför vill vi göra den allra bästa övningssidan för högskoleprovet, och den ska vara gratis.</p>
+          <ol className="three">
+            <li><h3>Allt är gratis</h3><p>Ord, meningskomplettering, läsning och hela provpass. Ingen låst del och ingen provperiod.</p></li>
+            <li><h3>Varje svar förklaras</h3><p>Du får veta varför det rätta ordet passar, och varför de andra inte gör det.</p></li>
+            <li><h3>Saknar du något?</h3><p>Mejla <a href={`mailto:${CONTACT}`}>{CONTACT}</a> och berätta vad du vill ha, så försöker vi bygga det.</p></li>
+          </ol>
+        </div>
+        <div className="slot" data-beads="text" data-text="0 kr"><span className="plain-text" aria-hidden="true">0 kr</span></div>
+      </div>
+    </section>
   );
+}
+
+function Page({ bank, progress, resume, theme, from }: { bank: MekItem[]; progress: Progress; resume: { href: string; text: string } | null; theme: Theme; from: DOMRect | null }) {
+  const agenda = useAgenda(progress);
+  /** The page keeps its order even if the visitor becomes a returning one while it is open. */
+  const [fresh] = useState(agenda.fresh);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const page = useRef<HTMLDivElement>(null);
+  const [beads, setBeads] = useState<Beads | null>(null);
+  const [plain, setPlain] = useState(false);
+  useEffect(() => {
+    const made = startBeads(canvas.current!, page.current!, total, from);
+    setBeads(made);
+    setPlain(!made);
+    return () => made?.stop();
+  }, []);
+  useEffect(() => beads?.theme(theme), [beads, theme]);
+  const item = useMemo(() => bank.find(({ id }) => id === TRY)!, [bank]);
+  return (
+    <div ref={page} className={`home${plain ? " no-beads" : ""}${from ? " arriving" : ""}`}>
+      <canvas ref={canvas} className="beads" aria-hidden="true" />
+      <Top agenda={agenda} resume={resume} beads={beads} theme={theme} />
+      {fresh && <Try item={item} beads={beads} />}
+      {fresh && <Free />}
+      <Today agenda={agenda} />
+      {!fresh && <HomeScreen />}
+      <DailyWord beads={beads} />
+      {SYNC && <Leaders onChange={beads?.refresh} />}
+      {!fresh && <Free />}
+      <section className="ending wrap">
+        <p className="huge" data-beads="text" data-text="Luckan"><span className="plain-text">Luckan</span></p>
+        <a className="main" href={fresh ? "#trana" : "#ordkort"}>Börja öva</a>
+      </section>
+    </div>
+  );
+}
+
+export function Home({ bank, progress, resume, theme }: { progress: Progress; bank: MekItem[]; resume: { href: string; text: string } | null; theme: Theme }) {
+  const { fresh } = useAgenda(progress);
+  const { setGoal } = useGoal(total);
+  const [welcomed, setWelcomed] = useStored(INTRO_KEY, false);
+  const [from, setFrom] = useState<DOMRect | null>(null);
+  if (fresh && !welcomed) {
+    return (
+      <Intro done={(level, box) => {
+        if (level) setGoal({ level, words: 0 });
+        setFrom(box);
+        setWelcomed(true);
+      }} />
+    );
+  }
+  return <Page bank={bank} progress={progress} resume={resume} theme={theme} from={from} />;
 }

@@ -9,9 +9,6 @@ import { startSync, SYNC } from "./ui/sync.ts";
 import { loadWords } from "./ui/words.tsx";
 import "./ui/style.css";
 
-/** Colour proposals, only in the copy that is not public. */
-const Looks = import.meta.env.MODE === "single" ? lazy(async () => ({ default: (await import("./ui/Looks.tsx")).Looks })) : null;
-
 const TipsPanel = lazy(async () => ({ default: (await import("./ui/Tips.tsx")).Tips }));
 /** Remarks from the owner of the site. Visitors never load it. */
 function Remarks() {
@@ -29,7 +26,6 @@ if (!leaving) createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <Broken whole><App /></Broken>
     <Remarks />
-    {Looks && <Suspense><Looks /></Suspense>}
   </StrictMode>,
 );
 

@@ -29,14 +29,17 @@ import { How } from "./How.tsx";
 import { Hub } from "./Hub.tsx";
 import { Konto } from "./Konto.tsx";
 import { Loading } from "./Loading.tsx";
+import { Drop, QUANT_PARTS, Verbal, VERBAL_PARTS } from "./Menu.tsx";
 import { OrdTest } from "./OrdTest.tsx";
 import { Pairs } from "./Pairs.tsx";
 import { PartsPage } from "./Parts.tsx";
 import { isComplete, isSession, newSession, score, secondsLeft, secondsUsed, type Session } from "./session.ts";
 import { Sheet } from "./Sheet.tsx";
 import { firstReadingTries, isRunning, isSavedRun, PASS_KEY, READING_RESULTS_KEY, type Run } from "./run.ts";
+import { Quant } from "./Quant.tsx";
 import { Remark } from "./Remark.tsx";
 import { useSound } from "./sound.ts";
+import { useTheme } from "./theme.ts";
 import { Stats } from "./Stats.tsx";
 import { Study } from "./Study.tsx";
 import { SYNC, useAccount } from "./sync.ts";
@@ -59,7 +62,7 @@ const ROUND = 10;
 const English = lazy(() => import("./English.tsx").catch(() => ({ default: () => <p className="page">Sidan kunde inte öppnas. Ladda om och försök igen.</p> })));
 const Reading = lazy(() => import("./Reading.tsx").catch(() => ({ default: () => <p className="page">Sidan kunde inte öppnas. Ladda om och försök igen.</p> })));
 const Misses = lazy(() => import("./Misses.tsx").catch(() => ({ default: () => <p className="page">Sidan kunde inte öppnas. Ladda om och försök igen.</p> })));
-const VIEWS = { start: "Start", mek: "MEK", trana: "Öva", omgang: "Öva", prov: "MEK-pass", dagens: "Dagens lucka", skapa: "Skapa", ord: "Ord", ordkort: "Repetera", ordtest: "Ordtest", ordlista: "Ordlista", ordled: "Ordled", ordpar: "Ordpar", lasa: "Läsförståelse", las: "Svenska", elf: "Engelska", engelska: "Engelska ord", helprov: "Helt provpass", tavla: "Tävla", framsteg: "Resultat", veckan: "Veckan", studietid: "Studietid", fel: "Dina fel", felomgang: "Dina fel", konto: "Konto", uppgifter: "Lös uppgifterna", tiden: "Tiden", plugga: "Plugga", provguide: "Provdagen", "sa-funkar": "Så funkar det", om: "Om", integritet: "Integritetspolicy", villkor: "Användarvillkor" } as const;
+const VIEWS = { start: "Start", verbal: "Verbala delen", kvant: "Kvantitativa delen", mek: "MEK", trana: "Öva", omgang: "Öva", prov: "MEK-pass", dagens: "Dagens lucka", skapa: "Skapa", ord: "Ord", ordkort: "Ordkort", ordtest: "Ordtest", ordlista: "Ordlista", ordled: "Ordled", ordpar: "Ordpar", lasa: "Läsförståelse", las: "Svenska", elf: "Engelska", engelska: "Engelska ord", helprov: "Helt provpass", tavla: "Tävla", framsteg: "Resultat", veckan: "Veckan", studietid: "Studietid", fel: "Dina fel", felomgang: "Dina fel", konto: "Konto", uppgifter: "Lös uppgifterna", tiden: "Tiden", plugga: "Plugga", provguide: "Provdagen", "sa-funkar": "Så funkar det", om: "Om", integritet: "Integritetspolicy", villkor: "Användarvillkor" } as const;
 type View = keyof typeof VIEWS;
 
 /** The generator needs either our server or a host page that provides a model. */
@@ -67,12 +70,11 @@ const CAN_CREATE = Boolean(import.meta.env.VITE_GENERATOR_API || window.claude?.
 const OPEN_VIEWS = Object.entries(VIEWS).filter(([id]) => (id !== "skapa" || CAN_CREATE) && (!["konto", "integritet", "villkor"].includes(id) || SYNC));
 const isOpen = (view: View) => OPEN_VIEWS.some(([id]) => id === view);
 
-/** The menu has one entry per section. Pages in the same section share a row of tabs. */
-/** The short name is used in the menu on phones. */
-const SECTIONS: { name: string; short?: string; first: View; pages: View[] }[] = [
-  { name: "Öva MEK", short: "MEK", first: "mek", pages: ["trana", "prov", "dagens", "skapa"] },
-  { name: "Öva ord", short: "Ord", first: "ord", pages: ["ordkort", "ordtest", "ordlista", "ordled", "ordpar"] },
-  { name: "Öva läsning", short: "Läs", first: "lasa", pages: ["las", "elf", "engelska"] },
+/** Pages in the same section share a row of tabs. The sections of the verbal part are together in the menu, see Menu.tsx. */
+const SECTIONS: { name: string; part?: "verbal"; first: View; pages: View[] }[] = [
+  { name: "MEK", part: "verbal", first: "mek", pages: ["trana", "prov", "dagens", "skapa"] },
+  { name: "Ord", part: "verbal", first: "ord", pages: ["ordkort", "ordtest", "ordlista", "ordled", "ordpar"] },
+  { name: "Läsning", part: "verbal", first: "lasa", pages: ["las", "elf", "engelska"] },
   { name: "Tävla", first: "tavla", pages: [] },
   { name: "Statistik", first: "framsteg", pages: ["framsteg", "veckan", "studietid", "fel"] },
   { name: "Tips", first: "uppgifter", pages: ["uppgifter", "tiden", "plugga", "provguide"] },
@@ -230,7 +232,7 @@ const onNewDay = (check: () => void) => {
 /** Some links lead to a part of a page, which follows after a slash: #sa-funkar/repetition, #start/i-dag. */
 const toPart = () => {
   const [view, name] = location.hash.slice(1).split("/");
-  const part = ["sa-funkar", "provguide", "start"].includes(view!) && name && document.getElementById(name);
+  const part = ["sa-funkar", "provguide", "start", "kvant"].includes(view!) && name && document.getElementById(name);
   if (part) part.scrollIntoView({ behavior: "instant" });
   else toTop();
 };
@@ -403,31 +405,29 @@ export function App() {
   const found = useMemo(() => ranked(progress, filter).length, [progress, filter]);
   const section = SECTIONS.find(({ first, pages }) => first === view || pages.includes(tab));
   const [sound, toggleSound] = useSound();
+  const [theme, toggleTheme] = useTheme();
   const account = useAccount();
   const allItems = useMemo(() => [...BANK, ...progress.mine], [progress.mine]);
 
   return (
     <>
-      <header className={view === "start" ? "top over" : "top"}>
-        <a className="brand" href="#start" aria-label="Luckan, till startsidan">
-          Luck<i>an</i>
-        </a>
+      <header className="top">
+        <a className="brand" href="#start" aria-label="Luckan, till startsidan">Luckan</a>
+        <nav className="dock" aria-label="Huvudmeny">
+          <a href="#start" aria-current={view === "start" ? "page" : undefined}><i className="bead" aria-hidden="true" />Start</a>
+          <Drop href="#verbal" name="Verbalt" short="Verbalt" current={view === "verbal" ? "page" : section?.part || view === "helprov" ? "true" : undefined} groups={VERBAL_PARTS} />
+          <Drop href="#kvant" name="Kvantitativt" short="Kvant" current={view === "kvant" ? "page" : undefined} groups={[{ title: "Fyra delprov", href: "#kvant", entries: QUANT_PARTS }]} />
+          {SECTIONS.filter(({ part }) => !part).map((entry) => (
+            <a key={entry.first} href={`#${entry.first}`} aria-current={view === entry.first ? "page" : entry === section ? "true" : undefined}>{entry.name}</a>
+          ))}
+        </nav>
         <div className="corner">
           <span id={LEAVE_PLACE} />
-          <button type="button" className="sound" aria-pressed={sound} onClick={toggleSound}>
-            Ljud {sound ? "på" : "av"}
-          </button>
+          <button type="button" className="sound" onClick={toggleTheme} aria-label={theme === "dark" ? "Byt till ljus bakgrund" : "Byt till mörk bakgrund"}>{theme === "dark" ? "Ljust" : "Mörkt"}</button>
+          <button type="button" className="sound noise" aria-pressed={sound} onClick={toggleSound}>Ljud {sound ? "på" : "av"}</button>
           {SYNC && <a className={account ? "sound" : "sound join"} href="#konto" aria-current={view === "konto" ? "page" : undefined}>{account ? "Konto" : "Skapa konto"}</a>}
         </div>
       </header>
-      <nav className="dock" aria-label="Huvudmeny">
-        <a href="#start" aria-current={view === "start" ? "page" : undefined}>Start</a>
-        {SECTIONS.map((entry) => (
-          <a key={entry.first} href={`#${entry.first}`} aria-current={view === entry.first ? "page" : entry === section ? "true" : undefined}>
-            {entry.short ? <><span className="long">{entry.name}</span><span className="short">{entry.short}</span></> : entry.name}
-          </a>
-        ))}
-      </nav>
       {section?.pages.includes(tab) && (
         <nav className="tabs" aria-label={section.name}>
           {section.pages.filter(isOpen).map((id) => (
@@ -436,7 +436,9 @@ export function App() {
         </nav>
       )}
       <main key={`${view} ${challenge} ${day}`} tabIndex={-1}><Broken>
-        {view === "start" && <Home bank={BANK} progress={progress} resume={resume(exam, practice)} />}
+        {view === "start" && <Home bank={BANK} progress={progress} resume={resume(exam, practice)} theme={theme} />}
+        {view === "verbal" && <Verbal />}
+        {view === "kvant" && <Quant />}
         {view === "dagens" && <section className="page"><Leave to="#mek" /><Daily bank={BANK} onAnswer={answered} /></section>}
         {view === "mek" && (
           <Hub
@@ -594,7 +596,7 @@ export function App() {
         {view === "om" && (
           <section className="page about">
             <h1>Om Luckan</h1>
-            <p className="lead">Luckan är en fri övningssida för högskoleprovet. Du övar på hela den verbala delen: svåra ord, läsförståelse på svenska och engelska, och MEK, där man fyller luckor i korta texter. Den har {BANK.length} MEK-uppgifter, 75 texter att läsa och {total.toLocaleString("sv-SE")} ord{CAN_CREATE && ", och kan skapa fler uppgifter"}.</p>
+            <p className="lead">Luckan är en fri övningssida för högskoleprovet. Du övar på hela den verbala delen: svåra ord, läsförståelse på svenska och engelska, och MEK, där man fyller luckor i korta texter. Den kvantitativa delen är på väg, med en exempeluppgift per delprov så länge. Sidan har {BANK.length} MEK-uppgifter, 75 texter att läsa och {total.toLocaleString("sv-SE")} ord{CAN_CREATE && ", och kan skapa fler uppgifter"}.</p>
             <h2>Texterna är nyskrivna</h2>
             <p>Alla MEK-uppgifter och alla texter med frågor är skrivna av AI i provets stil. Inga meningar kommer från tidningsartiklar eller gamla högskoleprov, eftersom de texterna kan vara skyddade av upphovsrätt. Exempelmeningarna, de flesta synonymerna och {(total - fromExams).toLocaleString("sv-SE")} av orden är också skrivna av AI. En del synonymer bygger på Folkets synonymlexikon Synlex, © Viggo Kann, KTH 2009, i bearbetad form (<a href="synlex.txt">licens</a>). Typsnitten och programdelarna som andra har gjort står i <a href="licenser.txt">listan över licenser</a>.</p>
             <h2>{fromExams.toLocaleString("sv-SE")} ord har kommit på riktiga prov</h2>
@@ -631,9 +633,10 @@ export function App() {
       </Broken></main>
       <Fresh />
       <footer className="foot">
-        {view === "start" && <a className="sign" href="#mek" aria-label="Börja öva">Luck<i>an</i></a>}
         <div>
           <nav aria-label="Sidfot">
+            <a href="#verbal">Verbala delen</a>
+            <a href="#kvant">Kvantitativa delen</a>
             <a href="#mek">Öva MEK</a>
             <a href="#ord">Öva ord</a>
             <a href="#lasa">Öva läsning</a>

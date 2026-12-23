@@ -99,6 +99,8 @@ export const isDeclined = (declined: Declined) => areNumbers(declined?.times, de
 export const isHidden = (mark: string) => typeof mark === "string";
 /** The box about the home screen that the visitor has put away. */
 export const HOME_KEY = "luckan.hemskarm";
+/** Whether the two sentences that welcome a new visitor have been shown. */
+export const INTRO_KEY = "luckan.valkommen";
 /** What a backup may hold. A key that is missing here is not read back. */
 export const KNOWN: Record<string, (value: never) => boolean> = {
   "luckan.progress": isProgress,
@@ -118,6 +120,8 @@ export const KNOWN: Record<string, (value: never) => boolean> = {
   [TARGETS_KEY]: isTargets,
   "luckan.mal": ({ level, words }: { level: number; words: number }) => areNumbers(level, words),
   [HOME_KEY]: (hidden: boolean) => typeof hidden === "boolean",
+  [INTRO_KEY]: (shown: boolean) => typeof shown === "boolean",
+  "luckan.tema": (theme: string) => theme === "dark" || theme === "light",
   [SIGN_UP_KEY]: isHidden,
   [WEEK_KEY]: isHidden,
   [OFFER_KEY]: isDeclined,
