@@ -62,7 +62,7 @@ button:disabled { cursor: default; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 /* Header, menu and footer */
-.top { position: relative; z-index: 20; display: flex; align-items: center; gap: 8px 30px; min-height: 74px; padding: 0 var(--gutter); /* Not quite solid: behind a solid sticky bar Chrome leaves out the lowest part of the beads. */ background: color-mix(in srgb, var(--ground) 97%, transparent); }
+.top { position: relative; z-index: 20; display: flex; align-items: center; gap: 8px 30px; min-height: 74px; padding: 0 var(--gutter); /* Not quite solid: behind a solid sticky bar Chrome leaves out the lowest part of the beads. */ background: color-mix(in srgb, var(--ground) 99%, transparent); }
 @media (min-width: 761px) and (min-height: 501px) { .top { position: sticky; top: 0; } }
 .brand { font-size: 27px; line-height: 1; padding: 10px 0; text-decoration: none; }
 .dotted { position: relative; font-style: normal; }
@@ -463,7 +463,7 @@ details p + p { margin-top: 10px; }
 }
 @media (max-width: 760px) {
   .top { min-height: 62px; }
-  .dock { position: fixed; z-index: 20; inset: auto 0 0; gap: 0; padding: 6px 8px max(6px, env(safe-area-inset-bottom)); border-top: 1px solid var(--hair); background: color-mix(in srgb, var(--ground) 97%, transparent); }
+  .dock { position: fixed; z-index: 20; inset: auto 0 0; gap: 0; padding: 6px 8px max(6px, env(safe-area-inset-bottom)); border-top: 1px solid var(--hair); background: color-mix(in srgb, var(--ground) 99%, transparent); }
   .dock a { flex: 1 1 auto; padding: 0 2px; min-height: 50px; font-size: 14px; gap: 5px; }
   .dock .bead { width: 10px; height: 10px; }
   .foot { padding-bottom: 110px; }
