@@ -26,14 +26,14 @@ describe("reading texts", () => {
   });
   it("puts every question in one unit", () => {
     const ids = buildUnits(TEXTS).flatMap(({ tasks }) => tasks.map(({ id }) => id));
-    expect(ids).toHaveLength(120);
-    expect(new Set(ids).size).toBe(120);
+    expect(ids).toHaveLength(160);
+    expect(new Set(ids).size).toBe(160);
   });
 });
 
 describe("whole tests", () => {
   it("have ten questions from each subtest in the order of the exam", () => {
-    expect(PASSES).toHaveLength(6);
+    expect(PASSES).toHaveLength(8);
     for (const pass of PASSES) expect(pass.map(({ part }) => part)).toEqual(PARTS.flatMap(({ id }) => Array(10).fill(id)));
   });
   it("never share a question", () => {

@@ -1,4 +1,6 @@
 import { useState, type ReactNode } from "react";
+import { dayKey } from "../core/days.ts";
+import { EXAMS, midnight } from "../core/exams.ts";
 import { PARTS, PER_PART, type PartId } from "../core/reading.ts";
 
 const FACTS = [
@@ -97,8 +99,22 @@ const DAY = [
   ["13.05", "Lunch"], ["14.00", "Provpass 4"], ["15.30", "Provpass 5"], ["16.55", "Senast klart"],
 ] as const;
 
-/** The next exam. Hidden when it has passed. */
-const NEXT = { signUp: "7 till 14 januari 2027", signUpEnds: new Date(2027, 0, 15).getTime(), day: "lördagen den 10 april 2027", fee: "550 kronor", ends: new Date(2027, 3, 11).getTime() };
+const FEE = "550 kronor";
+const date = (day: string, how: Intl.DateTimeFormatOptions) => new Date(midnight(day)).toLocaleDateString("sv-SE", how);
+
+/** The next exam, and how to sign up for it. */
+function NextExam() {
+  const today = dayKey(Date.now());
+  const next = EXAMS.find(({ day }) => today <= day);
+  if (!next) return null;
+  const { day, opens, closes } = next;
+  return (
+    <p>
+      <b>Nästa prov är {date(day, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}.</b>{" "}
+      {today <= closes && `Anmälan är öppen från ${date(opens, { day: "numeric", month: "long" })} till ${date(closes, { day: "numeric", month: "long" })} på hogskoleprov.nu och kostar ${FEE}. Det går inte att anmäla sig i efterhand.`}
+    </p>
+  );
+}
 
 const LETTERS = "ABCDE";
 function Try({ example: { text, ask, lang, options, answer } }: { example: Example }) {
@@ -132,7 +148,6 @@ const pace = (minutes: number) => {
 
 /** What the exam looks like, and how to think in each part of it. */
 export function Guide() {
-  const now = Date.now();
   return (
     <section className="page how guide">
       <h1>Provguide</h1>
@@ -169,7 +184,7 @@ export function Guide() {
 
       <section className="why-part" id="dagen">
         <h2>Provdagen</h2>
-        {now < NEXT.ends && <p><b>Nästa prov är {NEXT.day}.</b>{now < NEXT.signUpEnds && ` Anmälan är öppen ${NEXT.signUp} på hogskoleprov.nu och kostar ${NEXT.fee}. Det går inte att anmäla sig i efterhand.`}</p>}
+        <NextExam />
         <ol className="hours">{DAY.map(([time, what]) => <li key={time}><b>{time}</b><span>{what}</span></li>)}</ol>
         <ul className="advice">
           <li><strong>Ta med giltig legitimation.</strong> Har du svenskt personnummer måste den vara svensk, till exempel pass, körkort eller nationellt id-kort. Digital legitimation godkänns inte.</li>

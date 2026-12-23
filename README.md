@@ -28,11 +28,11 @@ Målet (`src/core/goal.ts`) är ett antal ord som besökaren väljer själv. Fö
 
 ## Ordled och provguide
 
-`src/data/parts.json` har ordled med betydelse, ursprung och exempelord ur ordlistan. De visas på `#ordled` och bredvid svaret för de ord som består av dem (`src/core/parts.ts`). `#provguide` (`src/ui/Guide.tsx`) beskriver provet och provdagen enligt studera.nu. Uppdatera datumen i `NEXT` inför varje nytt prov.
+`src/data/parts.json` har ordled med betydelse, ursprung och exempelord ur ordlistan. De visas på `#ordled` och bredvid svaret för de ord som består av dem (`src/core/parts.ts`). `#provguide` (`src/ui/Guide.tsx`) beskriver provet och provdagen enligt studera.nu. Datumen kommer från `src/core/exams.ts`.
 
 ## Läsförståelse och hela provpass
 
-`src/data/reading.json` har 42 texter med 120 frågor. Varje fråga har ett citat, `quote`, som markeras i texten när besökaren har svarat. `src/core/reading.ts` sätter ihop hela provpass med 10 ord, 10 LÄS, 10 MEK och 10 ELF, i provets ordning. Texterna hämtas först när någon öppnar dem, eftersom de är långa.
+`src/data/reading.json` har 56 texter med 160 frågor. Varje fråga har ett citat, `quote`, som markeras i texten när besökaren har svarat. `src/core/reading.ts` sätter ihop hela provpass med 10 ord, 10 LÄS, 10 MEK och 10 ELF, i provets ordning. Texterna hämtas först när någon öppnar dem, eftersom de är långa.
 
 ## Normerad poäng
 
