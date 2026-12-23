@@ -42,6 +42,24 @@
 .try-options .no { color: var(--soft); text-decoration: line-through; }
 .try-options button:disabled:not(.no) { color: var(--soft); }
 
+/* A field of beads that can be turned on its side, and pulled in the corner */
+.percent .two { grid-template: "field head" auto "field told" auto / minmax(0, 1fr) minmax(0, 1fr); align-content: center; row-gap: 0; }
+.percent header { grid-area: head; align-self: end; }
+.told-percent { grid-area: told; align-self: start; min-height: 260px; }
+.percent .slot { grid-area: field; container-type: size; user-select: none; -webkit-user-select: none; }
+.field { position: absolute; left: 50%; top: 50%; width: calc(var(--across) * 100cqmin); height: calc(var(--down) * 100cqmin); translate: -50% -50%; }
+.field b { position: absolute; font: 500 24px/1 var(--head); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.field .across { left: 50%; bottom: calc(100% + 10px); translate: -50%; }
+.field .down { top: 50%; right: calc(100% + 12px); translate: 0 -50%; }
+.corner-grip { position: absolute; right: -24px; bottom: -24px; width: 48px; height: 48px; padding: 0; border: 0; background: none; cursor: nwse-resize; touch-action: none; }
+.corner-grip::before { content: ""; position: absolute; inset: 11px; border: 3px solid var(--ground); border-radius: 50%; background: var(--ink); animation: call 1.4s 3; }
+@keyframes call { 50% { transform: scale(1.35); } }
+.no-beads .field { background: var(--sun); }
+.percent .try-options { grid-template-columns: minmax(0, 1fr); max-width: 420px; }
+.equal { margin: 22px 0 14px; font: 500 clamp(23px, 2.5vw, 38px)/1.25 var(--head); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.equal span { white-space: nowrap; }
+.percent .because-line { min-height: 0; margin-bottom: 18px; }
+
 .three { display: grid; }
 .three li { padding: 20px 0; border-top: 1px solid var(--hair); }
 .three p { max-width: 32em; margin-top: 6px; color: var(--soft); }
@@ -163,6 +181,13 @@ body:has(.intro) :is(.top, .foot) { display: none; }
   .what { margin-bottom: 8px; }
   .tall { min-height: 0; padding-block: 40px; }
   .until .slot { height: 170px; }
+  /* The question stays above the field and the answers below, so that all of it is in view. */
+  .percent .two { grid-template: "head" auto "field" auto "told" auto / minmax(0, 1fr); }
+  .percent .slot { height: clamp(170px, 32svh, 260px); margin-block: 42px 14px; }
+  .percent .try-options { grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+  .percent .try-options button:last-child { grid-column: 1 / -1; }
+  .percent .try-options button { min-height: 48px; }
+  .equal { margin: 14px 0 8px; }
   .agenda { margin-top: 26px; }
   .agenda li a { min-height: 74px; }
   .leaders li { grid-template-columns: 1.4em minmax(0, 1fr) auto; gap: 4px 12px; padding: 12px 0; }
@@ -188,3 +213,4 @@ body:has(.intro) :is(.top, .foot) { display: none; }
 @media (prefers-reduced-motion: reduce) { .arriving .wrap { animation: none; } }
 
 .told-word .quiet, .told-word .main { justify-self: start; }
+@media (prefers-reduced-motion: reduce) { .corner-grip::before { animation: none; } }

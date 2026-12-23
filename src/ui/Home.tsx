@@ -14,6 +14,7 @@ import { Intro } from "./Intro.tsx";
 import { Leaders } from "./Leaders.tsx";
 import { clamp } from "./motion.ts";
 import { CONTACT } from "./share.ts";
+import { Percent } from "./Percent.tsx";
 import { play } from "./sound.ts";
 import { INTRO_KEY, isDeck, MEMORY_KEY, useStored, type Progress } from "./store.ts";
 import { LOGIN, SYNC, useAccount } from "./sync.ts";
@@ -91,7 +92,7 @@ function Top({ agenda, resume, beads }: { agenda: Agenda; resume: { href: string
         <div>
           {fresh ? (
             <>
-              <p className="what">Ord, meningskomplettering och läsning</p>
+              <p className="what">Ord, meningskomplettering och läsning. Matten är på väg.</p>
               <h1>Öva gratis till högskoleprovet.</h1>
               <p className="lead">Varje kula är ett ord att lära sig. När du kan ordet blir kulan orange.</p>
               <div className="go">
@@ -237,6 +238,7 @@ function Page({ bank, progress, resume, theme, from }: { bank: MekItem[]; progre
       <Free />
       <Daily />
       {fresh && <Try item={item} beads={beads} />}
+      <Percent beads={beads} />
       {SYNC && <Leaders onChange={beads?.refresh} />}
       {!fresh && <HomeScreen />}
       <section className="ending wrap">

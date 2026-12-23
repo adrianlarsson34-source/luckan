@@ -8,6 +8,7 @@ import { play } from "./sound.ts";
  *
  *   data-beads="globe"                  the globe: one bead per word in the goal, coloured when the visitor knows it
  *   data-beads="text" data-text="108"   a word or a number
+ *   data-beads="field"                  data-across times data-down beads, in a square with room for data-most each way
  *   data-beads="rows"                   one row of beads per element with data-share inside it
  *
  * With data-dim a text is grey until `spread` colours it from the place that was pressed.
@@ -157,6 +158,8 @@ export interface Beads {
   theme(theme: Theme): void;
   /** Colours a dimmed picture, starting from what was pressed. Null takes the colour away. */
   spread(picture: Element, from: Element | null): void;
+  /** Call when the numbers of a field have changed. If it has been turned on its side, the beads turn with it. */
+  change(field: HTMLElement, turned: boolean): void;
   /** Call when the pictures on the page have changed. */
   refresh(): void;
   /** The bead of the globe at a point in the window, or -1. */
@@ -192,6 +195,8 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
   /** How the visitor has turned the globe, and the speed it still has. */
   let turnedBy = turn(0, 0, 0);
   let [speedX, speedY, held] = [0, 0, 0];
+  /** What is left of a quarter turn of the field. */
+  let tilt = 0;
   let shapes: Shape[] = [];
   /** The picture the beads are leaving, whose points are in the buffers. */
   let loaded = -1;
@@ -271,6 +276,19 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
     return beads.done();
   }
 
+  function field({ dataset }: HTMLElement, { w, h }: Box): Picture {
+    const beads = draft();
+    const [across, down] = [Number(dataset.across), Number(dataset.down)];
+    const gap = Math.min(w, h) / Number(dataset.most);
+    for (let i = 0; i < across * down; i++) beads.add(((i % across) - (across - 1) / 2) * gap, (Math.floor(i / across) - (down - 1) / 2) * gap, 0, 1, gap * 0.92);
+    return beads.done();
+  }
+
+  const pictureOf = (element: HTMLElement, box: Box): Picture => {
+    const { beads: kind, text: words } = element.dataset;
+    return kind === "globe" ? globe(box) : kind === "rows" ? rows(element, box) : kind === "field" ? field(element, box) : text(words!, box);
+  };
+
   function rows(element: HTMLElement, box: Box): Picture {
     const beads = draft();
     const tracks = [...element.querySelectorAll<HTMLElement>("[data-share]")];
@@ -300,8 +318,7 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
     shapes = [...page.querySelectorAll<HTMLElement>("[data-beads]")].flatMap((element) => {
       const box = boxOf(element);
       if (!box.w || !box.h) return [];
-      const kind = element.dataset.beads!;
-      return [{ kind, element, picture: kind === "globe" ? globe(box) : kind === "rows" ? rows(element, box) : text(element.dataset.text!, box) }];
+      return [{ kind: element.dataset.beads!, element, picture: pictureOf(element, box) }];
     });
     loaded = -1;
   }
@@ -360,7 +377,7 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
     const number = (name: string, value: number) => gl.uniform1f(place(name), value);
     const vector = (name: string, value: Vec) => gl.uniform3fv(place(name), value);
     const [leanX, leanY] = [press * (pointerX / width - 0.5) * 0.35, press * (pointerY / height - 0.5) * 0.25];
-    const turned = ({ kind }: Shape) => (kind === "globe" ? times(turn(-tumble, 0, rollBy), globeTurn()) : turn(-leanY * 0.7, still ? 0 : Math.sin(time * 0.5) * 0.1 + leanX, 0));
+    const turned = ({ kind }: Shape) => (kind === "globe" ? times(turn(-tumble, 0, rollBy), globeTurn()) : kind === "field" ? turn(-leanY * 0.4, leanX * 0.4, tilt) : turn(-leanY * 0.7, still ? 0 : Math.sin(time * 0.5) * 0.1 + leanX, 0));
     gl.uniform2f(place("view"), width, height);
     vector("pointer", [pointerX, pointerY, press]);
     vector("centreFrom", centre);
@@ -422,6 +439,7 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
       speedX *= 0.95;
       speedY *= 0.95;
     }
+    tilt *= Math.exp(-step / 170);
     press += (pressing - press) * 0.08;
     for (const kept of waves.values()) kept[2] = Math.min(4000, kept[2] + Math.max(9, kept[2] * 0.045));
     draw();
@@ -470,6 +488,14 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
       if (!pressed) return void waves.delete(picture);
       const { x, y } = boxOf(pressed);
       waves.set(picture, [x, y + scrollY, still ? 4000 : 1]);
+      if (still) draw();
+    },
+    change(element, turned) {
+      const shape = shapes.find((one) => one.element === element);
+      if (!shape) return;
+      shape.picture = pictureOf(element, boxOf(element));
+      loaded = -1;
+      if (turned && !still) tilt = -Math.PI / 2;
       if (still) draw();
     },
     refresh: fit,
