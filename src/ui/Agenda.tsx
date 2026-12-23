@@ -1,7 +1,7 @@
 import { useEffect, useState, type CSSProperties } from "react";
 import { total } from "virtual:front";
 import { dayKey, daysInRow, duration, practisedTime, sumOf, weekOf, withTraces, type Days } from "../core/days.ts";
-import { dueWords, type Deck } from "../core/memory.ts";
+import { dueWords, finishedToday, type Deck } from "../core/memory.ts";
 import { midnight } from "../core/exams.ts";
 import { longestRow } from "../core/milestones.ts";
 import { calendarFile, googleLink, nextAt } from "../core/reminder.ts";
@@ -59,6 +59,8 @@ function useAgenda(progress: Progress) {
   const now = Date.now();
   const cards = Object.values(deck);
   const asked = cardDays[dayKey(now)] ?? 0;
+  /** Words that need no more today, counted as on the page with the cards. */
+  const finished = finishedToday(deck, now).length;
   const due = dueWords(deck, now).length;
   // Every card is also an answer, and so is the question of the day.
   const others = Math.max(0, (answers[dayKey(now)] ?? 0) - asked - Number(dailyDone()));
@@ -72,7 +74,7 @@ function useAgenda(progress: Progress) {
   ];
   const [weakest, other] = parts.filter(({ tries }) => tries.total >= ENOUGH).toSorted((a, b) => a.tries.right / a.tries.total - b.tries.right / b.tries.total);
   const tasks = [
-    { name: `Öva ${pace} ord`, href: "#ordkort", done: asked >= pace, text: `${asked >= pace ? `${asked} ordkort i dag` : `${asked} av ${pace} klara`}${due ? `, ${due} väntar på repetition` : ""}` },
+    { name: `Öva ${pace} ord`, href: "#ordkort", done: finished >= pace, text: `${finished >= pace ? `${finished} ord i dag` : `${finished} av ${pace} klara`}${due ? `, ${due} väntar på repetition` : ""}` },
     { name: "Lös dagens lucka", href: "#dagens", done: dailyDone(), text: dailyDone() ? "En ny kommer vid midnatt" : "En uppgift, samma för alla" },
     { name: `Gör ${questions} uppgifter`, href: weakest && other ? weakest.href : "#trana", done: others >= questions, text: others >= questions ? `${others} uppgifter i dag` : `${others} av ${questions} klara. ${weakest && other ? `Mest att vinna på ${weakest.name}` : "Börja med MEK"}` },
   ];

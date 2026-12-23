@@ -2,7 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useSt
 import { flushSync } from "react-dom";
 import { decimal, estimate } from "../core/scale.ts";
 import { buildExams, EXAM_PATTERN, EXAM_SECONDS, gapCount, likeExam } from "../core/exam.ts";
-import { dueWords, type Deck } from "../core/memory.ts";
+import { dueWords, finishedToday, type Deck } from "../core/memory.ts";
 import { wentBack } from "./back.ts";
 import { Broken } from "./Broken.tsx";
 import { countAnswers, useStudyTime } from "./days.ts";
@@ -41,8 +41,7 @@ import { WordList } from "./WordList.tsx";
 import { repeatWordsFrom, WithWords } from "./words.tsx";
 import { fromExams, total } from "virtual:front";
 import { PaceSelect, usePace } from "./ExamDay.tsx";
-import { dayKey, type Days } from "../core/days.ts";
-import { bestScore, CARDS_KEY, isDays, isFilter, isProgress, type Filter, load, emptyProgress, ENOUGH, firstTries, firstWordTries, isDeck, MEMORY_KEY, recordAnswer, useStored, WORD_RESULTS_KEY, type Progress, type Tries } from "./store.ts";
+import { bestScore, isFilter, isProgress, type Filter, load, emptyProgress, ENOUGH, firstTries, firstWordTries, isDeck, MEMORY_KEY, recordAnswer, useStored, WORD_RESULTS_KEY, type Progress, type Tries } from "./store.ts";
 
 const BANK = rawBank as MekItem[];
 const EXAMS = buildExams(BANK);
@@ -126,15 +125,14 @@ function WordHub() {
   const [results] = useStored<WordResults>(WORD_RESULTS_KEY, {});
   const due = dueWords(deck, Date.now()).length;
   const { pace } = usePace(total, deck);
-  const [days] = useStored<Days>(CARDS_KEY, {}, isDays);
-  const asked = days[dayKey(Date.now())] ?? 0;
+  const finished = finishedToday(deck, Date.now()).length;
   return (
     <Hub
       title="Ord"
       lead={`${total.toLocaleString("sv-SE")} svåra ord. Hur vill du öva?`}
       goal={(
         <div className="word-goal">
-          <span><b>{Math.min(asked, pace)} av {pace}</b> ord klara i dag</span>
+          <span><b>{Math.min(finished, pace)} av {pace}</b> ord klara i dag</span>
           <label>Mål per dag <PaceSelect available={total} deck={deck} /></label>
         </div>
       )}

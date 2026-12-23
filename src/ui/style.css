@@ -424,6 +424,10 @@ select, input { min-height: 48px; font-size: 16px; font-weight: 400; width: 100%
 /* Create */
 .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 22px; align-items: start; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.more-words { display: grid; gap: 10px; margin-top: 8px; }
+.more-words h3 { font: 600 17px/1.3 var(--sans); }
+.more-words .chips button { min-width: 56px; font-weight: 600; }
+.more-words .chips button:hover { background: var(--act); color: var(--on-act); }
 .chips button { min-height: 44px; padding: 6px 16px; border-radius: 22px; border: 1.5px solid var(--hair); background: none; }
 .chips button[aria-pressed="true"] { background: var(--act); border-color: var(--act); color: var(--on-act); }
 .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 12px; }

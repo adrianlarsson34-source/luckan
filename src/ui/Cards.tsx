@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { comesBack, comesBackSoon, dueWords, finishedToday, NEW_PER_DAY, newToday, Rating, review, session, type Deck, type Grade, type Memory } from "../core/memory.ts";
+import { comesBack, comesBackSoon, dueWords, finishedToday, newToday, Rating, review, session, type Deck, type Grade, type Memory } from "../core/memory.ts";
 import { afterAnswer, LAP, lapName, stillWaiting } from "../core/queue.ts";
 import { partsOf } from "../core/parts.ts";
 import type { MekItem } from "../core/types.ts";
@@ -68,6 +68,9 @@ function ComingBack({ deck, words }: { deck: Deck; words: string[] }) {
   );
 }
 
+/** How many extra new words the visitor can choose. */
+const MORE = [5, 10, 15, 20, 30, 50];
+
 /** Word cards with spaced repetition: each word comes back just before it is likely to be forgotten. */
 export function Cards({ cards, items, answers }: { cards: Card[]; /** The MEK questions, and how they have been answered. */ items: readonly MekItem[]; answers: Progress["answers"] }) {
   const [deck, setDeck] = useStored<Deck>(MEMORY_KEY, {}, isDeck);
@@ -81,8 +84,8 @@ export function Cards({ cards, items, answers }: { cards: Card[]; /** The MEK qu
   const { pace } = usePace(cards.length, deck);
   const newLeft = pace + added - started;
   const [queue, setQueue] = useState(() => session(cards, deck, Date.now(), newLeft));
-  /** The words asked before the next pause, so that a long queue never has to be taken at once. */
-  const [lap, setLap] = useState(() => queue.slice(0, LAP));
+  /** The words asked before the next pause, so that a long queue never has to be taken at once. Extra words were asked for, so they come together. */
+  const [lap, setLap] = useState(() => (added ? queue : queue.slice(0, LAP)));
   /** Whether each word in the lap was remembered the first time it was asked. */
   const [recalled, setRecalled] = useState<Record<string, boolean>>({});
   /** Counts the cards shown, so that each one is dealt anew. */
@@ -181,11 +184,15 @@ export function Cards({ cards, items, answers }: { cards: Card[]; /** The MEK qu
     setTurn((n) => n + 1);
   };
 
-  const more = () => {
-    setExtra({ day: today, words: added + NEW_PER_DAY });
-    const next = session(cards, deck, Date.now(), NEW_PER_DAY);
+  /** As many new words as the visitor asks for, all in one lap. */
+  const more = (count: number) => {
+    // Someone may have taken more than the goal already, if the goal has been lowered since.
+    setExtra({ day: today, words: Math.max(added, started - pace) + count });
+    const next = session(cards.filter(({ word }) => !deck[word]), {}, Date.now(), count);
     setQueue(next);
-    startLap(next.slice(0, LAP));
+    startLap(next);
+    // The buttons are at the bottom of the page, and the count is at the top.
+    window.scrollTo({ top: 0, behavior: "instant" });
   };
 
   /** A higher number adds words to the pile at once. A lower one is handled where the pile is kept up to date. */
@@ -347,12 +354,15 @@ export function Cards({ cards, items, answers }: { cards: Card[]; /** The MEK qu
           <div className="go">
             {ready > 0 && <button type="button" className="main" onClick={() => nextLap(LAP)}>{lapName(ready)}</button>}
             <a className={ready ? "quiet" : "main"} href="#ordtest">Gör ett ordtest</a>
-            {unseen > 0 && (
-              <button type="button" className="quiet" onClick={more}>
-                Ta {Math.min(NEW_PER_DAY, unseen)} nya ord till
-              </button>
-            )}
           </div>
+          {unseen > 0 && (
+            <div className="more-words">
+              <h3>Vill du ta fler nya ord?</h3>
+              <div className="chips" role="group" aria-label="Antal nya ord">
+                {[...new Set(MORE.map((count) => Math.min(count, unseen)))].map((count) => <button key={count} type="button" aria-label={count === 1 ? "Ta 1 nytt ord" : `Ta ${count} nya ord`} onClick={() => more(count)}>{count}</button>)}
+              </div>
+            </div>
+          )}
         </div>
       )}
       <p className="told" role="status">
