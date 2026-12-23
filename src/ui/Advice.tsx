@@ -3,6 +3,7 @@ import { daysTo, MEMORY_DAY } from "../core/memory.ts";
 import { PARTS, PER_PART, type PartId } from "../core/reading.ts";
 import { Choose } from "./Choose.tsx";
 import { useExam } from "./ExamDay.tsx";
+import { BEHIND, HABIT_TIPS, MoreTips, PART_TIPS, STUCK } from "./MoreTips.tsx";
 
 type Step = [head: string, text: string];
 interface Example { text: ReactNode; ask?: string; lang?: string; options: { text: string; why: string }[]; answer: number }
@@ -182,12 +183,14 @@ export function Solving() {
             <Steps steps={tip.steps} />
             <p className="trap"><b>Se upp.</b> {tip.trap}</p>
             <Try example={tip.example} />
+            <MoreTips {...PART_TIPS[tip.id]} />
             <div className="go">{tip.practise.map(({ href, text }, i) => <a key={href} className={i ? "quiet" : "main"} href={href}>{text}</a>)}</div>
           </>
         ) : (
           <>
             <h2>Fungerar i alla delar</h2>
             <ol className="advice shown">{ALWAYS.map(({ head, text, example }) => <li key={head}><h3>{head}</h3><p>{text}</p><p className="for-example"><b>Exempel.</b> {example}</p></li>)}</ol>
+            <MoreTips title="När det kör ihop sig" tips={STUCK} />
             <p>Välj en del högst upp på sidan, så får du tips för just den och ett exempel att prova på.</p>
           </>
         )}
@@ -235,6 +238,7 @@ export function Timing() {
       <section className="why-part">
         <h2>Under passet</h2>
         <Steps steps={TIMING} />
+        <MoreTips title="Om tiden inte går som du har tänkt" tips={BEHIND} />
         <div className="go"><a className="main" href="#helprov">Prova på ett helt provpass</a></div>
       </section>
     </section>
@@ -305,6 +309,7 @@ export function Studying() {
         <h2>Det här ger mest</h2>
         <Steps steps={HABITS} />
         <p>De två första råden har starkast stöd i forskningen. I <a href="https://doi.org/10.1177/1529100612453266" target="_blank" rel="noopener">en genomgång av tio sätt att plugga</a> hamnade de överst, medan att läsa om och stryka under hamnade långt ner.</p>
+        <MoreTips title="Fler sätt att få ut mer av tiden" tips={HABIT_TIPS} />
       </section>
     </section>
   );

@@ -1,6 +1,6 @@
 import { dayKey } from "../core/days.ts";
 import { EXAMS, midnight } from "../core/exams.ts";
-
+import { DAY_TIPS, MoreTips } from "./MoreTips.tsx";
 
 const FACTS = [
   { figure: "160", text: "uppgifter räknas. Hälften är verbala: ord, läsförståelse, MEK och engelska." },
@@ -57,6 +57,7 @@ export function Guide() {
           <li><strong>Kom i tid.</strong> Ingen släpps in efter att provet har börjat. Lokalen står i kallelsen, som kommer ungefär en vecka före.</li>
           <li><strong>Ät och drick på rasterna.</strong> Det är inte tillåtet att dricka under provpassen.</li>
         </ul>
+        <MoreTips title="Så blir dagen lugnare" tips={DAY_TIPS} />
         <p>Tiderna gäller det vanliga provet. Det anpassade provet för den som har dyslexi eller synskada har längre pass. Allt praktiskt finns hos <a href="https://www.studera.nu/hogskoleprov/provdag/praktiskt/">studera.nu</a>.</p>
         <p>Vill du öva på riktiga prov? Tidigare högskoleprov med facit finns gratis på <a href="https://www.studera.nu/hogskoleprov/om/forbereda/tidigare/" target="_blank" rel="noopener">studera.nu</a>. Spara gärna ett eller två till de sista veckorna.</p>
         <div className="go"><a className="main" href="#helprov">Gör ett helt provpass</a></div>
