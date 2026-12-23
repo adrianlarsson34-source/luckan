@@ -948,3 +948,10 @@ body:has(.timed) .dock { display: none; }
 @keyframes appear { from { opacity: 0; } }
 @keyframes filling { 30% { background: var(--sun); } }
 @media (prefers-reduced-motion: reduce) { .loading i { animation: none; } }
+/* When to sign up for the exam. Only there in the weeks when it matters. */
+.sign-up { width: calc(100% - 2 * var(--gutter)); max-width: 1160px; margin: clamp(20px, 3vw, 36px) auto; padding: clamp(20px, 3vw, 32px); border-radius: 24px; background: var(--card); box-shadow: var(--lift); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 14px 40px; }
+.sign-up h2 { font-size: clamp(26px, 3vw, 34px); letter-spacing: -0.02em; }
+.sign-up p { max-width: 52ch; margin-top: 6px; text-wrap: pretty; }
+.sign-up [role="status"] { grid-column: 1 / -1; }
+.sign-up [role="status"]:empty { display: none; }
+@media (max-width: 900px) { .sign-up { grid-template-columns: minmax(0, 1fr); } }

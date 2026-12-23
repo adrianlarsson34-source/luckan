@@ -5,6 +5,7 @@ import { PARTS, PER_PART } from "../core/reading.ts";
 import { GAP, type MekItem } from "../core/types.ts";
 import { calm, clamp, useScroll } from "./motion.ts";
 import { Agenda, useAgenda } from "./Agenda.tsx";
+import { SignUp } from "./SignUp.tsx";
 import { Example } from "./Example.tsx";
 import { Reasons } from "./How.tsx";
 import type { Pile } from "./pile.ts";
@@ -358,6 +359,7 @@ export function Home({ bank, progress, resume, due }: { progress: Progress; bank
     <>
       <Hero resume={resume} due={due} today={today} />
       {agenda && <Agenda {...agenda} />}
+      <SignUp />
       <Opening />
       <Solve item={bank.find((item) => item.text.includes(CLUE))!} />
       <Learn />

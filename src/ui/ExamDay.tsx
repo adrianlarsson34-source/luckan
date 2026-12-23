@@ -1,26 +1,25 @@
 import { useId, useState } from "react";
+import { dayKey } from "../core/days.ts";
+import { daysLeft, EXAMS, midnight } from "../core/exams.ts";
 import { EVERY_WORD, HIGHEST, isLevel, LOWEST, neededFor, STEP, wordsFor } from "../core/goal.ts";
 import { countStatuses, daysTo, LAST_LAP, MEMORY_DAY, minutesFor, newPerDay, newToday, paceForAll, replan, type Deck } from "../core/memory.ts";
 import { decimal, VERBAL } from "../core/scale.ts";
 import type { Card } from "../core/words.ts";
 import { isDeck, MEMORY_KEY, useStored } from "./store.ts";
 
-/** Set by UHR: https://www.studera.nu/hogskoleprov/anmalan/forbered/ */
-const EXAMS = ["2027-04-10", "2027-10-24"];
 const PACES = [5, 10, 15, 20, 25, 30, 40, 50];
 /** More new words a day than this is hard to keep up. */
 const MOST_FOR_MANY = 30;
 export const EXAM_KEY = "luckan.provdag";
 
-const midnight = (day: string) => new Date(`${day}T00:00`).getTime();
 const written = (time: number) => new Date(time).toLocaleDateString("sv-SE", { day: "numeric", month: "long", year: "numeric" });
 
 /** The day the visitor takes the exam: the next one unless they have chosen another. Empty means no exam. */
 export function useExam() {
   const [chosen, choose] = useStored<string>(EXAM_KEY, "auto");
-  const coming = EXAMS.filter((day) => midnight(day) > Date.now());
+  const coming = EXAMS.map(({ day }) => day).filter((day) => midnight(day) > Date.now());
   const day = chosen === "auto" || (chosen && !coming.includes(chosen)) ? (coming[0] ?? "") : chosen;
-  return { day, time: day ? midnight(day) : null, coming, choose };
+  return { day, time: day ? midnight(day) : null, coming, choose, /** Whether an exam is written today. */ today: chosen !== "" && EXAMS.some(({ day }) => day === dayKey(Date.now())) };
 }
 
 /** What the visitor aims for. Zero means not chosen: no score, or as many words as we suggest. */
@@ -73,7 +72,7 @@ const count = (number: number) => number.toLocaleString("sv-SE");
 /** The goal, how far the visitor has come towards it, and what it takes to get there before the exam. */
 export function ExamDay({ words }: { words: readonly Card[] }) {
   const [deck, setDeck] = useStored<Deck>(MEMORY_KEY, {}, isDeck);
-  const { day, time, coming, choose } = useExam();
+  const { day, time, coming, choose, today } = useExam();
   const { pace, suggested: enough, setOwn } = usePace(words, deck);
   const { level, aim, suggested, target, setGoal } = useGoal(words.length);
   const [editing, setEditing] = useState(false);
@@ -102,7 +101,7 @@ export function ExamDay({ words }: { words: readonly Card[] }) {
   };
   return (
     <div className="exam-day">
-      {time ? <p className="days"><b>{daysTo(time, now)}</b> <span>dagar till provet</span></p> : <p className="days"><span>Inget prov valt</span></p>}
+      {today ? <p className="days"><span>Provet är i dag. Lycka till!</span></p> : time ? <p className="days"><b>{daysLeft(time, now).days}</b> <span>{daysLeft(time, now).text}</span></p> : <p className="days"><span>Inget prov valt</span></p>}
       <label>
         Provdag
         <select value={day} onChange={(event) => change(event.target.value)}>
@@ -144,6 +143,8 @@ export function ExamDay({ words }: { words: readonly Card[] }) {
                 ? `Ta ${pace} nya ord om dagen, så har du gått igenom alla den ${written(last)}. Sedan hinner varje ord komma tillbaka en sista gång före provet.`
                 : left <= pace * daysTo(time, now)
                   ? `Med ${pace} nya ord om dagen hinner du precis gå igenom alla ${count(left)} som är kvar, men de sista hinner inte repeteras ordentligt före provet. Ta ${needed} om dagen om du orkar.`
+                : daysTo(time, now) <= LAST_LAP
+                  ? "Nu är det nära. Ett nytt ord hinner knappt komma tillbaka före provet, så repetera hellre de ord du redan har börjat med."
                 : `Med ${pace} nya ord om dagen hinner du gå igenom ${count(Math.min(left, pace * daysTo(time, now)))} av de ${count(left)} som är kvar före provet. För att hinna alla${repeats ? " och repetera dem" : ""} behövs ${count(repeats ? needed : least)} om dagen${(repeats ? needed : least) > PACES.at(-1)! ? ", och det är mer än de flesta orkar" : ""}. Orden från riktiga prov kommer först.`}
           {short && <>{" "}<button type="button" onClick={() => setOwn(0)}>Ta {count(enough)} om dagen</button> eller</>}
           {" "}<button type="button" onClick={() => setEditing(true)}>{short ? "ändra" : "Ändra"} målet {decimal(level)}</button>

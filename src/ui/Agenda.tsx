@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { dayKey, daysInRow, withTraces, type Days } from "../core/days.ts";
-import { daysTo, dueWords, type Deck } from "../core/memory.ts";
+import { dueWords, type Deck } from "../core/memory.ts";
+import { daysLeft } from "../core/exams.ts";
 import { LAP } from "../core/queue.ts";
 import { calendarFile, googleLink, nextAt } from "../core/reminder.ts";
 import type { WordResults } from "../core/words.ts";
+import { saveCalendar } from "./calendar.ts";
 import { dailyDone } from "./Daily.tsx";
 import { useExam } from "./ExamDay.tsx";
 import { firstReadingTries, READING_RESULTS_KEY } from "./run.ts";
@@ -21,11 +23,7 @@ function Remind() {
   const [told, setTold] = useState(false);
   const reminder = () => ({ from: nextAt(clock, Date.now()), until: day, address: ADDRESS });
   const save = () => {
-    const link = document.createElement("a");
-    link.href = URL.createObjectURL(new Blob([calendarFile(reminder(), Date.now())], { type: "text/calendar" }));
-    link.download = "luckan.ics";
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(link.href), 60_000);
+    saveCalendar(calendarFile(reminder(), Date.now()), "luckan.ics");
     setTold(true);
   };
   return (
@@ -77,13 +75,13 @@ export function useAgenda(progress: Progress) {
 
 /** The part of the start page that says what to do today. Its address is #start/i-dag. */
 export function Agenda({ tasks, row, left }: NonNullable<ReturnType<typeof useAgenda>>) {
-  const { time: exam } = useExam();
+  const { time: exam, today } = useExam();
   const now = Date.now();
   return (
     <section className="agenda" id="i-dag" aria-labelledby="agenda">
       <header>
         <h2 id="agenda">{left ? "I dag" : "Klart för i dag"}</h2>
-        <p>{[row > 1 && `${row} dagar i rad`, exam && `${daysTo(exam, now)} dagar till provet`].filter(Boolean).join(" · ")}</p>
+        <p>{[row > 1 && `${row} dagar i rad`, today ? "Provet är i dag. Lycka till!" : exam && Object.values(daysLeft(exam, now)).join(" ")].filter(Boolean).join(" · ")}</p>
       </header>
       <ul>
         {tasks.map(({ name, href, done, text }) => (
