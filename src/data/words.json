@@ -3110,7 +3110,7 @@
   {"word": "otta", "meaning": "tidig morgon", "wrong": ["sen kväll", "svag oro", "åttonde dag", "mitt på dagen"], "synonyms": ["gryning"]},
   {"word": "palpera", "meaning": "undersöka med händerna", "wrong": ["bulta oroligt", "lyssna på hjärtat", "darra lätt", "mala till pulver"], "synonyms": ["känna på"], "retired": true},
   {"word": "pandemi", "meaning": "världsomfattande sjukdom", "wrong": ["total laglöshet", "allmän panik bland folket", "lokalt utbrott", "årlig festival"], "synonyms": ["farsot"]},
-  {"word": "panera", "meaning": "täcka med ströbröd", "wrong": ["täcka med träskivor", "filma i sidled", "koka i vatten", "steka i smör"], "exam": "våren 1980", "example": "*Panera* fisken innan du steker den."},
+  {"word": "panera", "meaning": "täcka med ströbröd", "wrong": ["täcka med träskivor", "filma i sidled", "koka i vatten", "steka i smör"], "exam": "våren 1980", "example": "*Panera* torskbitarna och stek dem gyllenbruna i smör."},
   {"word": "pant", "meaning": "säkerhet för lån", "wrong": ["ränta på lån", "kvitto på köpt vara", "avgift för resa", "böter för försening"]},
   {"word": "parafrasera", "meaning": "återge med andra ord", "wrong": ["citera ordagrant", "skriva under med initialer", "göra narr av", "uttala med eftertryck"], "synonyms": ["omformulera"]},
   {"word": "parat", "meaning": "redo", "wrong": ["kluven", "likadan", "avskild", "stilig"], "synonyms": ["beredd"]},
