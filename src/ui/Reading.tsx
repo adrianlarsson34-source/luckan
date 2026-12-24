@@ -7,13 +7,13 @@ import { countAnswers } from "./days.ts";
 import { aroundGap, buildPasses, buildUnits, mekTask, PARTS, PER_PART, readingTasks, wordTask, type PartId, type ReadingText, type Task } from "../core/reading.ts";
 import { decimal, estimate, VERBAL } from "../core/scale.ts";
 import type { MekItem } from "../core/types.ts";
-import { WORD_LETTERS, type Word, type WordResults } from "../core/words.ts";
+import { withResult, type Word, WORD_LETTERS, type WordResults } from "../core/words.ts";
 import rawTexts from "../data/reading.json";
 import { Confirm } from "./Confirm.tsx";
 import { Example } from "./Example.tsx";
 import { Offer } from "./Offer.tsx";
 import { Glosses } from "./Glosses.tsx";
-import { bringUp, calm, isOnward, slotOf } from "./motion.ts";
+import { bringUp, glideTo, isOnward, slotOf, toTop, useKeys } from "./motion.ts";
 import { MARKS, Question } from "./Question.tsx";
 import { TimeChoice, useTime } from "./Pace.tsx";
 import { Choice, minutesText } from "./Setup.tsx";
@@ -29,7 +29,6 @@ import { repeatWordsFrom } from "./words.tsx";
 
 const TEXTS = rawTexts as ReadingText[];
 const UNITS = buildUnits(TEXTS);
-const toTop = () => window.scrollTo({ top: 0, behavior: "instant" });
 /** The text named in the address, after a slash. */
 const openText = () => location.hash.split("/")[1] ?? "";
 /** A gap, together with a comma or full stop that must not end up alone on the next line. */
@@ -115,7 +114,7 @@ function Body({ task, tasks, run, revealed, known, title, pick }: { task: Task; 
   }
   const { text, number } = task.reading!;
   const { question } = text.questions[number - 1]!;
-  const show = (selector: string) => document.querySelector(`.read ${selector}`)?.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: selector === "mark" ? "center" : "start" });
+  const show = (selector: string) => glideTo(document.querySelector(`.read ${selector}`), selector === "mark" ? "center" : "start");
   return (
     <div className="read">
       <Text task={task} tasks={tasks} picks={run.picks} revealed={revealed} known={known} title={title} />
@@ -174,9 +173,9 @@ export function Player({ run, tasks, exam, set, answer, finish, leave, onward, n
     watch.observe(ask);
     return () => watch.disconnect();
   }, [task, revealed]);
-  const toQuestion = () => page.current!.querySelector(".ask")!.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "start" });
+  const toQuestion = () => glideTo(page.current!.querySelector(".ask"));
   const outcome = useRef<HTMLDivElement>(null);
-  const showOutcome = () => outcome.current!.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "start" });
+  const showOutcome = () => glideTo(outcome.current);
   const parts = PARTS.filter(({ id }) => tasks.some(({ part }) => part === id));
   const right = (at: number) => run.picks[at] === tasks[at]!.answer;
 
@@ -199,20 +198,16 @@ export function Player({ run, tasks, exam, set, answer, finish, leave, onward, n
     bringUp(same ? element.querySelector(".ask")! : element);
   }, [task, done]);
 
-  useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      if (event.ctrlKey || event.metaKey || event.altKey || (event.target as HTMLElement).closest("input, select")) return;
-      const option = run.orders[i]![slotOf(event)];
-      if (option !== undefined) pick(option);
-      else if (isOnward(event) && run.picks[i] !== null && after !== undefined) {
-        event.preventDefault();
-        go(after);
-      }
-      else if (event.key === "ArrowRight" && after !== undefined) go(after);
-      else if (event.key === "ArrowLeft" && back !== undefined) go(back);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+  useKeys((event) => {
+    if ((event.target as HTMLElement).closest("input, select")) return;
+    const option = run.orders[i]![slotOf(event)];
+    if (option !== undefined) pick(option);
+    else if (isOnward(event) && run.picks[i] !== null && after !== undefined) {
+      event.preventDefault();
+      go(after);
+    }
+    else if (event.key === "ArrowRight" && after !== undefined) go(after);
+    else if (event.key === "ArrowLeft" && back !== undefined) go(back);
   });
 
   const handIn = { needed: open > 0, question: `${open} ${open === 1 ? "uppgift" : "uppgifter"} saknar svar.`, sure: "Lämna in ändå", onConfirm: finish };
@@ -324,15 +319,14 @@ export function useAnswer() {
   return (task: Task, option: number) => {
     const right = option === task.answer;
     countAnswers();
-    const mark = (before: WordResults, name: string) => ({ ...before, [name]: { first: before[name]?.first ?? right, last: right } });
     if (task.mek) {
       setProgress((before) => recordAnswer(before, task.mek!.id, right));
       if (!right) void repeatWordsFrom([task.mek]);
     } else if (task.word) {
-      setWords((before) => mark(before, task.word!.word));
+      setWords((before) => withResult(before, task.word!.word, right));
       // A missed word goes straight into the repetition.
       if (!right) setDeck((before) => review(before, task.word!.word, Rating.Again, Date.now()));
-    } else setReading((before) => mark(before, task.id));
+    } else setReading((before) => withResult(before, task.id, right));
   };
 }
 

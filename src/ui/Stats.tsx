@@ -6,10 +6,12 @@ import type { MekItem } from "../core/types.ts";
 import { glossaryOf, type Word, type WordResults } from "../core/words.ts";
 import { Bars } from "./Bars.tsx";
 import { Confirm } from "./Confirm.tsx";
+import { downloadCopy } from "./download.ts";
+import { number } from "./format.tsx";
 import { Compared } from "./Overview.tsx";
 import { rangeText, Scale, type Part } from "./Scale.tsx";
 import { firstReadingTries, isPassResults, PASS_RESULTS_KEY, READING_RESULTS_KEY, sum, type PassResult } from "./run.ts";
-import { backup, ENOUGH, firstTries, firstWordTries, forget, isDeck, MEMORY_KEY, restore, useStored, WORD_RESULTS_KEY, WORD_ROUND_KEY, type Progress, type Tries } from "./store.ts";
+import { ENOUGH, firstTries, firstWordTries, forget, isDeck, MEMORY_KEY, restore, useStored, WORD_RESULTS_KEY, WORD_ROUND_KEY, type Progress, type Tries } from "./store.ts";
 import { SYNC, useAccount } from "./sync.ts";
 import { Forecast } from "./Forecast.tsx";
 import { Missed } from "./Missed.tsx";
@@ -59,11 +61,7 @@ const Reset = ({ what, question, onReset }: { what: string; /** What else the vi
 function Copy() {
   const [told, setTold] = useState("");
   const keep = () => {
-    const link = document.createElement("a");
-    link.href = URL.createObjectURL(new Blob([backup()], { type: "application/json" }));
-    link.download = "axiom.json";
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(link.href), 10_000);
+    downloadCopy();
     setTold("Kopian är sparad som axiom.json.");
   };
   return (
@@ -152,7 +150,7 @@ export function Stats({ progress, items, words, practise, reset }: {
         <Reset key="ord" what="ordtesterna" question="Dina ordkort finns kvar." onReset={() => { setResults({}); forget(WORD_ROUND_KEY); }} />
       )}
       {part === "ord" && Object.keys(deck).length > 0 && (
-        <Reset key="kort" what="ordkorten" question={`Du har övat på ${Object.keys(deck).length.toLocaleString("sv-SE")} ord. Alla blir nya igen.`} onReset={() => setDeck({})} />
+        <Reset key="kort" what="ordkorten" question={`Du har övat på ${number(Object.keys(deck).length)} ord. Alla blir nya igen.`} onReset={() => setDeck({})} />
       )}
       {part === "mek" && mek.total > 0 && <Reset key="mek" what="MEK-statistiken" onReset={reset} />}
       {(part === "las" || part === "elf") && { las, elf }[part].total > 0 && (

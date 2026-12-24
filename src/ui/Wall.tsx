@@ -1,6 +1,7 @@
 import { memo, useEffect, useState, type CSSProperties } from "react";
 import { countStatuses, statusOf, strength, waits, type Deck, type Status } from "../core/memory.ts";
 import type { Card } from "../core/words.ts";
+import { number } from "./format.tsx";
 import { Synonyms } from "./Synonyms.tsx";
 import { WordQueue, type Shown } from "./WordQueue.tsx";
 
@@ -47,11 +48,11 @@ export const Wall = memo(function Wall({ deck, words, latest }: { deck: Deck; wo
   const memory = peek ? deck[peek.card.word] : undefined;
   return (
     <section className="wall">
-      <h2>Dina {words.length.toLocaleString("sv-SE")} ord</h2>
+      <h2>Dina {number(words.length)} ord</h2>
       <div className="counts">
         {STATUSES.map((status) => (
           <button key={status} type="button" className={status} onClick={() => setOpen({ start: status })}>
-            <b>{count[status].toLocaleString("sv-SE")}</b> <span>{status === "new" ? "Nya kvar" : STATUS_NAMES[status]}</span>
+            <b>{number(count[status])}</b> <span>{status === "new" ? "Nya kvar" : STATUS_NAMES[status]}</span>
           </button>
         ))}
       </div>
@@ -89,7 +90,7 @@ export const Wall = memo(function Wall({ deck, words, latest }: { deck: Deck; wo
           )}
         </div>
       </div>
-      {order.length < words.length && <p>Och {(words.length - order.length).toLocaleString("sv-SE")} nya ord till.</p>}
+      {order.length < words.length && <p>Och {number(words.length - order.length)} nya ord till.</p>}
       <button type="button" className="main sun" onClick={() => setOpen({ start: "seen" })}>Se när orden kommer tillbaka</button>
       <p>Varje ruta är ett ord, tryck på en så ser du vilket. Den fylls när du minns ordet flera gånger med längre och längre mellanrum, och blir gul när det sitter i minst tre veckor. <a href="#sa-funkar/repetition">Så fungerar repetitionen</a></p>
       {open && <WordQueue deck={deck} words={words} start={open.start} word={open.word} close={() => setOpen(null)} />}

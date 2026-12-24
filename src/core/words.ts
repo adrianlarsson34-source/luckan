@@ -37,6 +37,9 @@ export function glossaryOf(items: readonly MekItem[]): Card[] {
 
 export type WordResults = Record<string, { first: boolean; last: boolean }>;
 
+/** Remembers how it went this time, and still how it went the first time. */
+export const withResult = (results: WordResults, name: string, right: boolean): WordResults => ({ ...results, [name]: { first: results[name]?.first ?? right, last: right } });
+
 /** Unseen words first, then the ones that went wrong, then the rest. */
 export function pickWords(words: readonly Word[], results: WordResults, count: number, random: Random = Math.random): Word[] {
   const rank = ({ word }: Word) => (!results[word] ? 0 : results[word].last ? 2 : 1);

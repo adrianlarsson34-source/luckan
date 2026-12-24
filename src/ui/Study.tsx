@@ -1,15 +1,14 @@
 import { useEffect, useState } from "react";
-import { addAnswers, dayKey, duration, durationShort, durationText, monthOf, monthsTo, practisedTime, sumOf, TIMED_SINCE, weekOf, withTraces, type Days } from "../core/days.ts";
+import { addAnswers, dayKey, durationShort, durationText, monthOf, monthsTo, practisedTime, sumOf, TIMED_SINCE, weekOf, withTraces, type Days } from "../core/days.ts";
 import type { Deck } from "../core/memory.ts";
 import { fillOldTime } from "./days.ts";
 import { useExam } from "./ExamDay.tsx";
+import { Duration, number, weekText } from "./format.tsx";
 import { Milestones } from "./Milestones.tsx";
 import { DAYS_KEY, isDays, isDeck, MEMORY_KEY, TIME_KEY, useStored, type Progress } from "./store.ts";
 import { Why } from "./Why.tsx";
 
-const number = (value: number) => value.toLocaleString("sv-SE");
 const WEEKS = 8;
-const RANGE = new Intl.DateTimeFormat("sv-SE", { day: "numeric", month: "short" });
 
 /** What the calendar can show. `steps` is where the colour gets stronger. */
 const SHOWN = {
@@ -36,7 +35,7 @@ export function Study({ progress }: { progress: Progress }) {
     <section className="page stats">
       <h1>Din studietid</h1>
       <div className="level">
-        <strong>{duration(today).map(([value, unit]) => <span key={unit}>{value}<small> {unit} </small></span>)}</strong>
+        <strong><Duration of={today} /></strong>
         <p><b>Så länge har du övat i dag.</b> {durationText(sumOf(time, weekOf(now)))} den här veckan.</p>
       </div>
       <Calendar numbers={{ time, answers, words }} active={active} now={now} />
@@ -115,7 +114,6 @@ function Calendar({ numbers, active, now }: Practised) {
 function Weeks({ numbers, active, now }: Practised) {
   const weeks = Array.from({ length: WEEKS }, (_, back) => weekOf(now, back));
   const first = weeks.findLastIndex((week) => sumOf(active, week) > 0);
-  const noon = (day: string) => new Date(`${day}T12:00`);
   if (first < 0) return null;
   return (
     <div className="paper">
@@ -125,7 +123,7 @@ function Weeks({ numbers, active, now }: Practised) {
         <tbody>
           {weeks.slice(0, first + 1).map((week, back) => (
             <tr key={week[0]}>
-              <th scope="row">{back === 0 ? "Den här veckan" : RANGE.formatRange(noon(week[0]!), noon(week.at(-1)!)).replaceAll(".", "")}</th>
+              <th scope="row">{back === 0 ? "Den här veckan" : weekText(week)}</th>
               <td>{sumOf(numbers.time, week) ? durationShort(sumOf(numbers.time, week)) : "–"}</td>
               <td>{number(sumOf(numbers.answers, week))}</td>
               <td>{number(sumOf(numbers.words, week))}</td>

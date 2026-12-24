@@ -3,13 +3,13 @@ import { dayKey, weekOf } from "../core/days.ts";
 import { during, isHistory, keepToday, KINDS, type Counts, type History, type Kind } from "../core/history.ts";
 import type { WordResults } from "../core/words.ts";
 import { Bars } from "./Bars.tsx";
+import { weekText } from "./format.tsx";
 import { firstReadingTries, READING_RESULTS_KEY } from "./run.ts";
 import { firstTries, firstWordTries, HISTORY_KEY, isWordResults, load, save, useStored, WORD_RESULTS_KEY, type Progress } from "./store.ts";
 
 const WEEKS = 6;
 /** With fewer answers than this, a week says little. */
 const FEW = 10;
-const RANGE = new Intl.DateTimeFormat("sv-SE", { day: "numeric", month: "short" });
 
 /** Takes down each day how many questions have been right, so that the weeks can be compared later. */
 export function useHistory(progress: Progress) {
@@ -30,9 +30,8 @@ export function useHistory(progress: Progress) {
 export function Weekly({ kind }: { kind?: Kind }) {
   const [history] = useStored<History>(HISTORY_KEY, {}, isHistory);
   const now = Date.now();
-  const noon = (day: string) => new Date(`${day}T12:00`);
   const weeks = Array.from({ length: WEEKS }, (_, back) => weekOf(now, back))
-    .map((week, back) => ({ name: back ? RANGE.formatRange(noon(week[0]!), noon(week.at(-1)!)).replaceAll(".", "") : "Den här veckan", ...(during(history, week, kind ? [kind] : KINDS) ?? { right: 0, total: 0 }) }))
+    .map((week, back) => ({ name: back ? weekText(week) : "Den här veckan", ...(during(history, week, kind ? [kind] : KINDS) ?? { right: 0, total: 0 }) }))
     .filter(({ total }) => total > 0);
   if (!weeks.length) return null;
   const [latest, before] = weeks.filter(({ total }) => total >= FEW);

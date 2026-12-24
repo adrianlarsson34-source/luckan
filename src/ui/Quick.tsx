@@ -3,6 +3,7 @@ import { shuffle } from "../core/random.ts";
 import { mekTask, wordTask, type Task } from "../core/reading.ts";
 import type { MekItem } from "../core/types.ts";
 import type { Word, WordResults } from "../core/words.ts";
+import { toTop } from "./motion.ts";
 import { Player, useAnswer } from "./Reading.tsx";
 import { newRun, type Run } from "./run.ts";
 import { load, WORD_RESULTS_KEY, type Progress } from "./store.ts";
@@ -44,7 +45,7 @@ export default function Quick({ words, items, answers }: { words: Word[]; items:
         key={run.startedAt} run={run} tasks={tasks} exam={false} set={set} answer={answer} finish={() => {}} home="verbal"
         leave={() => void (location.hash = "verbal")}
         names={{ onward: "Ta fem minuter till", list: "Till verbala delen", leave: "Avsluta" }}
-        onward={() => { setRound(make()); scrollTo({ top: 0, behavior: "instant" }); }}
+        onward={() => { setRound(make()); toTop(); }}
       />
     </section>
   );

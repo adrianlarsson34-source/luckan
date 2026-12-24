@@ -3,6 +3,7 @@ import { isHistory, KINDS, standing, type History } from "../core/history.ts";
 import { decimal, estimateTogether } from "../core/scale.ts";
 import { total } from "virtual:front";
 import { useGoal } from "./ExamDay.tsx";
+import { noon } from "./format.tsx";
 import { ENOUGH, HISTORY_KEY, useStored } from "./store.ts";
 
 const WEEKS = 8;
@@ -17,7 +18,7 @@ export function Forecast() {
     const last = weekOf(now, back).at(-1)!;
     const counts = standing(history, last);
     const parts = counts ? KINDS.map((kind) => ({ right: counts[kind][0], total: counts[kind][1] })).filter((part) => part.total >= ENOUGH) : [];
-    return parts.length > 1 ? [{ name: back ? DAY.format(new Date(`${last}T12:00`)).replace(".", "") : "Nu", score: estimateTogether(parts).score }] : [];
+    return parts.length > 1 ? [{ name: back ? DAY.format(noon(last)).replace(".", "") : "Nu", score: estimateTogether(parts).score }] : [];
   });
   if (weeks.length < 2) return null;
   const [first, last] = [weeks[0]!.score, weeks.at(-1)!.score];

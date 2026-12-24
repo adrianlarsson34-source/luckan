@@ -30,3 +30,20 @@ export function useStep<T extends HTMLElement>(step: number) {
   }, [step]);
   return element;
 }
+
+/** Glides to an element, or goes there at once for those who want less motion. */
+export const glideTo = (element: Element | null | undefined, block: ScrollLogicalPosition = "start") => element?.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block });
+
+/** Goes to the top of the page at once. */
+export const toTop = () => window.scrollTo({ top: 0, behavior: "instant" });
+
+/** Listens to the keyboard as long as something is shown. The shortcuts of the browser are left alone. */
+export function useKeys(onKey: (event: KeyboardEvent) => void) {
+  useEffect(() => {
+    const listen = (event: KeyboardEvent) => {
+      if (!event.ctrlKey && !event.metaKey && !event.altKey) onKey(event);
+    };
+    window.addEventListener("keydown", listen);
+    return () => window.removeEventListener("keydown", listen);
+  });
+}

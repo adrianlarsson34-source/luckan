@@ -1,17 +1,15 @@
 import { useState } from "react";
-import { addAnswers, durationText, practisedTime, sumOf, weekOf, withTraces, duration, type Days } from "../core/days.ts";
+import { addAnswers, durationText, practisedTime, sumOf, weekOf, withTraces, type Days } from "../core/days.ts";
 import { during, isHistory, KINDS, type History, type Kind } from "../core/history.ts";
 import type { Deck } from "../core/memory.ts";
 import type { WordResults } from "../core/words.ts";
+import { Duration, number, weekText } from "./format.tsx";
 import { firstReadingTries, READING_RESULTS_KEY } from "./run.ts";
 import { DAYS_KEY, ENOUGH, FIRST_TARGETS, firstTries, firstWordTries, HISTORY_KEY, isDays, isDeck, isHidden, isTargets, isWordResults, MEMORY_KEY, TARGETS_KEY, TIME_KEY, useStored, WEEK_KEY, WORD_RESULTS_KEY, type Progress } from "./store.ts";
 
 /** With fewer answers than this, a week can't be compared with another. */
 const FEW = 10;
-const RANGE = new Intl.DateTimeFormat("sv-SE", { day: "numeric", month: "short" });
-const noon = (day: string) => new Date(`${day}T12:00`);
 const list = new Intl.ListFormat("sv");
-const number = (value: number) => value.toLocaleString("sv-SE");
 const NAMES: Record<Kind, { name: string; spoken: string; href: string }> = {
   ord: { name: "Ord", spoken: "ord", href: "#ordtest" }, las: { name: "Läs", spoken: "läsning", href: "#las" }, mek: { name: "MEK", spoken: "MEK", href: "#trana" }, elf: { name: "ELF", spoken: "ELF", href: "#elf" },
 };
@@ -64,11 +62,11 @@ export function WeekPage({ progress }: { progress: Progress }) {
       <h1>Din vecka</h1>
       <div className="month">
         <button type="button" className="quiet" aria-label="Föregående vecka" disabled={week[0]! <= oldest} onClick={() => setBack(back + 1)}>‹</button>
-        <b aria-live="polite">{back === 0 ? "Den här veckan" : RANGE.formatRange(noon(week[0]!), noon(week.at(-1)!)).replaceAll(".", "")}</b>
+        <b aria-live="polite">{back === 0 ? "Den här veckan" : weekText(week)}</b>
         <button type="button" className="quiet" aria-label="Nästa vecka" disabled={back === 0} onClick={() => setBack(back - 1)}>›</button>
       </div>
       <div className="level">
-        <strong>{duration(spent).map(([value, unit]) => <span key={unit}>{value}<small> {unit} </small></span>)}</strong>
+        <strong><Duration of={spent} /></strong>
         <p>
           <b>{back ? "Så länge pluggade du." : "Så länge har du pluggat hittills."}</b>{" "}
           {spent >= goal ? `Det är mer än ditt mål på ${hours} ${hours === 1 ? "timme" : "timmar"}. Bra jobbat!` : `Det är ${Math.floor((100 * spent) / goal)} % av ditt mål på ${hours} ${hours === 1 ? "timme" : "timmar"}.`}

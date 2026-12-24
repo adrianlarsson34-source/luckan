@@ -1,13 +1,14 @@
 import { useState, type CSSProperties } from "react";
 import { total } from "virtual:front";
-import { dayKey, daysInRow, duration, practisedTime, sumOf, weekOf, withTraces, type Days } from "../core/days.ts";
+import { dayKey, daysInRow, practisedTime, sumOf, weekOf, withTraces, type Days } from "../core/days.ts";
 import { dueWords, finishedToday, type Deck } from "../core/memory.ts";
 import { longestRow } from "../core/milestones.ts";
 import { calendarFile, googleLink, nextAt } from "../core/reminder.ts";
 import type { WordResults } from "../core/words.ts";
-import { saveCalendar } from "./calendar.ts";
+import { download } from "./download.ts";
 import { dailyDone } from "./Daily.tsx";
 import { PaceSelect, useExam, usePace } from "./ExamDay.tsx";
+import { Duration } from "./format.tsx";
 import { firstReadingTries, READING_RESULTS_KEY } from "./run.ts";
 import { ADDRESS } from "./share.ts";
 import { CARDS_KEY, DAYS_KEY, ENOUGH, FIRST_TARGETS, firstTries, firstWordTries, isDays, isDeck, isTargets, isWordResults, MEMORY_KEY, TARGETS_KEY, TIME_KEY, useStored, WORD_RESULTS_KEY, type Progress } from "./store.ts";
@@ -24,7 +25,7 @@ function Remind() {
   const [told, setTold] = useState(false);
   const reminder = () => ({ from: nextAt(clock, Date.now()), until: day, address: ADDRESS });
   const save = () => {
-    saveCalendar(calendarFile(reminder(), Date.now()), "axiom.ics");
+    download(calendarFile(reminder(), Date.now()), "axiom.ics", "text/calendar");
     setTold(true);
   };
   return (
@@ -92,7 +93,7 @@ export function Week({ active }: { active: Days }) {
     <div className="week-goal">
       <p>Pluggat den här veckan</p>
       <div>
-        <b>{duration(spent).map(([value, unit]) => <span key={unit}>{value}<small> {unit} </small></span>)}</b>
+        <b><Duration of={spent} /></b>
         <select aria-label="Mål för veckan" value={targets.hours} onChange={(event) => setTargets({ ...targets, hours: Number(event.target.value) })}>
           {WEEK_HOURS.map((hours) => <option key={hours} value={hours}>Mål {hours} {hours === 1 ? "timme" : "timmar"}</option>)}
         </select>

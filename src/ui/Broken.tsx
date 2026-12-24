@@ -1,14 +1,5 @@
 import { Component, type ReactNode } from "react";
-import { backup } from "./store.ts";
-
-/** Gives the visitor a file with everything they have saved. */
-export const copy = () => {
-  const link = document.createElement("a");
-  link.href = URL.createObjectURL(new Blob([backup()], { type: "application/json" }));
-  link.download = "axiom.json";
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(link.href), 60_000);
-};
+import { downloadCopy } from "./download.ts";
 
 /** Without this a fault in one part would leave the visitor with an empty window. Around a single page the menu still works. */
 export class Broken extends Component<{ children: ReactNode; whole?: boolean }, { failed: boolean }> {
@@ -24,7 +15,7 @@ export class Broken extends Component<{ children: ReactNode; whole?: boolean }, 
         <div className="go">
           <button type="button" className="main" onClick={() => location.reload()}>Ladda om</button>
           {whole && <button type="button" className="quiet" onClick={() => location.assign(location.pathname)}>Till startsidan</button>}
-          <button type="button" className="quiet" onClick={copy}>Spara en kopia av dina framsteg</button>
+          <button type="button" className="quiet" onClick={downloadCopy}>Spara en kopia av dina framsteg</button>
         </div>
       </section>
     );

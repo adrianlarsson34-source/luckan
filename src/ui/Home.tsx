@@ -8,6 +8,7 @@ import { useAgenda, Week, type Agenda } from "./Agenda.tsx";
 import { startBeads, type Beads } from "./beads.ts";
 import { DailyWord } from "./DailyWord.tsx";
 import { useGoal } from "./ExamDay.tsx";
+import { number } from "./format.tsx";
 import { HomeScreen } from "./HomeScreen.tsx";
 import { Intro } from "./Intro.tsx";
 import { TopThree } from "./Leaders.tsx";
@@ -20,7 +21,6 @@ import type { Theme } from "./theme.ts";
 import { loadWords } from "./words.tsx";
 import "./home.css";
 
-const number = (value: number) => value.toLocaleString("sv-SE");
 
 /** The words of the globe, those the visitor knows first, so that it fills from one side. */
 function useGlobe(beads: Beads | null, target: number) {

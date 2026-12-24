@@ -1,10 +1,11 @@
 import { fromExams } from "virtual:front";
+import { number } from "./format.tsx";
 import { CONTACT } from "./share.ts";
 
 /** Full prices for courses before the exam in April 2027, read on the sellers' own pages: a web course at HPGuiden and at Allakando, and two days live at Allakando. */
 const PRICES = [{ name: "Intensivkurs, två dagar", price: 4995 }, { name: "Webbkurs till vårprovet", price: 2990 }, { name: "Axiom", price: 0 }];
 const CHECKED = "24 december 2026";
-const crowns = (price: number) => `${price.toLocaleString("sv-SE")} kr`;
+const crowns = (price: number) => `${number(price)} kr`;
 
 /** What others charge, as bars that turn into a sign for "equal". */
 export function Prices() {
@@ -54,7 +55,7 @@ export const OLD_PASSES = 112;
 export function Reasons() {
   const reasons = [
     { big: "0 kr", name: "Hela sidan är gratis", text: "Ingen låst del, ingen provperiod och inget kort att fylla i." },
-    { big: fromExams.toLocaleString("sv-SE"), name: "Ord från riktiga högskoleprov", text: "De äldsta är från 1977 och de nyaste från i höstas. Du repeterar varje ord precis när du är på väg att glömma det, så att det sitter på provdagen." },
+    { big: number(fromExams), name: "Ord från riktiga högskoleprov", text: "De äldsta är från 1977 och de nyaste från i höstas. Du repeterar varje ord precis när du är på väg att glömma det, så att det sitter på provdagen." },
     { big: String(OLD_PASSES), name: "Gamla provpass som rättas direkt", text: "Du ser vilken poäng det motsvarar, vilken del som drog ner den och vad du ska öva på till nästa gång." },
     { big: "2,0", name: "En plan för ditt mål", text: "Välj vilken poäng du vill ha. Vi räknar ut hur många ord du behöver ta om dagen fram till provet." },
     { big: "Dina fel", name: "Öva bara på det du inte kan", text: "Vi samlar allt du svarar fel på, från alla delar. Du gör om uppgifterna tills listan är tom." },

@@ -1,3 +1,4 @@
+import { number } from "./format.tsx";
 import { Name } from "./Name";
 import { useEffect, useLayoutEffect, useRef, useState, type PointerEvent } from "react";
 import { total } from "virtual:front";
@@ -55,7 +56,7 @@ export function Intro({ done }: { done: (level: number | null, from: DOMRect | n
     ...LEVELS.map((level) => {
       const words = wordsFor(level, total);
       const pace = paceForAll(words, Date.now(), time);
-      return { word: decimal(level), right: true, level, said: `Då föreslår vi ${words.toLocaleString("sv-SE")} ord.${pace ? ` Det blir ${pace} nya om dagen fram till provet.` : ""} Siffran är vår egen uppskattning.` };
+      return { word: decimal(level), right: true, level, said: `Då föreslår vi ${number(words)} ord.${pace ? ` Det blir ${pace} nya om dagen fram till provet.` : ""} Siffran är vår egen uppskattning.` };
     }),
     { word: "mitt bästa", right: true, said: "Då börjar vi lugnt, med 5 nya ord om dagen. Du kan ställa in ett mål när du vill." },
   ];

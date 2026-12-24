@@ -1,8 +1,8 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { dailyState, dayNumber, streak, type DailyAnswer } from "../core/daily.ts";
 import { seeded, shuffle } from "../core/random.ts";
 import type { MekItem } from "../core/types.ts";
-import { slotOf } from "./motion.ts";
+import { slotOf, useKeys } from "./motion.ts";
 import { Question } from "./Question.tsx";
 import { ADDRESS, share } from "./share.ts";
 import { isDaily, load, useStored } from "./store.ts";
@@ -34,14 +34,10 @@ export function Daily({ bank, onAnswer, as: Title = "h1" }: {
     onAnswer(item, option === item.answer);
   };
 
-  useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      if (event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
-      const option = order[slotOf(event)];
-      if (option !== undefined) pick(option);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+  useKeys((event) => {
+    if (event.repeat) return;
+    const option = order[slotOf(event)];
+    if (option !== undefined) pick(option);
   });
 
   const tell = async () => {

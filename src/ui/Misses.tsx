@@ -5,6 +5,7 @@ import type { MekItem } from "../core/types.ts";
 import type { Word, WordResults } from "../core/words.ts";
 import rawTexts from "../data/reading.json";
 import { Choose } from "./Choose.tsx";
+import { toTop } from "./motion.ts";
 import { Player, useAnswer } from "./Reading.tsx";
 import { Doors } from "./Menu.tsx";
 import { isSavedRun, MISSED_KEY, newRun, READING_RESULTS_KEY, type Run } from "./run.ts";
@@ -16,7 +17,6 @@ const COUNTS = [5, 10, 20, 30];
 const ALL = "alla";
 /** Rows shown for each part before the visitor asks for the rest. */
 const ROWS = 20;
-const toTop = () => window.scrollTo({ top: 0, behavior: "instant" });
 
 /** What a question is called in the list. */
 function nameOf({ word, mek, reading }: Task): { head: string; text?: string } {

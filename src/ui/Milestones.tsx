@@ -1,9 +1,9 @@
 import { durationText, type Days } from "../core/days.ts";
 import { statusOf, type Deck } from "../core/memory.ts";
 import { longestRow, milestones, nextStep, type Milestones as Kind } from "../core/milestones.ts";
+import { number } from "./format.tsx";
 import { sum } from "./run.ts";
 
-const number = (value: number) => value.toLocaleString("sv-SE");
 
 /** What is left to the next step, in words. */
 function left(kind: Kind): string {

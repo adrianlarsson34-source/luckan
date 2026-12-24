@@ -19,7 +19,7 @@ import { play } from "./sound.ts";
  */
 type Vec = [number, number, number];
 interface Box { x: number; y: number; w: number; h: number }
-interface Picture { points: Float32Array; sizes: Float32Array; /** Puts the beads where they are at a time in seconds. */ /** `ready` is false while the beads are still on their way. */ move?(time: number, ready: boolean): void }
+interface Picture { points: Float32Array; sizes: Float32Array; /** Puts the beads where they are at a time in seconds. `ready` is false while the beads are still on their way. */ move?(time: number, ready: boolean): void }
 interface Shape { kind: string; element: HTMLElement; picture: Picture; /** Where the beads lie before they are drawn together. */ lying?: Picture }
 
 const COLOURS: Record<Theme, { hot: string; cold: string; own: string; ground: string }> = {

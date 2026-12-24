@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { problemWith, SHORTEST } from "../core/password.ts";
-import { copy } from "./Broken.tsx";
 import { Confirm } from "./Confirm.tsx";
+import { downloadCopy } from "./download.ts";
 import { enter, erase, leave, LOGIN, useAccount } from "./sync.ts";
 
 export function Form({ path, action, busyText, onDone }: { path: "account" | "login"; action: string; busyText: string; onDone(): void }) {
@@ -48,7 +48,7 @@ function Erase() {
     <div className="copy">
       <h2>Dina uppgifter</h2>
       <p>Hämta en fil med allt du har sparat, eller läs <a href="#integritet">vad vi sparar och varför</a>.</p>
-      <div className="go"><button type="button" className="quiet" onClick={copy}>Hämta en kopia</button></div>
+      <div className="go"><button type="button" className="quiet" onClick={downloadCopy}>Hämta en kopia</button></div>
       <h2>Radera allt</h2>
       <p>Tar bort allt du har sparat, både här och på servern. Det går inte att ångra.</p>
       <div className="go"><Confirm className="quiet" label="Radera allt om mig" sure="Ja, radera allt" keep="Behåll" onConfirm={async () => setProblem(await erase())} /></div>

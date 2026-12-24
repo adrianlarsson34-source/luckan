@@ -1,9 +1,9 @@
-import { dueWords, forecast, hardest, remembered, type Deck } from "../core/memory.ts";
+import { type Deck, dueWords, forecast, hardest, MEMORY_DAY, remembered } from "../core/memory.ts";
 import type { Word } from "../core/words.ts";
 import { useExam } from "./ExamDay.tsx";
+import { number } from "./format.tsx";
 
-const number = (value: number) => value.toLocaleString("sv-SE");
-const MONTH = 30 * 86_400_000;
+const MONTH = 30 * MEMORY_DAY;
 
 /** What the repetitions say that is not shown beside the cards: how much is remembered, what is hard, and what is coming. */
 export function WordStats({ deck, words }: { deck: Deck; words: readonly Word[] }) {
@@ -12,7 +12,7 @@ export function WordStats({ deck, words }: { deck: Deck; words: readonly Word[] 
   const seen = Object.keys(deck).length;
   const coming = forecast(deck, now);
   const most = Math.max(1, ...coming);
-  const day = (i: number) => (i === 0 ? "I dag" : new Date(now + i * 86400000).toLocaleDateString("sv-SE", { weekday: "short" }));
+  const day = (i: number) => (i === 0 ? "I dag" : new Date(now + i * MEMORY_DAY).toLocaleDateString("sv-SE", { weekday: "short" }));
   const due = dueWords(deck, now).length;
   const bySpelling = new Map(words.map((word) => [word.word, word]));
   const hard = hardest(deck, 10).flatMap((word) => bySpelling.get(word) ?? []);

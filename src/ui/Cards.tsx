@@ -4,7 +4,7 @@ import { afterAnswer, LAP, lapName, stillWaiting } from "../core/queue.ts";
 import { partsOf } from "../core/parts.ts";
 import type { MekItem } from "../core/types.ts";
 import type { Card } from "../core/words.ts";
-import { calm } from "./motion.ts";
+import { calm, toTop, useKeys } from "./motion.ts";
 import { play } from "./sound.ts";
 import { isDeck, MEMORY_KEY, useStored, type Progress } from "./store.ts";
 import { PacePicker, useExam, usePace } from "./ExamDay.tsx";
@@ -193,7 +193,7 @@ export function Cards({ cards, items, answers }: { cards: Card[]; /** The MEK qu
     setQueue(next);
     startLap(next);
     // The buttons are at the bottom of the page, and the count is at the top.
-    window.scrollTo({ top: 0, behavior: "instant" });
+    toTop();
   };
 
   /** A higher number adds words to the pile at once. A lower one is handled where the pile is kept up to date. */
@@ -225,20 +225,16 @@ export function Cards({ cards, items, answers }: { cards: Card[]; /** The MEK qu
     if (turn) (face.current ?? onward.current)?.focus({ preventScroll: true });
   }, [turn]);
 
-  useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      if (event.ctrlKey || event.metaKey || event.altKey || event.repeat || !card || (event.target as HTMLElement).closest("input, select, dialog")) return;
-      const picked = GRADES[Number(event.key) - 1];
-      if (picked) void answer(picked.grade);
-      else if (event.key === "ArrowRight") void answer(Rating.Good);
-      else if (event.key === "ArrowLeft") void answer(Rating.Again);
-      else if (event.key === " " && !(event.target as HTMLElement).closest("button, a")) {
-        event.preventDefault();
-        flip();
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+  useKeys((event) => {
+    if (event.repeat || !card || (event.target as HTMLElement).closest("input, select, dialog")) return;
+    const picked = GRADES[Number(event.key) - 1];
+    if (picked) void answer(picked.grade);
+    else if (event.key === "ArrowRight") void answer(Rating.Good);
+    else if (event.key === "ArrowLeft") void answer(Rating.Again);
+    else if (event.key === " " && !(event.target as HTMLElement).closest("button, a")) {
+      event.preventDefault();
+      flip();
+    }
   });
 
   const now = Date.now();

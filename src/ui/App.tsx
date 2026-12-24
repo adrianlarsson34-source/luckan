@@ -29,7 +29,7 @@ import { Solving, Studying, Timing } from "./Advice.tsx";
 import { Guide } from "./Guide.tsx";
 import { Leave, LEAVE_PLACE } from "./Leave.tsx";
 import { Home } from "./Home.tsx";
-import { calm } from "./motion.ts";
+import { calm, toTop } from "./motion.ts";
 import { How } from "./How.tsx";
 import { Hub } from "./Hub.tsx";
 import { Konto } from "./Konto.tsx";
@@ -244,7 +244,6 @@ const toPart = () => {
   if (part) part.scrollIntoView({ behavior: "instant" });
   else toTop();
 };
-const toTop = () => window.scrollTo({ top: 0, behavior: "instant" });
 
 export function App() {
   const [view, setView] = useState(viewFromHash);

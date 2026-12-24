@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { ENGLISH, englishRound } from "../core/english.ts";
 import type { WordResults } from "../core/words.ts";
+import { withResult } from "../core/words.ts";
 import { Finale } from "./Finale.tsx";
 import { countAnswers } from "./days.ts";
-import { isOnward, slotOf, useStep } from "./motion.ts";
+import { isOnward, slotOf, useKeys, useStep } from "./motion.ts";
 import { play } from "./sound.ts";
 import { ENGLISH_KEY, isWordResults, useStored } from "./store.ts";
 import { Why } from "./Why.tsx";
@@ -28,7 +29,7 @@ export default function English() {
     play(right ? "right" : "wrong");
     setPicks([...picks, option]);
     countAnswers();
-    setResults((before) => ({ ...before, [word]: { first: before[word]?.first ?? right, last: right } }));
+    setResults((before) => withResult(before, word, right));
     onward.current?.focus({ preventScroll: true });
   };
   const next = () => chosen !== undefined && setAt(at + 1);
@@ -38,18 +39,14 @@ export default function English() {
     setAt(0);
   };
 
-  useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      if (event.ctrlKey || event.metaKey || event.altKey || !question) return;
-      const slot = slotOf(event);
-      if (slot >= 0) pick(question.options[slot]);
-      else if (isOnward(event) && chosen !== undefined) {
-        event.preventDefault();
-        next();
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+  useKeys((event) => {
+    if (!question) return;
+    const slot = slotOf(event);
+    if (slot >= 0) pick(question.options[slot]);
+    else if (isOnward(event) && chosen !== undefined) {
+      event.preventDefault();
+      next();
+    }
   });
 
   const [before, form, after] = question?.word.example.split("*") ?? [];

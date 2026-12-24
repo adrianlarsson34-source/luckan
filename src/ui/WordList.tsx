@@ -4,6 +4,7 @@ import { finder } from "../core/forms.ts";
 import { partsOf } from "../core/parts.ts";
 import type { Card } from "../core/words.ts";
 import { Example } from "./Example.tsx";
+import { number } from "./format.tsx";
 import { BuiltOf } from "./Parts.tsx";
 import { Synonyms } from "./Synonyms.tsx";
 import { STATUS_NAMES } from "./Wall.tsx";
@@ -37,7 +38,7 @@ export function WordList({ cards }: { cards: Card[] }) {
       <h1>Ordlista</h1>
       <div className="search">
         <label>
-          Sök bland {cards.length.toLocaleString("sv-SE")} ord
+          Sök bland {number(cards.length)} ord
           <input id="word-search" type="search" value={query} onChange={(event) => setQuery(event.target.value)} />
         </label>
         <div className="chips" role="group" aria-label="Visa">

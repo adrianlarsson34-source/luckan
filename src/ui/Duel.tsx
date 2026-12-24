@@ -5,11 +5,11 @@ import {
 } from "../core/challenge.ts";
 import { Rating, review, type Deck } from "../core/memory.ts";
 import { GAP, type MekItem } from "../core/types.ts";
-import { WORD_LETTERS, type Word, type WordResults } from "../core/words.ts";
+import { withResult, type Word, WORD_LETTERS, type WordResults } from "../core/words.ts";
 import { Confirm } from "./Confirm.tsx";
 import { Leave } from "./Leave.tsx";
 import { isPlayed, isRun, PLAYED_KEY, RUN_KEY, type Played, type Run } from "./duels.ts";
-import { slotOf, useStep } from "./motion.ts";
+import { slotOf, toTop, useKeys, useStep } from "./motion.ts";
 import { Question } from "./Question.tsx";
 import { clock } from "./session.ts";
 import { ADDRESS, share } from "./share.ts";
@@ -142,17 +142,13 @@ function Play({ run, challenge, answer, next, leave }: {
     timer.current = window.setTimeout(() => (to === undefined ? done.current?.focus({ preventScroll: true }) : setAt(to)), ONWARD);
   };
 
-  useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      if (event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
-      const slot = slotOf(event);
-      if (run.part === 0 && slot >= 0) pick(slot);
-      else if (run.part === 1 && slot >= 0 && slot < 4) pick(orders[at]![slot]!);
-      else if (event.key === "ArrowRight" && at < picks.length - 1) go(at + 1);
-      else if (event.key === "ArrowLeft" && at > 0) go(at - 1);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+  useKeys((event) => {
+    if (event.repeat) return;
+    const slot = slotOf(event);
+    if (run.part === 0 && slot >= 0) pick(slot);
+    else if (run.part === 1 && slot >= 0 && slot < 4) pick(orders[at]![slot]!);
+    else if (event.key === "ArrowRight" && at < picks.length - 1) go(at + 1);
+    else if (event.key === "ArrowLeft" && at > 0) go(at - 1);
   });
 
   return (
@@ -398,7 +394,7 @@ export function Duel({ code, words, bank, seen, onAnswers }: {
   const begin = (key: string, from: Player[], given: string) => {
     setName(given);
     setRun({ key, name: given, from, picks: Array<null>(QUESTIONS).fill(null), part: 0, started: Date.now(), used: 0 });
-    scrollTo({ top: 0, behavior: "instant" });
+    toTop();
   };
 
   /** Ends the part that is being played. Reads what is saved, since another tab may have ended it already. */
@@ -406,7 +402,7 @@ export function Duel({ code, words, bank, seen, onAnswers }: {
     const now = runningDuel();
     if (!now || now.started === null) return;
     const used = now.used + Math.min(PART_SECONDS[now.part]!, Math.max(1, Math.round((Date.now() - now.started) / 1000)));
-    scrollTo({ top: 0, behavior: "instant" });
+    toTop();
     if (now.part === 0) return setRun({ ...now, part: 1, started: null, used });
 
     const questions = questionsOf(now.key, words, bank)!;
@@ -421,7 +417,7 @@ export function Duel({ code, words, bank, seen, onAnswers }: {
     setRun(null);
 
     const asked = questions.words.map((word, i) => ({ word: word.word, retired: word.retired, right: right[i]!, answered: now.picks[i] !== null }));
-    setResults((before) => asked.reduce((results, one) => (one.answered ? { ...results, [one.word]: { first: results[one.word]?.first ?? one.right, last: one.right } } : results), before));
+    setResults((before) => asked.reduce((results, one) => (one.answered ? withResult(results, one.word, one.right) : results), before));
     countAnswers(asked.filter(({ answered }) => answered).length);
     // A missed word goes straight into the repetition, unless it has been taken out of practice since the link was made.
     setDeck((before) => asked.reduce((deck, one) => (one.right || one.retired ? deck : review(deck, one.word, Rating.Again, Date.now())), before));
@@ -435,7 +431,7 @@ export function Duel({ code, words, bank, seen, onAnswers }: {
         <section className="page duel-pause">
           <h1 className="big">Nu kommer MEK</h1>
           <p className="lead">Tio korta texter med luckor på åtta minuter. Klockan startar när du trycker.</p>
-          <button type="button" className="main" autoFocus onClick={() => { setRun({ ...run, started: Date.now() }); scrollTo({ top: 0, behavior: "instant" }); }}>Starta MEK</button>
+          <button type="button" className="main" autoFocus onClick={() => { setRun({ ...run, started: Date.now() }); toTop(); }}>Starta MEK</button>
         </section>
       );
     }
@@ -447,7 +443,7 @@ export function Duel({ code, words, bank, seen, onAnswers }: {
           challenge={running}
           answer={(i, pick) => setRun((before) => before && { ...before, picks: before.picks.with(i, pick) })}
           next={next}
-          leave={() => { setRun(null); scrollTo({ top: 0, behavior: "instant" }); }}
+          leave={() => { setRun(null); toTop(); }}
         />
       </section>
     );

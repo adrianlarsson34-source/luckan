@@ -50,8 +50,7 @@ export interface Filter {
   count?: number;
   /** Only questions that were wrong the last time. */
   missed?: boolean;
-  /** The time in a test, compared with the exam. Zero means no clock. */
-  /** Zero without a clock. Older choices are 1 or 1.5. */
+  /** Zero for a test without a clock. Any other number means with one: 1, or 1.5 from an older choice. */
   pace?: number;
 }
 

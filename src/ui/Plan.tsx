@@ -1,9 +1,8 @@
 import { dayKey, weekOf } from "../core/days.ts";
 import { LAST_LAP, MEMORY_DAY } from "../core/memory.ts";
 import { useExam } from "./ExamDay.tsx";
+import { datesText, noon } from "./format.tsx";
 
-const RANGE = new Intl.DateTimeFormat("sv-SE", { day: "numeric", month: "short" });
-const noon = (day: string) => new Date(`${day}T12:00`).getTime();
 
 interface Step { text: string; href: string }
 interface Phase { name: string; why: string; steps: Step[] }
@@ -45,7 +44,7 @@ export function Plan({ pace }: { pace: number }) {
     const own = phases.filter((phase) => phase.name === name);
     const from = first + own[0]!.i * 7 * MEMORY_DAY;
     const until = Math.min(noon(day), first + (own.at(-1)!.i * 7 + 6) * MEMORY_DAY);
-    return { ...own[0]!, weeks: own.length, dates: RANGE.formatRange(from, until).replaceAll(".", "") };
+    return { ...own[0]!, weeks: own.length, dates: datesText(from, until) };
   });
   const [current, ...coming] = stretches;
   return (

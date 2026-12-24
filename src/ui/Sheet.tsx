@@ -4,7 +4,7 @@ import { LETTERS } from "../core/types.ts";
 import { glossaryOf } from "../core/words.ts";
 import { Leave } from "./Leave.tsx";
 import { Confirm } from "./Confirm.tsx";
-import { calm, isOnward, slotOf, useStep } from "./motion.ts";
+import { glideTo, isOnward, slotOf, useKeys, useStep } from "./motion.ts";
 import { Question } from "./Question.tsx";
 import { Score } from "./Score.tsx";
 import { clock, isComplete, isRevealed, isRight, limit, score, secondsUsed, type Session } from "./session.ts";
@@ -109,30 +109,25 @@ export function Sheet(props: {
     shown.current = i;
     answeredHere.current = revealed;
   }, [i, revealed, session.mode]);
-  const showResult = () => result.current?.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "start" });
+  const showResult = () => glideTo(result.current);
 
   const next = () => {
     if (!last) go(i + 1);
     else if (session.mode === "practice" && firstOpen >= 0) go(firstOpen);
   };
 
-  useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      if (event.ctrlKey || event.metaKey || event.altKey) return;
-      if ((event.target as HTMLElement).closest("input, select, textarea")) return;
-      const option = session.orders[i]![slotOf(event)];
-      if (option !== undefined) {
-        if (!revealed) pick(i, option);
-      }
-      else if (event.key === "ArrowRight") next();
-      else if (isOnward(event) && chosen !== null && !last) {
-        event.preventDefault();
-        next();
-      }
-      else if (event.key === "ArrowLeft" && i > 0) go(i - 1);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+  useKeys((event) => {
+    if ((event.target as HTMLElement).closest("input, select, textarea")) return;
+    const option = session.orders[i]![slotOf(event)];
+    if (option !== undefined) {
+      if (!revealed) pick(i, option);
+    }
+    else if (event.key === "ArrowRight") next();
+    else if (isOnward(event) && chosen !== null && !last) {
+      event.preventDefault();
+      next();
+    }
+    else if (event.key === "ArrowLeft" && i > 0) go(i - 1);
   });
 
   const practice = session.mode === "practice";

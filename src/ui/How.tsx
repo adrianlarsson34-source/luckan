@@ -3,9 +3,9 @@ import { fromExams } from "virtual:front";
 import { MEMORY_DAY, Rating, review, type Deck, type Grade } from "../core/memory.ts";
 import { PARTS, PER_PART } from "../core/reading.ts";
 import { decimal, estimate, VERBAL } from "../core/scale.ts";
+import { number } from "./format.tsx";
 import { range } from "./Scale.tsx";
 
-const number = (value: number) => value.toLocaleString("sv-SE");
 const days = (count: number) => (count < 1 ? "samma dag" : count === 1 ? "1 dag" : count < 60 ? `${count} dagar` : `${Math.round(count / 30)} månader`);
 
 /** The questions, their short answers for the start page, and the part of the page that explains more. */

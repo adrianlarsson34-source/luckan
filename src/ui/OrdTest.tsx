@@ -1,9 +1,9 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Rating, review, type Deck } from "../core/memory.ts";
 import { wentBack } from "./back.ts";
 import { countAnswers } from "./days.ts";
-import { newWordRound, pickWords, WORD_LETTERS, type Word, type WordResults, type WordRound } from "../core/words.ts";
-import { calm, isOnward, slotOf, useStep } from "./motion.ts";
+import { newWordRound, pickWords, withResult, type Word, WORD_LETTERS, type WordResults, type WordRound } from "../core/words.ts";
+import { glideTo, isOnward, slotOf, toTop, useKeys, useStep } from "./motion.ts";
 import { Example } from "./Example.tsx";
 import { Score } from "./Score.tsx";
 import { BuiltOf } from "./Parts.tsx";
@@ -42,7 +42,7 @@ export function OrdTest({ words }: { words: Word[] }) {
     play(correct ? "right" : "wrong");
     setRound({ ...round, picks: round.picks.with(at, meaning) });
     countAnswers();
-    setResults((before) => ({ ...before, [item.word]: { first: before[item.word]?.first ?? correct, last: correct } }));
+    setResults((before) => withResult(before, item.word, correct));
     // A missed word goes straight into the repetition.
     if (!correct) setDeck((before) => review(before, item.word, Rating.Again, Date.now()));
     onward.current?.focus({ preventScroll: true });
@@ -51,13 +51,13 @@ export function OrdTest({ words }: { words: Word[] }) {
   const pile = useMemo(() => asked.toSorted((a, b) => Number(right(asked.indexOf(a))) - Number(right(asked.indexOf(b)))), [round]);
   const next = () => {
     if (!last) setAt(at + 1);
-    else if (complete) result.current?.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "start" });
+    else if (complete) glideTo(result.current);
     else setAt(round.picks.indexOf(null));
   };
   const again = () => {
     setRound(make());
     setAt(0);
-    window.scrollTo({ top: 0, behavior: "instant" });
+    toTop();
   };
 
   // Whoever comes back wants a new test, not the one that was finished last time.
@@ -65,19 +65,14 @@ export function OrdTest({ words }: { words: Word[] }) {
     if (complete && !wentBack()) again();
   }, []);
 
-  useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      if (event.ctrlKey || event.metaKey || event.altKey) return;
-      const slot = slotOf(event);
-      if (slot >= 0) pick(round.options[at]![slot]!);
-      else if (event.key === "ArrowRight" && !last) setAt(at + 1);
-      else if (isOnward(event) && chosen !== null) {
-        event.preventDefault();
-        next();
-      } else if (event.key === "ArrowLeft" && at > 0) setAt(at - 1);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+  useKeys((event) => {
+    const slot = slotOf(event);
+    if (slot >= 0) pick(round.options[at]![slot]!);
+    else if (event.key === "ArrowRight" && !last) setAt(at + 1);
+    else if (isOnward(event) && chosen !== null) {
+      event.preventDefault();
+      next();
+    } else if (event.key === "ArrowLeft" && at > 0) setAt(at - 1);
   });
 
   return (

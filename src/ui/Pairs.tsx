@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Rating, review, type Deck } from "../core/memory.ts";
 import { shuffle } from "../core/random.ts";
 import type { Word } from "../core/words.ts";
@@ -6,7 +6,7 @@ import raw from "../data/pairs.json";
 import { Finale } from "./Finale.tsx";
 import { countAnswers } from "./days.ts";
 import { Example } from "./Example.tsx";
-import { isOnward, slotOf, useStep } from "./motion.ts";
+import { isOnward, slotOf, useKeys, useStep } from "./motion.ts";
 import { MARKS } from "./Question.tsx";
 import { play } from "./sound.ts";
 import { isDeck, MEMORY_KEY, useStored } from "./store.ts";
@@ -50,18 +50,14 @@ export function Pairs({ words }: { words: Word[] }) {
     setAt(0);
   };
 
-  useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      if (event.ctrlKey || event.metaKey || event.altKey || done) return;
-      const slot = slotOf(event);
-      if (slot >= 0) pick(slot);
-      else if (isOnward(event) && chosen !== undefined) {
-        event.preventDefault();
-        next();
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+  useKeys((event) => {
+    if (done) return;
+    const slot = slotOf(event);
+    if (slot >= 0) pick(slot);
+    else if (isOnward(event) && chosen !== undefined) {
+      event.preventDefault();
+      next();
+    }
   });
 
   const question = round[at];
