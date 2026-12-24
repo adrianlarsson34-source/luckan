@@ -8,11 +8,9 @@ import { play } from "./sound.ts";
  *
  *   data-beads="globe"                  the globe: one bead per word in the goal, coloured when the visitor knows it
  *   data-beads="text" data-text="108"   a word or a number
- *   data-beads="equal"                  a sign for "not equal" that loses its slash
- *   data-beads="curve"                  two hills that become a single one, the normal curve
- *   data-beads="loop"                   an endless band that keeps running
+ *   data-beads="prices"                 bars for the numbers in data-prices, which turn into a sign for "not equal" and then "equal"
  *
- * The last three move by themselves.
+ * The last one moves by itself, and says in data-phase what it shows: "bars", "unequal" or "equal".
  *
  * With data-dim a text is grey until `spread` colours it from the place that was pressed.
  */
@@ -34,8 +32,6 @@ const EYE = 2600;
 const GOLDEN = Math.PI * (3 - Math.sqrt(5));
 /** A prime number, so that every bead gets a place of its own when they are mixed. */
 const MIX = 4049;
-/** The moment that is shown to those who want no motion: the slash has fallen, and the two hills are one. */
-const CALM = 5.5;
 const FONT = "'Familjen Grotesk', Arial";
 
 const VERTEX = `#version 300 es
@@ -292,9 +288,10 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
   /** The same number between 0 and 1 for the same bead every time. */
   const chance = (i: number, salt = 0) => { const n = Math.sin((i + salt * 7919) * 12.9898) * 43758.5453; return n - Math.floor(n); };
 
-  /** Two rods and a slash. The slash falls to the ground bead by bead, and comes back after a while. */
-  function equal({ w, h }: Box): Picture {
-    const long = Math.min(w * 0.86, h * 0.95);
+  /** Bars that show prices. After a while they become the sign for "not equal", which drops its slash. */
+  function prices(element: HTMLElement, { w, h }: Box): Picture {
+    const values = element.dataset.prices!.split(",").map(Number);
+    const long = Math.min(w * 0.8, h * 0.95);
     const slash = Math.min(h * 0.9, long * 1.05);
     const r = long * 0.078;
     const all = Math.floor(count * 0.96);
@@ -302,107 +299,83 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
     const around = Math.max(8, Math.round((2 * Math.PI * r) / gap));
     const along = Math.floor(long / gap);
     const across = Math.floor(slash / gap);
-    const [rods, used] = [2 * along * around, (2 * along + across) * around];
-    const lean = 1.05;
-    const LOOP = 9;
-    return living(Math.min(count, used), gap * 1.2, (i, now) => {
-      const turning = ((i % around) / around) * 2 * Math.PI + now * 0.5;
-      const step = Math.floor(i / around);
-      const angle = turning + step * 0.31;
-      const [up, near] = [r * Math.sin(angle), r * Math.cos(angle)];
-      if (i < rods) return [((step % along) - along / 2) * gap, (step < along ? -1 : 1) * long * 0.19 + up, near, 1];
-      const part = (step - 2 * along) / across;
-      const reach = (part - 0.5) * slash;
-      const [x, y] = [reach * Math.cos(lean) + up * Math.sin(lean), -reach * Math.sin(lean) + up * Math.cos(lean)];
-      const clock = now % LOOP;
-      // It lets go from the top, and is put together from the ground.
-      const fallen = clock - 1.8 - (1 - part) * 0.7 - chance(i) * 0.25;
-      const back = smooth(0, 1, (clock - 7 - part * 0.5 - chance(i, 1) * 0.3) / 1.1);
-      const floor = h * 0.5 - gap * (0.6 + 2 * chance(i, 2));
-      if (fallen <= 0 || back >= 1) return [x, y, near + r * 1.4, 0];
-      const drop = 0.5 * h * 5 * fallen * fallen;
-      const landing = Math.sqrt((2 * Math.max(0, floor - y)) / (h * 5));
-      const after = Math.max(0, fallen - landing);
-      const hop = Math.abs(Math.sin(after * 7)) * Math.exp(-after * 3.4) * h * 0.1 * chance(i, 3);
-      const slide = 1 - Math.exp(-after * 2.4);
-      const [downX, downY, downZ] = [x + (chance(i, 4) - 0.5) * w * 0.62 * slide, Math.min(floor, y + drop) - hop, near + r * 1.4 + (chance(i, 5) - 0.5) * 170 * slide];
-      return [downX + (x - downX) * back, downY + (y - downY) * back, downZ + (near + r * 1.4 - downZ) * back, 0];
-    });
-  }
+    const rods = 2 * along * around;
+    const used = Math.min(count, rods + across * around);
 
-  /** Two groups in hills of their own, which run together into the normal curve until nobody can tell them apart. */
-  function curve({ w, h }: Box): Picture {
-    const layers = 3;
-    const all = Math.floor(count * 0.94);
-    const [wide, thin, off] = [w * 0.165, w * 0.088, w * 0.27];
-    const top = h * 0.86;
-    const gap = Math.max(4.6, Math.sqrt((top * wide * Math.sqrt(2 * Math.PI) * layers) / all));
-    /** Places under a curve, from the ground and up. */
-    const fill = (middle: number, spread: number, high: number) => {
-      const places: [number, number, number][] = [];
-      for (let x = -w / 2 + gap / 2; x < w / 2; x += gap) {
-        const tall = high * Math.exp(-((x - middle) ** 2) / (2 * spread * spread));
-        for (let y = gap / 2; y < tall; y += gap) for (let layer = 0; layer < layers; layer++) places.push([x, h / 2 - y, (layer - 1) * gap]);
+    // The bars are round and stand on the ground. A price of zero is a single layer of beads.
+    const top = h * 0.94;
+    const wide = Math.min(w * 0.1, 62);
+    const tall = (value: number) => (value / Math.max(...values)) * top;
+    const area = values.reduce((sum, value) => sum + 2 * Math.PI * wide * tall(value) + 2 * Math.PI * wide * wide, 0);
+    const tight = Math.sqrt(area / used);
+    const stands: [number, number, number, number][] = [];
+    values.forEach((value, n) => {
+      const middle = ((n + 0.5) / values.length - 0.5) * w;
+      const free = value ? 0 : 1;
+      const ring = Math.max(8, Math.round((2 * Math.PI * wide) / tight));
+      for (let up = 0; up <= tall(value); up += tight) for (let k = 0; k < ring; k++) {
+        const angle = ((k + (Math.round(up / tight) % 2) / 2) / ring) * 2 * Math.PI;
+        stands.push([middle + wide * Math.cos(angle), h / 2 - up - tight / 2, wide * Math.sin(angle), free]);
       }
-      return places;
-    };
-    const together = fill(0, wide, top);
-    const [left, right] = [-off, off].map((middle) => fill(middle, thin, (top * wide) / (2 * thin)));
-    const used = Math.min(count, together.length, 2 * Math.min(left!.length, right!.length));
-    // Mixed, so that both groups end up everywhere in the shared curve.
-    const goal = together.map((place, i) => ({ place, key: chance(i, 9) })).sort((a, b) => a.key - b.key).map(({ place }) => place);
-    const LOOP = 11;
-    return living(used, gap * 1.16, (i, now) => {
-      const mine = i % 2 ? right! : left!;
-      const from = mine[Math.floor(((i >> 1) * mine.length) / Math.ceil(used / 2)) % mine.length]!;
-      const to = goal[i]!;
-      const clock = now % LOOP;
-      const wait = chance(i, 6) * 1.3;
-      const gone = smooth(0, 1, (clock - 2 - wait) / 1.5) - smooth(0, 1, (clock - 8 - wait * 0.7) / 1.4);
-      const arc = Math.sin(gone * Math.PI) * h * (0.1 + 0.3 * chance(i, 7));
-      const breath = Math.sin(now * 1.6 + (from[0] + (to[0] - from[0]) * gone) * 0.018) * gap * 0.45;
-      return [from[0] + (to[0] - from[0]) * gone, from[1] + (to[1] - from[1]) * gone - arc + breath, from[2] + (to[2] - from[2]) * gone + (chance(i, 8) - 0.5) * 200 * Math.sin(gone * Math.PI), i % 2];
+      for (let out = wide - tight; out > 0; out -= tight) {
+        const lid = Math.max(1, Math.round((2 * Math.PI * out) / tight));
+        for (let k = 0; k < lid; k++) stands.push([middle + out * Math.cos((k / lid) * 2 * Math.PI), h / 2 - tall(value) - tight / 2, out * Math.sin((k / lid) * 2 * Math.PI), free]);
+      }
     });
-  }
+    const place = Array.from({ length: used }, (_, i) => stands[Math.floor((((i * MIX) % used) / used) * stands.length)]!);
 
-  /** A band in the shape of the sign for infinity. A light runs along it without end. */
-  function loop({ w, h }: Box): Picture {
-    const a = Math.min(w * 0.44, h * 0.95);
-    const r = a * 0.115;
-    const path = Array.from({ length: 721 }, (_, i) => {
-      const t = (i / 720) * 2 * Math.PI;
-      const k = 1 + Math.sin(t) ** 2;
-      return [(a * Math.cos(t)) / k, (a * 1.25 * Math.sin(t) * Math.cos(t)) / k, Math.sin(t) * r * 1.5] as const;
-    });
-    const lengths = path.map(() => 0);
-    for (let i = 1; i < path.length; i++) lengths[i] = lengths[i - 1]! + Math.hypot(...path[i]!.map((value, k) => value - path[i - 1]![k]!));
-    const total = lengths.at(-1)!;
-    const gap = Math.max(4.4, Math.sqrt((2 * Math.PI * r * total) / (count * 0.96)));
-    const around = Math.max(8, Math.round((2 * Math.PI * r) / gap));
-    const along = Math.floor(total / gap);
-    /** The path in even steps, with its direction. */
-    const even = Array.from({ length: along }, (_, i) => {
-      const at = Math.max(1, lengths.findIndex((length) => length >= (i / along) * total));
-      const part = ((i / along) * total - lengths[at - 1]!) / (lengths[at]! - lengths[at - 1]!);
-      const [p, q] = [path[at - 1]!, path[at]!];
-      const long = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1;
-      return { x: p[0] + (q[0] - p[0]) * part, y: p[1] + (q[1] - p[1]) * part, z: p[2] + (q[2] - p[2]) * part, nx: -(q[1] - p[1]) / long, ny: (q[0] - p[0]) / long };
-    });
-    return living(Math.min(count, along * around), gap * 1.2, (i, now) => {
+    const lean = 1.05;
+    /** When the bars let go, when the slash falls, when the bars begin to come back, and when all starts again. */
+    const [GO, FALL, BACK, LOOP] = [6.5, 9.4, 15.5, 18];
+    const size = Math.max(gap, tight) * 1.18;
+    let began = 0;
+    let latest = -Infinity;
+    const picture = living(used, size, (i, clock) => {
       const step = Math.floor(i / around);
-      const moved = step + now * 9;
-      const [low, part] = [Math.floor(moved) % along, moved % 1];
-      const [p, q] = [even[low]!, even[(low + 1) % along]!];
-      const angle = ((i % around) / around) * 2 * Math.PI + step * 0.31 + now * 0.4;
-      const swell = r * (1 + 0.16 * Math.sin((step / along) * 6 * Math.PI - now * 1.4));
-      const out = swell * Math.cos(angle);
-      return [p.x + (q.x - p.x) * part + p.nx * out, p.y + (q.y - p.y) * part + p.ny * out, p.z + (q.z - p.z) * part + swell * Math.sin(angle), 1];
+      const angle = ((i % around) / around) * 2 * Math.PI + clock * 0.5 + step * 0.31;
+      const [up, near] = [r * Math.sin(angle), r * Math.cos(angle)];
+      const rod = i < rods;
+      let sign: [number, number, number];
+      if (rod) sign = [((step % along) - along / 2) * gap, (step < along ? -1 : 1) * long * 0.19 + up, near];
+      else {
+        const part = (step - 2 * along) / across;
+        const reach = (part - 0.5) * slash;
+        const [x, y] = [reach * Math.cos(lean) + up * Math.sin(lean), -reach * Math.sin(lean) + up * Math.cos(lean)];
+        sign = [x, y, near + r * 1.4];
+        // It lets go from the top.
+        const fallen = clock - FALL - (1 - part) * 0.7 - chance(i) * 0.25;
+        if (fallen > 0) {
+          const floor = h * 0.5 - gap * (0.6 + 2 * chance(i, 2));
+          const landing = Math.sqrt((2 * Math.max(0, floor - y)) / (h * 5));
+          const after = Math.max(0, fallen - landing);
+          const hop = Math.abs(Math.sin(after * 7)) * Math.exp(-after * 3.4) * h * 0.1 * chance(i, 3);
+          const slide = 1 - Math.exp(-after * 2.4);
+          sign = [x + (chance(i, 4) - 0.5) * w * 0.62 * slide, Math.min(floor, y + 0.5 * h * 5 * fallen * fallen) - hop, sign[2] + (chance(i, 5) - 0.5) * 170 * slide];
+        }
+      }
+      const [x, y, z, free] = place[i]!;
+      const wait = chance(i, 6) * 0.8;
+      const gone = smooth(0, 1, (clock - GO - wait) / 1.2) - smooth(0, 1, (clock - BACK - wait) / 1.2);
+      const arc = Math.sin(gone * Math.PI);
+      return [x + (sign[0] - x) * gone, y + (sign[1] - y) * gone - arc * h * 0.12 * chance(i, 7), z + (sign[2] - z) * gone + (chance(i, 8) - 0.5) * 160 * arc, free + ((rod ? 1 : 0) - free) * gone];
     });
+    return {
+      ...picture,
+      move(now) {
+        // It starts from the bars every time it comes into view.
+        if (now - latest > 1) began = now;
+        latest = now;
+        const clock = still ? 0 : (now - began) % LOOP;
+        const phase = clock < GO + 0.4 || clock > BACK + 0.8 ? "bars" : clock < FALL + 0.7 ? "unequal" : "equal";
+        if (element.dataset.phase !== phase) element.dataset.phase = phase;
+        picture.move!(clock);
+      },
+    };
   }
 
   const pictureOf = (element: HTMLElement, box: Box): Picture => {
     const { beads: kind, text: words } = element.dataset;
-    return kind === "globe" ? globe(box) : kind === "equal" ? equal(box) : kind === "curve" ? curve(box) : kind === "loop" ? loop(box) : text(words!, box);
+    return kind === "globe" ? globe(box) : kind === "prices" ? prices(element, box) : text(words!, box);
   };
 
   const send = (buffer: WebGLBuffer, data: Float32Array) => {
@@ -479,7 +452,7 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
     }
     for (const [{ picture }, buffer] of [[a, from], [b, to]] as const) {
       if (!picture.move) continue;
-      picture.move(still ? CALM : time);
+      picture.move(time);
       send(buffer, picture.points);
     }
     [from, to, look].forEach((buffer, i) => {

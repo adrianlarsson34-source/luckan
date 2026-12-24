@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import raw from "../src/data/provpass.json";
 import { booklet, byPart, count, dayText, normed, PARTS, rightIn, type OldExam } from "../src/core/provpass.ts";
@@ -20,6 +21,8 @@ describe("old exams", () => {
   it("links every part to a booklet of its own", () => {
     const links = EXAMS.flatMap(({ passes }) => passes.map(booklet));
     expect(new Set(links).size).toBe(112);
+    // The start page says how many there are.
+    expect(readFileSync("src/ui/Idea.tsx", "utf8")).toContain("OLD_PASSES = 112;");
     for (const link of links) expect(link).toMatch(/^https:\/\/www\.studera\.nu\/globalassets\/05-hogskoleprovet\/hp-.+\.pdf$/);
   });
   it("has score tables that rise from zero", () => {

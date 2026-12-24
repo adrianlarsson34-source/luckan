@@ -12,8 +12,7 @@ import { HomeScreen } from "./HomeScreen.tsx";
 import { Intro } from "./Intro.tsx";
 import { TopThree } from "./Leaders.tsx";
 import { clamp } from "./motion.ts";
-import { CONTACT } from "./share.ts";
-import { Idea } from "./Idea.tsx";
+import { Prices, Reasons } from "./Idea.tsx";
 import { play } from "./sound.ts";
 import { INTRO_KEY, isDeck, MEMORY_KEY, useStored, type Progress } from "./store.ts";
 import { LOGIN, SYNC, useAccount } from "./sync.ts";
@@ -183,12 +182,8 @@ function Free() {
       <div className="two turned">
         <div>
           <h2>Utbildning ska inte vara en klassfråga</h2>
-          <p className="lead">Därför vill vi göra den allra bästa övningssidan för högskoleprovet, och den ska vara gratis.</p>
-          <ol className="three">
-            <li><h3>Allt är gratis</h3><p>Ord, meningskomplettering, läsning och hela provpass. Ingen låst del och ingen provperiod.</p></li>
-            <li><h3>Varje svar förklaras</h3><p>Du får veta varför det rätta ordet passar, och varför de andra inte gör det.</p></li>
-            <li><h3>Saknar du något?</h3><p>Mejla <a href={`mailto:${CONTACT}`}>{CONTACT}</a> och berätta vad du vill ha, så försöker vi bygga det.</p></li>
-          </ol>
+          <p className="lead">Därför vill vi göra den allra bästa övningssidan för högskoleprovet, och den ska vara gratis för alla.</p>
+          <p className="lead">Bra hjälp inför provet ska inte vara något man måste ha råd med.</p>
         </div>
         <div className="slot" data-beads="text" data-text="0 kr"><span className="plain-text" aria-hidden="true">0 kr</span></div>
       </div>
@@ -226,9 +221,10 @@ function Page({ bank, progress, resume, theme, from }: { bank: MekItem[]; progre
       <canvas ref={canvas} className="beads" aria-hidden="true" />
       <Top agenda={agenda} resume={resume} beads={beads} />
       <Free />
+      <Prices />
+      <Reasons />
       <Daily />
       {fresh && <Try item={item} beads={beads} />}
-      <Idea />
       {!fresh && <HomeScreen />}
       <section className="ending wrap">
         <p className="huge" data-beads="text" data-text="Axiom"><span className="plain-text">Axiom</span></p>

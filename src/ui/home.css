@@ -55,13 +55,30 @@
 /* The idea of the site as a moving figure from maths */
 .idea .two { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
 .idea .figure { height: clamp(320px, 56vh, 520px); }
-.idea .main { margin-top: 26px; }
-.scale-line { display: flex; justify-content: space-between; padding-top: 8px; border-top: 1.5px solid var(--hair); color: var(--soft); font-size: 15px; font-variant-numeric: tabular-nums; }
+.idea header { display: grid; }
+.under-bars { display: grid; padding-top: 14px; border-top: 1.5px solid var(--hair); }
+.under-bars > * { grid-area: 1 / 1; transition: opacity 0.5s; }
+.under-bars ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); text-align: center; }
+.under-bars li { display: grid; align-content: start; gap: 2px; padding: 0 6px; color: var(--soft); font-size: 16px; line-height: 1.3; }
+.under-bars b { color: var(--ink); font: 500 clamp(22px, 2.4vw, 34px)/1.15 var(--head); letter-spacing: -0.03em; white-space: nowrap; }
+.under-bars li:last-child b { color: var(--sun); }
+.under-bars p { align-self: center; font: 500 clamp(24px, 2.6vw, 36px)/1.15 var(--head); letter-spacing: -0.03em; text-align: center; opacity: 0; }
+[data-phase$="equal"] + .under-bars ul { opacity: 0; }
+[data-phase="equal"] + .under-bars p { opacity: 1; }
 
-.three { display: grid; }
-.three li { padding: 20px 0; border-top: 1px solid var(--hair); }
-.three p { max-width: 32em; margin-top: 6px; color: var(--soft); }
-.three a { color: var(--ink); overflow-wrap: anywhere; }
+/* What the visitor gets */
+/* Its own ground, so that the beads do not pass behind so much text. */
+.reasons { position: relative; z-index: 2; display: grid; gap: 34px; padding-block: 60px; background: var(--ground); box-shadow: 0 0 0 100vmax var(--ground); clip-path: inset(0 -100vmax); }
+.reasons h2 { max-width: 16em; }
+.reasons ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 48px; }
+.reasons li { padding-top: 20px; border-top: 1.5px solid var(--ink); }
+.reasons b { display: block; margin-bottom: 14px; font: 500 clamp(44px, 5vw, 76px)/1 var(--head); letter-spacing: -0.05em; }
+.reasons li:first-child b { color: var(--sun); }
+.reasons h3 { font-size: 22px; font-weight: 500; }
+.reasons p { margin-top: 6px; color: var(--soft); }
+.reasons a { color: var(--ink); overflow-wrap: anywhere; }
+@media (max-width: 900px) { .reasons ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .reasons { gap: 24px; padding-block: 40px; } .reasons ul { grid-template-columns: minmax(0, 1fr); gap: 26px; } .reasons b { font-size: 48px; margin-bottom: 8px; } }
 
 /* Today: the days left, and three things to do */
 .agenda { display: grid; gap: 14px; }
