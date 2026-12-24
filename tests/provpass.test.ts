@@ -36,15 +36,16 @@ describe("old exams", () => {
   });
   it("has options that agree with the official key and our word list", () => {
     const meanings = new Map(words.map(({ word, meaning }) => [word.toLowerCase(), meaning.toLowerCase()]));
-    const all = told as Record<string, { pages: number[]; ord?: string[][]; mek?: string[][]; why?: string[] }>;
+    const all = told as Record<string, { pages: number[]; ord?: string[][]; mek?: string[][]; las?: string[]; why?: string[] }>;
     let same = 0;
     for (const { day, passes } of EXAMS) for (const { n, kind, key } of passes) {
-      const { pages, ord, mek, why } = all[`${day}/${n}`]!;
+      const { pages, ord, mek, las, why } = all[`${day}/${n}`]!;
       expect(pages).toHaveLength(count(kind));
       expect(pages.every((page, i) => page >= (pages[i - 1] ?? 2))).toBe(true);
       if (kind === "kvant") continue;
       expect([ord!.map(({ length }) => length), mek!.map(({ length }) => length)]).toEqual([Array(10).fill(6), Array(10).fill(4)]);
       for (const [i, [word, ...options]] of ord!.entries()) if (meanings.get(word!.toLowerCase()) === options["ABCDE".indexOf(key[i]!)]!.toLowerCase()) same++;
+      if (las) expect(las.length === 10 && las.every((text) => text.length > 40)).toBe(true);
       if (why) expect(why.every((text) => text.length > 40)).toBe(true);
     }
     // Some words have a fuller meaning in our list than on the exam.

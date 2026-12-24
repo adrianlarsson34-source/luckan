@@ -5,6 +5,7 @@ import { EVERY_WORD, HIGHEST, isLevel, LOWEST, neededFor, STEP, wordsFor } from 
 import { countStatuses, daysTo, LAST_LAP, MEMORY_DAY, minutesFor, newPerDay, newToday, paceForAll, replan, type Deck } from "../core/memory.ts";
 import { decimal, VERBAL } from "../core/scale.ts";
 import type { Card } from "../core/words.ts";
+import { Plan } from "./Plan.tsx";
 import { isDeck, MEMORY_KEY, useStored } from "./store.ts";
 
 const PACES = [5, 10, 15, 20, 25, 30, 40, 50];
@@ -164,12 +165,15 @@ export function ExamDay({ words }: { words: readonly Card[] }) {
 /** The page under Statistik where the globe on the start page gets its size. */
 export function GoalPage({ words }: { words: readonly Card[] }) {
   const [deck] = useStored<Deck>(MEMORY_KEY, {}, isDeck);
+  const { pace } = usePace(words.length, deck);
   return (
     <section className="page">
       <h1>Ditt mål</h1>
       <p className="lead">Välj vilken poäng du siktar på. Klotet på startsidan får en kula för varje ord i målet.</p>
       <ExamDay words={words} />
+      <p className="fine">Vilken poäng behövs? Sök upp din utbildning i <a href="https://www.studera.nu/sa-kommer-du-in/anmalan-och-antagning/antagningsstatistik/" target="_blank" rel="noopener">antagningsstatistiken på studera.nu</a>. Gränsen ändras från år till år.</p>
       <PacePicker words={words} deck={deck} />
+      <Plan pace={pace} />
       <div className="go"><a className="quiet" href="#start">Se klotet</a></div>
     </section>
   );

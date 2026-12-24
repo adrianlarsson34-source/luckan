@@ -4,6 +4,8 @@ import { accepts, booklet, byPart, count, dayText, ENGLISH_MINUTES, MINUTES, NAM
 import { addAnswers, dayKey, type Days } from "../core/days.ts";
 import { decimal } from "../core/scale.ts";
 import raw from "../data/provpass.json";
+import { Calculator } from "./Calculator.tsx";
+import { Choose } from "./Choose.tsx";
 import { Confirm } from "./Confirm.tsx";
 import { countAnswers } from "./days.ts";
 import { Leave } from "./Leave.tsx";
@@ -187,8 +189,8 @@ function Statistics({ pass, results, id }: { pass: Pass; results: OldResults; id
   );
 }
 
-function Result({ exam, pass, results, again }: { exam: OldExam; pass: Pass; results: OldResults; again(): void }) {
-  const { picks, seconds } = results[idOf(exam.day, pass.n)]!;
+function Result({ exam, pass, results, again, setWhy }: { exam: OldExam; pass: Pass; results: OldResults; again(): void; setWhy(why: string): void }) {
+  const { picks, seconds, why } = results[idOf(exam.day, pass.n)]!;
   const right = rightIn(pass, picks);
   const half = halfOf(exam, pass.kind, results)!;
   const other = exam.passes.find((one) => one.kind === pass.kind && one !== pass)!;
@@ -214,7 +216,7 @@ function Result({ exam, pass, results, again }: { exam: OldExam; pass: Pass; res
         </div>
       </div>
       <Statistics pass={pass} results={results} id={idOf(exam.day, pass.n)} />
-      <Suspense fallback={<p>Hämtar genomgången</p>}><Review id={idOf(exam.day, pass.n)} pass={pass} picks={picks} /></Suspense>
+      <Suspense fallback={<p>Hämtar genomgången</p>}><Review id={idOf(exam.day, pass.n)} pass={pass} picks={picks} why={why?.length === picks.length ? why : NONE.repeat(picks.length)} setWhy={setWhy} /></Suspense>
     </>
   );
 }
@@ -225,6 +227,7 @@ function OnePass({ exam, pass }: { exam: OldExam; pass: Pass }) {
   const [results, setResults] = useOldResults();
   const [again, setAgain] = useState(false);
   const [off, setOff] = useState(false);
+  const [english, setEnglish] = useState(false);
   const { times } = useTime();
   const float = useFloating();
   const minutes = Math.round(MINUTES * times);
@@ -237,7 +240,7 @@ function OnePass({ exam, pass }: { exam: OldExam; pass: Pass }) {
   };
   const start = () => {
     setReady(false);
-    setRun({ id, startedAt: Date.now(), seconds: off ? 0 : minutes * 60, picks: NONE.repeat(count(pass.kind)), before: today() });
+    setRun({ id, startedAt: Date.now(), seconds: off ? 0 : minutes * 60, picks: NONE.repeat(count(pass.kind, english)), before: today(), ...(english && { english }) });
     scrollTo(0, 0);
   };
   const finish = useCallback(() => {
@@ -278,11 +281,20 @@ function OnePass({ exam, pass }: { exam: OldExam; pass: Pass }) {
                 <Booklet pass={pass} className="main" onClick={start}>Öppna häftet{!off && " och starta"}</Booklet>
               </div></div>, float.place.document.body)}
           </div>
-        ) : results[id] && !again ? <Result exam={exam} pass={pass} results={results} again={() => { setAgain(true); scrollTo(0, 0); }} />
+        ) : results[id] && !again ? <Result exam={exam} pass={pass} results={results} again={() => { setAgain(true); scrollTo(0, 0); }} setWhy={(why) => setResults((before) => ({ ...before, [id]: { ...before[id]!, why } }))} />
         : (
           <>
             <p className="lead">Det riktiga provet från {date}. Häftet öppnas från studera.nu i en egen flik, och du fyller i svaren här i vårt svarshäfte. Sedan rättar vi det åt dig.</p>
-            <ul className="old-parts">{partsFor(pass.kind, count(pass.kind)).map(({ name, from, to }) => <li key={name}><b>{name}</b> Uppgift {from} till {to}</li>)}</ul>
+            <ul className="old-parts">{partsFor(pass.kind, count(pass.kind, english)).map(({ name, from, to }) => <li key={name}><b>{name}</b> Uppgift {from} till {to}</li>)}</ul>
+            {pass.kind === "verbal" && (
+              <>
+                <h2 className="ready">Engelska, ELF</h2>
+                <Choose label="Engelska" options={[{ id: "utan", name: "Gör provet utan ELF" }, { id: "med", name: "Jag har ELF-texterna" }]} chosen={english ? "med" : "utan"} onChoose={(chosen) => setEnglish(chosen === "med")} />
+                <p className="hint">{english
+                  ? "Ta fram dina egna texter innan du börjar. Du får svarsrutor för uppgift 31 till 40, och vi rättar dem efter det officiella facit."
+                  : <>De engelska texterna får bara visas i en vecka efter provet, så de saknas i häftet. På provet går ungefär {ENGLISH_MINUTES} av de 55 minuterna till dem. Använd dem till en <a href="#elf">engelsk text</a> hos oss, eller sikta på att bli klar tidigare.</>}</p>
+              </>
+            )}
             <h2 className="ready">Tid</h2>
             <TimeChoice off={off} setOff={setOff} />
             <div className="go">
@@ -293,7 +305,6 @@ function OnePass({ exam, pass }: { exam: OldExam; pass: Pass }) {
             </div>
             {run && <p>Du har ett annat provpass i gång. Startar du det här avslutas <a href={`#provpass/${run.id}`}>det andra</a>.</p>}
             {floating() ? <p className="fine">På datorn lägger sig svarshäftet i ett litet fönster ovanpå häftet.</p> : <p className="fine">Tips: på datorn kan du lägga de två fönstren bredvid varandra. På mobilen är det enklast att skriva ut häftet eller ha det på en annan skärm.</p>}
-            {pass.kind === "verbal" && <p className="fine">De engelska texterna får bara visas i en vecka efter provet, så uppgift 31 till 40 saknas i häftet. På provet är ungefär {ENGLISH_MINUTES} av de 55 minuterna till för dem. Använd dem till en <a href="#elf">engelsk text</a> hos oss, eller sikta på att bli klar tidigare.</p>}
             {exam.day === "2020-10-25" && <p className="fine">På häftet står 4 april 2020. Det provet ställdes in och användes i oktober i stället.</p>}
           </>
         )}
@@ -344,6 +355,7 @@ function List() {
         })}
       </ul>
       {!more && <button type="button" className="quiet" onClick={() => setMore(true)}>Visa alla {EXAMS.length} prov</button>}
+      <Calculator exams={EXAMS} />
       <section className="old-sources">
         <h2 className="ready">Här finns proven</h2>
         <p>Vi visar inte häftena själva, utan länkar till dem som får göra det.</p>

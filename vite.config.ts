@@ -33,6 +33,23 @@ const offline: Plugin = {
   },
 };
 
+/** The questions and answers have an address of their own, since search engines see the rest of the site as one page. */
+const questions: Plugin = {
+  name: "questions",
+  enforce: "post",
+  generateBundle(_, bundle) {
+    const css = Object.keys(bundle).find((name) => /^assets\/index-.*\.css$/.test(name));
+    const page = bundle["index.html"];
+    // The same script as on the start page, which the rules for the browser already allow.
+    const theme = page?.type === "asset" && /<script>[^<]*dataset\.theme[\s\S]*?<\/script>/.exec(String(page.source))?.[0];
+    if (!css || !theme) throw new Error("The page with questions cannot be made.");
+    this.emitFile({ type: "asset", fileName: "fragor.html", source: readFileSync(new URL("src/fragor.html", import.meta.url), "utf8").replace("%CSS%", css).replace("%THEME%", () => theme) });
+    const urls = ["", "fragor"].map((path) => `<url><loc>https://luckan.axiomenn.workers.dev/${path}</loc></url>`).join("");
+    this.emitFile({ type: "asset", fileName: "sitemap.xml", source: `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>` });
+    this.emitFile({ type: "asset", fileName: "robots.txt", source: "User-agent: *\nAllow: /\nSitemap: https://luckan.axiomenn.workers.dev/sitemap.xml\n" });
+  },
+};
+
 /** What others have made and is part of the finished page, with the terms that must follow with it. */
 const PARTS = ["react", "react-dom", "scheduler", "matter-js", "ts-fsrs", "@fontsource-variable/familjen-grotesk", "@fontsource-variable/source-serif-4"];
 const licences: Plugin = {
@@ -91,6 +108,6 @@ const front: Plugin = {
 export default defineConfig(({ mode }) => ({
   base: "./",
   define: { "import.meta.env.VITE_BUILD": JSON.stringify(mode === "production" ? BUILD : "") },
-  plugins: mode === "single" ? [react(), front, viteSingleFile()] : [react(), front, withoutSearchText, version, offline, licences, headers],
+  plugins: mode === "single" ? [react(), front, viteSingleFile()] : [react(), front, withoutSearchText, version, offline, licences, questions, headers],
   build: { outDir: mode === "single" ? "dist-single" : "dist" },
 }));

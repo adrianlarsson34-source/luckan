@@ -11,6 +11,7 @@ import { rangeText, Scale, type Part } from "./Scale.tsx";
 import { firstReadingTries, isPassResults, PASS_RESULTS_KEY, READING_RESULTS_KEY, sum, type PassResult } from "./run.ts";
 import { backup, ENOUGH, firstTries, firstWordTries, forget, isDeck, MEMORY_KEY, restore, useStored, WORD_RESULTS_KEY, WORD_ROUND_KEY, type Progress, type Tries } from "./store.ts";
 import { SYNC, useAccount } from "./sync.ts";
+import { Forecast } from "./Forecast.tsx";
 import { Missed } from "./Missed.tsx";
 import { Weekly } from "./Weekly.tsx";
 import { Why } from "./Why.tsx";
@@ -189,6 +190,7 @@ function Whole({ ord, las, mek, elf, show }: { ord: Tries; las: Tries; mek: Trie
         ]}
         show={show}
       />
+      <Forecast />
       <Weekly />
       <div className="paper">
         <h2>Hela provpass</h2>

@@ -69,7 +69,8 @@ const English = lazy(() => import("./English.tsx").catch(() => ({ default: () =>
 const Reading = lazy(() => import("./Reading.tsx").catch(() => ({ default: () => <p className="page">Sidan kunde inte öppnas. Ladda om och försök igen.</p> })));
 const Provpass = lazy(() => import("./Provpass.tsx").catch(() => ({ default: () => <p className="page">Sidan kunde inte öppnas. Ladda om och försök igen.</p> })));
 const Misses = lazy(() => import("./Misses.tsx").catch(() => ({ default: () => <p className="page">Sidan kunde inte öppnas. Ladda om och försök igen.</p> })));
-const VIEWS = { start: "Start", verbal: "Verbala delen", kvant: "Kvantitativa delen", provpass: "Provpass", mek: "MEK", trana: "Öva", omgang: "Öva", prov: "MEK-pass", dagens: "Dagens lucka", skapa: "Skapa", ord: "Ord", ordkort: "Ordkort", ordtest: "Ordtest", ordlista: "Ordlista", ordled: "Ordled", ordpar: "Ordpar", lasa: "Läsförståelse", las: "Svenska", elf: "Engelska", engelska: "Engelska ord", helprov: "Helt provpass", tavla: "Utmana en kompis", topplista: "Topplista", framsteg: "Resultat", mal: "Mål", veckan: "Veckan", studietid: "Studietid", fel: "Dina fel", felomgang: "Dina fel", konto: "Konto", uppgifter: "Lös uppgifterna", tiden: "Tiden", plugga: "Plugga", provguide: "Provdagen", "sa-funkar": "Så funkar det", om: "Om", integritet: "Integritetspolicy", villkor: "Användarvillkor" } as const;
+const Quick = lazy(() => import("./Quick.tsx").catch(() => ({ default: () => <p className="page">Sidan kunde inte öppnas. Ladda om och försök igen.</p> })));
+const VIEWS = { start: "Start", verbal: "Verbala delen", kvant: "Kvantitativa delen", provpass: "Provpass", mek: "MEK", trana: "Öva", omgang: "Öva", prov: "MEK-pass", dagens: "Dagens lucka", skapa: "Skapa", ord: "Ord", ordkort: "Ordkort", ordtest: "Ordtest", ordlista: "Ordlista", ordled: "Ordled", ordpar: "Ordpar", lasa: "Läsförståelse", las: "Svenska", elf: "Engelska", engelska: "Engelska ord", helprov: "Helt provpass", fem: "Öva 5 minuter", tavla: "Utmana en kompis", topplista: "Topplista", framsteg: "Resultat", mal: "Mål", veckan: "Veckan", studietid: "Studietid", fel: "Dina fel", felomgang: "Dina fel", konto: "Konto", uppgifter: "Lös uppgifterna", tiden: "Tiden", plugga: "Plugga", provguide: "Provdagen", "sa-funkar": "Så funkar det", om: "Om", integritet: "Integritetspolicy", villkor: "Användarvillkor" } as const;
 type View = keyof typeof VIEWS;
 
 /** The generator needs either our server or a host page that provides a model. */
@@ -88,7 +89,7 @@ const SECTIONS: { name: string; part?: "verbal"; first: View; pages: View[] }[] 
 ];
 
 /** Where the time counts as practice. */
-const PRACTISING: readonly View[] = ["omgang", "prov", "dagens", "ordkort", "ordtest", "ordpar", "ordled", "las", "elf", "engelska", "helprov", "provpass", "tavla", "felomgang"];
+const PRACTISING: readonly View[] = ["omgang", "prov", "dagens", "ordkort", "ordtest", "ordpar", "ordled", "las", "elf", "engelska", "helprov", "fem", "provpass", "tavla", "felomgang"];
 /** Leads to a round with questions that were missed. */
 const AGAIN = "#omgang/missade";
 const READING: readonly View[] = ["las", "elf"];
@@ -423,7 +424,7 @@ export function App() {
         <a className="brand" href="#start" aria-label="Axiom, till startsidan"><Name /></a>
         <nav className="dock" aria-label="Huvudmeny">
           <a href="#start" aria-current={view === "start" ? "page" : undefined}><i className="bead" aria-hidden="true" />Start</a>
-          <Drop href="#verbal" name="Verbalt" short="Verbalt" current={view === "verbal" ? "page" : section?.part || view === "helprov" ? "true" : undefined} groups={VERBAL_PARTS} />
+          <Drop href="#verbal" name="Verbalt" short="Verbalt" current={view === "verbal" ? "page" : section?.part || view === "helprov" || view === "fem" ? "true" : undefined} groups={VERBAL_PARTS} />
           <Drop href="#kvant" name="Kvantitativt" short="Kvant" current={view === "kvant" ? "page" : undefined} groups={[{ title: "Fyra delprov", href: "#kvant", entries: QUANT_PARTS }]} />
           <a href="#provpass" aria-current={view === "provpass" ? "page" : undefined}><span className="long">Provpass</span><span className="short">Prov</span></a>
           {SECTIONS.filter(({ part }) => !part).map((entry) => (
@@ -500,6 +501,7 @@ export function App() {
         )}</WithWords>}
         {view === "lasa" && <ReadingHub />}
         {(view === "las" || view === "elf" || view === "helprov") && <WithWords>{(words) => <Reading key={view} view={view} words={words} mekTests={EXAMS} />}</WithWords>}
+        {view === "fem" && <WithWords>{(words) => <Quick words={words} items={allItems} answers={progress.answers} />}</WithWords>}
         {view === "ordlista" && <WithWords>{(words) => <WordList cards={words} />}</WithWords>}
         {view === "engelska" && <><Leave to="#lasa" /><English /></>}
         {view === "ordpar" && <><Leave to="#ord" /><WithWords>{(words) => <Pairs words={words} />}</WithWords></>}
@@ -657,6 +659,7 @@ export function App() {
             <a href="#helprov">Helt provpass</a>
             <a href="#tavla">Tävla mot en kompis</a>
             <a href="#uppgifter">Tips</a>
+            <a href="fragor.html">Vanliga frågor</a>
             <a href="#sa-funkar">Så funkar Axiom</a>
             <a href="#om">Om Axiom</a>
             {SYNC && <a href="#integritet">Integritetspolicy</a>}

@@ -16,7 +16,7 @@ export interface OldRun {
   english?: boolean;
 }
 /** The latest result for each part. */
-export type OldResults = Record<string, { picks: string; seconds: number; at: number; english?: boolean }>;
+export type OldResults = Record<string, { picks: string; seconds: number; at: number; english?: boolean; /** Why each answer went wrong, one letter per question as in REASONS, and "-" where nothing is said. */ why?: string }>;
 
 const arePicks = (picks: unknown) => typeof picks === "string" && /^[A-E-]{30,40}$/.test(picks);
 export const isOldRun = (run: OldRun | null) =>

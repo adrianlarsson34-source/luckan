@@ -106,6 +106,7 @@ function Top({ agenda, resume, beads }: { agenda: Agenda; resume: { href: string
               <Week active={active} />
               <div className="go">
                 {resume ? <a className="main" href={resume.href}>{resume.text}</a> : <a className="main" href={next?.href ?? "#ordkort"}>{next?.name ?? "Fortsätt öva"}</a>}
+                <a className="quiet" href="#fem">Öva 5 minuter</a>
                 <a className="quiet" href="#verbal/i-dag">Dagens mål</a>
               </div>
             </>

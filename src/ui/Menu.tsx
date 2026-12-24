@@ -34,8 +34,11 @@ export const VERBAL_PARTS: readonly Group[] = [
     ],
   },
   {
-    title: "Allt på en gång", href: "#helprov",
-    entries: [{ href: "#helprov", title: "Helt provpass", text: "40 uppgifter på 55 minuter." }],
+    title: "Blandat", href: "#helprov",
+    entries: [
+      { href: "#fem", title: "Öva 5 minuter", text: "Sex ord och tre MEK, blandat." },
+      { href: "#helprov", title: "Helt provpass", text: "40 uppgifter på 55 minuter." },
+    ],
   },
 ];
 

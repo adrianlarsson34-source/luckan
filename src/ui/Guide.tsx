@@ -51,6 +51,7 @@ export function Guide() {
       <section className="why-part" id="dagen">
         <h2>Provdagen</h2>
         <NextExam />
+        <p>Får man skriva flera gånger, och hur räknas poängen? Se <a href="fragor.html">vanliga frågor om högskoleprovet</a>.</p>
         <ol className="hours">{DAY.map(([time, what]) => <li key={time}><b>{time}</b><span>{what}</span></li>)}</ol>
         <ul className="advice">
           <li><strong>Ta med giltig legitimation.</strong> Har du svenskt personnummer måste den vara svensk, till exempel pass, körkort eller nationellt id-kort. Digital legitimation godkänns inte.</li>

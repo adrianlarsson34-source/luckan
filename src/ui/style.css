@@ -1277,6 +1277,24 @@ form.remark > p { color: var(--soft); }
 .review ol li.wrong { background: var(--wrong-bg); }
 .review ol small { font-size: 14px; font-weight: 600; }
 .review a { padding: 8px 0; font-weight: 600; justify-self: start; }
+.calculator { display: grid; gap: 14px; }
+.calculator-in { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 14px; max-width: 760px; }
+.calculator-in label { display: grid; gap: 6px; font-weight: 600; }
+.calculator [role="status"] { min-height: 34px; font-size: 21px; }
+.forecast ol { display: flex; gap: clamp(6px, 2vw, 22px); max-width: 640px; }
+.forecast li { flex: 1; display: grid; gap: 6px; justify-items: center; font-size: 14px; }
+.forecast b { font: 600 20px/1 var(--head); }
+.forecast li > i { display: flex; align-items: end; width: 100%; max-width: 56px; height: 120px; border-radius: 3px; background: var(--hair); overflow: hidden; }
+.forecast i i { width: 100%; background: var(--act); }
+.week-plan { display: grid; gap: 16px; max-width: 760px; }
+.week-plan > div, .week-plan ol li { display: grid; gap: 10px; }
+.week-plan h3 { margin: 0; }
+.week-plan ol { display: grid; gap: 26px; padding-top: 12px; }
+.week-plan ul { display: grid; }
+.week-plan ul a { display: block; padding: 10px 0; border-top: 1px solid var(--hair); font-weight: 600; }
+.review .why-sum a { display: inline; padding: 0; }
+.review li .chips { gap: 6px; }
+.review li .chips button { padding: 6px 11px; font-size: 16px; }
 .told-why { display: grid; gap: 6px; font-size: 17px; line-height: 1.45; }
 .answers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 26px 40px; align-items: start; }
 .answers fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
@@ -1383,3 +1401,4 @@ form.remark > p { color: var(--soft); }
   .finale .marks { justify-self: start; justify-content: start; gap: 8px; }
   .marks i { width: 30px; height: 30px; }
 }
+.questions section { display: grid; gap: 8px; }

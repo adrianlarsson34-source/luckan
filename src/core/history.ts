@@ -11,14 +11,15 @@ export const BEFORE = "0000-00-00";
 const NONE: Count = [0, 0];
 const total = (counts: Counts) => KINDS.reduce((sum, kind) => sum + counts[kind][1], 0);
 const same = (a: Counts, b: Counts) => KINDS.every((kind) => a[kind][0] === b[kind][0] && a[kind][1] === b[kind][1]);
-const latest = (history: History, until = "9999") => {
+/** The counts at the end of a day, whenever they last changed. */
+export const standing = (history: History, until = "9999") => {
   const day = Object.keys(history).filter((key) => key <= until).sort().at(-1);
   return day === undefined ? undefined : history[day];
 };
 
 /** Takes down how things stand today. The same history if nothing has changed. */
 export function keepToday(history: History, today: string, counts: Counts, /** Whether these were there when the page was opened. */ old: boolean): History {
-  const last = latest(history);
+  const last = standing(history);
   if (last ? same(last, counts) : !total(counts)) return history;
   return { ...history, [!last && old ? BEFORE : today]: counts };
 }
@@ -27,7 +28,7 @@ export function keepToday(history: History, today: string, counts: Counts, /** W
 export function during(history: History, days: readonly string[], kinds: readonly Kind[] = KINDS): { right: number; total: number } | null {
   const dayBefore = Object.keys(history).filter((key) => key < days[0]!).sort().at(-1) ?? "";
   const before = history[dayBefore];
-  const after = latest(history, days.at(-1)!);
+  const after = standing(history, days.at(-1)!);
   const change = kinds.map((kind) => [0, 1].map((i) => (after?.[kind] ?? NONE)[i as 0 | 1] - (before?.[kind] ?? NONE)[i as 0 | 1]) as Count);
   if (change.some(([right, all]) => right < 0 || all < 0)) return null;
   return { right: change.reduce((sum, [right]) => sum + right, 0), total: change.reduce((sum, [, all]) => sum + all, 0) };
