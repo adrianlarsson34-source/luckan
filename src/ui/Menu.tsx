@@ -95,25 +95,30 @@ const DOORS: Record<string, { text: string; action: string; art: ReactNode }> = 
   Läsning: { text: "Läs en text på svenska eller engelska och svara på frågor.", action: "Läs en svensk text", art: <p className="art-text"><i /><i /><i /><i /></p> },
 };
 
-/** The three parts to practise, each with one clear way in. */
-export function Doors() {
+interface Way { title: string; href: string; art: ReactNode; text: string; action: string; to: string; more: ReactNode[] }
+/** The parts to practise, side by side, each with one clear way in. */
+export function Ways({ ways }: { ways: readonly Way[] }) {
   return (
-    <div className="doors">
-      {VERBAL_PARTS.filter(({ title }) => DOORS[title]).map(({ title, href, entries: [first, ...others] }) => {
-        const { text, action, art } = DOORS[title]!;
-        return (
-          <section key={title}>
-            <div className="door-art" aria-hidden="true">{art}</div>
-            <h2><a href={href}>{title}</a></h2>
-            <p>{text}</p>
-            <a className="main" href={first!.href}>{action}</a>
-            <ul>{others.map((entry) => <li key={entry.href}><a href={entry.href}>{entry.title}</a></li>)}</ul>
-          </section>
-        );
-      })}
+    <div className={ways.length === 4 ? "doors four" : "doors"}>
+      {ways.map(({ title, href, art, text, action, to, more }) => (
+        <section key={title}>
+          <div className="door-art" aria-hidden="true">{art}</div>
+          <h2><a href={href}>{title}</a></h2>
+          <p>{text}</p>
+          <a className="main" href={to}>{action}</a>
+          <ul>{more.map((entry, i) => <li key={i}>{entry}</li>)}</ul>
+        </section>
+      ))}
     </div>
   );
 }
+
+/** The three verbal parts. */
+export const Doors = () => (
+  <Ways ways={VERBAL_PARTS.filter(({ title }) => DOORS[title]).map(({ title, href, entries: [first, ...others] }) => (
+    { ...DOORS[title]!, title, href, to: first!.href, more: others.map((entry) => <a href={entry.href}>{entry.title}</a>) }
+  ))} />
+);
 
 /** The verbal part: one clear way in to each part, and the other choices in small. */
 export function Verbal({ progress }: { progress: Progress }) {

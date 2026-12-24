@@ -140,10 +140,10 @@ const HELP: Record<string, { about: string; tip: string; href: string; action: s
   ORD: { about: "Ordförståelse", tip: "Repetera ord en liten stund varje dag. De fastnar när de kommer tillbaka flera gånger.", href: "#ordkort", action: "Öva ord" },
   LÄS: { about: "Svensk läsförståelse", tip: "Läs frågan först och leta sedan upp stället i texten som svarar på den.", href: "#las", action: "Läs en text" },
   MEK: { about: "Meningskomplettering", tip: "Läs hela texten med ordet på plats. Stryk alternativ där ett enda av orden inte passar.", href: "#trana", action: "Öva MEK" },
-  XYZ: { about: "Matematisk problemlösning", tip: "Sätt in svarsalternativen i uppgiften när du kör fast. Det går ofta fortare än att räkna från början.", href: "#kvant", action: "Till mattedelen" },
-  KVA: { about: "Kvantitativa jämförelser", tip: "Pröva med några olika tal innan du väljer, även noll, negativa tal och bråk.", href: "#kvant", action: "Till mattedelen" },
-  NOG: { about: "Kvantitativa resonemang", tip: "Du behöver inte räkna ut svaret. Avgör bara om informationen räcker, först i (1) för sig och sedan i (2) för sig.", href: "#kvant", action: "Till mattedelen" },
-  DTK: { about: "Diagram, tabeller och kartor", tip: "Läs rubriken, axlarna och enheterna innan du letar efter talen.", href: "#kvant", action: "Till mattedelen" },
+  XYZ: { about: "Matematisk problemlösning", tip: "Sätt in svarsalternativen i uppgiften när du kör fast. Det går ofta fortare än att räkna från början.", href: "#kvant/xyz", action: "Prova en uppgift" },
+  KVA: { about: "Kvantitativa jämförelser", tip: "Pröva med några olika tal innan du väljer, även noll, negativa tal och bråk.", href: "#kvant/kva", action: "Prova en uppgift" },
+  NOG: { about: "Kvantitativa resonemang", tip: "Du behöver inte räkna ut svaret. Avgör bara om informationen räcker, först i (1) för sig och sedan i (2) för sig.", href: "#kvant/nog", action: "Prova en uppgift" },
+  DTK: { about: "Diagram, tabeller och kartor", tip: "Läs rubriken, axlarna och enheterna innan du letar efter talen.", href: "#kvant/dtk", action: "Prova en uppgift" },
 };
 const GOOD = 0.8;
 

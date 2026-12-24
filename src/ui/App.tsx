@@ -239,7 +239,7 @@ const onNewDay = (check: () => void) => {
 /** Some links lead to a part of a page, which follows after a slash: #sa-funkar/repetition, #verbal/i-dag. */
 const toPart = () => {
   const [view, name] = location.hash.slice(1).split("/");
-  const part = ["sa-funkar", "provguide", "start", "kvant"].includes(view!) && name && document.getElementById(name);
+  const part = ["sa-funkar", "provguide", "start"].includes(view!) && name && document.getElementById(name);
   if (part) part.scrollIntoView({ behavior: "instant" });
   else toTop();
 };

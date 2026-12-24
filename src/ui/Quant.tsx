@@ -1,5 +1,5 @@
-import { useState, type ReactNode } from "react";
-import { QUANT_PARTS } from "./Menu.tsx";
+import { useEffect, useState, type ReactNode } from "react";
+import { QUANT_PARTS, Ways } from "./Menu.tsx";
 import { CONTACT } from "./share.ts";
 import { play } from "./sound.ts";
 
@@ -72,30 +72,59 @@ function Example({ task: { ask, options, answer, why } }: { task: Task }) {
   );
 }
 
-/** The start of the quantitative part. So far it has one example of each kind, and says so. */
-export function Quant() {
+const ART: Record<string, ReactNode> = {
+  xyz: <p>3<em>x</em> + 5 = 20</p>,
+  kva: <p className="art-pair"><b>I</b><em>?</em><b>II</b></p>,
+  nog: <p className="art-pair"><b>(1)</b><em>+</em><b>(2)</b></p>,
+  dtk: <p className="art-bars">{VISITORS.map(([day, count]) => <i key={day} style={{ height: `${(84 * count) / MOST}px` }} />)}</p>,
+};
+const opened = () => QUANT_PARTS.findIndex(({ id }) => id === location.hash.split("/")[1]);
+
+/** One example of a part, on a page of its own. */
+function OnePart({ at }: { at: number }) {
+  const { id, title, text } = QUANT_PARTS[at]!;
+  const { count, minutes, about, task } = PARTS[id]!;
+  const next = QUANT_PARTS[(at + 1) % QUANT_PARTS.length]!;
   return (
-    <section className="page quant">
+    <section className="page">
+      <div className="quant-part">
+        <div>
+          <h1>{title}</h1>
+          <p><b>{text}</b></p>
+          <p>{about}</p>
+          <p className="fine">{count} uppgifter på ungefär {minutes} minuter i varje provpass.</p>
+        </div>
+        <Example task={task} />
+      </div>
+      <div className="go">
+        <a className="main" href={next.href}>Prova {next.title}</a>
+        <a className="quiet" href="#provpass">Öva på gamla högskoleprov</a>
+        <a className="quiet" href="#kvant">Alla delprov</a>
+      </div>
+    </section>
+  );
+}
+
+/** The quantitative part, built like the verbal one. So far it has one example of each kind, and says so. */
+export function Quant() {
+  const [at, setAt] = useState(opened);
+  useEffect(() => {
+    const follow = () => setAt(opened());
+    addEventListener("hashchange", follow);
+    return () => removeEventListener("hashchange", follow);
+  }, []);
+  if (at >= 0) return <OnePart key={at} at={at} />;
+  return (
+    <section className="page">
       <h1>Kvantitativa delen</h1>
-      <p className="lead">Här bygger vi övningar i matematik, jämförelser, resonemang och diagram. Än så länge finns en exempeluppgift per delprov. Fler kommer efter hand.</p>
-      {QUANT_PARTS.map(({ id, title, text }) => {
-        const { count, minutes, about, task } = PARTS[id]!;
-        return (
-          <section key={id} id={id} className="quant-part">
-            <div>
-              <h2>{title}</h2>
-              <p><b>{text}</b></p>
-              <p>{about}</p>
-              <p className="fine">{count} uppgifter på ungefär {minutes} minuter i varje provpass.</p>
-            </div>
-            <Example task={task} />
-          </section>
-        );
-      })}
-      <section className="quant-more">
-        <h2>Vill du öva mer redan nu?</h2>
-        <p>Gör den kvantitativa delen av <a href="#provpass">gamla högskoleprov</a>. Du får svarshäfte, klocka och normerad poäng. Säg gärna vad du vill ha här: <a href={`mailto:${CONTACT}`}>{CONTACT}</a>.</p>
-      </section>
+      <Ways ways={QUANT_PARTS.map(({ id, title, href, text }) => (
+        { title, href, to: href, art: ART[id], text: `${text}.`, action: "Prova en uppgift", more: [`Provet: ${PARTS[id]!.count} uppgifter, ${PARTS[id]!.minutes} min`] }
+      ))} />
+      <div className="whole-pass">
+        <div><h2>Helt provpass</h2><p>Allt på en gång, som på provdagen. Riktiga prov med svarshäfte, klocka och poäng.</p></div>
+        <a className="main" href="#provpass">Gamla högskoleprov</a>
+      </div>
+      <p className="quant-more">Än så länge har vi en egen uppgift per delprov, och fler kommer. Säg gärna vad du vill ha här: <a href={`mailto:${CONTACT}`}>{CONTACT}</a>.</p>
     </section>
   );
 }
