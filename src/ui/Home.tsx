@@ -227,7 +227,7 @@ function Page({ bank, progress, resume, theme, from }: { bank: MekItem[]; progre
       {fresh && <Try item={item} beads={beads} />}
       {!fresh && <HomeScreen />}
       <section className="ending wrap">
-        <p className="huge" data-beads="text" data-text="Axiom"><span className="plain-text">Axiom</span></p>
+        <p className="huge" data-beads="text" data-text="Axiom" data-gather=""><span className="plain-text">Axiom</span></p>
         <p className="lead">Ett axiom är något man utgår från. Vårt är att utbildning inte ska vara en klassfråga.</p>
         <a className="main" href={fresh ? "#trana" : "#ordkort"}>Börja öva</a>
       </section>

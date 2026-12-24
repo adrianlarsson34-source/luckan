@@ -12,12 +12,15 @@ import { play } from "./sound.ts";
  *
  * The last one moves by itself, and says in data-phase what it shows: "bars", "unequal" or "equal".
  *
+ * With data-gather a text does not get its beads from the picture above. They lie spread over a floor when it comes
+ * into view, and are then drawn together into the text.
+ *
  * With data-dim a text is grey until `spread` colours it from the place that was pressed.
  */
 type Vec = [number, number, number];
 interface Box { x: number; y: number; w: number; h: number }
 interface Picture { points: Float32Array; sizes: Float32Array; /** Puts the beads where they are at a time in seconds. */ move?(time: number): void }
-interface Shape { kind: string; element: HTMLElement; picture: Picture }
+interface Shape { kind: string; element: HTMLElement; picture: Picture; /** Where the beads lie before they are drawn together. */ lying?: Picture }
 
 const COLOURS: Record<Theme, { hot: string; cold: string; own: string; ground: string }> = {
   dark: { hot: "#ff5a1f", cold: "#5d6da3", own: "#dce9ff", ground: "#0b1437" },
@@ -207,6 +210,8 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
   let [rolling, rolled] = [false, 0];
   /** How far the globe had rolled in the last picture. Below the globe it counts as having rolled all the way, so that scrolling up and down there does not jolt the page. */
   let before = 1;
+  /** How far the beads on the floor have been drawn together. */
+  let gathered = still ? 1 : 0;
   const waves = new Map<Element, Vec>();
 
   const fibonacci = (i: number): Vec => {
@@ -373,6 +378,16 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
     };
   }
 
+  /** The beads of a picture lie grey on a floor that runs from far away to the visitor's feet, wider than the window. */
+  function floor({ sizes }: Picture, { h }: Box): Picture {
+    const points = new Float32Array(count * 4);
+    for (let i = 0; i < count; i++) {
+      const z = 350 - 1950 * Math.sqrt(chance(i, 11));
+      points.set([(chance(i, 12) - 0.5) * width * 1.15 * (1 - z / EYE), h * 0.5, z, 0], i * 4);
+    }
+    return { points, sizes };
+  }
+
   const pictureOf = (element: HTMLElement, box: Box): Picture => {
     const { beads: kind, text: words } = element.dataset;
     return kind === "globe" ? globe(box) : kind === "prices" ? prices(element, box) : text(words!, box);
@@ -387,7 +402,8 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
     shapes = [...page.querySelectorAll<HTMLElement>("[data-beads]")].flatMap((element) => {
       const box = boxOf(element);
       if (!box.w || !box.h) return [];
-      return [{ kind: element.dataset.beads!, element, picture: pictureOf(element, box) }];
+      const picture = pictureOf(element, box);
+      return [{ kind: element.dataset.beads!, element, picture, ...("gather" in element.dataset && { lying: floor(picture, box) }) }];
     });
     loaded = -1;
   }
@@ -405,7 +421,7 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
     for (const part of page.querySelectorAll(":scope > section")) part.animate(steps, { duration: 340, easing: "ease-out" });
   }
 
-  function draw() {
+  function draw(passed = 0) {
     if (!width || shapes.length < 2) return;
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.clearColor(0, 0, 0, 0);
@@ -416,15 +432,22 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
     const middle = height * (narrow ? 0.36 : 0.5);
     let at = 0;
     for (let i = 0; i < shapes.length - 1; i++) if (boxes[i]!.y <= middle) at = i;
-    const [here, there] = [boxes[at]!, boxes[at + 1]!];
+    let here = boxes[at]!;
+    const there = boxes[at + 1]!;
     const way = scrollY > 0 && scrollY > document.documentElement.scrollHeight - innerHeight - 60 ? 1 : clamp((middle - here.y) / Math.max(1, there.y - here.y));
-    const [a, b] = [shapes[at]!, shapes[at + 1]!];
+    const b = shapes[at + 1]!;
+    // The floor takes over when it is about to come into view. Until then the picture above keeps its beads.
+    const onFloor = b.lying !== undefined && there.y - there.h < height;
+    if (b.lying && !onFloor && !still) gathered = 0;
+    if (onFloor && (there.y + there.h * 0.35 < height || way === 1)) gathered = Math.min(1, gathered + passed / 2600);
+    const a = onFloor ? { ...b, picture: b.lying! } : shapes[at]!;
+    if (onFloor) here = there;
     const isGlobe = a.kind === "globe";
     const [leave, arrive] = narrow ? [isGlobe ? 0.3 : 0.62, 0.96] : [isGlobe ? 0.08 : 0.26, isGlobe ? 0.9 : 0.74];
     const part = clamp((way - leave) / (arrive - leave));
     // The globe uses the first part of the way to roll, whole, and the rest to become the next picture.
     const travel = isGlobe && !still ? smooth(0, 0.62, part) : 0;
-    const morph = still ? Number(way > 0.5) : isGlobe ? smooth(0.56, 1, part) : smooth(0, 1, part);
+    const morph = b.lying ? (onFloor ? gathered : 0) : still ? Number(way > 0.5) : isGlobe ? smooth(0.56, 1, part) : smooth(0, 1, part);
     const small = isGlobe ? Math.min(1, (0.36 * Math.min(there.w, there.h)) / radius(here)) : 1;
     const swell = 1 + (small - 1) * travel;
     // It rolls faster and faster into the right edge of the window, is pressed together there and bounces back.
@@ -442,8 +465,9 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
       rolled = rollBy + tumble;
       if (travel > 0 && travel < 1) play("bead", swell);
     }
-    if (loaded !== at) {
-      loaded = at;
+    const pair = onFloor ? at + 0.5 : at;
+    if (loaded !== pair) {
+      loaded = pair;
       send(from, a.picture.points);
       send(to, b.picture.points);
       const looks = new Float32Array(count * 2);
@@ -482,7 +506,7 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
     number("globe", Number(isGlobe));
     number("morph", morph);
     // On a phone the beads pass behind the text, so they are faint on the way.
-    number("veil", narrow && !still ? 1 - (isGlobe ? 0.72 : 0.82) * smooth(0, isGlobe ? 0.12 : 0.3, part) * (1 - smooth(0.7, 1, part)) : 1);
+    number("veil", narrow && !still && !b.lying ? 1 - (isGlobe ? 0.72 : 0.82) * smooth(0, isGlobe ? 0.12 : 0.3, part) * (1 - smooth(0.7, 1, part)) : 1);
     number("grow", 1 - (1 - grow) ** 3);
     number("raw", grow);
     number("burst", Number(source !== null));
@@ -527,17 +551,18 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
     }
     press += (pressing - press) * 0.08;
     for (const kept of waves.values()) kept[2] = Math.min(4000, kept[2] + Math.max(9, kept[2] * 0.045));
-    draw();
+    draw(step);
   }
 
   const onMove = ({ pointerType, clientX, clientY }: PointerEvent) => {
     if (pointerType === "touch") return;
     [pointerX, pointerY, pressing] = [clientX, clientY, 1];
   };
+  const redraw = () => draw();
   const onLeave = () => { pressing = 0; };
   addEventListener("pointermove", onMove);
   document.documentElement.addEventListener("pointerleave", onLeave);
-  if (still) addEventListener("scroll", draw, { passive: true });
+  if (still) addEventListener("scroll", redraw, { passive: true });
   const resized = new ResizeObserver(fit);
   resized.observe(page);
   resized.observe(canvas);
@@ -600,7 +625,7 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
       cancelAnimationFrame(frame);
       resized.disconnect();
       removeEventListener("pointermove", onMove);
-      removeEventListener("scroll", draw);
+      removeEventListener("scroll", redraw);
       document.documentElement.removeEventListener("pointerleave", onLeave);
       for (const buffer of [from, to, look]) gl.deleteBuffer(buffer);
       gl.deleteProgram(made);
