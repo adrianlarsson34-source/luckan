@@ -42,7 +42,7 @@ export function Form({ path, action, busyText, onDone }: { path: "account" | "lo
 }
 
 /** Deletes everything that is saved. */
-function Erase() {
+function Erase({ account }: { account: string | null }) {
   const [problem, setProblem] = useState<string | null>(null);
   return (
     <div className="copy">
@@ -50,7 +50,7 @@ function Erase() {
       <p>Hämta en fil med allt du har sparat, eller läs <a href="#integritet">vad vi sparar och varför</a>.</p>
       <div className="go"><button type="button" className="quiet" onClick={downloadCopy}>Hämta en kopia</button></div>
       <h2>Radera allt</h2>
-      <p>Tar bort allt du har sparat, både här och på servern. Det går inte att ångra.</p>
+      <p>Tar bort allt du har sparat, både här och på servern. Det går inte att ångra.{account && " Är du inloggad på fler enheter behöver du radera där också, annars finns en kopia kvar i den webbläsaren."}</p>
       <div className="go"><Confirm className="quiet" label="Radera allt om mig" sure="Ja, radera allt" keep="Behåll" onConfirm={async () => setProblem(await erase())} /></div>
       {problem && <p role="alert">{problem}</p>}
     </div>
@@ -130,7 +130,7 @@ export function Konto() {
           <p className="lead">Du kan också <a href="#start">öva utan konto</a>. Då sparas det du övar här i webbläsaren och på vår server, men du kommer bara åt det från den här webbläsaren.</p>
         </>
       )}
-      <Erase />
+      <Erase account={account} />
     </section>
   );
 }
