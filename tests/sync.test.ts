@@ -26,6 +26,10 @@ class Browser {
   data: Record<string, string> = {};
   cookie = "";
   offline = false;
+  /** Called once, when the server has answered but the page has not heard it yet. */
+  answered?: () => void;
+  /** What holds the lock that all tabs share. */
+  private busy: Promise<unknown> = Promise.resolve();
   sync!: typeof import("../src/ui/sync.ts");
   store!: typeof import("../src/ui/store.ts");
 
@@ -45,7 +49,7 @@ class Browser {
       removeItem: (key: string) => void delete data[key],
     };
     vi.stubGlobal("localStorage", new Proxy(data, { get: (_, name: string) => methods[name as keyof typeof methods] ?? data[name] }));
-    vi.stubGlobal("navigator", {});
+    vi.stubGlobal("navigator", { locks: { request: (_: string, work: () => Promise<unknown>) => (this.busy = this.busy.then(work, work)) } });
     vi.stubGlobal("location", { reload() {} });
     vi.stubGlobal("fetch", async (url: string, init: RequestInit) => {
       if (this.offline) throw new TypeError("offline");
@@ -53,6 +57,9 @@ class Browser {
       this.use();
       const set = response.headers.get("set-cookie");
       if (set) this.cookie = set.includes("Max-Age=0") ? "" : set.split(";")[0]!;
+      const { answered } = this;
+      this.answered = undefined;
+      answered?.();
       return response;
     });
   }
@@ -202,6 +209,21 @@ describe("accounts", () => {
     await a.open();
     expect(await a.enter("login", "disa", "hemligt ord")).toBeNull();
     expect(a.answers).toHaveProperty("b001");
+  });
+
+  it("does not save everything again while it is being erased", async () => {
+    a.answer("b001", true);
+    await a.enter("account", "frida", "hemligt ord");
+    a.answer("b002", true);
+    a.use();
+    // The timer that saves goes off when the server has forgotten this browser.
+    let late: Promise<boolean> | undefined;
+    a.answered = () => { late = a.sync.sync(); };
+    expect(await a.sync.erase()).toBeNull();
+    expect(late).toBeDefined();
+    await late;
+    expect(a.cookie).toBe("");
+    expect(a.data["luckan.progress"]).toBeUndefined();
   });
 
   it("erases everything", async () => {

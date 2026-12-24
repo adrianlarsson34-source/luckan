@@ -117,13 +117,15 @@ async function exchange(last: boolean): Promise<boolean> {
   return false;
 }
 
+/** One at a time, also between tabs. */
+const alone = <T>(work: () => Promise<T>): Promise<T> => (navigator.locks ? navigator.locks.request("luckan-sync", work) : work());
+
 let asked = 0;
 let paused = 0;
-/** One at a time, also between tabs. */
 export async function sync(last = false): Promise<boolean> {
   asked = Date.now();
   try {
-    const done = await (navigator.locks ? navigator.locks.request("luckan-sync", () => exchange(last)) : exchange(last));
+    const done = await alone(() => exchange(last));
     paused = done ? 0 : Date.now() + PAUSE;
     return done;
   } catch {
@@ -220,36 +222,26 @@ async function openBox() {
   return true;
 }
 
-/** Empties this browser and starts over. */
-function clean() {
-  try {
-    for (const key of Object.keys(localStorage)) if (key.startsWith("luckan")) localStorage.removeItem(key);
-  } catch {
-    // Nothing is saved then.
-  }
-  location.reload();
-}
+/**
+ * Tells the server, then empties this browser and starts over. Nothing may be saved in between:
+ * the server would take it for a new visitor and keep everything once more.
+ */
+const startOver = (path: "logout" | "erase") =>
+  alone(async () => {
+    if (!(await send(path, {})).ok) return NO_ANSWER;
+    try {
+      for (const key of Object.keys(localStorage)) if (key.startsWith("luckan")) localStorage.removeItem(key);
+    } catch {
+      // Nothing is saved then.
+    }
+    location.reload();
+    return null;
+  }).catch(() => NO_ANSWER);
 
-export async function leave(): Promise<string | null> {
-  try {
-    if (!(await sync()) || !(await send("logout", {})).ok) return NO_ANSWER;
-  } catch {
-    return NO_ANSWER;
-  }
-  clean();
-  return null;
-}
+export const leave = async (): Promise<string | null> => ((await sync()) ? startOver("logout") : NO_ANSWER);
 
 /** Deletes everything, here and on the server. */
-export async function erase(): Promise<string | null> {
-  try {
-    if (!(await send("erase", {})).ok) return NO_ANSWER;
-  } catch {
-    return NO_ANSWER;
-  }
-  clean();
-  return null;
-}
+export const erase = (): Promise<string | null> => startOver("erase");
 
 /** What went wrong, as the server names it, or null when there was no answer. */
 export type Refusal = { error: string | null };
