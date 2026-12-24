@@ -5,6 +5,8 @@ export interface Pass {
   kind: "verbal" | "kvant";
   /** The right letter for each question. */
   key: string;
+  /** Questions where the official key accepts a second letter. */
+  also?: Record<string, string>;
   file: string;
 }
 export interface OldExam {
@@ -19,9 +21,9 @@ const FILES = "https://www.studera.nu/globalassets/05-hogskoleprovet/";
 export const booklet = ({ file }: Pass) => FILES + file;
 
 interface Part { name: string; from: number; to: number; options: 4 | 5 }
-/** The English texts may only be shown for a week, so the booklets of the verbal part end after question 30. */
+/** The English texts may only be shown for a week, so the booklets of the verbal part end after question 30. Whoever has the texts can still have 31 to 40 marked. */
 export const PARTS: Record<Pass["kind"], readonly Part[]> = {
-  verbal: [{ name: "ORD", from: 1, to: 10, options: 5 }, { name: "LÄS", from: 11, to: 20, options: 4 }, { name: "MEK", from: 21, to: 30, options: 4 }],
+  verbal: [{ name: "ORD", from: 1, to: 10, options: 5 }, { name: "LÄS", from: 11, to: 20, options: 4 }, { name: "MEK", from: 21, to: 30, options: 4 }, { name: "ELF", from: 31, to: 40, options: 4 }],
   kvant: [{ name: "XYZ", from: 1, to: 12, options: 4 }, { name: "KVA", from: 13, to: 22, options: 4 }, { name: "NOG", from: 23, to: 28, options: 5 }, { name: "DTK", from: 29, to: 40, options: 4 }],
 };
 /** The time for a part of the exam. The verbal booklets lack the English texts, for which UHR recommends 22 of the minutes. */
@@ -33,19 +35,24 @@ export const NAMES = { verbal: "Verbal", kvant: "Kvantitativ" } as const;
 export const EXTENDED = 80 / 55;
 
 export const NONE = "-";
-export const count = (kind: Pass["kind"]) => PARTS[kind].at(-1)!.to;
-export const rightIn = ({ key }: Pass, picks: string, from = 1, to = picks.length) =>
-  [...picks].filter((pick, i) => i + 1 >= from && i < to && key[i] === pick).length;
+export const ENGLISH = "ELF";
+export const count = (kind: Pass["kind"], english = false) => PARTS[kind].findLast(({ name }) => english || name !== ENGLISH)!.to;
+/** The subtests that a number of answers reaches. */
+export const partsFor = (kind: Pass["kind"], asked: number) => PARTS[kind].filter(({ to }) => to <= asked);
+/** Whether a letter is right for the question at a place that is counted from 0. */
+export const accepts = ({ key, also }: Pass, i: number, pick: string | undefined) => pick !== undefined && (key[i] === pick || also?.[i + 1] === pick);
+export const rightIn = (pass: Pass, picks: string, from = 1, to = picks.length) =>
+  [...picks].filter((pick, i) => i + 1 >= from && i < to && accepts(pass, i, pick)).length;
 
 /** How each subtest went, and how it usually goes in the other parts that have been done. */
 export function byPart(pass: Pass, picks: string, others: readonly { pass: Pass; picks: string }[]) {
-  return PARTS[pass.kind].map(({ name, from, to }) => {
+  return partsFor(pass.kind, picks.length).map(({ name, from, to }) => {
     const numbers = Array.from({ length: to - from + 1 }, (_, i) => from + i);
     const right = rightIn(pass, picks, from, to);
-    const before = others.filter((other) => other.pass.kind === pass.kind);
+    const before = others.filter((other) => other.pass.kind === pass.kind && other.picks.length >= to);
     return {
       name, right, asked: numbers.length, share: right / numbers.length,
-      wrong: numbers.filter((n) => picks[n - 1] !== NONE && picks[n - 1] !== pass.key[n - 1]),
+      wrong: numbers.filter((n) => picks[n - 1] !== NONE && !accepts(pass, n - 1, picks[n - 1])),
       empty: numbers.filter((n) => picks[n - 1] === NONE),
       usual: before.length ? before.reduce((sum, other) => sum + rightIn(other.pass, other.picks, from, to), 0) / before.length : null,
     };
