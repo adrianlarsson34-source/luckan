@@ -79,6 +79,16 @@ Webbläsare kan kasta det en sida har sparat, Safari redan efter en vecka. Därf
     npm test
     npm run build
 
+## Så är koden ordnad
+
+- `src/core/` är reglerna, utan något som syns: repetition, poäng, provpass, dagar i rad och sammanslagning av framsteg. Det mesta av testerna i `tests/` gäller den.
+- `src/ui/` är det som syns. `App.tsx` väljer sida efter adressen, `views.ts` är listan över alla sidor, `route.ts` sköter sidbytena och `Frame.tsx` är menyn och sidfoten.
+- `src/ui/store.ts` sparar nästan allt i webbläsaren. Ett namn som börjar med `luckan.` får aldrig ändras, då försvinner besökarnas framsteg.
+- `src/ui/Player.tsx` visar uppgifter från alla delar en i taget, `Mek.tsx` är MEK på egen hand, och `format.tsx`, `motion.ts` och `download.ts` är småsaker som flera sidor delar.
+- `src/data/` är innehållet, `worker/` servern och `api/` med `scripts/` generatorn.
+
+`npm run build:server` kör testerna, kontrollerar typerna och bygger. Går det igenom är koden hel.
+
 ## Generatorn
 
 Generatorn behöver en API-nyckel från Claude Console, och varje anrop kostar pengar. Nyckeln läses bara på servern.
