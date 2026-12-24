@@ -72,10 +72,10 @@
 .reasons h2 { max-width: 16em; }
 .reasons ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 48px; }
 .reasons li { padding-top: 20px; border-top: 1.5px solid var(--ink); }
-.reasons b { display: block; margin-bottom: 14px; font: 500 clamp(44px, 5vw, 76px)/1 var(--head); letter-spacing: -0.05em; }
+.reasons b { display: block; white-space: nowrap; margin-bottom: 14px; font: 500 clamp(44px, 5vw, 76px)/1 var(--head); letter-spacing: -0.05em; }
 .reasons li:first-child b { color: var(--sun); }
 .reasons h3 { font-size: 22px; font-weight: 500; }
-.reasons p { margin-top: 6px; color: var(--soft); }
+.reasons p { margin-top: 6px; text-wrap: pretty; color: var(--soft); }
 .reasons a { color: var(--ink); overflow-wrap: anywhere; }
 @media (max-width: 900px) { .reasons ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .reasons { gap: 24px; padding-block: 40px; } .reasons ul { grid-template-columns: minmax(0, 1fr); gap: 26px; } .reasons b { font-size: 48px; margin-bottom: 8px; } }

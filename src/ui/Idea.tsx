@@ -1,4 +1,4 @@
-import { fromExams, total } from "virtual:front";
+import { fromExams } from "virtual:front";
 import { CONTACT } from "./share.ts";
 
 /** Full prices for courses before the exam in April 2027, read on the sellers' own pages: a web course at HPGuiden and at Allakando, and two days live at Allakando. */
@@ -35,12 +35,12 @@ export const OLD_PASSES = 112;
 /** What the visitor gets here. */
 export function Reasons() {
   const reasons = [
-    { big: "0 kr", name: "Allt är öppet", text: "Ingen låst del, ingen provperiod och inget kort att fylla i. Du får allt från första klicket." },
-    { big: total.toLocaleString("sv-SE"), name: "Svåra ord", text: `${fromExams.toLocaleString("sv-SE")} av dem har kommit på riktiga prov. Orden kommer tillbaka lagom till att du håller på att glömma dem.` },
-    { big: String(OLD_PASSES), name: "Gamla provpass", text: "Du fyller i svaren hos oss. Vi rättar direkt och visar din normerade poäng, hur varje del gick och vad du ska öva på." },
-    { big: "4 av 4", name: "Svar som förklaras", text: "I varje MEK-uppgift får du veta varför det rätta svaret passar, och varför de tre andra inte gör det." },
-    { big: "1 klick", name: "Så börjar du", text: "Du behöver inget konto för att öva. Skaffa ett gratis om du vill fortsätta på en annan mobil eller dator." },
-    { big: "80 min", name: "Förlängd tid", text: "Skriver du provet med förlängd tid kan du öva med det också. Du väljer själv innan du startar klockan." },
+    { big: "0 kr", name: "Hela sidan är gratis", text: "Ingen låst del, ingen provperiod och inget kort att fylla i." },
+    { big: fromExams.toLocaleString("sv-SE"), name: "Ord från riktiga högskoleprov", text: "De äldsta är från 1977 och de nyaste från i höstas. Du repeterar varje ord precis när du är på väg att glömma det, så att det sitter på provdagen." },
+    { big: String(OLD_PASSES), name: "Gamla provpass som rättas direkt", text: "Du ser vilken poäng det motsvarar, vilken del som drog ner den och vad du ska öva på till nästa gång." },
+    { big: "2,0", name: "En plan för ditt mål", text: "Välj vilken poäng du vill ha. Vi räknar ut hur många ord du behöver ta om dagen fram till provet." },
+    { big: "Dina fel", name: "Öva bara på det du inte kan", text: "Vi samlar allt du svarar fel på, från alla delar. Du gör om uppgifterna tills listan är tom." },
+    { big: "1 mot 1", name: "Tävla mot en kompis", text: "Skicka en länk, så får ni samma 20 frågor på tid. Sedan ser ni vem som vann." },
   ];
   return (
     <section className="wrap reasons" id="darfor">
