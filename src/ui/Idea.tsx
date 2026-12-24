@@ -1,4 +1,4 @@
-import { fromExams } from "virtual:front";
+import { fromExams, total } from "virtual:front";
 import { number } from "./format.tsx";
 import { CONTACT } from "./share.ts";
 
@@ -55,7 +55,7 @@ const OLD_PASSES = 112;
 export function Reasons() {
   const reasons = [
     { big: "0 kr", name: "Hela sidan är gratis", text: "Ingen låst del, ingen provperiod och inget kort att fylla i." },
-    { big: number(fromExams), name: "Ord från riktiga högskoleprov", text: "De äldsta är från 1977 och de nyaste från i höstas. Du repeterar varje ord precis när du är på väg att glömma det, så att det sitter på provdagen." },
+    { big: number(total), name: "Ord att öva på", text: `${number(fromExams)} av dem har kommit på riktiga högskoleprov, från 1977 till i höstas. Du repeterar varje ord precis när du är på väg att glömma det, så att det sitter på provdagen.` },
     { big: String(OLD_PASSES), name: "Gamla provpass som rättas direkt", text: "Du ser vilken poäng det motsvarar, vilken del som drog ner den och vad du ska öva på till nästa gång." },
     { big: "2,0", name: "En plan för ditt mål", text: "Välj vilken poäng du vill ha. Vi räknar ut hur många ord du behöver ta om dagen fram till provet." },
     { big: "Dina fel", name: "Öva bara på det du inte kan", text: "Vi samlar allt du svarar fel på, från alla delar. Du gör om uppgifterna tills listan är tom." },
