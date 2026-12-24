@@ -13,7 +13,7 @@ describe("old exams", () => {
       expect(passes.map(({ kind }) => kind).sort()).toEqual(["kvant", "kvant", "verbal", "verbal"]);
       for (const { kind, key } of passes) {
         const letters = [...key];
-        expect(letters).toHaveLength(count(kind));
+        expect(letters).toHaveLength(count(kind, true));
         for (const { from, to, options } of PARTS[kind]) for (const letter of letters.slice(from - 1, to)) expect("ABCDE".slice(0, options)).toContain(letter);
       }
     }
@@ -35,7 +35,9 @@ describe("old exams", () => {
   it("marks and scores", () => {
     const [exam] = EXAMS as [OldExam];
     const pass = exam.passes.find(({ kind }) => kind === "verbal")!;
-    expect(rightIn(pass, pass.key)).toBe(30);
+    expect(count("verbal")).toBe(30);
+    expect(rightIn(pass, pass.key)).toBe(40);
+    expect(rightIn(pass, pass.key.slice(0, 30))).toBe(30);
     expect(rightIn(pass, "-".repeat(30))).toBe(0);
     expect(normed(exam.verbal, 60, 60)).toBe(2);
     expect(normed(exam.verbal, 20, 80)).toBe(0);
@@ -44,11 +46,23 @@ describe("old exams", () => {
   it("tells how each subtest went", () => {
     const [exam] = EXAMS as [OldExam];
     const pass = exam.passes.find(({ kind }) => kind === "verbal")!;
-    const picks = `-${pass.key[1] === "A" ? "B" : "A"}${pass.key.slice(2)}`;
+    const picks = `-${pass.key[1] === "A" ? "B" : "A"}${pass.key.slice(2, 30)}`;
     expect(byPart(pass, picks, [])[0]).toMatchObject({ name: "ORD", right: 8, asked: 10, wrong: [2], empty: [1], usual: null });
-    const other = { pass, picks: pass.key };
+    const other = { pass, picks: pass.key.slice(0, 30) };
     const maths = { pass: exam.passes.find(({ kind }) => kind === "kvant")!, picks: "-".repeat(40) };
     expect(byPart(pass, picks, [other, maths]).map(({ usual }) => usual)).toEqual([10, 10, 10]);
+  });
+  it("marks the English questions only when they were answered", () => {
+    const pass = EXAMS[0]!.passes.find(({ kind }) => kind === "verbal")!;
+    expect(byPart(pass, pass.key.slice(0, 30), []).map(({ name }) => name)).toEqual(["ORD", "LÄS", "MEK"]);
+    const without = { pass, picks: pass.key.slice(0, 30) };
+    expect(byPart(pass, pass.key, [without]).at(-1)).toMatchObject({ name: "ELF", right: 10, asked: 10, usual: null });
+  });
+  it("accepts both letters where the official key does", () => {
+    const pass = EXAMS.find(({ day }) => day === "2019-04-06")!.passes.find(({ n }) => n === 1)!;
+    expect(rightIn(pass, `${"-".repeat(32)}C`)).toBe(1);
+    expect(rightIn(pass, `${"-".repeat(32)}D`)).toBe(1);
+    expect(rightIn(pass, `${"-".repeat(32)}A`)).toBe(0);
   });
   it("names the day", () => expect(dayText("2022-03-12")).toEqual({ term: "Våren 2022", date: "12 mars" }));
   it("keeps the latest result from two places", () => {

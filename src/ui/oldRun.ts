@@ -12,9 +12,11 @@ export interface OldRun {
   picks: string;
   /** The study time of the day when it began. */
   before: number;
+  /** The visitor has the English texts, so questions 31 to 40 are there too. */
+  english?: boolean;
 }
 /** The latest result for each part. */
-export type OldResults = Record<string, { picks: string; seconds: number; at: number }>;
+export type OldResults = Record<string, { picks: string; seconds: number; at: number; english?: boolean }>;
 
 const arePicks = (picks: unknown) => typeof picks === "string" && /^[A-E-]{30,40}$/.test(picks);
 export const isOldRun = (run: OldRun | null) =>
