@@ -1350,15 +1350,3 @@ form.remark > p { color: var(--soft); }
   .finale .marks { justify-self: start; justify-content: start; gap: 8px; }
   .marks i { width: 30px; height: 30px; }
 }
-
-/* Our own English questions in the old exams */
-.old-english { display: grid; gap: 18px; scroll-margin-top: 90px; }
-.old-english article { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 28px 56px; align-items: start; padding: clamp(20px, 3vw, 40px); border-radius: var(--r); background: var(--card); box-shadow: var(--lift); }
-.old-english ol { display: grid; gap: 30px; }
-.old-english li { display: grid; gap: 12px; }
-.old-english h4 { margin: 0; font: 600 19px/1.35 var(--sans); }
-.old-english h4 b { margin-right: 6px; color: var(--soft); }
-.old-english .option { min-height: 48px; padding-block: 6px; font-size: 16px; line-height: 1.35; }
-@media (min-width: 900px) { .old-english .text { position: sticky; top: 90px; max-height: calc(100svh - 110px); overflow-y: auto; } }
-@media (max-width: 900px) { .old-english article { grid-template-columns: minmax(0, 1fr); } }
-.old-english-marked > summary { min-height: 44px; font-size: 18px; font-weight: 600; cursor: pointer; }

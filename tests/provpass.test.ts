@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import raw from "../src/data/provpass.json";
 import { booklet, byPart, count, dayText, normed, PARTS, rightIn, type OldExam } from "../src/core/provpass.ts";
-import { englishKey } from "../src/ui/OldEnglish.tsx";
 import { merge } from "../src/core/sync.ts";
 
 const EXAMS = raw as OldExam[];
@@ -13,11 +12,8 @@ describe("old exams", () => {
       expect(passes.map(({ kind }) => kind).sort()).toEqual(["kvant", "kvant", "verbal", "verbal"]);
       for (const { kind, key } of passes) {
         const letters = [...key];
-        // The booklets lack the English questions.
-        const last = kind === "verbal" ? 30 : 40;
-        expect(letters).toHaveLength(last);
-        expect(count(kind)).toBe(40);
-        for (const { from, to, options } of PARTS[kind].filter((part) => part.to <= last)) for (const letter of letters.slice(from - 1, to)) expect("ABCDE".slice(0, options)).toContain(letter);
+        expect(letters).toHaveLength(count(kind));
+        for (const { from, to, options } of PARTS[kind]) for (const letter of letters.slice(from - 1, to)) expect("ABCDE".slice(0, options)).toContain(letter);
       }
     }
   });
@@ -50,15 +46,6 @@ describe("old exams", () => {
     const other = { pass, picks: pass.key };
     const maths = { pass: exam.passes.find(({ kind }) => kind === "kvant")!, picks: "-".repeat(40) };
     expect(byPart(pass, picks, [other, maths]).map(({ usual }) => usual)).toEqual([10, 10, 10]);
-  });
-  it("has ten English questions of our own for every verbal part, with the key spread over the letters", () => {
-    for (let nth = 0; nth < 56; nth++) {
-      const key = englishKey(nth);
-      expect(key).toMatch(/^[A-D]{10}$/);
-      expect(new Set(key).size).toBe(4);
-    }
-    // Saved answers are letters, so the order must never change.
-    expect(englishKey(0)).toBe("ABDCABBDCA");
   });
   it("names the day", () => expect(dayText("2022-03-12")).toEqual({ term: "Våren 2022", date: "12 mars" }));
   it("keeps the latest result from two places", () => {
