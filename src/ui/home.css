@@ -61,7 +61,7 @@
 .under-bars ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); text-align: center; }
 .under-bars li { display: grid; align-content: start; gap: 2px; padding: 0 6px; color: var(--soft); font-size: 16px; line-height: 1.3; }
 .under-bars b { color: var(--ink); font: 500 clamp(22px, 2.4vw, 34px)/1.15 var(--head); letter-spacing: -0.03em; white-space: nowrap; }
-.under-bars li:last-child b { color: var(--sun); }
+.under-bars li:last-child b { color: light-dark(#db3e05, var(--sun)); }
 .under-bars p { align-self: center; font: 500 clamp(24px, 2.6vw, 36px)/1.15 var(--head); letter-spacing: -0.03em; text-align: center; opacity: 0; }
 [data-phase$="equal"] + .under-bars ul { opacity: 0; }
 [data-phase="equal"] + .under-bars p { opacity: 1; }
@@ -73,7 +73,7 @@
 .reasons ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 48px; }
 .reasons li { padding-top: 20px; border-top: 1.5px solid var(--ink); }
 .reasons b { display: block; white-space: nowrap; margin-bottom: 14px; font: 500 clamp(44px, 5vw, 76px)/1 var(--head); letter-spacing: -0.05em; }
-.reasons li:first-child b { color: var(--sun); }
+.reasons li:first-child b { color: light-dark(#db3e05, var(--sun)); }
 .reasons h3 { font-size: 22px; font-weight: 500; }
 .reasons p { margin-top: 6px; text-wrap: pretty; color: var(--soft); }
 .reasons a { color: var(--ink); overflow-wrap: anywhere; }
