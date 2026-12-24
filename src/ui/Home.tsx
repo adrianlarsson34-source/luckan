@@ -12,7 +12,7 @@ import { HomeScreen } from "./HomeScreen.tsx";
 import { Intro } from "./Intro.tsx";
 import { TopThree } from "./Leaders.tsx";
 import { clamp } from "./motion.ts";
-import { Prices, Reasons } from "./Idea.tsx";
+import { Prices, Reasons, Research } from "./Idea.tsx";
 import { play } from "./sound.ts";
 import { INTRO_KEY, isDeck, MEMORY_KEY, useStored, type Progress } from "./store.ts";
 import { LOGIN, SYNC, useAccount } from "./sync.ts";
@@ -222,6 +222,7 @@ function Page({ bank, progress, resume, theme, from }: { bank: MekItem[]; progre
       <Top agenda={agenda} resume={resume} beads={beads} />
       <Free />
       <Prices />
+      <Research />
       <Reasons />
       <Daily />
       {fresh && <Try item={item} beads={beads} />}

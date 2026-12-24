@@ -19,7 +19,7 @@ import { play } from "./sound.ts";
  */
 type Vec = [number, number, number];
 interface Box { x: number; y: number; w: number; h: number }
-interface Picture { points: Float32Array; sizes: Float32Array; /** Puts the beads where they are at a time in seconds. */ move?(time: number): void }
+interface Picture { points: Float32Array; sizes: Float32Array; /** Puts the beads where they are at a time in seconds. */ /** `ready` is false while the beads are still on their way. */ move?(time: number, ready: boolean): void }
 interface Shape { kind: string; element: HTMLElement; picture: Picture; /** Where the beads lie before they are drawn together. */ lying?: Picture }
 
 const COLOURS: Record<Theme, { hot: string; cold: string; own: string; ground: string }> = {
@@ -30,6 +30,8 @@ const rgb = (hex: string): Vec => [1, 3, 5].map((i) => parseInt(hex.slice(i, i +
 
 /** Where on its way the globe hits the edge. */
 const WALL = 0.45;
+/** How much taller than the window the canvas is on a phone. The same number stands in home.css. */
+const TALLER = 1.4;
 /** How far away the eye is. */
 const EYE = 2600;
 const GOLDEN = Math.PI * (3 - Math.sqrt(5));
@@ -41,7 +43,7 @@ const VERTEX = `#version 300 es
 precision highp float;
 in vec4 from, to;      // place, and whether it is coloured
 in vec2 look;          // size before and after
-uniform vec2 view;
+uniform vec2 view, eye;
 uniform vec3 pointer, centreFrom, centreTo, waveFrom, waveTo;
 uniform vec4 source;   // the tile that the beads fly out of on the first visit
 uniform mat3 turnFrom, turnTo;
@@ -89,7 +91,7 @@ void main() {
   p.z += near * 70.;
 
   float scale = 1. / (1. - p.z / ${EYE}.);
-  vec2 at = (p.xy - view * .5) * scale;
+  vec2 at = (p.xy - eye) * scale + eye - view * .5;
   depth = p.z;
   gl_Position = size < .6 ? vec4(3., 3., 3., 1.) : vec4(at.x / view.x * 2., -at.y / view.y * 2., -p.z / ${EYE}., 1.);
   gl_PointSize = max(1., size * dpr * (1. + p.z / ${EYE}.));
@@ -173,7 +175,7 @@ export interface Beads {
 
 /** Null where the browser cannot draw it. Then the page shows its words as ordinary text. */
 export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: number, source: DOMRect | null): Beads | null {
-  const context = canvas.getContext("webgl2", { alpha: true, antialias: true });
+  const context = canvas.getContext("webgl2", { alpha: true, antialias: innerWidth >= 900 });
   if (!context) return null;
   const gl = context;
   let shader: ReturnType<typeof program>;
@@ -190,7 +192,7 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   gl.enable(gl.DEPTH_TEST);
 
-  let [width, height, time, last, frame] = [0, 0, 0, 0, 0];
+  let [width, height, tall, time, last, frame] = [0, 0, 0, 0, 0, 0];
   let grow = still ? 1 : 0;
   let goal = 0;
   let lit = 0;
@@ -210,6 +212,8 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
   let [rolling, rolled] = [false, 0];
   /** How far the globe had rolled in the last picture. Below the globe it counts as having rolled all the way, so that scrolling up and down there does not jolt the page. */
   let before = 1;
+  /** Whether the typeface of the letters is here. */
+  let lettered = false;
   /** How far the beads on the floor have been drawn together. */
   let gathered = still ? 1 : 0;
   const waves = new Map<Element, Vec>();
@@ -293,19 +297,23 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
   /** The same number between 0 and 1 for the same bead every time. */
   const chance = (i: number, salt = 0) => { const n = Math.sin((i + salt * 7919) * 12.9898) * 43758.5453; return n - Math.floor(n); };
 
+  /** When a moving picture began. It goes on from there if it has to be made again. */
+  const clocks = new WeakMap<HTMLElement, { began: number; latest: number }>();
+
   /** Bars that show prices. After a while they become the sign for "not equal", which drops its slash. */
   function prices(element: HTMLElement, { w, h }: Box): Picture {
     const values = element.dataset.prices!.split(",").map(Number);
     const long = Math.min(w * 0.8, h * 0.95);
     const slash = Math.min(h * 0.9, long * 1.05);
     const r = long * 0.078;
-    const all = Math.floor(count * 0.96);
+    // A phone gets fewer and larger beads, since they are all moved one by one.
+    const all = Math.floor(Math.min(count, width < 900 ? 4200 : count) * 0.96);
     const gap = Math.max(4.4, Math.sqrt((2 * Math.PI * r * (2 * long + slash)) / all));
     const around = Math.max(8, Math.round((2 * Math.PI * r) / gap));
     const along = Math.floor(long / gap);
     const across = Math.floor(slash / gap);
     const rods = 2 * along * around;
-    const used = Math.min(count, rods + across * around);
+    const used = Math.min(all, rods + across * around);
 
     // The bars are round and stand on the ground. A price of zero is a single layer of beads.
     const top = h * 0.94;
@@ -331,10 +339,10 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
 
     const lean = 1.05;
     /** When the bars let go, when the slash falls, when the bars begin to come back, and when all starts again. */
-    const [GO, FALL, BACK, LOOP] = [6.5, 9.4, 15.5, 18];
+    const [GO, FALL, BACK, LOOP] = width < 900 ? [2, 4.6, 10.5, 13] : [6.5, 9.4, 15.5, 18];
     const size = Math.max(gap, tight) * 1.18;
-    let began = 0;
-    let latest = -Infinity;
+    const clocked = clocks.get(element) ?? { began: 0, latest: -Infinity };
+    clocks.set(element, clocked);
     const picture = living(used, size, (i, clock) => {
       const step = Math.floor(i / around);
       const angle = ((i % around) / around) * 2 * Math.PI + clock * 0.5 + step * 0.31;
@@ -366,14 +374,14 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
     });
     return {
       ...picture,
-      move(now) {
-        // It starts from the bars every time it comes into view.
-        if (now - latest > 1) began = now;
-        latest = now;
-        const clock = still ? 0 : (now - began) % LOOP;
+      move(now, ready) {
+        // It starts from the bars every time the beads have arrived.
+        if (now - clocked.latest > 1 || !ready) clocked.began = now;
+        clocked.latest = now;
+        const clock = still ? 0 : (now - clocked.began) % LOOP;
         const phase = clock < GO + 0.4 || clock > BACK + 0.8 ? "bars" : clock < FALL + 0.7 ? "unequal" : "equal";
         if (element.dataset.phase !== phase) element.dataset.phase = phase;
-        picture.move!(clock);
+        picture.move!(clock, ready);
       },
     };
   }
@@ -398,12 +406,23 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
     gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW);
   };
 
+  /** Pictures that are kept as long as their place on the page has the same size. The window of a phone changes height all the time while the page is scrolled. */
+  let drawn = new Map<HTMLElement, { key: string; shape: Shape }>();
   function layOut() {
+    const before = drawn;
+    drawn = new Map();
     shapes = [...page.querySelectorAll<HTMLElement>("[data-beads]")].flatMap((element) => {
       const box = boxOf(element);
       if (!box.w || !box.h) return [];
-      const picture = pictureOf(element, box);
-      return [{ kind: element.dataset.beads!, element, picture, ...("gather" in element.dataset && { lying: floor(picture, box) }) }];
+      const kind = element.dataset.beads!;
+      const key = [kind, element.dataset.text, Math.round(box.w), Math.round(box.h), width, kind === "globe" && whole, lettered].join();
+      let shape = before.get(element);
+      if (shape?.key !== key) {
+        const picture = pictureOf(element, box);
+        shape = { key, shape: { kind, element, picture, ...("gather" in element.dataset && { lying: floor(picture, box) }) } };
+      }
+      drawn.set(element, shape);
+      return [shape.shape];
     });
     loaded = -1;
   }
@@ -423,12 +442,21 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
 
   function draw(passed = 0) {
     if (!width || shapes.length < 2) return;
+    // Where the top of the canvas is, seen from the top of the window. On a phone it is moved along with the page,
+    // but never past the end of it.
+    let top = 0;
+    if (tall !== height) {
+      const start = page.getBoundingClientRect().top;
+      const down = Math.min((height - tall) / 2 - start, page.offsetHeight - tall);
+      canvas.style.transform = `translateY(${down}px)`;
+      top = start + down;
+    }
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     const boxes = shapes.map(({ element }) => boxOf(element));
     const narrow = width < 900;
-    // On a phone the picture stands above its text, so the beads wait longer before they leave.
+    // On a phone the picture stands above its text, so it has to be ready while it is still low in the window.
     const middle = height * (narrow ? 0.36 : 0.5);
     let at = 0;
     for (let i = 0; i < shapes.length - 1; i++) if (boxes[i]!.y <= middle) at = i;
@@ -443,7 +471,7 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
     const a = onFloor ? { ...b, picture: b.lying! } : shapes[at]!;
     if (onFloor) here = there;
     const isGlobe = a.kind === "globe";
-    const [leave, arrive] = narrow ? [isGlobe ? 0.3 : 0.62, 0.96] : [isGlobe ? 0.08 : 0.26, isGlobe ? 0.9 : 0.74];
+    const [leave, arrive] = narrow ? [isGlobe ? 0.25 : 0.3, isGlobe ? 0.86 : 0.7] : [isGlobe ? 0.08 : 0.26, isGlobe ? 0.9 : 0.74];
     const part = clamp((way - leave) / (arrive - leave));
     // The globe uses the first part of the way to roll, whole, and the rest to become the next picture.
     const travel = isGlobe && !still ? smooth(0, 0.62, part) : 0;
@@ -476,7 +504,7 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
     }
     for (const [{ picture }, buffer] of [[a, from], [b, to]] as const) {
       if (!picture.move) continue;
-      picture.move(time);
+      picture.move(time, buffer === from || morph > 0.95);
       send(buffer, picture.points);
     }
     [from, to, look].forEach((buffer, i) => {
@@ -488,13 +516,15 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
     const vector = (name: string, value: Vec) => gl.uniform3fv(place(name), value);
     const [leanX, leanY] = [press * (pointerX / width - 0.5) * 0.35, press * (pointerY / height - 0.5) * 0.25];
     const turned = ({ kind }: Shape) => (kind === "globe" ? times([1 - dent, 0, 0, 0, 1 + dent * 0.6, 0, 0, 0, 1], times(turn(-tumble, 0, rollBy), globeTurn())) : turn(-leanY * 0.7, still ? 0 : Math.sin(time * 0.5) * 0.1 + leanX, 0));
-    gl.uniform2f(place("view"), width, height);
-    vector("pointer", [pointerX, pointerY, press]);
-    vector("centreFrom", centre);
+    const moved = ([x, y, z]: Vec): Vec => [x, y - top, z];
+    gl.uniform2f(place("view"), width, tall);
+    gl.uniform2f(place("eye"), width / 2, height / 2 - top);
+    vector("pointer", moved([pointerX, pointerY, press]));
+    vector("centreFrom", moved(centre));
     number("swell", swell);
-    vector("centreTo", [there.x, there.y, 0]);
-    vector("waveFrom", wave(a));
-    vector("waveTo", wave(b));
+    vector("centreTo", moved([there.x, there.y, 0]));
+    vector("waveFrom", moved(wave(a)));
+    vector("waveTo", moved(wave(b)));
     gl.uniformMatrix3fv(place("turnFrom"), false, turned(a));
     gl.uniformMatrix3fv(place("turnTo"), false, turned(b));
     vector("hot", rgb(colours.hot));
@@ -510,7 +540,7 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
     number("grow", 1 - (1 - grow) ** 3);
     number("raw", grow);
     number("burst", Number(source !== null));
-    if (source) gl.uniform4f(place("source"), source.left + source.width / 2, source.top + source.height / 2, source.width, source.height);
+    if (source) gl.uniform4f(place("source"), source.left + source.width / 2, source.top + source.height / 2 - top, source.width, source.height);
     number("dpr", canvas.width / width);
     number("fog", (isGlobe ? 1 - morph : 0) * (source ? smooth(0.4, 1, grow) : 1));
     number("far", Math.min(260, here.h * 0.5) * swell);
@@ -518,15 +548,20 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
   }
 
   function size() {
-    const ratio = Math.min(width < 900 ? 1.75 : 1.5, devicePixelRatio || 1) * detail;
-    canvas.width = Math.round(width * ratio);
-    canvas.height = Math.round(height * ratio);
+    const ratio = Math.min(width < 900 ? 1.6 : 1.5, devicePixelRatio || 1) * detail;
+    const [w, h] = [Math.round(width * ratio), Math.round(tall * ratio)];
+    // A canvas goes blank when its size is set, so it is only done when needed, and it is drawn again at once.
+    if (canvas.width === w && canvas.height === h) return;
+    canvas.width = w;
+    canvas.height = h;
+    draw();
   }
   function fit() {
     width = canvas.clientWidth;
-    height = canvas.clientHeight;
-    size();
+    tall = canvas.clientHeight;
+    height = width < 900 ? tall / TALLER : tall;
     layOut();
+    size();
     if (still) draw();
   }
 
@@ -537,7 +572,7 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
     last = now;
     time += step / 1000;
     if (passed < 400) pause = pause * 0.95 + passed * 0.05;
-    if (pause > 27 && detail > 0.55 && time > 1.5) {
+    if (pause > 27 && detail > (width < 900 ? 0.75 : 0.55) && time > 1.5) {
       detail *= 0.8;
       pause = 16;
       size();
@@ -568,7 +603,10 @@ export function startBeads(canvas: HTMLCanvasElement, page: HTMLElement, count: 
   resized.observe(canvas);
   // The letters are measured again once their typeface is here.
   let here = true;
-  void document.fonts.load(`700 40px ${FONT}`).then(() => here && fit());
+  void document.fonts.load(`700 40px ${FONT}`).then(() => {
+    lettered = true;
+    if (here) fit();
+  });
   if (!still) frame = requestAnimationFrame((now) => { last = now; tick(now); });
 
   return {

@@ -1,6 +1,8 @@
 /* The start page and the two sentences before it. */
 .home { position: relative; overflow-x: clip; }
 .beads { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; }
+/* On a phone it follows the page, so that the beads do not lag behind the text. beads.ts moves it, and it is taller than the window for that (TALLER). */
+@media (max-width: 899px) { .beads { position: absolute; bottom: auto; height: 140vh; height: 140lvh; } }
 .wrap { position: relative; z-index: 1; width: 100%; max-width: 1480px; margin-inline: auto; padding-inline: var(--gutter); }
 .home h1 { font-size: clamp(43px, 5.9vw, 98px); line-height: 1.01; }
 .home h2 { font-weight: 500; font-size: clamp(36px, 4.6vw, 76px); line-height: 1.02; letter-spacing: -0.045em; text-wrap: balance; }
@@ -77,6 +79,9 @@
 .reasons h3 { font-size: 22px; font-weight: 500; }
 .reasons p { margin-top: 6px; text-wrap: pretty; color: var(--soft); }
 .reasons a { color: var(--ink); overflow-wrap: anywhere; }
+.research { padding-bottom: 20px; }
+.research header { display: grid; gap: 16px; }
+.research .lead { margin: 0; }
 @media (max-width: 900px) { .reasons ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .reasons { gap: 24px; padding-block: 40px; } .reasons ul { grid-template-columns: minmax(0, 1fr); gap: 26px; } .reasons b { font-size: 48px; margin-bottom: 8px; } }
 

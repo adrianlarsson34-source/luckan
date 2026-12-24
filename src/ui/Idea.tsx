@@ -29,6 +29,24 @@ export function Prices() {
   );
 }
 
+/** What the site is built on. Every sentence here has to be true of the studies that are linked, and of what the site does. */
+export function Research() {
+  return (
+    <section className="wrap reasons research" id="forskningen">
+      <header>
+        <h2>Utbildning ska bygga på forskning</h2>
+        <p className="lead">Mycket annat som är viktigt bygger på den senaste forskningen. Det borde utbildning också göra. Så har vi byggt Axiom.</p>
+      </header>
+      <ul>
+        <li><h3>Försök minnas</h3><p>Du lär dig mer av att försöka komma på svaret än av att läsa om det. Därför får du försöka själv innan du ser svaret.</p></li>
+        <li><h3>Sprid ut det</h3><p>Det du repeterar med pauser emellan sitter längre. Därför räknar Axiom ut när varje ord ska komma tillbaka.</p></li>
+        <li><h3>Få veta varför</h3><p>Det hjälper mer att få en förklaring än att bara få veta rätt eller fel. Därför förklaras svaren i MEK och läsning.</p></li>
+      </ul>
+      <p className="fine">Läs själv: <a href="https://www.nature.com/articles/s44159-022-00089-1" target="_blank" rel="noopener">forskningsöversikt om att minnas och sprida ut</a> (2022) och <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6987456" target="_blank" rel="noopener">sammanställning av 435 studier om återkoppling</a> (2020). <a href="#sa-funkar">Så funkar Axiom</a></p>
+    </section>
+  );
+}
+
 /** The number of parts of old exams under Provpass. A test keeps it true. */
 export const OLD_PASSES = 112;
 
@@ -46,7 +64,7 @@ export function Reasons() {
     <section className="wrap reasons" id="darfor">
       <h2>Därför ska du öva på Axiom</h2>
       <ul>{reasons.map(({ big, name, text }) => <li key={name}><b>{big}</b><h3>{name}</h3><p>{text}</p></li>)}</ul>
-      <p className="lead">Saknar du något? Mejla <a href={`mailto:${CONTACT}`}>{CONTACT}</a>, så försöker vi bygga det.</p>
+      <p className="lead">Har du hittat ett fel eller saknar du något? Mejla <a href={`mailto:${CONTACT}`}>{CONTACT}</a>, så rättar vi felet eller bygger det du saknar.</p>
     </section>
   );
 }
