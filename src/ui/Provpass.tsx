@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { booklet, count, dayText, MINUTES, NAMES, NONE, normed, PARTS, rightIn, type OldExam, type Pass } from "../core/provpass.ts";
+import { booklet, byPart, count, dayText, ENGLISH_MINUTES, MINUTES, NAMES, NONE, normed, PARTS, rightIn, type OldExam, type Pass } from "../core/provpass.ts";
 import { addAnswers, dayKey, type Days } from "../core/days.ts";
 import { decimal } from "../core/scale.ts";
 import raw from "../data/provpass.json";
@@ -115,7 +115,7 @@ function Running({ pass, run, pick, finish, leave, float }: { pass: Pass; run: O
     <>
       <Leave><Confirm className="leave" label="Avsluta" sure="Avsluta utan resultat?" onConfirm={leave} /></Leave>
       <div className="go">
-        <Booklet pass={pass} className="quiet">Öppna häftet igen</Booklet>
+        <Booklet pass={pass} className="main">Öppna häftet igen</Booklet>
         {floating() && !float.place && <button type="button" className="quiet" onClick={float.open}>Lägg svarshäftet ovanpå häftet</button>}
       </div>
       {float.place ? (
@@ -124,6 +124,54 @@ function Running({ pass, run, pick, finish, leave, float }: { pass: Pass; run: O
           {createPortal(<div className="floating">{sheet}</div>, float.place.document.body)}
         </>
       ) : sheet}
+    </>
+  );
+}
+
+/** What each subtest measures, and what helps the most there. */
+const HELP: Record<string, { about: string; tip: string; href: string; action: string }> = {
+  ORD: { about: "Ordförståelse", tip: "Repetera ord en liten stund varje dag. De fastnar när de kommer tillbaka flera gånger.", href: "#ordkort", action: "Öva ord" },
+  LÄS: { about: "Svensk läsförståelse", tip: "Läs frågan först och leta sedan upp stället i texten som svarar på den.", href: "#las", action: "Läs en text" },
+  MEK: { about: "Meningskomplettering", tip: "Läs hela texten med ordet på plats. Stryk alternativ där ett enda av orden inte passar.", href: "#trana", action: "Öva MEK" },
+  XYZ: { about: "Matematisk problemlösning", tip: "Sätt in svarsalternativen i uppgiften när du kör fast. Det går ofta fortare än att räkna från början.", href: "#kvant", action: "Till mattedelen" },
+  KVA: { about: "Kvantitativa jämförelser", tip: "Pröva med några olika tal innan du väljer, även noll, negativa tal och bråk.", href: "#kvant", action: "Till mattedelen" },
+  NOG: { about: "Kvantitativa resonemang", tip: "Du behöver inte räkna ut svaret. Avgör bara om informationen räcker, först i (1) för sig och sedan i (2) för sig.", href: "#kvant", action: "Till mattedelen" },
+  DTK: { about: "Diagram, tabeller och kartor", tip: "Läs rubriken, axlarna och enheterna innan du letar efter talen.", href: "#kvant", action: "Till mattedelen" },
+};
+const GOOD = 0.8;
+
+/** How each subtest went, and what to do before the next time. */
+function Statistics({ pass, results, id }: { pass: Pass; results: OldResults; id: string }) {
+  const others = Object.entries(results).flatMap(([other, { picks }]) => (other !== id && all.has(other) ? [{ pass: all.get(other)!.pass, picks }] : []));
+  const parts = byPart(pass, results[id]!.picks, others);
+  const empty = parts.flatMap((part) => part.empty).length;
+  const weak = parts.filter(({ share }) => share < GOOD).sort((a, b) => a.share - b.share).slice(0, 2);
+  return (
+    <>
+      <section className="by-part">
+        <h2 className="ready">Så gick det i varje del</h2>
+        <ul>
+          {parts.map(({ name, right, asked, share, wrong, empty, usual }) => (
+            <li key={name}>
+              <p><b>{name}</b><small>{HELP[name]!.about}</small></p>
+              <div>
+                <i className="share-bar" aria-hidden="true"><i style={{ width: `${share * 100}%` }} /></i>
+                <small>{[wrong.length > 0 && `Fel på ${wrong.join(", ")}.`, empty.length > 0 && `Tomt på ${empty.join(", ")}.`, usual !== null && `Du brukar få ${decimal(usual)} rätt.`].filter(Boolean).join(" ") || "Allt rätt."}</small>
+              </div>
+              <strong>{right} av {asked}</strong>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section className="next-time">
+        <h2 className="ready">Till nästa gång</h2>
+        <ul>
+          {weak.map(({ name }) => <li key={name}><h3>{name}</h3><p>{HELP[name]!.tip}</p><a href={HELP[name]!.href}>{HELP[name]!.action}</a></li>)}
+          {!weak.length && <li><h3>Bra i alla delar</h3><p>Du har minst 80 procent rätt överallt. Gör ett prov till och se om det håller.</p><a href="#provpass">Välj nästa prov</a></li>}
+          {empty > 0 && <li><h3>Lämna inget tomt</h3><p>Du får inget minus för fel svar på högskoleprovet. Gissa hellre på {empty === 1 ? "den sista" : `de ${empty} du hoppade över`}.</p><a href="#tiden">Så räcker tiden</a></li>}
+          {pass.kind === "verbal" && <li><h3>ELF</h3><p>De engelska uppgifterna finns inte i häftet. Gör en engelsk text hos oss, så har du övat på hela den verbala delen.</p><a href="#elf">Läs en engelsk text</a></li>}
+        </ul>
+      </section>
     </>
   );
 }
@@ -137,7 +185,11 @@ function Result({ exam, pass, results, again }: { exam: OldExam; pass: Pass; res
   return (
     <>
       <div className="old-result" role="status">
-        <p><b className="big">{right} av {picks.length} rätt</b>{seconds > 0 && ` på ${clock(seconds)}`}</p>
+        <div>
+          <p><b className="big">{right} av {picks.length} rätt</b></p>
+          {seconds > 0 && <p>Tid: {clock(seconds)}</p>}
+        </div>
+        <p className="old-score"><b className="big">{decimal(half.score)}</b> {half.exact ? "i normerad poäng" : "ungefär i normerad poäng"}</p>
         <p>
           {half.exact
             ? <>Med båda provpassen har du {half.right} av 80 rätt. Det är <b>{decimal(half.score)}</b> i normerad poäng på den kvantitativa delen, enligt det här provets egen tabell.</>
@@ -150,6 +202,8 @@ function Result({ exam, pass, results, again }: { exam: OldExam; pass: Pass; res
           <a className="quiet" href="#provpass">Alla prov</a>
         </div>
       </div>
+      <Statistics pass={pass} results={results} id={idOf(exam.day, pass.n)} />
+      <h2 className="ready">Facit</h2>
       <Answers pass={pass} picks={picks} />
     </>
   );
@@ -163,11 +217,17 @@ function OnePass({ exam, pass }: { exam: OldExam; pass: Pass }) {
   const [off, setOff] = useState(false);
   const { times } = useTime();
   const float = useFloating();
-  const minutes = Math.round(MINUTES[pass.kind] * times);
+  const minutes = Math.round(MINUTES * times);
+  /** The small window is open, but not the booklet. Browsers only let one click open one of them. */
+  const [ready, setReady] = useState(false);
+  const prepare = async () => {
+    await float.open();
+    setReady(true);
+    scrollTo(0, 0);
+  };
   const start = () => {
+    setReady(false);
     setRun({ id, startedAt: Date.now(), seconds: off ? 0 : minutes * 60, picks: NONE.repeat(count(pass.kind)), before: today() });
-    // The window can only be asked for in the click that also opens the booklet.
-    if (floating() && innerWidth > 760) void float.open();
     scrollTo(0, 0);
   };
   const finish = useCallback(() => {
@@ -185,7 +245,7 @@ function OnePass({ exam, pass }: { exam: OldExam; pass: Pass }) {
     setResults((before) => ({ ...before, [id]: { picks: now.picks, seconds: now.seconds ? seconds : 0, at: Date.now() } }));
     countAnswers(answered);
     // The time spent in the booklet is not seen from here, so it is added for the questions that were answered.
-    const fair = Math.min(seconds, MINUTES[pass.kind] * 60 * times) * (answered / now.picks.length);
+    const fair = Math.min(seconds, MINUTES * 60 * times) * (answered / now.picks.length);
     const missing = Math.round(fair - Math.max(0, today() - now.before));
     if (missing > 0) save(TIME_KEY, addAnswers(load<Days>(TIME_KEY, {}, isDays), Date.now(), missing));
   }, [id, times]);
@@ -195,7 +255,19 @@ function OnePass({ exam, pass }: { exam: OldExam; pass: Pass }) {
     <section className="page old-pass">
       <h1>{nameOf(exam, pass)}</h1>
       {mine ? <Running pass={pass} run={run} pick={(i, letter) => setRun((before) => before && { ...before, picks: before.picks.slice(0, i) + letter + before.picks.slice(i + 1) })} finish={finish} leave={() => { float.close(); setRun(null); }} float={float} />
-        : results[id] && !again ? <Result exam={exam} pass={pass} results={results} again={() => { setAgain(true); scrollTo(0, 0); }} />
+        : ready ? (
+          <div className="ready-to-go">
+            <h2>Allt är klart</h2>
+            <p>Häftet öppnas i en egen flik. {!off && "Klockan startar när du trycker."}</p>
+            <Booklet pass={pass} className="main" onClick={start}>Öppna häftet{!off && " och starta"}</Booklet>
+            {float.place && createPortal(
+              <div className="floating"><div className="answer-sheet waiting">
+                <b>Svarshäfte</b>
+                <p>Det här fönstret ligger kvar ovanpå häftet. {!off && "Klockan startar när du trycker."}</p>
+                <Booklet pass={pass} className="main" onClick={start}>Öppna häftet{!off && " och starta"}</Booklet>
+              </div></div>, float.place.document.body)}
+          </div>
+        ) : results[id] && !again ? <Result exam={exam} pass={pass} results={results} again={() => { setAgain(true); scrollTo(0, 0); }} />
         : (
           <>
             <p className="lead">Det riktiga provet från {date}. Häftet öppnas från studera.nu i en egen flik, och du fyller i svaren här i vårt svarshäfte. Sedan rättar vi det åt dig.</p>
@@ -203,12 +275,14 @@ function OnePass({ exam, pass }: { exam: OldExam; pass: Pass }) {
             <h2 className="ready">Tid</h2>
             <TimeChoice off={off} setOff={setOff} />
             <div className="go">
-              <Booklet pass={pass} className="main" onClick={start}>{off ? "Öppna häftet" : `Öppna häftet och starta ${minutes} minuter`}</Booklet>
+              {floating() && innerWidth > 760
+                ? <button type="button" className="main" onClick={prepare}>{off ? "Börja" : `Börja, ${minutes} minuter`}</button>
+                : <Booklet pass={pass} className="main" onClick={start}>{off ? "Öppna häftet" : `Öppna häftet och starta ${minutes} minuter`}</Booklet>}
               <a className="quiet" href="#provpass">Alla prov</a>
             </div>
             {run && <p>Du har ett annat provpass i gång. Startar du det här avslutas <a href={`#provpass/${run.id}`}>det andra</a>.</p>}
             {floating() ? <p className="fine">På datorn lägger sig svarshäftet i ett litet fönster ovanpå häftet.</p> : <p className="fine">Tips: på datorn kan du lägga de två fönstren bredvid varandra. På mobilen är det enklast att skriva ut häftet eller ha det på en annan skärm.</p>}
-            {pass.kind === "verbal" && <p className="fine">De engelska texterna får bara visas i en vecka efter provet, så uppgift 31 till 40 saknas i häftet. Därför är tiden kortare. Öva på <a href="#elf">engelska texter</a> hos oss i stället.</p>}
+            {pass.kind === "verbal" && <p className="fine">De engelska texterna får bara visas i en vecka efter provet, så uppgift 31 till 40 saknas i häftet. På provet är ungefär {ENGLISH_MINUTES} av de 55 minuterna till för dem. Använd dem till en <a href="#elf">engelsk text</a> hos oss, eller sikta på att bli klar tidigare.</p>}
             {exam.day === "2020-10-25" && <p className="fine">På häftet står 4 april 2020. Det provet ställdes in och användes i oktober i stället.</p>}
           </>
         )}

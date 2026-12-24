@@ -24,8 +24,9 @@ export const PARTS: Record<Pass["kind"], readonly Part[]> = {
   verbal: [{ name: "ORD", from: 1, to: 10, options: 5 }, { name: "LÄS", from: 11, to: 20, options: 4 }, { name: "MEK", from: 21, to: 30, options: 4 }],
   kvant: [{ name: "XYZ", from: 1, to: 12, options: 4 }, { name: "KVA", from: 13, to: 22, options: 4 }, { name: "NOG", from: 23, to: 28, options: 5 }, { name: "DTK", from: 29, to: 40, options: 4 }],
 };
-/** The exam gives 55 minutes. Without the English texts 22 of them are taken away, as UHR recommends for that part. */
-export const MINUTES = { verbal: 33, kvant: 55 } as const;
+/** The time for a part of the exam. The verbal booklets lack the English texts, for which UHR recommends 22 of the minutes. */
+export const MINUTES = 55;
+export const ENGLISH_MINUTES = 22;
 export const NAMES = { verbal: "Verbal", kvant: "Kvantitativ" } as const;
 
 /** Whoever has the adapted exam gets 80 minutes instead of 55. https://www.studera.nu/hogskoleprov/anmalan/anpassning/dyslexi/ */
@@ -35,6 +36,21 @@ export const NONE = "-";
 export const count = (kind: Pass["kind"]) => PARTS[kind].at(-1)!.to;
 export const rightIn = ({ key }: Pass, picks: string, from = 1, to = picks.length) =>
   [...picks].filter((pick, i) => i + 1 >= from && i < to && key[i] === pick).length;
+
+/** How each subtest went, and how it usually goes in the other parts that have been done. */
+export function byPart(pass: Pass, picks: string, others: readonly { pass: Pass; picks: string }[]) {
+  return PARTS[pass.kind].map(({ name, from, to }) => {
+    const numbers = Array.from({ length: to - from + 1 }, (_, i) => from + i);
+    const right = rightIn(pass, picks, from, to);
+    const before = others.filter((other) => other.pass.kind === pass.kind);
+    return {
+      name, right, asked: numbers.length, share: right / numbers.length,
+      wrong: numbers.filter((n) => picks[n - 1] !== NONE && picks[n - 1] !== pass.key[n - 1]),
+      empty: numbers.filter((n) => picks[n - 1] === NONE),
+      usual: before.length ? before.reduce((sum, other) => sum + rightIn(other.pass, other.picks, from, to), 0) / before.length : null,
+    };
+  });
+}
 
 const QUESTIONS = 80;
 /** The score for a number of right answers. Only exact when all 80 questions have been answered. */

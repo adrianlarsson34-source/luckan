@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import raw from "../src/data/provpass.json";
-import { booklet, count, dayText, normed, PARTS, rightIn, type OldExam } from "../src/core/provpass.ts";
+import { booklet, byPart, count, dayText, normed, PARTS, rightIn, type OldExam } from "../src/core/provpass.ts";
 import { merge } from "../src/core/sync.ts";
 
 const EXAMS = raw as OldExam[];
@@ -37,6 +37,15 @@ describe("old exams", () => {
     expect(normed(exam.verbal, 60, 60)).toBe(2);
     expect(normed(exam.verbal, 20, 80)).toBe(0);
     expect(normed(exam.verbal, 21, 80)).toBe(0.1);
+  });
+  it("tells how each subtest went", () => {
+    const [exam] = EXAMS as [OldExam];
+    const pass = exam.passes.find(({ kind }) => kind === "verbal")!;
+    const picks = `-${pass.key[1] === "A" ? "B" : "A"}${pass.key.slice(2)}`;
+    expect(byPart(pass, picks, [])[0]).toMatchObject({ name: "ORD", right: 8, asked: 10, wrong: [2], empty: [1], usual: null });
+    const other = { pass, picks: pass.key };
+    const maths = { pass: exam.passes.find(({ kind }) => kind === "kvant")!, picks: "-".repeat(40) };
+    expect(byPart(pass, picks, [other, maths]).map(({ usual }) => usual)).toEqual([10, 10, 10]);
   });
   it("names the day", () => expect(dayText("2022-03-12")).toEqual({ term: "Våren 2022", date: "12 mars" }));
   it("keeps the latest result from two places", () => {
