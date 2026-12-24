@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { booklet, byPart, count, dayText, ENGLISH_MINUTES, MINUTES, NAMES, NONE, normed, PARTS, rightIn, type OldExam, type Pass } from "../core/provpass.ts";
+import { booklet, byPart, count, dayText, MINUTES, NAMES, NONE, normed, PARTS, partsOf, rightIn, type OldExam, type Pass } from "../core/provpass.ts";
 import { addAnswers, dayKey, type Days } from "../core/days.ts";
 import { decimal } from "../core/scale.ts";
 import raw from "../data/provpass.json";
@@ -9,12 +9,15 @@ import { countAnswers } from "./days.ts";
 import { Leave } from "./Leave.tsx";
 import { TimeChoice, useTime } from "./Pace.tsx";
 import { isOldResults, isOldRun, OLD_RESULTS_KEY, OLD_RUN_KEY, type OldResults, type OldRun } from "./oldRun.ts";
+import { englishKey, OldEnglish } from "./OldEnglish.tsx";
 import { clock } from "./session.ts";
 import { play } from "./sound.ts";
 import { isDays, load, save, TIME_KEY, useStored } from "./store.ts";
 import { Countdown } from "./Timer.tsx";
 
-const EXAMS = raw as OldExam[];
+/** Every verbal part with the oldest first, so that a new exam does not move the others. The booklets end after question 30 in the verbal part, and the key goes on with our own English questions. */
+const VERBAL = (raw as OldExam[]).flatMap(({ passes }) => passes.filter(({ kind }) => kind === "verbal")).map(({ file }) => file).reverse();
+const EXAMS = (raw as OldExam[]).map((exam) => ({ ...exam, passes: exam.passes.map((pass) => (pass.kind === "verbal" ? { ...pass, key: pass.key + englishKey(VERBAL.indexOf(pass.file)) } : pass)) }));
 const FIRST = 8;
 const idOf = (day: string, n: number) => `${day}/${n}`;
 const all = new Map(EXAMS.flatMap((exam) => exam.passes.map((pass) => [idOf(exam.day, pass.n), { exam, pass }] as const)));
@@ -59,15 +62,15 @@ function halfOf(exam: OldExam, kind: Pass["kind"], results: OldResults) {
   const done = exam.passes.filter((pass) => pass.kind === kind && results[idOf(exam.day, pass.n)]);
   if (!done.length) return null;
   const right = done.reduce((sum, pass) => sum + rightIn(pass, results[idOf(exam.day, pass.n)]!.picks), 0);
-  const asked = done.length * count(kind);
-  return { score: normed(exam[kind], right, asked), right, asked, exact: asked === 80, whole: done.length === 2 };
+  const asked = done.reduce((sum, pass) => sum + results[idOf(exam.day, pass.n)]!.picks.length, 0);
+  return { score: normed(exam[kind], right, asked), right, asked, exact: asked === 80 && kind === "kvant", whole: done.length === 2 };
 }
 
 /** The sheet where the answers are filled in, as on the exam. After marking it shows the key. */
 function Answers({ pass, picks, pick }: { pass: Pass; picks: string; /** Left out when the test is marked. */ pick?(i: number, letter: string): void }) {
   return (
     <div className="answers">
-      {PARTS[pass.kind].map(({ name, from, to, options }) => (
+      {partsOf(pass, picks).map(({ name, from, to, options }) => (
         <fieldset key={name}>
           <legend>{name}{!pick && <small>{rightIn(pass, picks, from, to)} av {to - from + 1} rätt</small>}</legend>
           {Array.from({ length: to - from + 1 }, (_, at) => from - 1 + at).map((i) => (
@@ -96,6 +99,8 @@ function Answers({ pass, picks, pick }: { pass: Pass; picks: string; /** Left ou
 const Booklet = ({ pass, className, children, onClick }: { pass: Pass; className: string; children: ReactNode; onClick?(): void }) =>
   <a className={className} href={booklet(pass)} target="_blank" rel="noopener" onClick={onClick}>{children}</a>;
 
+const hasEnglish = ({ kind }: Pass, picks: string) => kind === "verbal" && picks.length === count(kind);
+
 function Running({ pass, run, pick, finish, leave, float }: { pass: Pass; run: OldRun; pick(i: number, letter: string): void; finish(): void; leave(): void; float: ReturnType<typeof useFloating> }) {
   const open = [...run.picks].filter((pick) => pick === NONE).length;
   const sheet = (
@@ -120,10 +125,11 @@ function Running({ pass, run, pick, finish, leave, float }: { pass: Pass; run: O
       </div>
       {float.place ? (
         <>
-          <p className="lead">Svarshäftet ligger i ett litet fönster ovanpå provet. Stänger du det kommer det tillbaka hit.</p>
+          <p className="lead">Svarshäftet ligger i ett litet fönster ovanpå provet. Stänger du det kommer det tillbaka hit.{hasEnglish(pass, run.picks) && " De engelska uppgifterna gör du här på sidan."}</p>
           {createPortal(<div className="floating">{sheet}</div>, float.place.document.body)}
         </>
       ) : sheet}
+      {hasEnglish(pass, run.picks) && <OldEnglish nth={VERBAL.indexOf(pass.file)} picks={run.picks} pick={pick} />}
     </>
   );
 }
@@ -133,6 +139,7 @@ const HELP: Record<string, { about: string; tip: string; href: string; action: s
   ORD: { about: "Ordförståelse", tip: "Repetera ord en liten stund varje dag. De fastnar när de kommer tillbaka flera gånger.", href: "#ordkort", action: "Öva ord" },
   LÄS: { about: "Svensk läsförståelse", tip: "Läs frågan först och leta sedan upp stället i texten som svarar på den.", href: "#las", action: "Läs en text" },
   MEK: { about: "Meningskomplettering", tip: "Läs hela texten med ordet på plats. Stryk alternativ där ett enda av orden inte passar.", href: "#trana", action: "Öva MEK" },
+  ELF: { about: "Engelsk läsförståelse", tip: "Läs frågan först, precis som på svenska. Hoppa över ord du inte kan om resten av meningen räcker för att svara.", href: "#elf", action: "Läs en engelsk text" },
   XYZ: { about: "Matematisk problemlösning", tip: "Sätt in svarsalternativen i uppgiften när du kör fast. Det går ofta fortare än att räkna från början.", href: "#kvant", action: "Till mattedelen" },
   KVA: { about: "Kvantitativa jämförelser", tip: "Pröva med några olika tal innan du väljer, även noll, negativa tal och bråk.", href: "#kvant", action: "Till mattedelen" },
   NOG: { about: "Kvantitativa resonemang", tip: "Du behöver inte räkna ut svaret. Avgör bara om informationen räcker, först i (1) för sig och sedan i (2) för sig.", href: "#kvant", action: "Till mattedelen" },
@@ -169,7 +176,7 @@ function Statistics({ pass, results, id }: { pass: Pass; results: OldResults; id
           {weak.map(({ name }) => <li key={name}><h3>{name}</h3><p>{HELP[name]!.tip}</p><a href={HELP[name]!.href}>{HELP[name]!.action}</a></li>)}
           {!weak.length && <li><h3>Bra i alla delar</h3><p>Du har minst 80 procent rätt överallt. Gör ett prov till och se om det håller.</p><a href="#provpass">Välj nästa prov</a></li>}
           {empty > 0 && <li><h3>Lämna inget tomt</h3><p>Du får inget minus för fel svar på högskoleprovet. Gissa hellre på {empty === 1 ? "den sista" : `de ${empty} du hoppade över`}.</p><a href="#tiden">Så räcker tiden</a></li>}
-          {pass.kind === "verbal" && <li><h3>ELF</h3><p>De engelska uppgifterna finns inte i häftet. Gör en engelsk text hos oss, så har du övat på hela den verbala delen.</p><a href="#elf">Läs en engelsk text</a></li>}
+          {pass.kind === "verbal" && !hasEnglish(pass, results[id]!.picks) && <li><h3>ELF</h3><p>De engelska uppgifterna var inte med. Gör en engelsk text hos oss, så har du övat på hela den verbala delen.</p><a href="#elf">Läs en engelsk text</a></li>}
         </ul>
       </section>
     </>
@@ -193,7 +200,7 @@ function Result({ exam, pass, results, again }: { exam: OldExam; pass: Pass; res
         <p>
           {half.exact
             ? <>Med båda provpassen har du {half.right} av 80 rätt. Det är <b>{decimal(half.score)}</b> i normerad poäng på den kvantitativa delen, enligt det här provets egen tabell.</>
-            : <>{half.whole ? "Med båda provpassen motsvarar det" : "Det motsvarar"} ungefär <b>{decimal(half.score)}</b> i normerad poäng på den {part} delen, enligt det här provets egen tabell.{pass.kind === "verbal" && " Ungefär, eftersom de engelska uppgifterna saknas."}</>}
+            : <>{half.whole ? "Med båda provpassen motsvarar det" : "Det motsvarar"} ungefär <b>{decimal(half.score)}</b> i normerad poäng på den {part} delen, enligt det här provets egen tabell.{pass.kind === "verbal" && (hasEnglish(pass, picks) ? " Ungefär, eftersom de engelska uppgifterna är våra egna." : " Ungefär, eftersom de engelska uppgifterna saknas.")}</>}
           {!half.whole && <> Gör <a href={`#provpass/${idOf(exam.day, other.n)}`}>provpass {other.n}</a> också, så blir det säkrare.</>}
         </p>
         <div className="go">
@@ -205,6 +212,7 @@ function Result({ exam, pass, results, again }: { exam: OldExam; pass: Pass; res
       <Statistics pass={pass} results={results} id={idOf(exam.day, pass.n)} />
       <h2 className="ready">Facit</h2>
       <Answers pass={pass} picks={picks} />
+      {hasEnglish(pass, picks) && <details className="old-english-marked"><summary>Se de engelska uppgifterna med förklaringar</summary><OldEnglish nth={VERBAL.indexOf(pass.file)} picks={picks} /></details>}
     </>
   );
 }
@@ -282,7 +290,7 @@ function OnePass({ exam, pass }: { exam: OldExam; pass: Pass }) {
             </div>
             {run && <p>Du har ett annat provpass i gång. Startar du det här avslutas <a href={`#provpass/${run.id}`}>det andra</a>.</p>}
             {floating() ? <p className="fine">På datorn lägger sig svarshäftet i ett litet fönster ovanpå häftet.</p> : <p className="fine">Tips: på datorn kan du lägga de två fönstren bredvid varandra. På mobilen är det enklast att skriva ut häftet eller ha det på en annan skärm.</p>}
-            {pass.kind === "verbal" && <p className="fine">De engelska texterna får bara visas i en vecka efter provet, så uppgift 31 till 40 saknas i häftet. På provet är ungefär {ENGLISH_MINUTES} av de 55 minuterna till för dem. Använd dem till en <a href="#elf">engelsk text</a> hos oss, eller sikta på att bli klar tidigare.</p>}
+            {pass.kind === "verbal" && <p className="fine">De engelska texterna får bara visas i en vecka efter provet, så uppgift 31 till 40 saknas i häftet. I stället får du tio av våra egna engelska uppgifter här på sidan.</p>}
             {exam.day === "2020-10-25" && <p className="fine">På häftet står 4 april 2020. Det provet ställdes in och användes i oktober i stället.</p>}
           </>
         )}
@@ -317,7 +325,7 @@ function List() {
                     <li key={pass.n}>
                       <a href={`#provpass/${idOf(exam.day, pass.n)}`} className={result && "done"}>
                         <small>Provpass {pass.n}</small><b>{NAMES[pass.kind]}</b>
-                        <span>{result ? `${rightIn(pass, result.picks)} av ${count(pass.kind)} rätt` : `${count(pass.kind)} uppgifter`}</span>
+                        <span>{result ? `${rightIn(pass, result.picks)} av ${result.picks.length} rätt` : `${count(pass.kind)} uppgifter`}</span>
                       </a>
                     </li>
                   );
@@ -328,7 +336,7 @@ function List() {
         })}
       </ul>
       {!more && <button type="button" className="quiet" onClick={() => setMore(true)}>Visa alla {EXAMS.length} prov</button>}
-      <p className="fine">Proven är gjorda av Göteborgs universitet och Umeå universitet för UHR, som publicerar dem gratis på <a href="https://www.studera.nu/hogskoleprov/om/forbereda/tidigare/" target="_blank" rel="noopener">studera.nu</a>. Vi har ingen koppling till UHR. Facit och poängtabeller kommer därifrån. Ett provpass per prov räknades aldrig, och det finns därför inte med.</p>
+      <p className="fine">Proven är gjorda av Göteborgs universitet och Umeå universitet för UHR, som publicerar dem gratis på <a href="https://www.studera.nu/hogskoleprov/om/forbereda/tidigare/" target="_blank" rel="noopener">studera.nu</a>. Vi har ingen koppling till UHR. Facit och poängtabeller kommer därifrån. De engelska uppgifterna är våra egna. Ett provpass per prov räknades aldrig, och det finns därför inte med.</p>
       <p className="fine">Vill du hellre öva med förklaringar? Prova våra egna <a href="#helprov">hela provpass</a>.</p>
     </section>
   );

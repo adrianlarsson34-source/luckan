@@ -1,8 +1,7 @@
-import { useEffect, useState, type CSSProperties } from "react";
+import { useState, type CSSProperties } from "react";
 import { total } from "virtual:front";
 import { dayKey, daysInRow, duration, practisedTime, sumOf, weekOf, withTraces, type Days } from "../core/days.ts";
 import { dueWords, finishedToday, type Deck } from "../core/memory.ts";
-import { midnight } from "../core/exams.ts";
 import { longestRow } from "../core/milestones.ts";
 import { calendarFile, googleLink, nextAt } from "../core/reminder.ts";
 import type { WordResults } from "../core/words.ts";
@@ -16,8 +15,6 @@ import { WeekReady } from "./Week.tsx";
 
 const QUESTIONS = [5, 10, 15, 20, 30, 40];
 const WEEK_HOURS = [1, 2, 3, 4, 5, 7, 10, 15];
-/** When the first part of the exam starts. */
-const STARTS = "09:00";
 const HOURS = Array.from({ length: 16 }, (_, i) => `${String(i + 7).padStart(2, "0")}:00`);
 
 /** Puts a daily reminder in the visitor's own calendar, so that nothing has to be sent from here. */
@@ -83,28 +80,6 @@ export function useAgenda(progress: Progress) {
   return { missed, tasks, row, active, longest: longestRow(active), fresh: !cards.length && !Object.keys(answers).length, practised: Boolean(active[dayKey(now)]) };
 }
 
-const two = (value: number) => String(value).padStart(2, "0");
-
-/** The time left until the first part of the exam starts, second by second. */
-export function CountDown() {
-  const { day, today } = useExam();
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => {
-    const timer = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(timer);
-  }, []);
-  if (today) return <p className="count-down"><b>Provet är i dag. Lycka till!</b></p>;
-  if (!day) return null;
-  const seconds = Math.max(0, Math.floor((new Date(`${day}T${STARTS}`).getTime() - now) / 1000));
-  const days = Math.floor(seconds / 86_400);
-  const parts = [[Math.floor(seconds / 3600) % 24, "tim"], [Math.floor(seconds / 60) % 60, "min"], [seconds % 60, "sek"]] as const;
-  return (
-    <div className="count-down" role="timer" aria-label={`${days} ${days === 1 ? "dag" : "dagar"} kvar till högskoleprovet`}>
-      <p>{days === 1 ? "Dag" : "Dagar"} kvar till högskoleprovet den {new Date(midnight(day)).toLocaleDateString("sv-SE", { day: "numeric", month: "long" })}</p>
-      <ol aria-hidden="true">{parts.map(([value, unit]) => <li key={unit}><b>{two(value)}</b><small>{unit}</small></li>)}</ol>
-    </div>
-  );
-}
 
 /** The time practised since Monday, and the goal for the week. */
 export function Week({ active }: { active: Days }) {

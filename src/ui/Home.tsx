@@ -1,14 +1,13 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent } from "react";
 import { total } from "virtual:front";
-import { daysLeft, midnight } from "../core/exams.ts";
 import { inOrder, statusOf, type Deck } from "../core/memory.ts";
 import { decimal } from "../core/scale.ts";
 import { GAP, type MekItem } from "../core/types.ts";
 import type { Word } from "../core/words.ts";
-import { CountDown, useAgenda, Week, type Agenda } from "./Agenda.tsx";
+import { useAgenda, Week, type Agenda } from "./Agenda.tsx";
 import { startBeads, type Beads } from "./beads.ts";
 import { DailyWord } from "./DailyWord.tsx";
-import { useExam, useGoal } from "./ExamDay.tsx";
+import { useGoal } from "./ExamDay.tsx";
 import { HomeScreen } from "./HomeScreen.tsx";
 import { Intro } from "./Intro.tsx";
 import { TopThree } from "./Leaders.tsx";
@@ -197,21 +196,11 @@ function Free() {
   );
 }
 
-/** The days left, and the word of the day where the menu has no room for it. */
+/** The word of the day, where the menu has no room for it. */
 function Daily() {
-  const { day } = useExam();
-  const left = day ? daysLeft(midnight(day), Date.now()).days : 0;
   return (
     <section className="tall wrap day">
-      <div className="two">
-        {left > 0 && (
-          <div className="until">
-            <div className="slot" data-beads="text" data-text={left}><span className="plain-text" aria-hidden="true">{left}</span></div>
-            <CountDown />
-          </div>
-        )}
-        <DailyWord />
-      </div>
+      <DailyWord />
     </section>
   );
 }

@@ -64,13 +64,6 @@
 .three a { color: var(--ink); overflow-wrap: anywhere; }
 
 /* Today: the days left, and three things to do */
-.until { display: grid; gap: 18px; justify-items: center; text-align: center; }
-.until .slot { width: 100%; height: min(38vh, 340px); }
-.count-down p { font-size: clamp(18px, 1.5vw, 22px); }
-.count-down ol { display: flex; justify-content: center; gap: 26px; margin-top: 8px; }
-.count-down li { display: flex; align-items: baseline; gap: 6px; }
-.count-down li b { font: 500 26px/1.2 var(--head); font-variant-numeric: tabular-nums; }
-.count-down small { font-size: 15px; color: var(--soft); }
 .agenda { display: grid; gap: 14px; }
 .agenda header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 20px; margin-bottom: 8px; }
 .agenda h2 { font-size: clamp(26px, 2.4vw, 34px); letter-spacing: -0.03em; }
@@ -181,7 +174,6 @@ body:has(.intro) :is(.top, .foot) { display: none; }
   .home .lead { margin: 12px 0 16px; }
   .what { margin-bottom: 8px; }
   .tall { min-height: 0; padding-block: 40px; }
-  .until .slot { height: 170px; }
   .idea .two { grid-template-columns: minmax(0, 1fr); }
   .idea .figure { height: clamp(210px, 38svh, 320px); }
   .agenda { margin-top: 26px; }
