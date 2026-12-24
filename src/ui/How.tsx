@@ -9,7 +9,7 @@ import { range } from "./Scale.tsx";
 const days = (count: number) => (count < 1 ? "samma dag" : count === 1 ? "1 dag" : count < 60 ? `${count} dagar` : `${Math.round(count / 30)} månader`);
 
 /** The questions, their short answers for the start page, and the part of the page that explains more. */
-export const REASONS = [
+const REASONS = [
   { id: "orden", question: "Varför just de här orden?", answer: `${number(fromExams)} av dem har kommit på riktiga högskoleprov. De flesta andra är valda för att likna dem.` },
   { id: "repetition", question: "Varför kommer orden tillbaka?", answer: "Det du repeterar flera gånger med längre och längre mellanrum sitter bättre än det du pluggar in på en kväll." },
   { id: "poang", question: "Hur räknas min poäng?", answer: `Vi räknar om din andel rätt till antal rätt av ${VERBAL.questions} och läser av den officiella tabellen från ${VERBAL.name}.` },

@@ -3,7 +3,7 @@ import { useTime } from "./Pace.tsx";
 import { clock } from "./session.ts";
 import { useStored } from "./store.ts";
 
-export const HIDDEN_KEY = "luckan.dolj-klocka";
+const HIDDEN_KEY = "luckan.dolj-klocka";
 const USED_KEY = "luckan.ovningstid";
 
 /** The time with a button that hides it. The choice holds for every clock on the site. */

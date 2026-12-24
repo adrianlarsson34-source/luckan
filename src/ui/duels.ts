@@ -34,3 +34,6 @@ export const isRun = (run: Run | null) =>
     Array.isArray(run.from) && run.from.every(isPlayer));
 export const isPlayed = (list: Played[]) =>
   Array.isArray(list) && list.every((one) => typeof one?.key === "string" && typeof one.at === "number" && isPlayer(one.me) && Array.isArray(one.players) && one.players.every(isPlayer));
+
+/** The part of the address after the page name: the challenge itself. */
+export const duelCode = () => location.hash.split("/")[1] ?? "";

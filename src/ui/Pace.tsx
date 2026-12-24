@@ -3,7 +3,7 @@ import { Choose } from "./Choose.tsx";
 import { useStored } from "./store.ts";
 
 /** Stays in the browser and is never sent to the server, since it may say something about the visitor's health. */
-export const EXTENDED_KEY = "luckan.forlangd-tid";
+const EXTENDED_KEY = "luckan.forlangd-tid";
 
 /** How much time the visitor wants, compared with the ordinary exam. The choice holds for the whole site. */
 export function useTime() {

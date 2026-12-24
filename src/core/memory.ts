@@ -48,9 +48,9 @@ const PAUSE = 60 * MINUTE;
 const FRESH = 30 * MINUTE;
 /** Answers closer together than this belong to the same sitting, also when midnight falls between them. */
 const SITTING = 6 * 60 * MINUTE;
-export const NEW_PER_DAY = 10;
+const NEW_PER_DAY = 10;
 /** A word is learned when it is expected to last this many days. */
-export const LEARNED_DAYS = 21;
+const LEARNED_DAYS = 21;
 
 /** The scheduler counts days in UTC. Local time is passed as if it were UTC, so that a new day starts at midnight here. */
 const offset = (time: number) => new Date(time).getTimezoneOffset() * MINUTE;

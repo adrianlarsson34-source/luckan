@@ -35,7 +35,7 @@ export const NAMES = { verbal: "Verbal", kvant: "Kvantitativ" } as const;
 export const EXTENDED = 80 / 55;
 
 export const NONE = "-";
-export const ENGLISH = "ELF";
+const ENGLISH = "ELF";
 export const count = (kind: Pass["kind"], english = false) => PARTS[kind].findLast(({ name }) => english || name !== ENGLISH)!.to;
 /** The subtests that a number of answers reaches. */
 export const partsFor = (kind: Pass["kind"], asked: number) => PARTS[kind].filter(({ to }) => to <= asked);

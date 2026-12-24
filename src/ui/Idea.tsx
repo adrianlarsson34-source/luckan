@@ -49,7 +49,7 @@ export function Research() {
 }
 
 /** The number of parts of old exams under Provpass. A test keeps it true. */
-export const OLD_PASSES = 112;
+const OLD_PASSES = 112;
 
 /** What the visitor gets here. */
 export function Reasons() {

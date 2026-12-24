@@ -40,7 +40,7 @@ const STRONG = `
 const SHORTEST = 3;
 
 /** What a word may be listed as in a dictionary. Most of these are not words, so they have to be looked up. */
-export function baseForms(form: string): Set<string> {
+function baseForms(form: string): Set<string> {
   const found = new Set([form]);
   // härrör and far have no ending of their own.
   if (form.endsWith("r") && form.length > SHORTEST) found.add(form + "a");

@@ -3,7 +3,7 @@ import { seeded, shuffle, type Random } from "./random.ts";
 import type { MekItem } from "./types.ts";
 import { examYear, type Word } from "./words.ts";
 
-export interface ReadingQuestion {
+interface ReadingQuestion {
   /** Empty for a gap in a cloze text. */
   question: string;
   options: string[];

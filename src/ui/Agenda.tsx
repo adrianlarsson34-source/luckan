@@ -115,7 +115,7 @@ function OwnGoals() {
   );
 }
 
-/** What to do today, on the page of the verbal part. It has the address #verbal/i-dag. */
+/** What to do today, on the page of the verbal part. For those who have practised before it comes first there. */
 export function Today({ agenda }: { agenda: Agenda }) {
   const { missed, tasks, fresh } = agenda;
   const [editing, setEditing] = useState(false);

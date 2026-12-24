@@ -47,7 +47,7 @@ const short = (value: number, width: number) => (value % 36 ** width).toString(3
 const pieces = (text: string, width: number) => text.match(new RegExp(`.{${width}}`, "g")) ?? [];
 
 /** Names a word by its spelling, so that a link still works when words are added to the list. */
-export const wordCode = (word: string) => short(hash(word), WORD_WIDTH);
+const wordCode = (word: string) => short(hash(word), WORD_WIDTH);
 const byCode = new WeakMap<readonly Word[], Map<string, Word>>();
 /** The words by code. In a long list two words can share a code. The first one keeps it, so that old links stay the same. */
 function codesOf(words: readonly Word[]): Map<string, Word> {

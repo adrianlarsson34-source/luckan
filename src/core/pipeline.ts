@@ -9,7 +9,7 @@ export type Step = "write" | "check" | "review";
 /** Sends one prompt to a language model and returns the JSON it answers with. */
 export type AskModel = (step: "write" | "review", prompt: string) => Promise<unknown>;
 
-export interface Rejection {
+interface Rejection {
   text: string;
   reason: string;
 }

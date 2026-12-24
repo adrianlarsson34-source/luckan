@@ -4,7 +4,7 @@ export const LETTERS = ["A", "B", "C", "D"] as const;
 export type Level = 1 | 2 | 3;
 export type GapCount = 1 | 2 | 3;
 
-export interface Option {
+interface Option {
   /** One entry per gap, in the order the gaps appear in the text. */
   words: string[];
   /** Why this option is right or wrong. */

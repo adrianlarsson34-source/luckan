@@ -10,7 +10,7 @@ interface Try { item: MekItem; right: boolean }
 export const difficulty = (item: MekItem) => (item.level - 2) * 1.2 + (gapCount(item) - 2) * 0.4;
 
 /** Four options, so even a guess is right one time in four. */
-export const chance = (ability: number, item: MekItem) => 0.25 + 0.75 / (1 + Math.exp(difficulty(item) - ability));
+const chance = (ability: number, item: MekItem) => 0.25 + 0.75 / (1 + Math.exp(difficulty(item) - ability));
 
 /** The questions should be right about this often: hard enough to learn from, easy enough to go on. */
 const TARGET = 0.7;

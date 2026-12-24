@@ -5,7 +5,7 @@ import { countVisit, periodsOf, swedishDay, type Visit, type Visits } from "../s
 
 const DAY = 24 * 60 * 60 * 1000;
 /** Whatever has not been used for this long is deleted. */
-export const KEPT_DAYS = 730;
+const KEPT_DAYS = 730;
 /** Wrong passwords in a row before the account is locked for a while. */
 const TRIES = 8;
 const LOCKED = 15 * 60 * 1000;
@@ -16,8 +16,8 @@ const MOST_SESSIONS = 20;
 const LONGEST_TIMES = 100_000;
 
 const encoder = new TextEncoder();
-export const hex = (bytes: ArrayBuffer | Uint8Array) => [...new Uint8Array(bytes)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
-export const randomHex = (bytes = 32) => hex(crypto.getRandomValues(new Uint8Array(bytes)));
+const hex = (bytes: ArrayBuffer | Uint8Array) => [...new Uint8Array(bytes)].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+const randomHex = (bytes = 32) => hex(crypto.getRandomValues(new Uint8Array(bytes)));
 export const digest = async (text: string) => hex(await crypto.subtle.digest("SHA-256", encoder.encode(text)));
 
 interface Meta extends Visits {

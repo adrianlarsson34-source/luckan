@@ -71,7 +71,7 @@ const MOST_KEPT = 2000;
 const MOST_PER_DAY = 300;
 const MOST_EACH = 20;
 /** Remarks are deleted after this long. */
-export const REMARK_DAYS = 365;
+const REMARK_DAYS = 365;
 /** Attempts are counted over this long. */
 const SPELL = 15 * 60 * 1000;
 

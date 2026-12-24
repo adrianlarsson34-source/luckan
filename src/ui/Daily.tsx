@@ -7,11 +7,12 @@ import { Question } from "./Question.tsx";
 import { ADDRESS, share } from "./share.ts";
 import { isDaily, load, useStored } from "./store.ts";
 
+const KEY = "luckan.daily";
 const days = (n: number) => (n === 1 ? "1 dag" : `${n} dagar`);
 
 /** Whether today's question has been answered in this browser. */
 export function dailyDone(): boolean {
-  return dayNumber(new Date()) in load<Record<string, DailyAnswer>>("luckan.daily", {}, isDaily);
+  return dayNumber(new Date()) in load<Record<string, DailyAnswer>>(KEY, {}, isDaily);
 }
 
 /** One question a day, the same for everyone. */
@@ -21,7 +22,7 @@ export function Daily({ bank, onAnswer, as: Title = "h1" }: {
   as?: "h1" | "h2";
 }) {
   const [today] = useState(() => dayNumber(new Date()));
-  const [answers, setAnswers] = useStored<Record<string, DailyAnswer>>("luckan.daily", {}, isDaily);
+  const [answers, setAnswers] = useStored<Record<string, DailyAnswer>>(KEY, {}, isDaily);
   const [shared, setShared] = useState("");
   const { item, chosen } = useMemo(() => dailyState(bank, today, answers[today]), [bank, today, answers]);
   const order = useMemo(() => shuffle(item.options.map((_, i) => i), seeded(today + 90)), [item, today]);

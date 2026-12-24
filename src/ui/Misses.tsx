@@ -6,7 +6,7 @@ import type { Word, WordResults } from "../core/words.ts";
 import rawTexts from "../data/reading.json";
 import { Choose } from "./Choose.tsx";
 import { toTop } from "./motion.ts";
-import { Player, useAnswer } from "./Reading.tsx";
+import { Player, useAnswer } from "./Player.tsx";
 import { Doors } from "./Menu.tsx";
 import { isSavedRun, MISSED_KEY, newRun, READING_RESULTS_KEY, type Run } from "./run.ts";
 import { Choice, COUNT } from "./Setup.tsx";

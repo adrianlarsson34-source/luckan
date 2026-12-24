@@ -45,7 +45,7 @@ export const newRun = (name: Run["name"], tasks: readonly Task[], now = Date.now
 
 /** The time a whole test may take. */
 export const passLimit = ({ seconds = PASS_SECONDS }: Run) => seconds || Infinity;
-export const passSecondsLeft = (run: Run, now: number) => Math.max(0, passLimit(run) - Math.floor((now - run.startedAt) / 1000));
+const passSecondsLeft = (run: Run, now: number) => Math.max(0, passLimit(run) - Math.floor((now - run.startedAt) / 1000));
 export const isRunning = (run: Run | null, now = Date.now()): run is Run => run !== null && run.finishedAt === undefined && passSecondsLeft(run, now) > 0;
 
 const isIndex = (value: unknown, length: number) => Number.isInteger(value) && (value as number) >= 0 && (value as number) < length;

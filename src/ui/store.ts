@@ -13,6 +13,7 @@ import { isPlayed, isRun, PLAYED_KEY, RUN_KEY } from "./duels.ts";
 import { isPassResults, isSavedRun, MISSED_KEY, PASS_KEY, PASS_RESULTS_KEY, READING_KEY, READING_RESULTS_KEY } from "./run.ts";
 import { isItem, isSession } from "./session.ts";
 
+const PROGRESS_KEY = "luckan.progress";
 export const MEMORY_KEY = "luckan.memory";
 export const DAYS_KEY = "luckan.dagar";
 /** Seconds practised per day. */
@@ -104,7 +105,7 @@ export const HOME_KEY = "luckan.hemskarm";
 export const INTRO_KEY = "luckan.valkommen";
 /** What a backup may hold. A key that is missing here is not read back. */
 export const KNOWN: Record<string, (value: never) => boolean> = {
-  "luckan.progress": isProgress,
+  [PROGRESS_KEY]: isProgress,
   "luckan.filter": isFilter,
   "luckan.practice": isSession,
   "luckan.exam": isSession,
@@ -228,6 +229,10 @@ export function useStored<T>(key: string, fallback: T | (() => T), valid?: (valu
   );
   return [value, set] as const;
 }
+
+/** The answers to MEK questions, and the tests. */
+export const loadProgress = () => load(PROGRESS_KEY, emptyProgress, isProgress);
+export const useProgress = () => useStored(PROGRESS_KEY, emptyProgress, isProgress);
 
 /** Everything the visitor has saved, as text to keep or move to another browser. Also covers values that only last for this visit. */
 export function backup(): string {

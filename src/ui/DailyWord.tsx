@@ -44,7 +44,7 @@ export function DailyWord() {
 }
 
 /** Whether the visitor has stopped the letters. */
-export const STILL_KEY = "luckan.ord-stilla";
+const STILL_KEY = "luckan.ord-stilla";
 
 /** The word of the day and the days left in the menu, where there is room for them. Elsewhere they stand on the start page. */
 export function DayWordMenu() {

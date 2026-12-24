@@ -1,5 +1,5 @@
 /** How many questions of a kind have been answered for the first time, and how many of them right. */
-export type Count = [right: number, total: number];
+type Count = [right: number, total: number];
 export const KINDS = ["ord", "las", "mek", "elf"] as const;
 export type Kind = (typeof KINDS)[number];
 export type Counts = Record<Kind, Count>;

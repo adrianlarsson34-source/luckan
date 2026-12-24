@@ -4,7 +4,7 @@ import { mekTask, wordTask, type Task } from "../core/reading.ts";
 import type { MekItem } from "../core/types.ts";
 import type { Word, WordResults } from "../core/words.ts";
 import { toTop } from "./motion.ts";
-import { Player, useAnswer } from "./Reading.tsx";
+import { Player, useAnswer } from "./Player.tsx";
 import { newRun, type Run } from "./run.ts";
 import { load, WORD_RESULTS_KEY, type Progress } from "./store.ts";
 

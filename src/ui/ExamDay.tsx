@@ -12,7 +12,7 @@ import { isDeck, MEMORY_KEY, useStored } from "./store.ts";
 const PACES = [5, 10, 15, 20, 25, 30, 40, 50];
 /** More new words a day than this is hard to keep up. */
 const MOST_FOR_MANY = 30;
-export const EXAM_KEY = "luckan.provdag";
+const EXAM_KEY = "luckan.provdag";
 
 const written = (time: number) => new Date(time).toLocaleDateString("sv-SE", { day: "numeric", month: "long", year: "numeric" });
 
@@ -26,8 +26,8 @@ export function useExam() {
 
 /** What the visitor aims for. Zero means not chosen: no score, or as many words as we suggest. */
 interface Goal { level: number; words: number }
-export const GOAL_KEY = "luckan.mal";
-export const isGoal = (goal: Goal) => typeof goal?.level === "number" && (goal.level === 0 || isLevel(goal.level)) && typeof goal.words === "number" && goal.words >= 0;
+const GOAL_KEY = "luckan.mal";
+const isGoal = (goal: Goal) => typeof goal?.level === "number" && (goal.level === 0 || isLevel(goal.level)) && typeof goal.words === "number" && goal.words >= 0;
 const DEFAULT_LEVEL = 1.5;
 
 export function useGoal(available: number) {
@@ -76,7 +76,7 @@ export function PacePicker({ words, deck }: { words: readonly Card[]; deck: Deck
 }
 
 /** The goal, how far the visitor has come towards it, and what it takes to get there before the exam. */
-export function ExamDay({ words }: { words: readonly Card[] }) {
+function ExamDay({ words }: { words: readonly Card[] }) {
   const [deck, setDeck] = useStored<Deck>(MEMORY_KEY, {}, isDeck);
   const { day, time, coming, choose, today } = useExam();
   const { pace, suggested: enough, setOwn } = usePace(words.length, deck);

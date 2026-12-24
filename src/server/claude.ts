@@ -26,7 +26,7 @@ const reviews = z.object({
   ),
 });
 
-export const MODEL = "claude-opus-5-6";
+const MODEL = "claude-opus-5-6";
 
 /** Reads the API key from the environment, so it never reaches the browser. */
 export function claudeModel(client = new Anthropic()): AskModel {
