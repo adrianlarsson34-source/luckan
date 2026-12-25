@@ -41,7 +41,7 @@ export function Research() {
       <ul>
         <li><h3>Försök minnas</h3><p>Du lär dig mer av att försöka komma på svaret än av att läsa om det. Därför får du försöka själv innan du ser svaret.</p></li>
         <li><h3>Sprid ut det</h3><p>Det du repeterar med pauser emellan sitter längre. Därför räknar Axiom ut när varje ord ska komma tillbaka.</p></li>
-        <li><h3>Få veta varför</h3><p>Det hjälper mer att få en förklaring än att bara få veta rätt eller fel. Därför förklaras svaren i MEK och läsning.</p></li>
+        <li><h3>Få veta varför</h3><p>Det hjälper mer att få en förklaring än att bara få veta rätt eller fel. Därför förklaras svaren i MEK, läsning och matte.</p></li>
       </ul>
       <p className="fine">Läs själv: <a href="https://www.nature.com/articles/s44159-022-00089-1" target="_blank" rel="noopener">forskningsöversikt om att minnas och sprida ut</a> (2022) och <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6987456" target="_blank" rel="noopener">sammanställning av 435 studier om återkoppling</a> (2020). <a href="#sa-funkar">Så funkar Axiom</a></p>
     </section>
@@ -50,6 +50,22 @@ export function Research() {
 
 /** The number of parts of old exams under Provpass. A test keeps it true. */
 const OLD_PASSES = 112;
+
+/** The questions of our own that explain their answers: MEK, reading and maths. A test keeps it true. */
+const EXPLAINED = 884;
+
+/** What others put on their start pages and we have too. Only what is true of the site may stand here. */
+const INCLUDED = [
+  { href: "#verbal", name: "Alla åtta delprov", text: "ORD, LÄS, MEK och ELF i den verbala delen. XYZ, KVA, NOG och DTK i matten." },
+  { href: "#sa-funkar/forklaringar", name: "Förklaringar till svaren", text: `Våra ${EXPLAINED} uppgifter i MEK, läsning och matte förklarar varför svaret är rätt.` },
+  { href: "#provpass", name: "Hela provpass på tid", text: "40 uppgifter på 55 minuter, precis som på provdagen." },
+  { href: "#framsteg", name: "Din ungefärliga poäng", text: "Se var du ligger mellan 0,0 och 2,0 på den verbala delen, och hur det ändras vecka för vecka." },
+  { href: "#trana", name: "Uppgifter på din nivå", text: "MEK kan bli svårare när du svarar rätt och lättare när du svarar fel." },
+  { href: "#verbal/i-dag", name: "Mål för varje dag", text: "Bestäm själv hur mycket du vill öva, och se hur många dagar i rad du klarar." },
+  { href: "#uppgifter", name: "Tips för provet", text: "Lär dig hur du tar dig an uppgifterna, delar upp tiden och pluggar smart." },
+  { href: "#sa-funkar", name: "Mobil och dator", text: "Inget att ladda ner. När du har öppnat sidan en gång kan du öva även utan internet." },
+  { href: "#om", name: "Inget konto, ingen reklam", text: "Börja direkt. Skaffa ett konto först om du vill fortsätta på en annan enhet." },
+];
 
 /** What the visitor gets here. */
 export function Reasons() {
@@ -65,6 +81,8 @@ export function Reasons() {
     <section className="wrap reasons" id="darfor">
       <h2>Därför ska du öva på Axiom</h2>
       <ul>{reasons.map(({ big, name, text }) => <li key={name}><b>{big}</b><h3>{name}</h3><p>{text}</p></li>)}</ul>
+      <h3 className="also-in">Det här ingår också</h3>
+      <ul className="included">{INCLUDED.map(({ href, name, text }) => <li key={name}><h4><a href={href}>{name}</a></h4><p>{text}</p></li>)}</ul>
       <p className="lead">Har du hittat ett fel eller saknar du något? Mejla <a href={`mailto:${CONTACT}`}>{CONTACT}</a>, så rättar vi felet eller bygger det du saknar.</p>
     </section>
   );
