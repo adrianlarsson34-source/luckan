@@ -5,6 +5,7 @@ import { countAnswers } from "./days.ts";
 import { newWordRound, pickWords, withResult, type Word, WORD_LETTERS, type WordResults, type WordRound } from "../core/words.ts";
 import { glideTo, isOnward, slotOf, toTop, useKeys, useStep } from "./motion.ts";
 import { Example } from "./Example.tsx";
+import { RemarkHere } from "./Remark.tsx";
 import { Score } from "./Score.tsx";
 import { BuiltOf } from "./Parts.tsx";
 import { play } from "./sound.ts";
@@ -119,6 +120,7 @@ export function OrdTest({ words }: { words: Word[] }) {
           </p>
           <footer>
             <button type="button" className="quiet" disabled={at === 0} onClick={() => setAt(at - 1)}>Föregående</button>
+            <RemarkHere />
             <button type="button" className="main" ref={onward} onClick={next}>{last && complete ? "Se resultatet" : "Nästa"}{chosen !== null && <kbd aria-hidden="true">Enter</kbd>}</button>
           </footer>
         </article>

@@ -13,6 +13,7 @@ import { Offer } from "./Offer.tsx";
 import { bringUp, glideTo, isOnward, slotOf, useKeys } from "./motion.ts";
 import { MARKS, Question } from "./Question.tsx";
 import { Given, Solution } from "./QuantTask.tsx";
+import { RemarkHere } from "./Remark.tsx";
 import { passLimit, QUANT_RESULTS_KEY, READING_RESULTS_KEY, sum, type Run } from "./run.ts";
 import { play } from "./sound.ts";
 import { isDeck, isWordResults, MEMORY_KEY, recordAnswer, useStored, WORD_RESULTS_KEY, useProgress } from "./store.ts";
@@ -268,6 +269,7 @@ export function Player({ run, tasks, exam, set, answer, finish, leave, onward, n
         <Body key={task.id} task={task} tasks={tasks} run={run} revealed={revealed} known={(at) => done || (!exam && run.picks[at] !== null)} title={exam || tasks.some(({ reading }) => reading?.text !== task.reading?.text)} pick={pick} />
         <footer>
           <button type="button" className="quiet" disabled={back === undefined} onClick={() => back !== undefined && go(back)}>{onlyWrong ? "Förra felet" : "Föregående"}</button>
+          <RemarkHere />
           {below && (after !== undefined || !exam) ? (
             <button type="button" className="main" onClick={toQuestion}>Till frågan</button>
           ) : after !== undefined ? (

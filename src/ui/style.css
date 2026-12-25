@@ -1185,6 +1185,12 @@ ul.advice li::before { content: ""; position: absolute; left: 0; top: 9px; width
 /* Errors and ideas from visitors, under every exercise. */
 .remark { width: calc(100% - 2 * var(--gutter)); max-width: 640px; margin: 0 auto 32px; }
 p.remark { text-align: center; }
+.remark-here { display: none; }
+/* With room for it, the question stands between the two buttons and not below as well. */
+@media (min-width: 761px) {
+  .paper > footer .remark-here { display: block; align-self: center; margin-inline: auto; padding-inline: 10px; font-size: 16px; }
+  main:has(.remark-here) p.remark:not([role]) { display: none; }
+}
 form.remark { padding: 20px; border-radius: var(--r); background: var(--card); box-shadow: var(--lift); display: grid; gap: 10px; }
 .remark label { font-weight: 600; }
 .remark textarea { width: 100%; padding: 12px 14px; border: 1.5px solid var(--hair); border-radius: var(--r); background: var(--ground); color: inherit; font: 16px/1.45 var(--sans); resize: vertical; }

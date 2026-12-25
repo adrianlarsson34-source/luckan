@@ -1,13 +1,28 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { LONGEST_REMARK } from "../core/board.ts";
-import { ask } from "./sync.ts";
+import { ask, SYNC } from "./sync.ts";
 import { pageName } from "./tips.ts";
 
+const ASK = "Hittat ett fel eller har ett tips?";
+const TOLD = "luckan-remark";
+
+/** The same question between the buttons of an exercise. It opens the form below. On a phone the line below is shown instead. */
+export const RemarkHere = () => SYNC && <button type="button" className="plain remark-here" onClick={() => dispatchEvent(new Event(TOLD))}>{ASK}</button>;
+
 /** Under every exercise: a place to tell about an error or an idea. The words can be changed for other uses. */
-export function Remark({ open: opener = "Hittat ett fel eller har ett tips?", label = "Vad är fel, eller vad kan bli bättre?", note = "Vi ser vilken uppgift du har framme, men inte vem du är." }: { open?: string; label?: string; note?: string }) {
+export function Remark({ open: opener = ASK, label = "Vad är fel, eller vad kan bli bättre?", note = "Vi ser vilken uppgift du har framme, men inte vem du är." }: { open?: string; label?: string; note?: string }) {
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState<"write" | "sending" | "sent">("write");
   const [problem, setProblem] = useState<string | null>(null);
+  useEffect(() => {
+    const show = () => {
+      setOpen(true);
+      setStep((now) => (now === "sent" ? "write" : now));
+      requestAnimationFrame(() => document.getElementById("remark")?.focus());
+    };
+    addEventListener(TOLD, show);
+    return () => removeEventListener(TOLD, show);
+  }, []);
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const text = String(new FormData(event.currentTarget).get("remark"));

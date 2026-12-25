@@ -6,6 +6,7 @@ import { Leave } from "./Leave.tsx";
 import { Confirm } from "./Confirm.tsx";
 import { glideTo, isOnward, slotOf, useKeys, useStep } from "./motion.ts";
 import { Question } from "./Question.tsx";
+import { RemarkHere } from "./Remark.tsx";
 import { Score } from "./Score.tsx";
 import { clock, isComplete, isRevealed, isRight, limit, score, secondsUsed, type Session } from "./session.ts";
 import { Countdown, Stopwatch } from "./Timer.tsx";
@@ -157,6 +158,7 @@ export function Sheet(props: {
           <button type="button" className="quiet" disabled={i === 0} onClick={() => go(i - 1)}>
             Föregående
           </button>
+          <RemarkHere />
           {session.mode === "exam" && !complete && last ? (
             <span className="hand-in"><Confirm className="main" label="Lämna in" {...handIn} /></span>
           ) : complete && last ? (
