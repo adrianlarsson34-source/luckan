@@ -6,7 +6,7 @@ import type { Card } from "../core/words.ts";
 import { Example } from "./Example.tsx";
 import { number } from "./format.tsx";
 import { BuiltOf } from "./Parts.tsx";
-import { Synonyms } from "./Synonyms.tsx";
+import { Also, Synonyms } from "./Synonyms.tsx";
 import { STATUS_NAMES } from "./Wall.tsx";
 import { useParts } from "./words.tsx";
 import { isDeck, MEMORY_KEY, useStored } from "./store.ts";
@@ -50,10 +50,11 @@ export function WordList({ cards }: { cards: Card[] }) {
       {shown.length ? (
         <>
         <dl className="glossary wide">
-          {shown.slice(0, limit).map(({ word, meaning, synonyms, example, exam }) => (
+          {shown.slice(0, limit).map(({ word, meaning, also, synonyms, example, exam }) => (
             <div key={word}>
               <dt>{word}</dt>
               <dd>{meaning}</dd>
+              {also && <dd><Also of={also} /></dd>}
               {synonyms && <dd><Synonyms of={synonyms} /></dd>}
               {partsOf(word).length > 0 && <dd><BuiltOf word={word} /></dd>}
               {example && <dd><Example text={example} /></dd>}

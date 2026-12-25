@@ -13,7 +13,7 @@ import { MARKS, Question } from "./Question.tsx";
 import { passLimit, READING_RESULTS_KEY, sum, type Run } from "./run.ts";
 import { play } from "./sound.ts";
 import { isDeck, isWordResults, MEMORY_KEY, recordAnswer, useStored, WORD_RESULTS_KEY, useProgress } from "./store.ts";
-import { Synonyms } from "./Synonyms.tsx";
+import { Also, Synonyms } from "./Synonyms.tsx";
 import { Countdown, Stopwatch } from "./Timer.tsx";
 import { repeatWordsFrom } from "./words.tsx";
 
@@ -94,12 +94,12 @@ function Body({ task, tasks, run, revealed, known, title, pick }: { task: Task; 
   if (task.mek) return <Question item={task.mek} order={order} chosen={chosen} revealed={revealed} pick={pick} />;
   const status = <p className="sr" role="status">{revealed && (chosen === null ? "Obesvarad." : chosen === task.answer ? "Rätt svar." : "Fel svar.")}</p>;
   if (task.word) {
-    const { word, exam, example, synonyms } = task.word;
+    const { word, exam, example, also, synonyms } = task.word;
     return (
       <>
         <p className={word.length > 14 ? "asked long" : "asked"}>{word}</p>
         <Options task={task} order={order} chosen={chosen} revealed={revealed} pick={pick} />
-        {revealed && <p className="verdict"><Synonyms of={synonyms} />{exam && <span className="from">Kom på provet {exam}</span>}{example && <Example text={example} />}</p>}
+        {revealed && <p className="verdict"><Also of={also} /><Synonyms of={synonyms} />{exam && <span className="from">Kom på provet {exam}</span>}{example && <Example text={example} />}</p>}
         {status}
       </>
     );

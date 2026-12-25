@@ -48,6 +48,14 @@ describe("word test", () => {
     for (const { meaning, wrong } of words) expect(new Set([meaning, ...wrong]).size).toBe(5);
   });
 
+  it("never calls something wrong that a word also means", () => {
+    for (const { word, meaning, wrong, also } of words as Word[]) {
+      if (!also) continue;
+      expect(also.length, word).toBeGreaterThan(0);
+      expect(new Set([meaning, ...wrong, ...also]).size, word).toBe(5 + also.length);
+    }
+  });
+
   it("marks the word in every example sentence", () => {
     for (const { word, example } of words) if (example) expect([3, 5, 7], word).toContain(example.split("*").length);
     expect(words.filter(({ exam, retired, example }) => exam && !retired && !example)).toEqual([]);

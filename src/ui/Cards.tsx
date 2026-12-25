@@ -13,13 +13,13 @@ import { countAnswers, countCard } from "./days.ts";
 import { Offer } from "./Offer.tsx";
 import { Missed } from "./Missed.tsx";
 import { BuiltOf } from "./Parts.tsx";
-import { Synonyms } from "./Synonyms.tsx";
+import { Also, Synonyms } from "./Synonyms.tsx";
 import { Wall } from "./Wall.tsx";
 import { Why } from "./Why.tsx";
 
 /** With this much on the back, a short phone has no room for the word parts as well. */
-const isLong = ({ word, meaning, synonyms = [], example = "" }: Card) =>
-  [meaning, ...synonyms, ...partsOf(word).map(({ part, meaning: means }) => `${part} ${means}`), example].join(", ").length > 100;
+const isLong = ({ word, meaning, also = [], synonyms = [], example = "" }: Card) =>
+  [meaning, ...also, ...synonyms, ...partsOf(word).map(({ part, meaning: means }) => `${part} ${means}`), example].join(", ").length > 100;
 
 const GRADES: { grade: Grade; name: string; hint: string }[] = [
   { grade: Rating.Again, name: "Minns inte", hint: "fel eller nästan rätt" },
@@ -268,7 +268,7 @@ export function Cards({ cards, items, answers }: { cards: Card[]; /** The MEK qu
               type="button"
               className="face"
               onKeyDown={(event) => event.repeat && event.preventDefault()}
-              aria-label={open ? `${card.word}: ${card.meaning}. ${card.example?.replaceAll("*", "") ?? ""} Vänd tillbaka.` : `${card.word}. Visa svaret.`}
+              aria-label={open ? `${card.word}: ${card.meaning}. ${card.also ? `Kan också betyda ${card.also.join(", ")}. ` : ""}${card.example?.replaceAll("*", "") ?? ""} Vänd tillbaka.` : `${card.word}. Visa svaret.`}
               onClick={() => (swiped.current ? (swiped.current = false) : flip())}
               onPointerDown={(event) => {
                 swiped.current = false;
@@ -303,9 +303,10 @@ export function Cards({ cards, items, answers }: { cards: Card[]; /** The MEK qu
                   <span className="blank">{!last && "Säg vad det betyder"}</span>
                   <span className="reveal">Visa svaret</span>
                 </span>
-                <span className={isLong(card) ? "back long" : "back"}>
+                <span className={`back${isLong(card) ? " long" : ""}${card.also ? " many" : ""}`}>
                   <span>{card.word}</span>
                   <b>{card.meaning}</b>
+                  <Also of={card.also} />
                   <Synonyms of={card.synonyms} />
                   <BuiltOf word={card.word} />
                   {card.example && <Example text={card.example} />}

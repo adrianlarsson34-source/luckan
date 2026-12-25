@@ -8,7 +8,7 @@ import { Example } from "./Example.tsx";
 import { Score } from "./Score.tsx";
 import { BuiltOf } from "./Parts.tsx";
 import { play } from "./sound.ts";
-import { Synonyms } from "./Synonyms.tsx";
+import { Also, Synonyms } from "./Synonyms.tsx";
 import { Stopwatch } from "./Timer.tsx";
 import { isDeck, isWordResults, isWordRound, MEMORY_KEY, useStored, WORD_RESULTS_KEY, WORD_ROUND_KEY } from "./store.ts";
 
@@ -111,6 +111,7 @@ export function OrdTest({ words }: { words: Word[] }) {
           </ol>
           <p className="verdict" role="status">
             {chosen !== null && (right(at) ? "Rätt." : <><b>{item.word}</b> betyder {item.meaning}. Ordet ligger nu bland dina repetitioner.</>)}
+            {chosen !== null && <Also of={item.also} />}
             {chosen !== null && <Synonyms of={item.synonyms} />}
             {chosen !== null && <BuiltOf word={item.word} />}
             {chosen !== null && item.exam && <span className="from">Kom på provet {item.exam}</span>}

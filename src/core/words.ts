@@ -4,6 +4,8 @@ import type { MekItem } from "./types.ts";
 export interface Card {
   word: string;
   meaning: string;
+  /** What else the word can mean. The meaning above is the one to remember first. */
+  also?: string[];
   /** Other words for it, apart from those in the meaning. They give the answer away in a test. */
   synonyms?: string[];
   /** A sentence with the word between asterisks. */
