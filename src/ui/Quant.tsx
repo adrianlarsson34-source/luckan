@@ -26,12 +26,11 @@ const ART: Record<string, ReactNode> = {
   dtk: <p className="art-bars">{HEIGHTS.map((height) => <i key={height} style={{ height: `${height}px` }} />)}</p>,
 };
 
-/** How the tasks in each part have gone. Their ids start with the name of the part. */
-function useQuantResults() {
+/** How many tasks in each part have been done. Their ids start with the name of the part. */
+function useDone() {
   const [results] = useStored<WordResults>(QUANT_RESULTS_KEY, {}, isWordResults);
   return (part: string) => {
-    const own = Object.entries(results).filter(([id]) => id.startsWith(part)).map(([, { last }]) => last);
-    return { done: own.length, right: own.filter(Boolean).length, all: QUANT.find(({ id }) => id === part)!.count * QUANT_SETS };
+    return { done: Object.keys(results).filter((id) => id.startsWith(part)).length, all: QUANT.find(({ id }) => id === part)!.count * QUANT_SETS };
   };
 }
 
@@ -39,13 +38,13 @@ function useQuantResults() {
 function OnePart({ at }: { at: number }) {
   const { id, title, text } = QUANT_PARTS[at]!;
   const { count, minutes } = QUANT[at]!;
-  const { done, right, all } = useQuantResults()(id);
+  const { done, all } = useDone()(id);
   const next = QUANT_PARTS[(at + 1) % QUANT_PARTS.length]!;
   return (
     <section className="page">
       <h1>{title}</h1>
       <p className="lead"><b>{text}.</b> {ABOUT[id]!.text} På provet: {count} uppgifter på ungefär {minutes} minuter.</p>
-      {done > 0 && <p><b>{done} av {all} uppgifter gjorda, {right} rätt.</b></p>}
+      {done > 0 && <p><b>{done} av {all} uppgifter gjorda.</b> <a href="#framsteg">Se hur det har gått</a></p>}
       <Suspense fallback={<Loading />}><QuantSetup key={id} part={QUANT[at]!.id} /></Suspense>
       <p className="quant-more"><b>Så tar du dig an {title}.</b> {ABOUT[id]!.advice}</p>
       <div className="go">
@@ -61,7 +60,7 @@ const opened = () => QUANT_PARTS.findIndex(({ id }) => id === location.hash.spli
 /** The quantitative part, built like the verbal one. */
 export function Quant() {
   const [at, setAt] = useState(opened);
-  const results = useQuantResults();
+  const results = useDone();
   useEffect(() => {
     const follow = () => setAt(opened());
     addEventListener("hashchange", follow);
@@ -72,8 +71,8 @@ export function Quant() {
     <section className="page">
       <h1>Kvantitativa delen</h1>
       <Ways ways={QUANT_PARTS.map(({ id, title, href, text }, i) => {
-        const { done, right, all } = results(id);
-        return { title, href, to: href, art: ART[id], text: `${text}.`, action: `Öva ${title}`, more: [`Provet: ${QUANT[i]!.count} uppgifter, ${QUANT[i]!.minutes} min`, done ? `${done} av ${all} gjorda, ${right} rätt` : `${all} uppgifter att öva på`] };
+        const { done, all } = results(id);
+        return { title, href, to: href, art: ART[id], text: `${text}.`, action: `Öva ${title}`, more: [`Provet: ${QUANT[i]!.count} uppgifter, ${QUANT[i]!.minutes} min`, done ? `${done} av ${all} gjorda` : `${all} uppgifter att öva på`] };
       })} />
       <div className="whole-pass">
         <div><h2>Helt provpass</h2><p>Allt på en gång, som på provdagen. 40 uppgifter på 55 minuter.</p></div>

@@ -59,7 +59,7 @@ const INCLUDED = [
   { href: "#verbal", name: "Alla åtta delprov", text: "ORD, LÄS, MEK och ELF i den verbala delen. XYZ, KVA, NOG och DTK i matten." },
   { href: "#sa-funkar/forklaringar", name: "Förklaringar till svaren", text: `Våra ${EXPLAINED} uppgifter i MEK, läsning och matte förklarar varför svaret är rätt.` },
   { href: "#provpass", name: "Hela provpass på tid", text: "40 uppgifter på 55 minuter, precis som på provdagen." },
-  { href: "#framsteg", name: "Din ungefärliga poäng", text: "Se var du ligger mellan 0,0 och 2,0 på den verbala delen, och hur det ändras vecka för vecka." },
+  { href: "#framsteg", name: "Din ungefärliga poäng", text: "Se var du ligger mellan 0,0 och 2,0 på båda delarna och hela provet, och hur det ändras vecka för vecka." },
   { href: "#trana", name: "Uppgifter på din nivå", text: "MEK kan bli svårare när du svarar rätt och lättare när du svarar fel." },
   { href: "#verbal/i-dag", name: "Mål för varje dag", text: "Bestäm själv hur mycket du vill öva, och se hur många dagar i rad du klarar." },
   { href: "#uppgifter", name: "Tips för provet", text: "Lär dig hur du tar dig an uppgifterna, delar upp tiden och pluggar smart." },

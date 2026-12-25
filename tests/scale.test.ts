@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { decimal, estimate, estimateTogether, scaled, VERBAL } from "../src/core/scale.ts";
+import { decimal, estimate, estimateTogether, mostToGain, QUANTITATIVE, QUESTIONS, scaled, VERBAL } from "../src/core/scale.ts";
 import { emptyProgress, firstTries, recordAnswer } from "../src/ui/store.ts";
 
 describe("scaled score", () => {
@@ -41,5 +41,16 @@ describe("first tries", () => {
   it("reads results saved before first tries were stored", () => {
     const answers = { a: { right: 2, wrong: 0, last: true }, b: { right: 1, wrong: 1, last: true } };
     expect(firstTries({ ...emptyProgress, answers })).toEqual({ right: 1, total: 2 });
+  });
+});
+
+describe("the quantitative part", () => {
+  it("has 80 questions in each half, and counts a subtest by its size", () => {
+    expect(QUESTIONS.xyz + QUESTIONS.kva + QUESTIONS.nog + QUESTIONS.dtk).toBe(80);
+    const parts = [{ right: 10, total: 10, size: QUESTIONS.xyz }, { right: 0, total: 10, size: QUESTIONS.nog }];
+    expect(estimateTogether(parts, QUANTITATIVE).score).toBe(scaled(53, QUANTITATIVE));
+  });
+  it("points at the subtest where most questions are missed", () => {
+    expect(mostToGain([{ id: "nog", tries: { right: 4, total: 10 } }, { id: "xyz", tries: { right: 6, total: 10 } }])!.id).toBe("xyz");
   });
 });

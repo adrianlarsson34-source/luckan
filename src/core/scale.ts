@@ -14,9 +14,6 @@ export const VERBAL = {
 export const QUANTITATIVE = { name: "hösten 2026", questions: 80, from: [0, 16, 18, 20, 22, 25, 28, 32, 36, 40, 44, 48, 52, 56, 60, 64, 67, 70, 72, 74, 76] } as const;
 type Norm = Pick<typeof VERBAL | typeof QUANTITATIVE, "name" | "questions" | "from">;
 
-/** The verbal part has four subtests with this many questions each. */
-export const PART_QUESTIONS = 20;
-
 /** Scaled score for a number of correct answers on the whole verbal or quantitative part. */
 export const scaled = (correct: number, { from }: Norm = VERBAL) => from.findLastIndex((lowest) => correct >= lowest) / 10;
 
@@ -42,11 +39,23 @@ export function estimate(right: number, total: number, norm: Norm = VERBAL): Est
   return { score: fromShare(share, norm), low: fromShare((middle - spread) / size, norm), high: fromShare((middle + spread) / size, norm) };
 }
 
-/** The same for several subtests together. They count equally, however many answers each has. */
-export function estimateTogether(parts: readonly { right: number; total: number }[]): Estimate {
+/** Questions in each subtest on the whole exam, two parts of each kind. */
+export const QUESTIONS = { ord: 20, las: 20, mek: 20, elf: 20, xyz: 24, kva: 20, nog: 12, dtk: 24 } as const;
+
+/** Right answers to expect on a real exam, if it goes as it has so far. */
+export const expected = (id: keyof typeof QUESTIONS, { right, total }: { right: number; total: number }) => Math.round((right / total) * QUESTIONS[id]);
+
+/** The subtest where most questions would be missed on a real exam. */
+export const mostToGain = <Part extends { id: keyof typeof QUESTIONS; tries: { right: number; total: number } }>(parts: readonly Part[]) =>
+  parts.toSorted((a, b) => missed(b) - missed(a))[0];
+const missed = ({ id, tries }: { id: keyof typeof QUESTIONS; tries: { right: number; total: number } }) => QUESTIONS[id] * (1 - tries.right / tries.total);
+
+/** The same for several subtests together. They count by their number of questions on the exam, however many answers each has. */
+export function estimateTogether(parts: readonly { right: number; total: number; /** Questions on the exam. */ size?: number }[], norm: Norm = VERBAL): Estimate {
   const total = parts.reduce((sum, part) => sum + part.total, 0);
-  const share = parts.reduce((sum, part) => sum + part.right / part.total, 0) / parts.length;
-  return estimate(share * total, total);
+  const sizes = parts.reduce((sum, { size = 1 }) => sum + size, 0);
+  const share = parts.reduce((sum, { right, total, size = 1 }) => sum + (size * right) / total, 0) / sizes;
+  return estimate(share * total, total, norm);
 }
 
 export const decimal = (score: number) => score.toFixed(1).replace(".", ",");

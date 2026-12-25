@@ -1,35 +1,43 @@
-import { PART_QUESTIONS } from "../core/scale.ts";
-import type { Part } from "./Scale.tsx";
+import { QUANT_KINDS, VERBAL_KINDS, type Kind } from "../core/history.ts";
+import { expected, mostToGain, QUESTIONS } from "../core/scale.ts";
+import { KIND } from "./kinds.ts";
 import { ENOUGH, type Tries } from "./store.ts";
 
-export interface PartTries { id: Part; name: string; tries: Tries; href: string }
+const HALVES = [{ name: "Verbala delen", kinds: VERBAL_KINDS }, { name: "Kvantitativa delen", kinds: QUANT_KINDS }];
 
-/** The four subtests side by side, as the number of right answers to expect on a real test, and where most is to be gained. */
-export function Compared({ parts, show }: { parts: PartTries[]; show(part: Part): void }) {
-  const expected = ({ right, total }: Tries) => Math.round((right / total) * PART_QUESTIONS);
-  const known = parts.filter(({ tries }) => tries.total >= ENOUGH);
-  const [weakest] = known.toSorted((a, b) => a.tries.right / a.tries.total - b.tries.right / b.tries.total);
-  const even = known.length > 1 && known.every(({ tries }) => expected(tries) === expected(weakest!.tries));
+/** The eight subtests side by side, as the number of right answers to expect on a real exam, and where most is to be gained. */
+export function Compared({ tries, show }: { tries: Record<Kind, Tries>; show(kind: Kind): void }) {
+  const known = HALVES.flatMap(({ kinds }) => kinds.map((id) => ({ id, tries: tries[id] }))).filter((part) => part.tries.total >= ENOUGH);
+  const wrong = known.map((part) => QUESTIONS[part.id] - expected(part.id, part.tries));
+  const most = known.length > 1 && new Set(wrong).size > 1 ? mostToGain(known)!.id : null;
   return (
     <div className="paper compared">
-      <h2>Så många rätt av {PART_QUESTIONS} skulle du få</h2>
+      <h2>Så många rätt skulle du få på provet</h2>
       <p>Räknat på hur det gick första gången du såg varje fråga. Tryck på ett delprov för att se mer.</p>
-      <ul>
-        {parts.map(({ id, name, tries }) => {
-          const enough = tries.total >= ENOUGH;
-          return (
-            <li key={id}>
-              <button type="button" className={known.length > 1 && !even && weakest?.id === id ? "bar weakest" : "bar"} onClick={() => show(id)}>
-                <span>{name}</span>
-                <i><b style={{ width: enough ? `${(100 * tries.right) / tries.total}%` : 0 }} /></i>
-                <span>{enough ? `ca ${expected(tries)}` : `${ENOUGH - tries.total} svar till`}</span>
-              </button>
-            </li>
-          );
-        })}
-      </ul>
-      {known.length > 1 && !even && <p><b>Du har mest att vinna på {weakest!.name}.</b> Varje delprov har lika många frågor, så det är lättast att höja poängen där du missar mest.</p>}
-      {known.length > 1 && !even && <a className="main" href={weakest!.href}>Öva {weakest!.name}</a>}
+      <div className="split">
+        {HALVES.map(({ name, kinds }) => (
+          <div key={name}>
+            <h3>{name}</h3>
+            <ul>
+              {kinds.map((kind) => {
+                const { right, total } = tries[kind];
+                const enough = total >= ENOUGH;
+                return (
+                  <li key={kind}>
+                    <button type="button" className={most === kind ? "bar weakest" : "bar"} onClick={() => show(kind)}>
+                      <span>{KIND[kind].name}</span>
+                      <i><b style={{ width: enough ? `${(100 * right) / total}%` : 0 }} /></i>
+                      <span>{enough ? `ca ${expected(kind, tries[kind])} av ${QUESTIONS[kind]}` : `${ENOUGH - total} svar till`}</span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
+      </div>
+      {most && <p><b>Du har mest att vinna på {KIND[most].name}.</b> Där skulle du missa flest frågor på provet.</p>}
+      {most && <a className="main" href={KIND[most].href}>Öva {KIND[most].name}</a>}
     </div>
   );
 }

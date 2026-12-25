@@ -1089,7 +1089,10 @@ ul.advice li::before { content: ""; position: absolute; left: 0; top: 9px; width
 
 /* The overview in the statistics. */
 .compared ul { display: grid; gap: 2px; }
-.compared .bar { width: 100%; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; grid-template-columns: 3.4em minmax(0, 1fr) 5.6em; }
+.compared h3 { margin-bottom: 4px; }
+.stat-tabs { display: grid; gap: 8px; }
+.by-topic .bar { grid-template-columns: 7.8em minmax(0, 1fr) 4.4em; gap: 10px; }
+.compared .bar { width: 100%; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; grid-template-columns: 3.4em minmax(0, 1fr) 6.2em; }
 .compared .bar > span:first-child { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .compared .weakest i b { background: var(--sun); }
 .practised { gap: 18px; }

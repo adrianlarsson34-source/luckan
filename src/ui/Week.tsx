@@ -1,18 +1,16 @@
 import { useState } from "react";
 import { addAnswers, durationText, practisedTime, sumOf, weekOf, withTraces, type Days } from "../core/days.ts";
-import { during, isHistory, KINDS, type History, type Kind } from "../core/history.ts";
+import { during, isHistory, KINDS, type History } from "../core/history.ts";
 import type { Deck } from "../core/memory.ts";
-import type { WordResults } from "../core/words.ts";
+import { mostToGain } from "../core/scale.ts";
 import { Duration, number, weekText } from "./format.tsx";
-import { firstReadingTries, READING_RESULTS_KEY } from "./run.ts";
-import { DAYS_KEY, ENOUGH, FIRST_TARGETS, firstTries, firstWordTries, HISTORY_KEY, isDays, isDeck, isHidden, isTargets, isWordResults, MEMORY_KEY, TARGETS_KEY, TIME_KEY, useStored, WEEK_KEY, WORD_RESULTS_KEY, type Progress } from "./store.ts";
+import { KIND } from "./kinds.ts";
+import { DAYS_KEY, ENOUGH, FIRST_TARGETS, HISTORY_KEY, isDays, isDeck, isHidden, isTargets, MEMORY_KEY, TARGETS_KEY, TIME_KEY, useStored, WEEK_KEY, type Progress } from "./store.ts";
+import { useTries } from "./tries.ts";
 
 /** With fewer answers than this, a week can't be compared with another. */
 const FEW = 10;
 const list = new Intl.ListFormat("sv");
-const NAMES: Record<Kind, { name: string; spoken: string; href: string }> = {
-  ord: { name: "Ord", spoken: "ord", href: "#ordtest" }, las: { name: "Läs", spoken: "läsning", href: "#las" }, mek: { name: "MEK", spoken: "MEK", href: "#trana" }, elf: { name: "ELF", spoken: "ELF", href: "#elf" },
-};
 /** #veckan/forra opens the week before. */
 const LAST = "forra";
 
@@ -52,7 +50,7 @@ export function WeekPage({ progress }: { progress: Progress }) {
   const rows = KINDS.map((kind) => {
     const [here, before] = [during(history, week, [kind]), during(history, weekOf(now, back + 1), [kind])];
     const share = (tries: typeof here) => (tries && tries.total >= FEW ? Math.round((100 * tries.right) / tries.total) : null);
-    return { kind, ...NAMES[kind], right: here?.right ?? 0, total: here?.total ?? 0, share: share(here), before: share(before) };
+    return { kind, ...KIND[kind], right: here?.right ?? 0, total: here?.total ?? 0, share: share(here), before: share(before) };
   }).filter(({ total }) => total > 0);
   const compared = rows.filter(({ share, before }) => share !== null && before !== null);
   const better = compared.filter(({ share, before }) => share! > before!).map(({ name }) => name);
@@ -100,16 +98,14 @@ export function WeekPage({ progress }: { progress: Progress }) {
 
 /** Up to three things to do next, from how it has gone so far. */
 function Next({ progress, left, daysLeft, hours }: { progress: Progress; /** Seconds left to the goal for the week. */ left: number; /** With today. Zero for a week that is over. */ daysLeft: number; hours: number }) {
-  const [words] = useStored<WordResults>(WORD_RESULTS_KEY, {}, isWordResults);
-  const [reading] = useStored<WordResults>(READING_RESULTS_KEY, {}, isWordResults);
-  const tries = { ord: firstWordTries(words), las: firstReadingTries(reading, "las"), mek: firstTries(progress), elf: firstReadingTries(reading, "elf") };
-  const known = KINDS.filter((kind) => tries[kind].total >= ENOUGH).toSorted((a, b) => tries[a].right / tries[a].total - tries[b].right / tries[b].total);
+  const { tries, missed } = useTries(progress);
+  const known = KINDS.filter((kind) => tries[kind].total >= ENOUGH);
+  const most = known.length > 1 && mostToGain(known.map((id) => ({ id, tries: tries[id] })))!.id;
   const untried = KINDS.find((kind) => !tries[kind].total);
-  const some = [...Object.values(words), ...Object.values(reading), ...Object.values(progress.answers)].some(({ last }) => !last);
   const steps = [
-    known.length > 1 && { ...NAMES[known[0]!], head: `Öva mest på ${NAMES[known[0]!].spoken}`, text: "Där har du lägst andel rätt hittills, så där finns mest att vinna." },
-    known.length < 2 && untried && { ...NAMES[untried], head: `Prova ${NAMES[untried].spoken}`, text: "Den delen har du inte övat på än." },
-    some && { href: "#fel", head: "Gör om dina fel", text: "Alla uppgifter du har missat ligger på ett ställe." },
+    most && { ...KIND[most], head: `Öva mest på ${KIND[most].spoken}`, text: "Där skulle du missa flest frågor på provet, så där finns mest att vinna." },
+    known.length < 2 && untried && { ...KIND[untried], head: `Prova ${KIND[untried].spoken}`, text: "Den delen har du inte övat på än." },
+    missed && { href: "#fel", head: "Gör om dina fel", text: "Alla uppgifter du har missat ligger på ett ställe." },
     left > 0 && daysLeft > 0 && { href: "#ordkort", head: `Plugga ${durationText(Math.ceil(left / daysLeft / 60) * 60)} om dagen`, text: `Då når du målet på ${hours} ${hours === 1 ? "timme" : "timmar"} den här veckan.` },
     left > 0 && !daysLeft && { href: "#ordkort", head: `Plugga ${durationText(Math.ceil((hours * 3600) / 7 / 60) * 60)} om dagen`, text: `Då når du målet på ${hours} ${hours === 1 ? "timme" : "timmar"} nästa gång.` },
   ].filter((step) => step !== false && step !== undefined);

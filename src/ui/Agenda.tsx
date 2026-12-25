@@ -3,15 +3,17 @@ import { total } from "virtual:front";
 import { dayKey, daysInRow, practisedTime, sumOf, weekOf, withTraces, type Days } from "../core/days.ts";
 import { dueWords, finishedToday, type Deck } from "../core/memory.ts";
 import { longestRow } from "../core/milestones.ts";
+import { KINDS } from "../core/history.ts";
+import { mostToGain } from "../core/scale.ts";
 import { calendarFile, googleLink, nextAt } from "../core/reminder.ts";
-import type { WordResults } from "../core/words.ts";
 import { download } from "./download.ts";
 import { dailyDone } from "./Daily.tsx";
 import { PaceSelect, useExam, usePace } from "./ExamDay.tsx";
 import { Duration } from "./format.tsx";
-import { firstReadingTries, READING_RESULTS_KEY } from "./run.ts";
+import { KIND } from "./kinds.ts";
 import { ADDRESS } from "./share.ts";
-import { CARDS_KEY, DAYS_KEY, ENOUGH, FIRST_TARGETS, firstTries, firstWordTries, isDays, isDeck, isTargets, isWordResults, MEMORY_KEY, TARGETS_KEY, TIME_KEY, useStored, WORD_RESULTS_KEY, type Progress } from "./store.ts";
+import { CARDS_KEY, DAYS_KEY, ENOUGH, FIRST_TARGETS, isDays, isDeck, isTargets, MEMORY_KEY, TARGETS_KEY, TIME_KEY, useStored, type Progress } from "./store.ts";
+import { useTries } from "./tries.ts";
 import { WeekReady } from "./Week.tsx";
 
 const QUESTIONS = [5, 10, 15, 20, 30, 40];
@@ -53,8 +55,7 @@ export function useAgenda(progress: Progress) {
   const [deck] = useStored<Deck>(MEMORY_KEY, {}, isDeck);
   const [{ questions }] = useStored(TARGETS_KEY, FIRST_TARGETS, isTargets);
   const { pace } = usePace(total, deck);
-  const [results] = useStored<WordResults>(WORD_RESULTS_KEY, {}, isWordResults);
-  const [reading] = useStored<WordResults>(READING_RESULTS_KEY, {}, isWordResults);
+  const { tries, missed } = useTries(progress);
   const now = Date.now();
   const cards = Object.values(deck);
   const asked = cardDays[dayKey(now)] ?? 0;
@@ -65,19 +66,13 @@ export function useAgenda(progress: Progress) {
   const others = Math.max(0, (answers[dayKey(now)] ?? 0) - asked - Number(dailyDone()));
   const active = withTraces(answers, cards.map(({ last_review }) => last_review));
   const row = daysInRow(active, now);
-  const parts = [
-    { name: "ord", href: "#ordtest", tries: firstWordTries(results) },
-    { name: "svensk läsning", href: "#las", tries: firstReadingTries(reading, "las") },
-    { name: "MEK", href: "#trana", tries: firstTries(progress) },
-    { name: "engelsk läsning", href: "#elf", tries: firstReadingTries(reading, "elf") },
-  ];
-  const [weakest, other] = parts.filter(({ tries }) => tries.total >= ENOUGH).toSorted((a, b) => a.tries.right / a.tries.total - b.tries.right / b.tries.total);
+  const known = KINDS.map((id) => ({ id, tries: tries[id] })).filter((part) => part.tries.total >= ENOUGH);
+  const weakest = known.length > 1 ? KIND[mostToGain(known)!.id] : null;
   const tasks = [
     { name: `Öva ${pace} ord`, href: "#ordkort", done: finished >= pace, text: `${finished >= pace ? `${finished} ord i dag` : `${finished} av ${pace} klara`}${due ? `, ${due} väntar på repetition` : ""}` },
     { name: "Lös dagens lucka", href: "#dagens", done: dailyDone(), text: dailyDone() ? "En ny kommer vid midnatt" : "En uppgift, samma för alla" },
-    { name: `Gör ${questions} uppgifter`, href: weakest && other ? weakest.href : "#trana", done: others >= questions, text: others >= questions ? `${others} uppgifter i dag` : `${others} av ${questions} klara. ${weakest && other ? `Mest att vinna på ${weakest.name}` : "Börja med MEK"}` },
+    { name: `Gör ${questions} uppgifter`, href: weakest ? weakest.href : "#trana", done: others >= questions, text: others >= questions ? `${others} uppgifter i dag` : `${others} av ${questions} klara. ${weakest ? `Mest att vinna på ${weakest.spoken}` : "Börja med MEK"}` },
   ];
-  const missed = [...Object.values(results), ...Object.values(reading), ...Object.values(progress.answers)].some(({ last }) => !last);
   return { missed, tasks, row, active, longest: longestRow(active), fresh: !cards.length && !Object.keys(answers).length, practised: Boolean(active[dayKey(now)]) };
 }
 

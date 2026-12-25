@@ -1,7 +1,9 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { gapCount } from "../core/exam.ts";
 import type { Deck } from "../core/memory.ts";
-import { decimal, estimate, estimateTogether, VERBAL } from "../core/scale.ts";
+import { KINDS, QUANT_KINDS, VERBAL_KINDS, type Kind } from "../core/history.ts";
+import type { QuantId } from "../core/quant.ts";
+import { decimal, estimate, estimateTogether, QUANTITATIVE, QUESTIONS, VERBAL } from "../core/scale.ts";
 import type { MekItem } from "../core/types.ts";
 import { glossaryOf, type Word, type WordResults } from "../core/words.ts";
 import { Bars } from "./Bars.tsx";
@@ -9,10 +11,12 @@ import { Confirm } from "./Confirm.tsx";
 import { downloadCopy } from "./download.ts";
 import { number } from "./format.tsx";
 import { Compared } from "./Overview.tsx";
-import { rangeText, Scale, type Part } from "./Scale.tsx";
-import { firstReadingTries, isPassResults, PASS_RESULTS_KEY, READING_RESULTS_KEY, sum, type PassResult } from "./run.ts";
-import { ENOUGH, firstTries, firstWordTries, forget, isDeck, MEMORY_KEY, restore, useStored, WORD_RESULTS_KEY, WORD_ROUND_KEY, type Progress, type Tries } from "./store.ts";
+import { KIND } from "./kinds.ts";
+import { rangeText, Scale } from "./Scale.tsx";
+import { isPassResults, PASS_RESULTS_KEY, QUANT_PASS_RESULTS_KEY, QUANT_RESULTS_KEY, READING_RESULTS_KEY, sum, type PassResult } from "./run.ts";
+import { ENOUGH, firstTries, forget, isDeck, MEMORY_KEY, restore, useStored, WORD_RESULTS_KEY, WORD_ROUND_KEY, type Progress, type Tries } from "./store.ts";
 import { SYNC, useAccount } from "./sync.ts";
+import { useTries } from "./tries.ts";
 import { Forecast } from "./Forecast.tsx";
 import { Missed } from "./Missed.tsx";
 import { Weekly } from "./Weekly.tsx";
@@ -21,20 +25,24 @@ import { WordStats } from "./WordStats.tsx";
 
 const loadReading = () => import("./ReadingStats.tsx").catch(() => ({ default: () => <></> }));
 const ReadingStats = lazy(loadReading);
+const loadQuant = () => import("./QuantStats.tsx").catch(() => ({ default: () => <></> }));
+const QuantStats = lazy(loadQuant);
 
-const PARTS: { id: Part; name: string }[] = [
-  { id: "hela", name: "Alla" },
-  { id: "ord", name: "Ord" },
-  { id: "las", name: "Läs" },
-  { id: "mek", name: "MEK" },
-  { id: "elf", name: "ELF" },
-];
+type HalfId = "verbal" | "kvant";
+/** What is shown: the whole exam, one half of it or one subtest. */
+type Part = "hela" | HalfId | Kind;
+const PARTS: readonly string[] = ["hela", "verbal", "kvant", ...KINDS];
+const HALVES = {
+  verbal: { name: "verbala delen", kinds: VERBAL_KINDS, norm: VERBAL, passes: PASS_RESULTS_KEY, href: "#helprov", home: "#verbal" },
+  kvant: { name: "kvantitativa delen", kinds: QUANT_KINDS, norm: QUANTITATIVE, passes: QUANT_PASS_RESULTS_KEY, href: "#kvantpass", home: "#kvant" },
+} as const;
+const isQuant = (part: Part): part is QuantId => (QUANT_KINDS as readonly string[]).includes(part);
 const list = new Intl.ListFormat("sv");
 const enough = ({ total }: Tries) => total >= ENOUGH;
 
 /** The estimated scaled score for one subtest, or what is missing before it can be shown. */
-function Level({ name, tries, unit, one, href, start }: { name: string; tries: Tries; unit: string; one: string; href: string; /** What the button says. */ start: string }) {
-  const guess = enough(tries) ? estimate(tries.right, tries.total) : null;
+function Level({ name, tries, unit, one, href, start, norm = VERBAL }: { name: string; tries: Tries; unit: string; one: string; href: string; /** What the button says. */ start: string; norm?: typeof VERBAL | typeof QUANTITATIVE }) {
+  const guess = enough(tries) ? estimate(tries.right, tries.total, norm) : null;
   return (
     <div className="level">
       {guess ? (
@@ -100,6 +108,84 @@ function Kept() {
   );
 }
 
+/** The passes that have been done, the latest first. */
+function Passes({ from, href }: { from: string; href: string }) {
+  const [passes] = useStored<PassResult[]>(from, [], isPassResults);
+  return (
+    <div className="paper">
+      <h2>Hela provpass</h2>
+      {passes.length ? (
+        <ul className="exams">
+          {passes.slice(-8).reverse().map(({ pass, right, at }) => (
+            <li key={at}>
+              <span>Provpass {pass}, {new Date(at).toLocaleDateString("sv-SE", { day: "numeric", month: "short" })}</span>
+              <strong>{sum(right)} av 40</strong>
+            </li>
+          ))}
+        </ul>
+      ) : <p>Du har inte gjort något helt provpass än.</p>}
+      <a className="main" href={href}>Gör ett helt provpass</a>
+    </div>
+  );
+}
+
+/** The estimated score for one half of the exam, or null with too few answers. */
+function halfGuess(tries: Record<Kind, Tries>, half: HalfId) {
+  const counted = HALVES[half].kinds.filter((kind) => enough(tries[kind]));
+  return counted.length > 1 ? estimateTogether(counted.map((kind) => ({ ...tries[kind], size: QUESTIONS[kind] })), HALVES[half].norm) : null;
+}
+
+function Half({ half, tries }: { half: HalfId; tries: Record<Kind, Tries> }) {
+  const { kinds, norm, name, passes, href, home } = HALVES[half];
+  const guess = halfGuess(tries, half);
+  const names = (some: boolean) => list.format(kinds.filter((kind) => enough(tries[kind]) === some).map((kind) => KIND[kind].spoken));
+  return (
+    <>
+      <div className="level">
+        {guess ? (
+          <>
+            <strong><small>ca </small>{decimal(guess.score)}</strong>
+            <p><b>Din nivå på {name}, i uppskattad normerad poäng.</b> Räknat på {names(true)}{names(false) && `, som om ${names(false)} gick lika bra`}.{rangeText(guess)} Tabellen är från {norm.name}.</p>
+          </>
+        ) : (
+          <>
+            <p><b>Här visas din nivå på hela {name}</b> när du har svarat på minst {ENOUGH} frågor i två av delproven.</p>
+            <a className="main" href={home}>Välj ett delprov</a>
+          </>
+        )}
+      </div>
+      <Forecast quant={half === "kvant"} />
+      <Passes from={passes} href={href} />
+      <Scale quant={half === "kvant"} />
+    </>
+  );
+}
+
+/** The whole exam: the score is the mean of the two halves, as on the real one. */
+function Whole({ tries, show }: { tries: Record<Kind, Tries>; show(kind: Kind): void }) {
+  const [verbal, kvant] = [halfGuess(tries, "verbal"), halfGuess(tries, "kvant")];
+  const missing = verbal ? HALVES.kvant : HALVES.verbal;
+  return (
+    <>
+      <div className="level">
+        {verbal && kvant ? (
+          <>
+            <strong><small>ca </small>{((verbal.score + kvant.score) / 2).toFixed(2).replace(".", ",")}</strong>
+            <p><b>Din nivå på hela högskoleprovet, i uppskattad normerad poäng.</b> Det är medelvärdet av verbala delen, {decimal(verbal.score)}, och kvantitativa delen, {decimal(kvant.score)}. Så räknas det på provet också.</p>
+          </>
+        ) : (
+          <>
+            <p><b>Här visas din nivå på hela högskoleprovet</b> när du har svarat på minst {ENOUGH} frågor i två verbala och två kvantitativa delprov.{(verbal || kvant) && ` Nu saknas bara ${missing.name}.`}</p>
+            {(verbal || kvant) && <a className="main" href={missing.home}>Öva på {missing.name}</a>}
+          </>
+        )}
+      </div>
+      <Compared tries={tries} show={show} />
+      <Weekly />
+    </>
+  );
+}
+
 export function Stats({ progress, items, words, practise, reset }: {
   progress: Progress;
   items: MekItem[];
@@ -107,104 +193,59 @@ export function Stats({ progress, items, words, practise, reset }: {
   practise(items: MekItem[]): void;
   reset(): void;
 }) {
-  const [part, setPart] = useStored<Part>("luckan.part", "hela", (saved) => PARTS.some(({ id }) => id === saved));
+  const [part, setPart] = useStored<Part>("luckan.part", "hela", (saved) => PARTS.includes(saved));
   const [deck, setDeck] = useStored<Deck>(MEMORY_KEY, {}, isDeck);
   const [results, setResults] = useStored<WordResults>(WORD_RESULTS_KEY, {});
   const [reading, setReading] = useStored<WordResults>(READING_RESULTS_KEY, {});
-  // Fetched ahead, so that the tabs with texts open at once.
-  useEffect(() => void loadReading(), []);
-  const las = firstReadingTries(reading, "las");
-  const elf = firstReadingTries(reading, "elf");
-  const mek = firstTries(progress);
-  const ord = firstWordTries(results);
+  const [quant, setQuant] = useStored<WordResults>(QUANT_RESULTS_KEY, {});
+  // Fetched ahead, so that the tabs with texts and tasks open at once.
+  useEffect(() => { void loadReading(); void loadQuant(); }, []);
+  const { tries } = useTries(progress);
+  const half = part === "hela" ? null : isQuant(part) || part === "kvant" ? "kvant" : "verbal";
+  const kind = part === "hela" || part === "verbal" || part === "kvant" ? null : part;
+  const without = (start: string) => (before: WordResults) => Object.fromEntries(Object.entries(before).filter(([id]) => !id.startsWith(start)));
   return (
     <section className="page stats">
       <h1>Dina resultat</h1>
-      <div className="switch" role="group" aria-label="Vad vill du se?">
-        {PARTS.map(({ id, name }) => (
-          <button key={id} type="button" aria-pressed={part === id} onClick={() => setPart(id)}>{name}</button>
-        ))}
+      <div className="stat-tabs">
+        <div className="switch" role="group" aria-label="Vilken del vill du se?">
+          {([["hela", "Hela provet"], ["verbal", "Verbalt"], ["kvant", "Kvantitativt"]] as const).map(([id, name]) => (
+            <button key={id} type="button" aria-pressed={(half ?? "hela") === id} onClick={() => setPart(id)}>{name}</button>
+          ))}
+        </div>
+        {half && (
+          <div className="switch" role="group" aria-label="Vilket delprov vill du se?">
+            <button type="button" aria-pressed={!kind} onClick={() => setPart(half)}>Alla</button>
+            {HALVES[half].kinds.map((id) => <button key={id} type="button" aria-pressed={kind === id} onClick={() => setPart(id)}>{KIND[id].name}</button>)}
+          </div>
+        )}
       </div>
-      {part === "hela" && <Whole ord={ord} las={las} mek={mek} elf={elf} show={setPart} />}
-      {part === "ord" && (
-        <>
-          <Level name="ord" tries={ord} unit="ord i ordtestet" one="ord i ordtestet" href="#ordtest" start="Gör ett ordtest" />
-          <Weekly kind="ord" />
-          <WordStats deck={deck} words={words} />
-        </>
-      )}
-      {part === "mek" && (
-        <>
-          <Level name="MEK" tries={mek} unit="MEK-uppgifter" one="MEK-uppgift" href="#mek" start="Öva MEK" />
-          <Weekly kind="mek" />
-          <MekStats progress={progress} items={items} practise={practise} />
-        </>
-      )}
-      {part === "las" && <Level name="svensk läsförståelse" tries={las} unit="frågor" one="fråga" href="#las" start="Läs en svensk text" />}
-      {part === "elf" && <Level name="engelsk läsförståelse" tries={elf} unit="frågor" one="fråga" href="#elf" start="Läs en engelsk text" />}
-      {(part === "las" || part === "elf") && <Weekly key={`week-${part}`} kind={part} />}
+      {!half && <Whole tries={tries} show={setPart} />}
+      {half && !kind && <Half key={half} half={half} tries={tries} />}
+      {part === "ord" && <Level name="ord" tries={tries.ord} unit="ord i ordtestet" one="ord i ordtestet" href="#ordtest" start="Gör ett ordtest" />}
+      {part === "mek" && <Level name="MEK" tries={tries.mek} unit="MEK-uppgifter" one="MEK-uppgift" href="#mek" start="Öva MEK" />}
+      {part === "las" && <Level name="svensk läsförståelse" tries={tries.las} unit="frågor" one="fråga" href="#las" start="Läs en svensk text" />}
+      {part === "elf" && <Level name="engelsk läsförståelse" tries={tries.elf} unit="frågor" one="fråga" href="#elf" start="Läs en engelsk text" />}
+      {kind && isQuant(kind) && <Level name={KIND[kind].name} tries={tries[kind]} unit="uppgifter" one="uppgift" href={KIND[kind].href} start={`Öva ${KIND[kind].name}`} norm={QUANTITATIVE} />}
+      {kind && <Weekly key={`week-${kind}`} kind={kind} />}
+      {part === "ord" && <WordStats deck={deck} words={words} />}
+      {part === "mek" && <MekStats progress={progress} items={items} practise={practise} />}
       {(part === "las" || part === "elf") && <Suspense><ReadingStats part={part} results={reading} /></Suspense>}
-      {part === "hela" && <Scale />}
-      {part === "hela" && <Why title="Varför räknas bara ditt första svar?" part="poang">Annars skulle nivån stiga när du gör om samma uppgifter. Nu visar den hur du klarar uppgifter du inte har sett förut, som på provet.</Why>}
+      {kind && isQuant(kind) && <Suspense><QuantStats part={kind} results={quant} /></Suspense>}
+      {!half && <Why title="Varför räknas bara ditt första svar?" part="poang">Annars skulle nivån stiga när du gör om samma uppgifter. Nu visar den hur du klarar uppgifter du inte har sett förut, som på provet.</Why>}
       {part === "ord" && Object.keys(results).length > 0 && (
         <Reset key="ord" what="ordtesterna" question="Dina ordkort finns kvar." onReset={() => { setResults({}); forget(WORD_ROUND_KEY); }} />
       )}
       {part === "ord" && Object.keys(deck).length > 0 && (
         <Reset key="kort" what="ordkorten" question={`Du har övat på ${number(Object.keys(deck).length)} ord. Alla blir nya igen.`} onReset={() => setDeck({})} />
       )}
-      {part === "mek" && mek.total > 0 && <Reset key="mek" what="MEK-statistiken" onReset={reset} />}
-      {(part === "las" || part === "elf") && { las, elf }[part].total > 0 && (
-        <Reset key={`reset-${part}`} what={part === "las" ? "läsförståelsen" : "ELF"} onReset={() => setReading((before) => Object.fromEntries(Object.entries(before).filter(([id]) => !id.startsWith(part[0]!))))} />
+      {part === "mek" && tries.mek.total > 0 && <Reset key="mek" what="MEK-statistiken" onReset={reset} />}
+      {(part === "las" || part === "elf") && tries[part].total > 0 && (
+        <Reset key={`reset-${part}`} what={part === "las" ? "läsförståelsen" : "ELF"} onReset={() => setReading(without(part[0]!))} />
       )}
-      {part === "hela" && (SYNC ? <Kept /> : <Copy />)}
+      {kind && isQuant(kind) && tries[kind].total > 0 && <Reset key={`reset-${kind}`} what={KIND[kind].name} onReset={() => setQuant(without(kind))} />}
+      {!half && (SYNC ? <Kept /> : <Copy />)}
     </section>
-  );
-}
-
-function Whole({ ord, las, mek, elf, show }: { ord: Tries; las: Tries; mek: Tries; elf: Tries; show(part: Part): void }) {
-  const [passes] = useStored<PassResult[]>(PASS_RESULTS_KEY, [], isPassResults);
-  const parts = [{ name: "ord", tries: ord }, { name: "läs", tries: las }, { name: "MEK", tries: mek }, { name: "ELF", tries: elf }];
-  const counted = parts.filter(({ tries }) => enough(tries));
-  const missing = parts.filter(({ tries }) => !enough(tries)).map(({ name }) => name);
-  const guess = counted.length > 1 ? estimateTogether(counted.map(({ tries }) => tries)) : null;
-  return (
-    <>
-      <div className="level">
-        {guess ? (
-          <>
-            <strong><small>ca </small>{decimal(guess.score)}</strong>
-            <p><b>Din nivå på verbala delen, i uppskattad normerad poäng.</b> Räknat på {list.format(counted.map(({ name }) => name))}{missing.length > 0 && `, som om ${missing.join(" och ")} gick lika bra`}.{rangeText(guess)} Tabellen är från {VERBAL.name}.</p>
-          </>
-        ) : (
-          <p><b>Här visas din nivå på hela verbala delen</b> när du har svarat på minst {ENOUGH} frågor i två av delproven.</p>
-        )}
-      </div>
-      <Compared
-        parts={[
-          { id: "ord", name: "Ord", tries: ord, href: "#ord" },
-          { id: "las", name: "Läs", tries: las, href: "#las" },
-          { id: "mek", name: "MEK", tries: mek, href: "#mek" },
-          { id: "elf", name: "ELF", tries: elf, href: "#elf" },
-        ]}
-        show={show}
-      />
-      <Forecast />
-      <Weekly />
-      <div className="paper">
-        <h2>Hela provpass</h2>
-        {passes.length ? (
-          <ul className="exams">
-            {passes.slice(-8).reverse().map(({ pass, right, at }) => (
-              <li key={at}>
-                <span>Provpass {pass}, {new Date(at).toLocaleDateString("sv-SE", { day: "numeric", month: "short" })}</span>
-                <strong>{sum(right)} av 40</strong>
-              </li>
-            ))}
-          </ul>
-        ) : <p>Du har inte gjort något helt provpass än.</p>}
-        <a className="main" href="#helprov">Gör ett helt provpass</a>
-      </div>
-    </>
   );
 }
 

@@ -1,11 +1,10 @@
 import { useEffect, useRef } from "react";
 import { dayKey, weekOf } from "../core/days.ts";
 import { during, isHistory, keepToday, KINDS, type Counts, type History, type Kind } from "../core/history.ts";
-import type { WordResults } from "../core/words.ts";
 import { Bars } from "./Bars.tsx";
 import { weekText } from "./format.tsx";
-import { firstReadingTries, READING_RESULTS_KEY } from "./run.ts";
-import { firstTries, firstWordTries, HISTORY_KEY, isWordResults, load, save, useStored, WORD_RESULTS_KEY, type Progress } from "./store.ts";
+import { HISTORY_KEY, load, save, useStored, type Progress } from "./store.ts";
+import { useTries } from "./tries.ts";
 
 const WEEKS = 6;
 /** With fewer answers than this, a week says little. */
@@ -13,17 +12,15 @@ const FEW = 10;
 
 /** Takes down each day how many questions have been right, so that the weeks can be compared later. */
 export function useHistory(progress: Progress) {
-  const [words] = useStored<WordResults>(WORD_RESULTS_KEY, {}, isWordResults);
-  const [reading] = useStored<WordResults>(READING_RESULTS_KEY, {}, isWordResults);
+  const { tries } = useTries(progress);
   const opened = useRef(true);
   useEffect(() => {
-    const tries = { ord: firstWordTries(words), las: firstReadingTries(reading, "las"), mek: firstTries(progress), elf: firstReadingTries(reading, "elf") };
     const counts = Object.fromEntries(KINDS.map((kind) => [kind, [tries[kind].right, tries[kind].total]])) as Counts;
     const before = load<History>(HISTORY_KEY, {}, isHistory);
     const after = keepToday(before, dayKey(Date.now()), counts, opened.current);
     opened.current = false;
     if (after !== before) save(HISTORY_KEY, after);
-  }, [progress, words, reading]);
+  }, [tries]);
 }
 
 /** The share of right answers week by week, for one subtest or all of them. */

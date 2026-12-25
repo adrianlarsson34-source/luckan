@@ -30,3 +30,15 @@ describe("how the answers have gone over time", () => {
     expect(isHistory({ a: { mek: 3 } } as never)).toBe(false);
   });
 });
+
+describe("the quantitative subtests", () => {
+  const math = (xyz: [number, number]): Counts => ({ ...counts([5, 10]), xyz, kva: [0, 0], nog: [0, 0], dtk: [0, 0] });
+  it("reads what was saved before they existed, and counts them from then on", () => {
+    const old: History = { "2026-12-20": counts([5, 10]) };
+    expect(isHistory(old)).toBe(true);
+    expect(keepToday(old, "2026-12-22", math([0, 0]), true)).toBe(old);
+    const after = keepToday(old, "2026-12-22", math([3, 4]), false);
+    expect(during(after, WEEK, ["xyz"])).toEqual({ right: 3, total: 4 });
+    expect(mergeHistory(after, { "2026-12-22": counts([6, 11]) })["2026-12-22"]).toMatchObject({ mek: [6, 11], xyz: [3, 4] });
+  });
+});
