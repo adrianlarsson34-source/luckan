@@ -1,3 +1,4 @@
+import { QUANT_SETS } from "../core/quant.ts";
 import { fromExams, total } from "virtual:front";
 import { number } from "./format.tsx";
 import { CONTACT } from "./share.ts";
@@ -9,10 +10,12 @@ export function About({ items }: { /** How many MEK questions there are. */ item
   return (
     <section className="page about">
       <h1>Om Axiom</h1>
-      <p className="lead">Axiom är en fri övningssida för högskoleprovet. Du övar på hela den verbala delen: svåra ord, läsförståelse på svenska och engelska, och MEK, där man fyller luckor i korta texter. Den kvantitativa delen är på väg, med en exempeluppgift per delprov så länge. Sidan har {items} MEK-uppgifter, 75 texter att läsa och {number(total)} ord{CAN_CREATE && ", och kan skapa fler uppgifter"}.</p>
+      <p className="lead">Axiom är en fri övningssida för högskoleprovet. Du övar på hela den verbala delen: svåra ord, läsförståelse på svenska och engelska, och MEK, där man fyller luckor i korta texter. Du övar också på hela den kvantitativa delen: XYZ, KVA, NOG och DTK, med en lösning till varje uppgift. Sidan har {QUANT_SETS * 40} matteuppgifter, {items} MEK-uppgifter, 75 texter att läsa och {number(total)} ord{CAN_CREATE && ", och kan skapa fler uppgifter"}.</p>
       <p>Ett axiom är något man utgår från utan att behöva bevisa det. Vårt är att utbildning inte ska vara en klassfråga. Därför är allt här gratis.</p>
       <h2>Texterna är nyskrivna</h2>
       <p>Alla MEK-uppgifter och alla texter med frågor är skrivna av AI i provets stil. Inga meningar kommer från tidningsartiklar eller gamla högskoleprov, eftersom de texterna kan vara skyddade av upphovsrätt. Exempelmeningarna, de flesta synonymerna och {number(total - fromExams)} av orden är också skrivna av AI. En del synonymer bygger på Folkets synonymlexikon Synlex, © Viggo Kann, KTH 2009, i bearbetad form (<a href="synlex.txt">licens</a>). Typsnitten och programdelarna som andra har gjort står i <a href="licenser.txt">listan över licenser</a>.</p>
+      <h2>Matten</h2>
+      <p>De {QUANT_SETS * 40} matteuppgifterna är också skrivna av AI. Varje svar är dessutom kontrollerat av ett datorprogram, och vi har jämfört uppgifterna med åtta riktiga provpass så att ingen är kopierad. Diagrammen och tabellerna i DTK bygger på riktig statistik från Statistiska centralbyrån (<a href="https://www.scb.se">SCB</a>), <a href="https://creativecommons.org/licenses/by/4.0/deed.sv">CC BY 4.0</a>. Källan står under varje. Kartorna är påhittade.</p>
       <h2>{number(fromExams)} ord har kommit på riktiga prov</h2>
       <p>De är märkta med vilket prov de kom på. Orden från 2006 och framåt har oftast kvar provets egna svarsalternativ. De äldre orden, från 54 prov mellan 1977 och 2005, har nya förklaringar och svarsalternativ skrivna av AI. Orden och provens alternativ kommer från tidigare högskoleprov (UHR, <a href="https://www.studera.nu/hogskoleprov/om/forbereda/tidigare/">studera.nu</a>), delvis via SweSAT Synonyms av Yvonne Adesam och Lars Borin, Språkbanken Text, Göteborgs universitet, <a href="https://creativecommons.org/licenses/by/4.0/deed.sv">CC BY 4.0</a>. Urvalet är bearbetat.</p>
       {CAN_CREATE && (

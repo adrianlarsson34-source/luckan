@@ -6,6 +6,11 @@ export const PASS_KEY = "luckan.helprov";
 export const PASS_RESULTS_KEY = "luckan.helprov-resultat";
 /** A round of missed questions from all parts. */
 export const MISSED_KEY = "luckan.felomgang";
+/** The same for the quantitative part. */
+export const QUANT_PASS_KEY = "luckan.kvantpass";
+export const QUANT_PASS_RESULTS_KEY = "luckan.kvantpass-resultat";
+export const QUANT_KEY = "luckan.raknerunda";
+export const QUANT_RESULTS_KEY = "luckan.kvant";
 export const READING_KEY = "luckan.lasning";
 export const READING_RESULTS_KEY = "luckan.lasresultat";
 
@@ -65,6 +70,10 @@ export const isPassResults = (results: PassResult[]) =>
     Array.isArray(result.ids) && Array.isArray(result.right) && result.right.length === 4 && result.right.every((value) => typeof value === "number"));
 
 export const sum = (numbers: readonly number[]) => numbers.reduce((all, number) => all + number, 0);
+
+export const rightByPart = (parts: readonly { id: Task["part"] }[], tasks: Task[], run: Run) =>
+  parts.map(({ id }) => tasks.filter((task, i) => task.part === id && run.picks[i] === task.answer).length);
+export const secondsOf = (run: Run, end: number) => Math.min(passLimit(run), Math.round((end - run.startedAt) / 1000));
 
 /** Results the first time each question to a text was seen. The ids of Swedish texts start with an l, English ones with an e. */
 export function firstReadingTries(results: WordResults, part: "las" | "elf"): Tries {

@@ -1,4 +1,5 @@
 import { FIRST_TESTS } from "./exam.ts";
+import { FIXED, QUANT, type QuantId, type QuantItem, type Source } from "./quant.ts";
 import { seeded, shuffle, type Random } from "./random.ts";
 import type { MekItem } from "./types.ts";
 import { examYear, type Word } from "./words.ts";
@@ -31,27 +32,31 @@ export interface ReadingText {
   questions: ReadingQuestion[];
 }
 
-/** The four verbal subtests in the order of the exam, with the time UHR recommends for each. */
-export const PARTS = [
-  { id: "ord", name: "Ord", minutes: 3 },
-  { id: "las", name: "Läs", minutes: 22 },
-  { id: "mek", name: "MEK", minutes: 8 },
-  { id: "elf", name: "ELF", minutes: 22 },
-] as const;
-export type PartId = (typeof PARTS)[number]["id"];
 /** Questions per subtest in one verbal test. */
 export const PER_PART = 10;
+/** The four verbal subtests in the order of the exam, with the time UHR recommends for each. */
+export const PARTS = [
+  { id: "ord", name: "Ord", minutes: 3, count: PER_PART },
+  { id: "las", name: "Läs", minutes: 22, count: PER_PART },
+  { id: "mek", name: "MEK", minutes: 8, count: PER_PART },
+  { id: "elf", name: "ELF", minutes: 22, count: PER_PART },
+] as const;
+export type PartId = (typeof PARTS)[number]["id"];
+/** All eight, the verbal ones first. */
+export const ALL_PARTS = [...PARTS, ...QUANT] as const;
+export const partOf = ({ part }: Pick<Task, "part">) => ALL_PARTS.find(({ id }) => id === part)!;
 export const PASS_SECONDS = 55 * 60;
 
 /** One question of any kind. */
 export interface Task {
   id: string;
-  part: PartId;
+  part: PartId | QuantId;
   options: string[];
   answer: number;
   word?: Word;
   mek?: MekItem;
   reading?: { text: ReadingText; number: number };
+  quant?: { item: QuantItem; source?: Source | undefined };
 }
 
 export const wordTask = (word: Word): Task => ({ id: `ord:${word.word}`, part: "ord", options: [word.meaning, ...word.wrong], answer: 0, word });
@@ -59,10 +64,17 @@ export const mekTask = (mek: MekItem): Task => ({ id: `mek:${mek.id}`, part: "me
 export const readingTasks = (text: ReadingText): Task[] =>
   text.questions.map(({ options, answer, rev }, i) => ({ id: `${text.id}-${i + 1}${rev ? `.${rev}` : ""}`, part: text.part === "LÄS" ? "las" : "elf", options, answer, reading: { text, number: i + 1 } }));
 
+export function quantTasks({ sources, tasks }: { sources: Source[]; tasks: QuantItem[] }): Task[] {
+  const byId = new Map(sources.map((source) => [source.id, source]));
+  return tasks.map((item) => ({ id: item.id, part: item.part, options: item.options ?? FIXED[item.part]!, answer: item.answer, quant: { item, source: byId.get(item.source ?? "") } }));
+}
+/** What a question is read together with. Questions about the same text or diagram share it. */
+export const sheetOf = ({ reading, quant }: Task) => reading?.text ?? quant?.source;
+
 /** Texts to practise together: the short English ones have a single question each, so they come in a group. */
 export interface Unit {
   id: string;
-  part: PartId;
+  part: Task["part"];
   title: string;
   topic: string;
   tasks: Task[];
@@ -136,6 +148,7 @@ export function taskOrders(tasks: readonly Task[], random: Random = Math.random)
     const spread = shuffle(own.map((_, i) => letters[i % letters.length]!), random);
     own.forEach((task, i) => slots.set(task.id, spread[i]!));
   }
-  return tasks.map(({ id, options, answer }) =>
+  // In the quantitative part the options go from the least to the largest, or are always the same.
+  return tasks.map(({ id, options, answer, quant }) => quant ? options.map((_, i) => i) :
     shuffle(options.map((_, i) => i).filter((i) => i !== answer), random).toSpliced(slots.get(id)!, 0, answer));
 }

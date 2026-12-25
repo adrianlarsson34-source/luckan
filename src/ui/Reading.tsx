@@ -1,17 +1,17 @@
 import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { flushSync } from "react-dom";
 import { buildPasses, buildUnits, mekTask, PARTS, PER_PART, readingTasks, wordTask, type PartId, type ReadingText, type Task } from "../core/reading.ts";
-import { decimal, estimate, VERBAL } from "../core/scale.ts";
+import { VERBAL } from "../core/scale.ts";
 import type { MekItem } from "../core/types.ts";
 import { type Word, type WordResults } from "../core/words.ts";
 import rawTexts from "../data/reading.json";
+import { Chips } from "./Chips.tsx";
 import { Glosses } from "./Glosses.tsx";
 import { toTop } from "./motion.ts";
 import { TimeChoice, useTime } from "./Pace.tsx";
 import { Choice, minutesText } from "./Setup.tsx";
-import { isPassResults, isSavedRun, newRun, PASS_KEY, passLimit, PASS_RESULTS_KEY, READING_KEY, READING_RESULTS_KEY, sum, type PassResult, type Run } from "./run.ts";
-import { rangeText } from "./Scale.tsx";
-import { clock } from "./session.ts";
+import { PassScore } from "./PassScore.tsx";
+import { isPassResults, isSavedRun, newRun, PASS_KEY, PASS_RESULTS_KEY, READING_KEY, READING_RESULTS_KEY, rightByPart, secondsOf, sum, type PassResult, type Run } from "./run.ts";
 import { isWordResults, load, useStored } from "./store.ts";
 import { Why } from "./Why.tsx";
 import { levelOf, minutesFor, Player, useAnswer } from "./Player.tsx";
@@ -22,27 +22,6 @@ const UNITS = buildUnits(TEXTS);
 const openText = () => location.hash.split("/")[1] ?? "";
 /** Where each subtest is practised on its own. */
 const PRACTICE: Record<PartId, string> = { ord: "ordkort", las: "las", mek: "trana", elf: "elf" };
-
-function PassScore({ right, asked, answered, seconds, late, missed }: { right: number[]; /** Which parts the visitor chose. */ asked: boolean[]; /** Whether the time ran out. */ late: boolean; /** Whether anything was answered in each part. */ answered: boolean[]; seconds: number; /** Words that went wrong and are now in the repetition. */ missed: number }) {
-  // A part that was skipped says nothing about what the visitor can do.
-  const least = Math.min(...right.filter((_, i) => answered[i]));
-  const weak = PARTS.filter((_, i) => answered[i] && right[i] === least);
-  const total = sum(right);
-  const questions = asked.filter(Boolean).length * PER_PART;
-  const whole = asked.every(Boolean);
-  const guess = estimate(total, questions);
-  return (
-    <div className="level" role="status">
-      <strong><small>ca </small>{decimal(guess.score)}</strong>
-      <div>
-        <p><b>{total} av {questions} rätt på {clock(seconds)}.</b> {late && "Tiden tog slut, så passet lämnades in. "}Ungefär så mycket motsvarar det i normerad poäng med tabellen från {VERBAL.name}.{rangeText(guess)} {whole ? "På riktiga provet räknas två verbala pass ihop." : "Det gäller om hela verbala delen gick lika bra."}</p>
-        <ul className="by-part">{PARTS.map(({ id, name }, i) => asked[i] && <li key={id}><span>{name}</span> <b>{right[i]} av {PER_PART}</b></li>)}</ul>
-        {weak.length === 1 && least < PER_PART && answered.filter(Boolean).length > 1 && <p>Du har mest att vinna på <a href={`#${PRACTICE[weak[0]!.id]}`}>{weak[0]!.name}</a>.</p>}
-        {missed > 0 && <p>{missed === 1 ? "Ordet du missade ligger" : `De ${missed} ord du missade ligger`} nu bland <a href="#ordkort">dina repetitioner</a>.</p>}
-      </div>
-    </div>
-  );
-}
 
 /** Reading practice and whole tests. Loaded when it is first opened, since the texts are long. */
 export default function Reading({ view, words, mekTests }: { view: "las" | "elf" | "helprov"; words: Word[]; mekTests: MekItem[][] }) {
@@ -89,7 +68,7 @@ export default function Reading({ view, words, mekTests }: { view: "las" | "elf"
     setLook(true);
     tasks.forEach((task, i) => running.picks[i] !== null && answer(task, running.picks[i]!));
     // Only a whole test can be compared with the others.
-    if (running.ids.length === PARTS.length * PER_PART) setResults((before) => [...before, { pass: running.name as number, ids: running.ids, right: rightByPart(tasks, running), seconds: secondsOf(running, at), at }]);
+    if (running.ids.length === PARTS.length * PER_PART) setResults((before) => [...before, { pass: running.name as number, ids: running.ids, right: rightByPart(PARTS, tasks, running), seconds: secondsOf(running, at), at }]);
   };
   useEffect(() => () => setLook(false), [exam]);
 
@@ -146,7 +125,7 @@ export default function Reading({ view, words, mekTests }: { view: "las" | "elf"
         <Player
           run={run} tasks={tasks} exam={exam} set={setRun} answer={answer} finish={finish} leave={leave} onward={following && (() => { start(following.id, following.tasks); history.replaceState(history.state, "", `#${view}/${following.id}`); })}
           note="Tryck på en siffra ovanför texten för att läsa förklaringen igen."
-          result={exam ? <PassScore asked={PARTS.map(({ id }) => tasks.some((task) => task.part === id))} late={secondsOf(run, run.finishedAt ?? 0) >= passLimit(run)} right={rightByPart(tasks, run)} seconds={secondsOf(run, run.finishedAt ?? 0)} answered={PARTS.map(({ id }) => tasks.some((task, i) => task.part === id && run.picks[i] !== null))} missed={tasks.filter((task, i) => task.word && run.picks[i] !== null && run.picks[i] !== task.answer).length} /> : (
+          result={exam ? <PassScore parts={PARTS} norm={VERBAL} practice={PRACTICE} run={run} tasks={tasks} /> : (
             <Glosses texts={[...new Set(tasks.map((task) => task.reading!.text))]} words={words} />
           )}
         />
@@ -162,9 +141,7 @@ export default function Reading({ view, words, mekTests }: { view: "las" | "elf"
         {done && <div className="go"><button type="button" className="quiet" onClick={() => { setLook(true); toTop(); }}>Se svaren från provpass {run!.name} igen</button></div>}
         <div className="setup">
           <Choice name="Delar">
-            <div className="chips" role="group" aria-label="Delar">
-              {PARTS.map(({ id, name }) => <button key={id} type="button" aria-pressed={chosen.includes(id)} disabled={chosen.length === 1 && chosen[0] === id} onClick={() => setChosen(chosen.includes(id) ? chosen.filter((other) => other !== id) : [...chosen, id])}>{name}</button>)}
-            </div>
+            <Chips label="Delar" options={PARTS} chosen={chosen} set={setChosen} />
           </Choice>
           <Choice name="Tid"><TimeChoice off={off} setOff={setOff} /></Choice>
         </div>
@@ -176,7 +153,7 @@ export default function Reading({ view, words, mekTests }: { view: "las" | "elf"
             const best = Math.max(-1, ...results.filter((result) => result.ids.join() === ids).map((result) => sum(result.right)));
             return (
               <li key={i}>
-                <button type="button" onClick={() => start(i + 1, tasks.filter(({ part }) => chosen.includes(part)), seconds)}>
+                <button type="button" onClick={() => start(i + 1, tasks.filter(({ part }) => (chosen as string[]).includes(part)), seconds)}>
                   <b aria-hidden="true">{i + 1}</b>
                   <strong>Provpass {i + 1}</strong>
                   <span>{best >= 0 ? `Bäst: ${best} av 40` : "Inte gjort"}</span>
@@ -232,7 +209,3 @@ const levelsIn = (tasks: Task[]) =>
     .map(([one, many], i) => [tasks.filter((task) => levelOf(task) === i + 1).length, one, many] as const)
     .flatMap(([count, one, many]) => (count ? `${count} ${count === 1 ? one : many}` : []))
     .join(", ");
-
-const rightByPart = (tasks: Task[], run: Run) =>
-  PARTS.map(({ id }: { id: PartId }) => tasks.filter((task, i) => task.part === id && run.picks[i] === task.answer).length);
-const secondsOf = (run: Run, end: number) => Math.min(passLimit(run), Math.round((end - run.startedAt) / 1000));

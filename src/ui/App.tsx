@@ -1,4 +1,4 @@
-import { lazy, Suspense, useMemo, type ComponentType } from "react";
+import { Suspense, useMemo } from "react";
 import type { Deck } from "../core/memory.ts";
 import type { MekItem } from "../core/types.ts";
 import type { WordResults } from "../core/words.ts";
@@ -18,6 +18,7 @@ import { Home } from "./Home.tsx";
 import { How } from "./How.tsx";
 import { levelOf, MekHub, ReadingHub, WordHub } from "./Hubs.tsx";
 import { Konto } from "./Konto.tsx";
+import { later } from "./later.tsx";
 import { Leaders } from "./Leaders.tsx";
 import { Leave } from "./Leave.tsx";
 import { Loading } from "./Loading.tsx";
@@ -31,7 +32,7 @@ import { Privacy, Terms } from "./Privacy.tsx";
 import { Quant } from "./Quant.tsx";
 import { Remark } from "./Remark.tsx";
 import { useRoute } from "./route.ts";
-import { isRunning, isSavedRun, PASS_KEY, type Run } from "./run.ts";
+import { isRunning, isSavedRun, PASS_KEY, QUANT_PASS_KEY, type Run } from "./run.ts";
 import type { Session } from "./session.ts";
 import { Stats } from "./Stats.tsx";
 import { emptyProgress, firstTries, isDeck, load, MEMORY_KEY, recordAnswer, useProgress, WORD_RESULTS_KEY } from "./store.ts";
@@ -44,19 +45,20 @@ import { useHistory } from "./Weekly.tsx";
 import { WordList } from "./WordList.tsx";
 import { repeatWordsFrom, WithWords } from "./words.tsx";
 
-/** A page that is fetched when it is opened. A new version of the site may have replaced the file while the page was open. */
-const later = <Props extends object>(fetched: () => Promise<{ default: ComponentType<Props> }>) =>
-  lazy(() => fetched().catch(() => ({ default: (_: Props) => <p className="page">Sidan kunde inte öppnas. Ladda om och försök igen.</p> })));
 const English = later(() => import("./English.tsx"));
 const Reading = later(() => import("./Reading.tsx"));
 const Provpass = later(() => import("./Provpass.tsx"));
 const Misses = later(() => import("./Misses.tsx"));
+const QuantRound = later(() => import("./QuantRound.tsx"));
+const QuantPass = later(() => import("./QuantPass.tsx"));
 const Quick = later(() => import("./Quick.tsx"));
 
 /** A shortcut on the start page for someone who has been here before. */
 function resume(exam: Session | null, practice: Session | null) {
   const whole = load<Run | null>(PASS_KEY, null, isSavedRun);
   if (isRunning(whole)) return { href: "#helprov", text: `Fortsätt helt provpass ${whole.name}` };
+  const quant = load<Run | null>(QUANT_PASS_KEY, null, isSavedRun);
+  if (isRunning(quant)) return { href: "#kvantpass", text: `Fortsätt kvantitativt provpass ${quant.name}` };
   return unfinishedExam(exam) ?? (runningDuel() ? { href: "#tavla", text: "Fortsätt tävlingen" } : unfinished(practice));
 }
 
@@ -85,6 +87,8 @@ export function App() {
         {view === "start" && <Home bank={BANK} progress={progress} resume={resume(exam, practice)} theme={theme} />}
         {view === "verbal" && <Verbal progress={progress} />}
         {view === "kvant" && <Quant />}
+        {view === "rakna" && <QuantRound />}
+        {view === "kvantpass" && <QuantPass />}
         {view === "provpass" && <Provpass />}
         {(view === "las" || view === "elf" || view === "helprov") && <WithWords>{(words) => <Reading key={view} view={view} words={words} mekTests={EXAMS} />}</WithWords>}
         {view === "fem" && <WithWords>{(words) => <Quick words={words} items={items} answers={progress.answers} />}</WithWords>}

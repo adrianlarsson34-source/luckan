@@ -49,6 +49,17 @@ export const QUANT_PARTS: readonly (Entry & { id: string })[] = [
   { id: "dtk", href: "#kvant/dtk", title: "DTK", text: "Diagram, tabeller och kartor" },
 ];
 
+export const QUANT_GROUPS: readonly Group[] = [
+  { title: "Fyra delprov", href: "#kvant", entries: QUANT_PARTS },
+  {
+    title: "Allt på en gång", href: "#kvantpass",
+    entries: [
+      { href: "#kvantpass", title: "Helt provpass", text: "40 uppgifter på 55 minuter." },
+      { href: "#provpass", title: "Gamla högskoleprov", text: "Riktiga prov med svarshäfte, klocka och poäng." },
+    ],
+  },
+];
+
 /** A word in the menu that opens a panel with what is under it, for a mouse and for the keyboard. On a phone it is an ordinary link. */
 export function Drop({ href, name, short, current, groups }: { href: string; name: string; short: string; current: "page" | "true" | undefined; groups: readonly Group[] }) {
   const [open, setOpen] = useState(false);

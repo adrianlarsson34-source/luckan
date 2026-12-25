@@ -1,14 +1,16 @@
 import { useMemo, useState } from "react";
 import { pickMissed } from "../core/misses.ts";
-import { mekTask, PARTS, readingTasks, wordTask, type PartId, type ReadingText, type Task } from "../core/reading.ts";
+import { ALL_PARTS, mekTask, readingTasks, wordTask, type ReadingText, type Task } from "../core/reading.ts";
 import type { MekItem } from "../core/types.ts";
 import type { Word, WordResults } from "../core/words.ts";
 import rawTexts from "../data/reading.json";
+import { plain } from "../core/math.ts";
 import { Choose } from "./Choose.tsx";
 import { toTop } from "./motion.ts";
 import { Player, useAnswer } from "./Player.tsx";
+import { QUANT_TASKS } from "./quantTasks.ts";
 import { Doors } from "./Menu.tsx";
-import { isSavedRun, MISSED_KEY, newRun, READING_RESULTS_KEY, type Run } from "./run.ts";
+import { isSavedRun, MISSED_KEY, newRun, QUANT_RESULTS_KEY, READING_RESULTS_KEY, type Run } from "./run.ts";
 import { Choice, COUNT } from "./Setup.tsx";
 import { isWordResults, useStored, WORD_RESULTS_KEY, type Progress } from "./store.ts";
 
@@ -19,25 +21,30 @@ const ALL = "alla";
 const ROWS = 20;
 
 /** What a question is called in the list. */
-function nameOf({ word, mek, reading }: Task): { head: string; text?: string } {
+function nameOf({ word, mek, reading, quant }: Task): { head: string; text?: string } {
   if (word) return { head: word.word };
   if (mek) return { head: mek.text.replace(/_{2,}/g, "…") };
+  if (quant) {
+    const { text, ask, one, two } = quant.item;
+    return { head: plain([text, ask ?? `${one} eller ${two}?`].filter(Boolean).join(" ")), ...(quant.source && { text: quant.source.title }) };
+  }
   const { text, number } = reading!;
   return { head: text.questions[number - 1]!.question || `Lucka ${number}`, text: text.title };
 }
 
-/** Every question that was wrong the last time, from all four parts, and rounds made of them. */
+/** Every question that was wrong the last time, from all parts, and rounds made of them. */
 export default function Misses({ words, items, answers, playing }: { words: Word[]; items: MekItem[]; answers: Progress["answers"]; /** Whether a round is open, and not the list. */ playing: boolean }) {
   const [wordResults] = useStored<WordResults>(WORD_RESULTS_KEY, {}, isWordResults);
   const [reading] = useStored<WordResults>(READING_RESULTS_KEY, {}, isWordResults);
+  const [quant] = useStored<WordResults>(QUANT_RESULTS_KEY, {}, isWordResults);
   const answer = useAnswer();
-  const byId = useMemo(() => new Map([...words.map(wordTask), ...items.map(mekTask), ...READING_TASKS].map((task) => [task.id, task])), [words, items]);
+  const byId = useMemo(() => new Map([...words.map(wordTask), ...items.map(mekTask), ...READING_TASKS, ...QUANT_TASKS].map((task) => [task.id, task])), [words, items]);
   /** The questions may have changed since the round was saved. */
   const usable = (run: Run | null) => isSavedRun(run) && (run?.ids.every((id, i) => byId.get(id)?.options.length === run.orders[i]!.length) ?? true);
   const [run, setRun] = useStored<Run | null>(MISSED_KEY, null, usable);
-  const missed = useMemo(() => [...byId.values()].filter(({ id, word, mek }) =>
-    (word ? wordResults[word.word] : mek ? answers[mek.id] : reading[id])?.last === false), [byId, wordResults, answers, reading]);
-  const [part, setPart] = useState<PartId | typeof ALL>(ALL);
+  const missed = useMemo(() => [...byId.values()].filter(({ id, word, mek, quant: math }) =>
+    (word ? wordResults[word.word] : mek ? answers[mek.id] : math ? quant[id] : reading[id])?.last === false), [byId, wordResults, answers, reading, quant]);
+  const [part, setPart] = useState<Task["part"] | typeof ALL>(ALL);
   const [count, setCount] = useState(COUNT);
 
   const start = (tasks: Task[]) => {
@@ -62,7 +69,7 @@ export default function Misses({ words, items, answers, playing }: { words: Word
     );
   }
 
-  const parts = PARTS.map(({ id, name }) => ({ id, name, tasks: missed.filter((task) => task.part === id) })).filter(({ tasks }) => tasks.length);
+  const parts = ALL_PARTS.map(({ id, name }) => ({ id, name, tasks: missed.filter((task) => task.part === id) })).filter(({ tasks }) => tasks.length);
   // The last question of a part may just have been answered right.
   const chosen = parts.some(({ id }) => id === part) ? part : ALL;
   const fitting = chosen === ALL ? missed : missed.filter((task) => task.part === chosen);

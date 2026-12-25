@@ -1,16 +1,19 @@
 import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { Rating, review, type Deck } from "../core/memory.ts";
 import { Finale } from "./Finale.tsx";
+import { SourcePage } from "./Figure.tsx";
 import { Leave } from "./Leave.tsx";
 import { countAnswers } from "./days.ts";
-import { aroundGap, PARTS, PER_PART, type Task } from "../core/reading.ts";
+import { aroundGap, ALL_PARTS, partOf, sheetOf, type Task } from "../core/reading.ts";
 import { withResult, WORD_LETTERS, type WordResults } from "../core/words.ts";
 import { Confirm } from "./Confirm.tsx";
 import { Example } from "./Example.tsx";
+import { Maths } from "./Math.tsx";
 import { Offer } from "./Offer.tsx";
 import { bringUp, glideTo, isOnward, slotOf, useKeys } from "./motion.ts";
 import { MARKS, Question } from "./Question.tsx";
-import { passLimit, READING_RESULTS_KEY, sum, type Run } from "./run.ts";
+import { Given, Solution } from "./QuantTask.tsx";
+import { passLimit, QUANT_RESULTS_KEY, READING_RESULTS_KEY, sum, type Run } from "./run.ts";
 import { play } from "./sound.ts";
 import { isDeck, isWordResults, MEMORY_KEY, recordAnswer, useStored, WORD_RESULTS_KEY, useProgress } from "./store.ts";
 import { Also, Synonyms } from "./Synonyms.tsx";
@@ -21,10 +24,10 @@ import { repeatWordsFrom } from "./words.tsx";
 const GAPS = /(\[\d\][.,;:!?)”’]*)/;
 
 const LEVEL_NAMES = ["Lätt", "Medel", "Svår"];
-export const levelOf = ({ reading }: Task) => reading!.text.questions[reading!.number - 1]!.level;
+export const levelOf = ({ reading, quant }: Task) => quant?.item.level ?? reading!.text.questions[reading!.number - 1]!.level;
 
 /** The time the exam gives for as many questions of the same kind. */
-export const minutesFor = (tasks: Task[]) => Math.max(1, Math.round(sum(tasks.map((task) => PARTS.find(({ id }) => id === task.part)!.minutes)) / PER_PART));
+export const minutesFor = (tasks: Task[]) => Math.max(1, Math.round(sum(tasks.map((task) => partOf(task).minutes / partOf(task).count))));
 
 /** The text, with the deciding place marked once the question is answered. */
 function Text({ task, tasks, picks, revealed, known, title }: { task: Task; tasks: Task[]; picks: Run["picks"]; revealed: boolean; /** Whether the answer to a question has been shown. */ known(at: number): boolean; title: boolean }) {
@@ -70,6 +73,7 @@ function Near({ text, gap, word, right }: { text: string; gap: number; word: str
 
 function Options({ task, order, chosen, revealed, pick }: { task: Task; order: number[]; chosen: number | null; revealed: boolean; pick(option: number): void }) {
   const question = task.reading && task.reading.text.questions[task.reading.number - 1]!;
+  const note = (option: number) => (question ? (option === task.answer ? question.why : question.wrong[option]) : task.quant?.item.wrong?.[option]);
   return (
     <ol className={task.part === "ord" ? "options five" : "options one"}>
       {order.map((option, slot) => {
@@ -78,9 +82,9 @@ function Options({ task, order, chosen, revealed, pick }: { task: Task; order: n
         return (
           <li key={option}>
             <button type="button" className={`option${state}`} disabled={revealed} aria-pressed={option === chosen} onClick={() => pick(option)}>
-              <b>{WORD_LETTERS[slot]}</b><span lang={task.part === "elf" ? "en" : undefined}>{task.options[option]}</span>
+              <b>{WORD_LETTERS[slot]}</b><span lang={task.part === "elf" ? "en" : undefined}>{task.quant ? <Maths>{task.options[option]!}</Maths> : task.options[option]}</span>
             </button>
-            {revealed && question && <p className="why">{right ? question.why : question.wrong[option]}</p>}
+            {revealed && note(option) && <p className="why"><Maths>{note(option)!}</Maths></p>}
           </li>
         );
       })}
@@ -102,6 +106,23 @@ function Body({ task, tasks, run, revealed, known, title, pick }: { task: Task; 
         {revealed && <p className="verdict"><Also of={also} /><Synonyms of={synonyms} />{exam && <span className="from">Kom på provet {exam}</span>}{example && <Example text={example} />}</p>}
         {status}
       </>
+    );
+  }
+  if (task.quant) {
+    const { item, source } = task.quant;
+    const options = <Options task={task} order={order} chosen={chosen} revealed={revealed} pick={pick} />;
+    if (!source) return <><div className="reckon"><Given item={item} />{options}{revealed && <Solution item={item} answer={task.answer} />}</div>{status}</>;
+    return (
+      <div className="read">
+        <SourcePage source={source} />
+        <div className="ask">
+          <h3><Maths>{item.ask!}</Maths></h3>
+          {options}
+          {revealed && <Solution item={item} answer={task.answer} />}
+          <button type="button" className="plain" onClick={() => glideTo(document.querySelector(".read .source-page"))}>Till början av uppslaget</button>
+          {status}
+        </div>
+      </div>
     );
   }
   const { text, number } = task.reading!;
@@ -168,14 +189,17 @@ export function Player({ run, tasks, exam, set, answer, finish, leave, onward, n
   const toQuestion = () => glideTo(page.current!.querySelector(".ask"));
   const outcome = useRef<HTMLDivElement>(null);
   const showOutcome = () => glideTo(outcome.current);
-  const parts = PARTS.filter(({ id }) => tasks.some(({ part }) => part === id));
+  const parts = ALL_PARTS.filter(({ id }) => tasks.some(({ part }) => part === id));
   const right = (at: number) => run.picks[at] === tasks[at]!.answer;
 
   const pick = (option: number) => {
     if (revealed) return;
     play(exam ? "flip" : option === task.answer ? "right" : "wrong");
     set({ ...run, picks: run.picks.with(i, option) });
-    if (!exam) answer(task, option);
+    if (exam) return;
+    answer(task, option);
+    // On a phone the solution ends up below what is seen, so the page moves just enough to show it.
+    if (task.quant) requestAnimationFrame(() => glideTo(document.querySelector(".solution"), "nearest"));
   };
 
   useEffect(() => {
@@ -185,8 +209,8 @@ export function Player({ run, tasks, exam, set, answer, finish, leave, onward, n
     if (before === task || handed.current !== done) return void (handed.current = done);
     const element = page.current!;
     element.focus({ preventScroll: true });
-    // The next question to the same text starts at the question, so that the visitor need not pass the text again.
-    const same = before.reading && before.reading.text === task.reading?.text;
+    // The next question to the same text or diagram starts at the question, so that the visitor need not pass the text again.
+    const same = sheetOf(before) && sheetOf(before) === sheetOf(task);
     bringUp(same ? element.querySelector(".ask")! : element);
   }, [task, done]);
 
@@ -203,7 +227,7 @@ export function Player({ run, tasks, exam, set, answer, finish, leave, onward, n
   });
 
   const handIn = { needed: open > 0, question: `${open} ${open === 1 ? "uppgift" : "uppgifter"} saknar svar.`, sure: "Lämna in ändå", onConfirm: finish };
-  const part = PARTS.find(({ id }) => id === task.part)!;
+  const part = partOf(task);
   return (
     <div className="desk solo pass">
       {!exam ? <Leave to={`#${home ?? tasks[0]!.part}`} /> : !done && <Leave><Confirm className="leave" label="Avsluta" sure="Avsluta utan resultat?" onConfirm={leave} /></Leave>}
@@ -235,11 +259,11 @@ export function Player({ run, tasks, exam, set, answer, finish, leave, onward, n
           })}
         </div>
       </div>
-      <article className="paper" key={task.reading?.text.id ?? task.id} ref={page} tabIndex={-1} aria-label={`Uppgift ${i + 1}`}>
+      <article className="paper" key={sheetOf(task)?.id ?? task.id} ref={page} tabIndex={-1} aria-label={`Uppgift ${i + 1}`}>
         <header>
           <h2 className={exam ? undefined : "sr"}>{exam ? `Uppgift ${i + 1}` : `Fråga ${i + 1} av ${tasks.length}`}</h2>
           {!exam && <Stopwatch round={`${run.name} ${run.startedAt}`} minutes={minutesFor(tasks)} done={!open} />}
-          <span>{exam && !done ? `${part.name}: ungefär ${part.minutes} min` : task.mek?.topic ?? (task.reading ? `${task.reading.text.topic} · ${LEVEL_NAMES[levelOf(task) - 1]}` : part.name)}</span>
+          <span>{exam && !done ? `${part.name}: ungefär ${part.minutes} min` : task.mek?.topic ?? (task.reading ? `${task.reading.text.topic} · ${LEVEL_NAMES[levelOf(task) - 1]}` : task.quant ? `${task.quant.item.topic} · ${LEVEL_NAMES[levelOf(task) - 1]}` : part.name)}</span>
         </header>
         <Body key={task.id} task={task} tasks={tasks} run={run} revealed={revealed} known={(at) => done || (!exam && run.picks[at] !== null)} title={exam || tasks.some(({ reading }) => reading?.text !== task.reading?.text)} pick={pick} />
         <footer>
@@ -282,6 +306,7 @@ export function Player({ run, tasks, exam, set, answer, finish, leave, onward, n
 export function useAnswer() {
   const [, setReading] = useStored<WordResults>(READING_RESULTS_KEY, {}, isWordResults);
   const [, setWords] = useStored<WordResults>(WORD_RESULTS_KEY, {}, isWordResults);
+  const [, setQuant] = useStored<WordResults>(QUANT_RESULTS_KEY, {}, isWordResults);
   const [, setDeck] = useStored<Deck>(MEMORY_KEY, {}, isDeck);
   const [, setProgress] = useProgress();
   return (task: Task, option: number) => {
@@ -294,6 +319,6 @@ export function useAnswer() {
       setWords((before) => withResult(before, task.word!.word, right));
       // A missed word goes straight into the repetition.
       if (!right) setDeck((before) => review(before, task.word!.word, Rating.Again, Date.now()));
-    } else setReading((before) => withResult(before, task.id, right));
+    } else (task.quant ? setQuant : setReading)((before) => withResult(before, task.id, right));
   };
 }

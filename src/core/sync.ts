@@ -31,6 +31,8 @@ export const SYNCED = [
   "luckan.lasresultat",
   "luckan.engelska",
   "luckan.provpass",
+  "luckan.kvant",
+  "luckan.kvantpass-resultat",
 ] as const;
 export type SyncedKey = (typeof SYNCED)[number];
 export const isSynced = (key: string): key is SyncedKey => (SYNCED as readonly string[]).includes(key);
@@ -136,6 +138,7 @@ export function merge(key: SyncedKey, ours: unknown, theirs: unknown): unknown {
     case "luckan.ordresults":
     case "luckan.lasresultat":
     case "luckan.engelska":
+    case "luckan.kvant":
       return { ...(theirs as WordResults), ...(ours as WordResults) };
     case "luckan.dagar":
     case "luckan.tid":
@@ -152,6 +155,7 @@ export function merge(key: SyncedKey, ours: unknown, theirs: unknown): unknown {
       return union(ours as Played[], theirs as Played[], (one) => one.key).sort((x, y) => x.at - y.at);
     }
     case "luckan.helprov-resultat":
+    case "luckan.kvantpass-resultat":
       return union(ours as { at: number }[], theirs as { at: number }[], ({ at }) => at).sort((x, y) => x.at - y.at);
     case "luckan.provpass": {
       const results = { ...(theirs as Record<string, { at: number }>) };

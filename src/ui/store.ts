@@ -10,7 +10,7 @@ import { isSynced, merge } from "../core/sync.ts";
 import type { MekItem } from "../core/types.ts";
 import type { WordResults, WordRound } from "../core/words.ts";
 import { isPlayed, isRun, PLAYED_KEY, RUN_KEY } from "./duels.ts";
-import { isPassResults, isSavedRun, MISSED_KEY, PASS_KEY, PASS_RESULTS_KEY, READING_KEY, READING_RESULTS_KEY } from "./run.ts";
+import { isPassResults, isSavedRun, MISSED_KEY, PASS_KEY, PASS_RESULTS_KEY, QUANT_KEY, QUANT_PASS_KEY, QUANT_PASS_RESULTS_KEY, QUANT_RESULTS_KEY, READING_KEY, READING_RESULTS_KEY } from "./run.ts";
 import { isItem, isSession } from "./session.ts";
 
 const PROGRESS_KEY = "luckan.progress";
@@ -140,6 +140,10 @@ export const KNOWN: Record<string, (value: never) => boolean> = {
   [WORD_ROUND_KEY]: isWordRound,
   [PASS_KEY]: isSavedRun,
   [PASS_RESULTS_KEY]: isPassResults,
+  [QUANT_PASS_KEY]: isSavedRun,
+  [QUANT_PASS_RESULTS_KEY]: isPassResults,
+  [QUANT_KEY]: isSavedRun,
+  [QUANT_RESULTS_KEY]: isWordResults,
   [READING_KEY]: isSavedRun,
   [MISSED_KEY]: isSavedRun,
   [READING_RESULTS_KEY]: isWordResults,

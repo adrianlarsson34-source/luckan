@@ -90,7 +90,7 @@ function Top({ agenda, resume, beads }: { agenda: Agenda; resume: { href: string
         <div>
           {fresh ? (
             <>
-              <p className="what">Verbala delen nu. Matten är på väg.</p>
+              <p className="what">Både verbala delen och matten.</p>
               <h1>Öva gratis till högskoleprovet.</h1>
               <p className="lead">Varje kula är ett ord att lära sig. När du kan ordet blir kulan orange.</p>
               <div className="go">

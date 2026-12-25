@@ -1,7 +1,7 @@
 import { DayWordMenu } from "./DailyWord.tsx";
 import { Moon, Speaker, Sun } from "./Icons.tsx";
 import { LEAVE_PLACE } from "./Leave.tsx";
-import { Drop, QUANT_PARTS, VERBAL_PARTS } from "./Menu.tsx";
+import { Drop, QUANT_GROUPS, VERBAL_PARTS } from "./Menu.tsx";
 import { Name } from "./Name.tsx";
 import { CONTACT } from "./share.ts";
 import { useSound } from "./sound.ts";
@@ -23,7 +23,7 @@ export function Header({ view, theme, toggleTheme }: { view: View; theme: Theme;
         <nav className="dock" aria-label="Huvudmeny">
           <a href="#start" aria-current={view === "start" ? "page" : undefined}><i className="bead" aria-hidden="true" />Start</a>
           <Drop href="#verbal" name="Verbalt" short="Verbalt" current={view === "verbal" ? "page" : section?.part || view === "helprov" || view === "fem" ? "true" : undefined} groups={VERBAL_PARTS} />
-          <Drop href="#kvant" name="Kvantitativt" short="Kvant" current={view === "kvant" ? "page" : undefined} groups={[{ title: "Fyra delprov", href: "#kvant", entries: QUANT_PARTS }]} />
+          <Drop href="#kvant" name="Kvantitativt" short="Kvant" current={view === "kvant" ? "page" : view === "rakna" || view === "kvantpass" ? "true" : undefined} groups={QUANT_GROUPS} />
           <a href="#provpass" aria-current={view === "provpass" ? "page" : undefined}><span className="long">Provpass</span><span className="short">Prov</span></a>
           {SECTIONS.filter(({ part }) => !part).map((entry) => (
             <a key={entry.first} href={`#${entry.first}`} aria-current={view === entry.first ? "page" : entry === section ? "true" : undefined}>{entry.name}</a>

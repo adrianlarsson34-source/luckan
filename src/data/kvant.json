@@ -1,0 +1,5268 @@
+{
+ "sources": [
+  {
+   "id": "lan",
+   "title": "Befolkningstäthet i Sveriges län",
+   "note": "Folkmängd, landareal och antal invånare per kvadratkilometer i Sveriges län 2025.",
+   "figures": [
+    {
+     "kind": "table",
+     "head": ["Län", "Inv./km²", "Folkmängd", "Landareal, km²"],
+     "rows": [
+      ["Blekinge", "53", "156 616", "2 943"],
+      ["Dalarna", "10", "286 043", "28 172"],
+      ["Gotland", "19", "60 852", "3 150"],
+      ["Gävleborg", "16", "283 452", "18 208"],
+      ["Halland", "64", "346 090", "5 451"],
+      ["Jämtland", "3", "132 736", "49 205"],
+      ["Jönköping", "35", "369 722", "10 480"],
+      ["Kalmar", "22", "245 477", "11 206"],
+      ["Kronoberg", "24", "203 121", "8 458"],
+      ["Norrbotten", "2", "248 927", "97 973"],
+      ["Skåne", "130", "1 433 083", "11 007"],
+      ["Stockholm", "380", "2 486 251", "6 548"],
+      ["Södermanland", "49", "300 440", "6 097"],
+      ["Uppsala", "50", "410 575", "8 231"],
+      ["Värmland", "16", "283 037", "17 613"],
+      ["Västerbotten", "5", "279 028", "55 013"],
+      ["Västernorrland", "11", "240 640", "21 674"],
+      ["Västmanland", "55", "280 756", "5 141"],
+      ["Västra Götaland", "74", "1 777 803", "23 914"],
+      ["Örebro", "36", "308 357", "8 543"],
+      ["Östergötland", "45", "472 529", "10 603"]
+     ]
+    }
+   ],
+   "credit": "Källa: SCB, Befolkningstäthet i Sverige."
+  },
+  {
+   "id": "ar",
+   "title": "Födda och gifta under ett år",
+   "note": "Antalet födda barn per månad (övre diagrammet) och antalet giftermål per månad (nedre diagrammet) i Sverige 2025. Under hela året ingicks 46 431 äktenskap.",
+   "figures": [
+    {
+     "kind": "bars",
+     "labels": ["jan", "feb", "mar", "apr", "maj", "jun", "jul", "aug", "sep", "okt", "nov", "dec"],
+     "series": [
+      {
+       "name": "Födda barn",
+       "values": [7988, 7590, 8328, 8278, 8978, 8544, 9060, 8662, 7969, 8122, 7035, 6929]
+      }
+     ],
+     "step": 1000,
+     "top": 10000,
+     "label": "Födda barn per månad 2025"
+    },
+    {
+     "kind": "bars",
+     "labels": ["jan", "feb", "mar", "apr", "maj", "jun", "jul", "aug", "sep", "okt", "nov", "dec"],
+     "series": [
+      {
+       "name": "Giftermål",
+       "values": [1976, 2602, 2233, 2657, 5844, 6352, 5715, 7398, 4354, 3107, 2263, 1932]
+      }
+     ],
+     "step": 1000,
+     "top": 8000,
+     "label": "Giftermål per månad 2025"
+    }
+   ],
+   "credit": "Källa: SCB, Födda i Sverige och Gifta i Sverige."
+  },
+  {
+   "id": "varno",
+   "title": "Varnö",
+   "note": "Kartan är påhittad. Den visar vägar, orter och en sjö på en ö. En ruta är 1 km bred och 1 km hög.",
+   "figures": [
+    {
+     "kind": "draw",
+     "size": [375, 315],
+     "label": "Karta över ön Varnö med orterna Norrvik, Kyrkby, Hamnen, Sandby och Fyren, vägar mellan dem och Lillsjön.",
+     "shapes": [
+      {
+       "d": "M51 45 Q135 3 240 33 T351 75 Q375 195 327 285 Q195 321 57 291 Q21 165 51 45Z",
+       "c": "zone1"
+      },
+      {
+       "d": "M15 15 L15 315",
+       "c": "grid"
+      },
+      {
+       "d": "M45 15 L45 315",
+       "c": "grid"
+      },
+      {
+       "d": "M75 15 L75 315",
+       "c": "grid"
+      },
+      {
+       "d": "M105 15 L105 315",
+       "c": "grid"
+      },
+      {
+       "d": "M135 15 L135 315",
+       "c": "grid"
+      },
+      {
+       "d": "M165 15 L165 315",
+       "c": "grid"
+      },
+      {
+       "d": "M195 15 L195 315",
+       "c": "grid"
+      },
+      {
+       "d": "M225 15 L225 315",
+       "c": "grid"
+      },
+      {
+       "d": "M255 15 L255 315",
+       "c": "grid"
+      },
+      {
+       "d": "M285 15 L285 315",
+       "c": "grid"
+      },
+      {
+       "d": "M315 15 L315 315",
+       "c": "grid"
+      },
+      {
+       "d": "M345 15 L345 315",
+       "c": "grid"
+      },
+      {
+       "d": "M375 15 L375 315",
+       "c": "grid"
+      },
+      {
+       "d": "M15 15 L375 15",
+       "c": "grid"
+      },
+      {
+       "d": "M15 45 L375 45",
+       "c": "grid"
+      },
+      {
+       "d": "M15 75 L375 75",
+       "c": "grid"
+      },
+      {
+       "d": "M15 105 L375 105",
+       "c": "grid"
+      },
+      {
+       "d": "M15 135 L375 135",
+       "c": "grid"
+      },
+      {
+       "d": "M15 165 L375 165",
+       "c": "grid"
+      },
+      {
+       "d": "M15 195 L375 195",
+       "c": "grid"
+      },
+      {
+       "d": "M15 225 L375 225",
+       "c": "grid"
+      },
+      {
+       "d": "M15 255 L375 255",
+       "c": "grid"
+      },
+      {
+       "d": "M15 285 L375 285",
+       "c": "grid"
+      },
+      {
+       "d": "M15 315 L375 315",
+       "c": "grid"
+      },
+      {
+       "d": "M195 195 L255 195 L255 135 L225 135Z",
+       "c": "water"
+      },
+      {
+       "d": "M105 45 L105 135 L165 135 L165 255 L285 255",
+       "c": "road"
+      },
+      {
+       "d": "M165 255 L75 255",
+       "c": "road"
+      },
+      {
+       "d": "M165 135 L165 75 L315 75",
+       "c": "road"
+      },
+      {
+       "d": "M315 75 L315 255 L285 255",
+       "c": "road"
+      },
+      {
+       "o": [105, 45, 4],
+       "c": "dot"
+      },
+      {
+       "t": "Norrvik",
+       "x": 112,
+       "y": 39,
+       "c": "place"
+      },
+      {
+       "o": [165, 135, 4],
+       "c": "dot"
+      },
+      {
+       "t": "Kyrkby",
+       "x": 157,
+       "y": 152,
+       "a": "end",
+       "c": "place"
+      },
+      {
+       "o": [285, 255, 4],
+       "c": "dot"
+      },
+      {
+       "t": "Hamnen",
+       "x": 281,
+       "y": 273,
+       "a": "middle",
+       "c": "place"
+      },
+      {
+       "o": [75, 255, 4],
+       "c": "dot"
+      },
+      {
+       "t": "Sandby",
+       "x": 71,
+       "y": 272,
+       "c": "place"
+      },
+      {
+       "o": [315, 75, 4],
+       "c": "dot"
+      },
+      {
+       "t": "Fyren",
+       "x": 309,
+       "y": 67,
+       "a": "end",
+       "c": "place"
+      },
+      {
+       "t": "Lillsjön",
+       "x": 235.5,
+       "y": 175.5,
+       "a": "middle",
+       "c": "small"
+      },
+      {
+       "d": "M357 56 L357 32"
+      },
+      {
+       "d": "M352 39L357 29L362 39Z",
+       "c": "dot"
+      },
+      {
+       "t": "N",
+       "x": 357.0,
+       "y": 25.0,
+       "a": "middle",
+       "c": "small"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "arbetslos",
+   "title": "Arbetslöshet",
+   "note": "Arbetslösheten bland kvinnor och män i Sverige 2001–2025. Procent av arbetskraften.",
+   "figures": [
+    {
+     "kind": "lines",
+     "labels": ["2001", "2002", "2003", "2004", "2005", "2006", "2007", "2008", "2009", "2010", "2011", "2012", "2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"],
+     "series": [
+      {
+       "name": "Kvinnor",
+       "values": [5.8, 5.8, 6.4, 7.4, 7.9, 7.4, 6.6, 6.7, 8.2, 8.7, 7.9, 7.9, 8.0, 7.8, 7.4, 6.7, 6.5, 6.4, 7.1, 8.5, 9.2, 7.9, 7.9, 8.5, 8.8]
+      },
+      {
+       "name": "Män",
+       "values": [6.1, 6.4, 7.0, 7.7, 7.9, 7.0, 5.9, 6.0, 8.7, 8.7, 7.9, 8.3, 8.3, 8.2, 7.6, 7.4, 7.0, 6.5, 6.7, 8.5, 8.6, 7.1, 7.5, 8.3, 8.9]
+      }
+     ],
+     "step": 1,
+     "top": 10,
+     "label": "Arbetslöshet i procent, kvinnor och män",
+     "unit": "%",
+     "every": 4
+    }
+   ],
+   "credit": "Källa: SCB, Arbetslöshet i Sverige."
+  },
+  {
+   "id": "mark",
+   "title": "Skogsmark och jordbruksmark",
+   "note": "De tio län som hade störst andel skogsmark respektive jordbruksmark 2020. Hektar och procent av länets landareal.",
+   "figures": [
+    {
+     "kind": "table",
+     "head": ["Län", "Skogsmark, ha", "Andel, %"],
+     "rows": [
+      ["Gävleborg", "1 613 000", "89"],
+      ["Västernorrland", "1 850 000", "85"],
+      ["Värmland", "1 460 000", "83"],
+      ["Kronoberg", "689 000", "81"],
+      ["Dalarna", "2 228 000", "79"],
+      ["Örebro", "644 000", "75"],
+      ["Västerbotten", "3 946 000", "72"],
+      ["Blekinge", "210 000", "71"],
+      ["Jönköping", "744 000", "71"],
+      ["Jämtland", "3 444 000", "70"],
+      ["Hela landet", "27 873 000", "68"]
+     ],
+     "caption": "Skogsmark",
+     "total": true
+    },
+    {
+     "kind": "table",
+     "head": ["Län", "Jordbruksmark, ha", "Andel, %"],
+     "rows": [
+      ["Skåne", "492 702", "45"],
+      ["Gotland", "111 846", "35"],
+      ["Södermanland", "140 756", "23"],
+      ["Östergötland", "242 112", "23"],
+      ["Halland", "122 613", "22"],
+      ["Västra Götaland", "523 654", "22"],
+      ["Uppsala", "178 034", "22"],
+      ["Västmanland", "106 932", "21"],
+      ["Kalmar", "192 258", "17"],
+      ["Blekinge", "40 956", "14"],
+      ["Hela landet", "3 013 041", "7"]
+     ],
+     "caption": "Jordbruksmark",
+     "total": true
+    }
+   ],
+   "credit": "Källa: SCB, Marken i Sverige."
+  },
+  {
+   "id": "handel",
+   "title": "Sveriges export och import",
+   "note": "Värdet av Sveriges export och import av varor och tjänster 2015–2025. Miljarder kronor.",
+   "figures": [
+    {
+     "kind": "lines",
+     "labels": ["2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"],
+     "series": [
+      {
+       "name": "Export",
+       "values": [1898.0, 1938.6, 2052.3, 2234.3, 2469.0, 2250.0, 2610.5, 3207.6, 3443.4, 3561.1, 3581.4]
+      },
+      {
+       "name": "Import",
+       "values": [1740.0, 1800.6, 1947.9, 2143.5, 2257.9, 2040.4, 2388.3, 3102.9, 3253.6, 3297.1, 3357.9]
+      }
+     ],
+     "step": 500,
+     "top": 4000,
+     "label": "Export och import i miljarder kronor",
+     "every": 2
+    }
+   ],
+   "credit": "Källa: SCB, Sveriges export."
+  },
+  {
+   "id": "leder",
+   "title": "Vandringsleder i Granfjällen",
+   "note": "Kartan är påhittad. Den visar vandringsleder mellan sex platser. Siffran vid varje led är ledens längd i kilometer. Under namnet står höjden över havet i meter.",
+   "figures": [
+    {
+     "kind": "draw",
+     "size": [365, 300],
+     "label": "Karta med sex platser och nio leder. Dalstugan–Björkkojan 6 km. Björkkojan–Toppstugan 7 km. Björkkojan–Sjöstugan 5 km. Toppstugan–Sjöstugan 6 km. Toppstugan–Passet 5 km. Sjöstugan–Passet 4 km. Sjöstugan–Fjällgården 8 km. Passet–Fjällgården 7 km. Dalstugan–Sjöstugan 9 km.",
+     "shapes": [
+      {
+       "d": "M45 255 L105 135",
+       "c": "path"
+      },
+      {
+       "d": "M105 135 L195 45",
+       "c": "path"
+      },
+      {
+       "d": "M105 135 L225 165",
+       "c": "path"
+      },
+      {
+       "d": "M195 45 L225 165",
+       "c": "path"
+      },
+      {
+       "d": "M195 45 L315 105",
+       "c": "path"
+      },
+      {
+       "d": "M225 165 L315 105",
+       "c": "path"
+      },
+      {
+       "d": "M225 165 L315 255",
+       "c": "path"
+      },
+      {
+       "d": "M315 105 L315 255",
+       "c": "path"
+      },
+      {
+       "d": "M45 255 L225 165",
+       "c": "path"
+      },
+      {
+       "t": "6",
+       "x": 66.0,
+       "y": 195.0,
+       "a": "middle",
+       "c": "bolder"
+      },
+      {
+       "t": "7",
+       "x": 140.0,
+       "y": 86.0,
+       "a": "middle",
+       "c": "bolder"
+      },
+      {
+       "t": "5",
+       "x": 165.0,
+       "y": 144.0,
+       "a": "middle",
+       "c": "bolder"
+      },
+      {
+       "t": "6",
+       "x": 201.0,
+       "y": 113.0,
+       "a": "middle",
+       "c": "bolder"
+      },
+      {
+       "t": "5",
+       "x": 259.0,
+       "y": 69.0,
+       "a": "middle",
+       "c": "bolder"
+      },
+      {
+       "t": "4",
+       "x": 265.0,
+       "y": 129.0,
+       "a": "middle",
+       "c": "bolder"
+      },
+      {
+       "t": "8",
+       "x": 261.0,
+       "y": 218.0,
+       "a": "middle",
+       "c": "bolder"
+      },
+      {
+       "t": "7",
+       "x": 325.0,
+       "y": 184.0,
+       "a": "middle",
+       "c": "bolder"
+      },
+      {
+       "t": "9",
+       "x": 139.0,
+       "y": 226.0,
+       "a": "middle",
+       "c": "bolder"
+      },
+      {
+       "o": [45, 255, 4.5],
+       "c": "dot"
+      },
+      {
+       "t": "Dalstugan",
+       "x": 35,
+       "y": 273,
+       "a": "start",
+       "c": "place"
+      },
+      {
+       "t": "420 m",
+       "x": 35,
+       "y": 286,
+       "a": "start",
+       "c": "small"
+      },
+      {
+       "o": [105, 135, 4.5],
+       "c": "dot"
+      },
+      {
+       "t": "Björkkojan",
+       "x": 75,
+       "y": 119,
+       "a": "middle",
+       "c": "place"
+      },
+      {
+       "t": "610 m",
+       "x": 75,
+       "y": 132,
+       "a": "middle",
+       "c": "small"
+      },
+      {
+       "o": [195, 45, 4.5],
+       "c": "dot"
+      },
+      {
+       "t": "Toppstugan",
+       "x": 195,
+       "y": 23,
+       "a": "middle",
+       "c": "place"
+      },
+      {
+       "t": "980 m",
+       "x": 195,
+       "y": 36,
+       "a": "middle",
+       "c": "small"
+      },
+      {
+       "o": [225, 165, 4.5],
+       "c": "dot"
+      },
+      {
+       "t": "Sjöstugan",
+       "x": 215,
+       "y": 196,
+       "a": "middle",
+       "c": "place"
+      },
+      {
+       "t": "540 m",
+       "x": 215,
+       "y": 209,
+       "a": "middle",
+       "c": "small"
+      },
+      {
+       "o": [315, 105, 4.5],
+       "c": "dot"
+      },
+      {
+       "t": "Passet",
+       "x": 315,
+       "y": 79,
+       "a": "middle",
+       "c": "place"
+      },
+      {
+       "t": "760 m",
+       "x": 315,
+       "y": 92,
+       "a": "middle",
+       "c": "small"
+      },
+      {
+       "o": [315, 255, 4.5],
+       "c": "dot"
+      },
+      {
+       "t": "Fjällgården",
+       "x": 315,
+       "y": 273,
+       "a": "middle",
+       "c": "place"
+      },
+      {
+       "t": "460 m",
+       "x": 315,
+       "y": 286,
+       "a": "middle",
+       "c": "small"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "boende",
+   "title": "Så bor hushållen",
+   "note": "Hushållen (vänster) och befolkningen (höger) i Sverige 2025 efter boendeform. Procent. Sammanlagt fanns 5 002 559 hushåll och 10 605 529 personer.",
+   "figures": [
+    {
+     "kind": "pies",
+     "label": "Boendeform, andel av hushållen och av personerna i procent",
+     "labels": ["Småhus", "Flerbostadshus", "Specialbostad", "Övrigt boende", "Uppgift saknas"],
+     "pies": [
+      {
+       "name": "Hushåll",
+       "values": [41.9, 50.5, 3.8, 1.3, 2.5]
+      },
+      {
+       "name": "Personer",
+       "values": [51.0, 43.5, 2.2, 1.1, 2.3]
+      }
+     ]
+    }
+   ],
+   "credit": "Källa: SCB, Boende i Sverige."
+  },
+  {
+   "id": "foraldrar",
+   "title": "Förstagångsföräldrar",
+   "note": "Medelåldern vid första barnets födelse för mödrar och fäder i Sveriges län 2025. År.",
+   "figures": [
+    {
+     "kind": "table",
+     "head": ["Län", "Mödrar", "Fäder"],
+     "rows": [
+      ["Blekinge", "29,20", "30,96"],
+      ["Dalarna", "29,70", "31,84"],
+      ["Gotland", "30,91", "32,62"],
+      ["Gävleborg", "29,61", "31,72"],
+      ["Halland", "29,98", "31,93"],
+      ["Jämtland", "30,67", "32,08"],
+      ["Jönköping", "29,72", "31,68"],
+      ["Kalmar", "29,48", "31,33"],
+      ["Kronoberg", "29,34", "31,66"],
+      ["Norrbotten", "29,30", "31,36"],
+      ["Skåne", "30,57", "32,54"],
+      ["Stockholm", "32,09", "34,06"],
+      ["Södermanland", "29,77", "31,83"],
+      ["Uppsala", "31,01", "32,87"],
+      ["Värmland", "29,64", "31,66"],
+      ["Västerbotten", "30,07", "32,02"],
+      ["Västernorrland", "29,40", "31,63"],
+      ["Västmanland", "29,74", "31,94"],
+      ["Västra Götaland", "30,76", "32,63"],
+      ["Örebro", "29,59", "31,25"],
+      ["Östergötland", "29,97", "31,84"]
+     ]
+    }
+   ],
+   "credit": "Källa: SCB, Föräldrars ålder i Sverige."
+  },
+  {
+   "id": "lon",
+   "title": "Lön och utbildning",
+   "note": "Genomsnittlig månadslön för kvinnor och män i Sverige 2025 efter utbildningsnivå. Kronor.",
+   "figures": [
+    {
+     "kind": "rows",
+     "labels": ["Grundskola, under 9 år", "Grundskola, 9–10 år", "Gymnasium, högst 2 år", "Gymnasium, 3 år", "Eftergymnasial, under 3 år", "Eftergymnasial, 3 år eller mer", "Forskarutbildning"],
+     "series": [
+      {
+       "name": "Kvinnor",
+       "values": [28700, 31900, 34600, 34800, 39400, 47600, 62600]
+      },
+      {
+       "name": "Män",
+       "values": [32400, 36600, 39900, 40100, 46700, 56400, 68100]
+      }
+     ],
+     "step": 10000,
+     "top": 70000,
+     "label": "Medellön efter utbildning, kvinnor och män"
+    }
+   ],
+   "credit": "Källa: SCB, Medellöner i Sverige."
+  },
+  {
+   "id": "sparvagn",
+   "title": "Spårvagnar i Åstad",
+   "note": "Kartan är påhittad. Den visar tre spårvagnslinjer och deras hållplatser. En ruta är 200 m bred och 200 m hög. Vagnarna kör i båda riktningarna.",
+   "figures": [
+    {
+     "kind": "draw",
+     "size": [330, 275],
+     "label": "Karta över tre spårvagnslinjer. Linje 1: Slottet, Parken, Teatern, Torget, Badhuset, Stationen, Sjukhuset. Linje 2: Arenan, Museet, Biblioteket, Stationen, Skolan, Kyrkan, Bron. Linje 3: Kvarnen, Torget, Bron, Hamnen.",
+     "shapes": [
+      {
+       "d": "M15 15 L15 255",
+       "c": "grid"
+      },
+      {
+       "d": "M45 15 L45 255",
+       "c": "grid"
+      },
+      {
+       "d": "M75 15 L75 255",
+       "c": "grid"
+      },
+      {
+       "d": "M105 15 L105 255",
+       "c": "grid"
+      },
+      {
+       "d": "M135 15 L135 255",
+       "c": "grid"
+      },
+      {
+       "d": "M165 15 L165 255",
+       "c": "grid"
+      },
+      {
+       "d": "M195 15 L195 255",
+       "c": "grid"
+      },
+      {
+       "d": "M225 15 L225 255",
+       "c": "grid"
+      },
+      {
+       "d": "M255 15 L255 255",
+       "c": "grid"
+      },
+      {
+       "d": "M285 15 L285 255",
+       "c": "grid"
+      },
+      {
+       "d": "M315 15 L315 255",
+       "c": "grid"
+      },
+      {
+       "d": "M15 15 L315 15",
+       "c": "grid"
+      },
+      {
+       "d": "M15 45 L315 45",
+       "c": "grid"
+      },
+      {
+       "d": "M15 75 L315 75",
+       "c": "grid"
+      },
+      {
+       "d": "M15 105 L315 105",
+       "c": "grid"
+      },
+      {
+       "d": "M15 135 L315 135",
+       "c": "grid"
+      },
+      {
+       "d": "M15 165 L315 165",
+       "c": "grid"
+      },
+      {
+       "d": "M15 195 L315 195",
+       "c": "grid"
+      },
+      {
+       "d": "M15 225 L315 225",
+       "c": "grid"
+      },
+      {
+       "d": "M15 255 L315 255",
+       "c": "grid"
+      },
+      {
+       "d": "M45 45 L105 45 L105 105 L105 165 L165 165 L225 165 L285 165",
+       "c": "s1"
+      },
+      {
+       "d": "M285 45 L225 45 L225 105 L225 165 L225 225 L165 225 L105 225",
+       "c": "s2"
+      },
+      {
+       "d": "M45 165 L105 165 L105 225 L45 225",
+       "c": "s3"
+      },
+      {
+       "o": [45, 45, 4.5],
+       "c": "stop"
+      },
+      {
+       "t": "Slottet",
+       "x": 41,
+       "y": 35,
+       "a": "start",
+       "c": "place"
+      },
+      {
+       "o": [105, 45, 4.5],
+       "c": "stop"
+      },
+      {
+       "t": "Parken",
+       "x": 101,
+       "y": 35,
+       "a": "start",
+       "c": "place"
+      },
+      {
+       "o": [105, 105, 4.5],
+       "c": "stop"
+      },
+      {
+       "t": "Teatern",
+       "x": 96,
+       "y": 109,
+       "a": "end",
+       "c": "place"
+      },
+      {
+       "o": [105, 165, 4.5],
+       "c": "stop"
+      },
+      {
+       "t": "Torget",
+       "x": 113,
+       "y": 183,
+       "a": "start",
+       "c": "place"
+      },
+      {
+       "o": [165, 165, 4.5],
+       "c": "stop"
+      },
+      {
+       "t": "Badhuset",
+       "x": 165,
+       "y": 155,
+       "a": "middle",
+       "c": "place"
+      },
+      {
+       "o": [225, 165, 4.5],
+       "c": "stop"
+      },
+      {
+       "t": "Stationen",
+       "x": 233,
+       "y": 183,
+       "a": "start",
+       "c": "place"
+      },
+      {
+       "o": [285, 165, 4.5],
+       "c": "stop"
+      },
+      {
+       "t": "Sjukhuset",
+       "x": 291,
+       "y": 155,
+       "a": "end",
+       "c": "place"
+      },
+      {
+       "o": [285, 45, 4.5],
+       "c": "stop"
+      },
+      {
+       "t": "Arenan",
+       "x": 291,
+       "y": 35,
+       "a": "end",
+       "c": "place"
+      },
+      {
+       "o": [225, 45, 4.5],
+       "c": "stop"
+      },
+      {
+       "t": "Museet",
+       "x": 231,
+       "y": 35,
+       "a": "end",
+       "c": "place"
+      },
+      {
+       "o": [225, 105, 4.5],
+       "c": "stop"
+      },
+      {
+       "t": "Biblioteket",
+       "x": 234,
+       "y": 109,
+       "a": "start",
+       "c": "place"
+      },
+      {
+       "o": [225, 225, 4.5],
+       "c": "stop"
+      },
+      {
+       "t": "Skolan",
+       "x": 225,
+       "y": 244,
+       "a": "middle",
+       "c": "place"
+      },
+      {
+       "o": [165, 225, 4.5],
+       "c": "stop"
+      },
+      {
+       "t": "Kyrkan",
+       "x": 165,
+       "y": 244,
+       "a": "middle",
+       "c": "place"
+      },
+      {
+       "o": [105, 225, 4.5],
+       "c": "stop"
+      },
+      {
+       "t": "Bron",
+       "x": 105,
+       "y": 244,
+       "a": "middle",
+       "c": "place"
+      },
+      {
+       "o": [45, 165, 4.5],
+       "c": "stop"
+      },
+      {
+       "t": "Kvarnen",
+       "x": 41,
+       "y": 155,
+       "a": "start",
+       "c": "place"
+      },
+      {
+       "o": [45, 225, 4.5],
+       "c": "stop"
+      },
+      {
+       "t": "Hamnen",
+       "x": 45,
+       "y": 244,
+       "a": "middle",
+       "c": "place"
+      },
+      {
+       "o": [72.0, 45, 8],
+       "c": "b1"
+      },
+      {
+       "t": "1",
+       "x": 72.0,
+       "y": 49.5,
+       "a": "middle",
+       "c": "num"
+      },
+      {
+       "o": [258.0, 45, 8],
+       "c": "b2"
+      },
+      {
+       "t": "2",
+       "x": 258.0,
+       "y": 49.5,
+       "a": "middle",
+       "c": "num"
+      },
+      {
+       "o": [72.0, 225, 8],
+       "c": "b3"
+      },
+      {
+       "t": "3",
+       "x": 72.0,
+       "y": 229.5,
+       "a": "middle",
+       "c": "num"
+      },
+      {
+       "d": "M306 254 L306 230"
+      },
+      {
+       "d": "M301 237L306 227L311 237Z",
+       "c": "dot"
+      },
+      {
+       "t": "N",
+       "x": 306.0,
+       "y": 223.0,
+       "a": "middle",
+       "c": "small"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gifta",
+   "title": "Nygifta och nyskilda efter ålder",
+   "note": "Antalet personer i Sverige som gifte sig respektive skilde sig 2025, efter ålder. Sammanlagt gifte sig 86 720 personer.",
+   "figures": [
+    {
+     "kind": "bars",
+     "labels": ["–19", "20–24", "25–29", "30–34", "35–39", "40–44", "45–49", "50–54", "55–59", "60–64", "65–69", "70–74", "75–79", "80–84", "85–"],
+     "series": [
+      {
+       "name": "Gifte sig",
+       "values": [278, 4127, 14755, 22992, 15651, 8322, 5481, 4749, 4039, 3142, 1661, 806, 450, 207, 63]
+      },
+      {
+       "name": "Skilde sig",
+       "values": [14, 361, 1557, 4076, 6327, 6863, 6553, 5710, 3665, 2228, 1355, 799, 494, 197, 70]
+      }
+     ],
+     "step": 5000,
+     "top": 25000,
+     "label": "Antal personer som gifte sig och skilde sig 2025 efter ålder",
+     "axis": "Ålder"
+    }
+   ],
+   "credit": "Källa: SCB, Gifta i Sverige och Skilsmässor i Sverige."
+  },
+  {
+   "id": "yrken",
+   "title": "De vanligaste yrkena bland män",
+   "note": "De tio yrken i Sverige där flest män arbetade. Antal män, antal personer totalt och andelen män i procent.",
+   "figures": [
+    {
+     "kind": "table",
+     "head": ["Yrke", "Män", "Totalt", "Andel män, %"],
+     "rows": [
+      ["Mjukvaru- och systemutvecklare m.fl.", "87 600", "110 700", "79"],
+      ["Lager- och terminalpersonal", "78 200", "104 600", "75"],
+      ["Företagssäljare", "67 500", "93 800", "72"],
+      ["Lastbilsförare m.fl.", "55 100", "61 600", "90"],
+      ["Träarbetare, snickare m.fl.", "52 100", "53 100", "98"],
+      ["Butikssäljare, fackhandel", "44 400", "116 100", "38"],
+      ["Maskinoperatörer, metallarbete", "43 500", "52 200", "83"],
+      ["Installations- och serviceelektriker", "39 900", "41 500", "96"],
+      ["Butikssäljare, dagligvaror", "37 400", "103 600", "36"],
+      ["Restaurang- och köksbiträden m.fl.", "37 300", "89 700", "42"]
+     ]
+    }
+   ],
+   "credit": "Källa: SCB, Yrken i Sverige."
+  },
+  {
+   "id": "utbildning",
+   "title": "Utbildningsnivå",
+   "note": "Antalet personer i Sverige med olika utbildningsnivå 2000–2025. Diagrammet visar fyra av fem nivåer. Gymnasial utbildning på högst två år är inte med.",
+   "figures": [
+    {
+     "kind": "lines",
+     "labels": ["2000", "2001", "2002", "2003", "2004", "2005", "2006", "2007", "2008", "2009", "2010", "2011", "2012", "2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025"],
+     "series": [
+      {
+       "name": "Eftergymnasial, 3 år eller mer",
+       "values": [762600, 802743, 844514, 878633, 921229, 972344, 1011499, 1051282, 1085193, 1116905, 1147264, 1180659, 1210497, 1242680, 1278299, 1314031, 1355731, 1394599, 1442021, 1487106, 1529674, 1573969, 1621543, 1657745, 1695493, 1733819]
+      },
+      {
+       "name": "Gymnasial, 3 år",
+       "values": [703317, 739080, 776187, 800537, 822956, 846350, 870048, 891914, 910172, 930991, 952092, 975045, 996503, 1021741, 1053429, 1088910, 1123794, 1164063, 1192904, 1218912, 1241306, 1258770, 1256281, 1267017, 1276525, 1285882]
+      },
+      {
+       "name": "Eftergymnasial, under 3 år",
+       "values": [653503, 660884, 670692, 682675, 687499, 684495, 687538, 691897, 697551, 705956, 716301, 726029, 733734, 743212, 754102, 766584, 783289, 798560, 811821, 820151, 824979, 828404, 855250, 862812, 873920, 881254]
+      },
+      {
+       "name": "Ingen gymnasial utbildning",
+       "values": [966548, 928002, 896466, 867522, 840176, 812312, 786897, 763994, 740613, 717268, 695097, 671964, 651295, 633808, 622566, 613932, 609983, 602732, 592547, 580290, 568062, 552579, 537903, 523741, 509022, 494038]
+      }
+     ],
+     "step": 200000,
+     "top": 1800000,
+     "label": "Antal personer efter utbildningsnivå",
+     "every": 5
+    }
+   ],
+   "credit": "Källa: SCB, Utbildningsnivån i Sverige."
+  },
+  {
+   "id": "cykelvagar",
+   "title": "Cykelvägar i Mellanbygden",
+   "note": "Kartan är påhittad. Den visar cykelvägar mellan åtta orter. Siffrorna är avstånd i kilometer. De streckade cykelvägarna är planerade men inte byggda.",
+   "figures": [
+    {
+     "kind": "draw",
+     "size": [362, 310],
+     "label": "Karta med åtta orter och cykelvägar. Alby–Broby 3,2 km. Broby–Fors 6,1 km. Alby–Dalen 4,2 km, planerad. Broby–Dalen 3,8 km. Broby–Edet 3,5 km, planerad. Dalen–Edet 3,6 km. Edet–Fors 3,6 km. Edet–Gruvan 4,2 km. Fors–Gruvan 5,0 km, planerad. Alby–Holm 5,0 km. Holm–Dalen 3,6 km, planerad. Holm–Kroken 5,1 km. Dalen–Kroken 3,7 km. Kroken–Gruvan 4,5 km.",
+     "shapes": [
+      {
+       "d": "M45 75 L135 45",
+       "c": "rail"
+      },
+      {
+       "d": "M135 45 L315 45",
+       "c": "rail"
+      },
+      {
+       "d": "M45 75 L135 165",
+       "c": "path"
+      },
+      {
+       "d": "M135 45 L135 165",
+       "c": "rail"
+      },
+      {
+       "d": "M135 45 L225 105",
+       "c": "path"
+      },
+      {
+       "d": "M135 165 L225 105",
+       "c": "rail"
+      },
+      {
+       "d": "M225 105 L315 45",
+       "c": "rail"
+      },
+      {
+       "d": "M225 105 L315 195",
+       "c": "rail"
+      },
+      {
+       "d": "M315 45 L315 195",
+       "c": "path"
+      },
+      {
+       "d": "M45 75 L45 225",
+       "c": "rail"
+      },
+      {
+       "d": "M45 225 L135 165",
+       "c": "path"
+      },
+      {
+       "d": "M45 225 L195 255",
+       "c": "rail"
+      },
+      {
+       "d": "M135 165 L195 255",
+       "c": "rail"
+      },
+      {
+       "d": "M195 255 L315 195",
+       "c": "rail"
+      },
+      {
+       "t": "3,2",
+       "x": 86.0,
+       "y": 54.0,
+       "a": "middle",
+       "c": "bolder"
+      },
+      {
+       "t": "6,1",
+       "x": 225.0,
+       "y": 39.0,
+       "a": "middle",
+       "c": "bolder"
+      },
+      {
+       "t": "4,2",
+       "x": 99.0,
+       "y": 117.0,
+       "a": "middle",
+       "c": "bolder"
+      },
+      {
+       "t": "3,8",
+       "x": 124.0,
+       "y": 109.0,
+       "a": "middle",
+       "c": "bolder"
+      },
+      {
+       "t": "3,5",
+       "x": 186.0,
+       "y": 69.0,
+       "a": "middle",
+       "c": "bolder"
+      },
+      {
+       "t": "3,6",
+       "x": 174.0,
+       "y": 129.0,
+       "a": "middle",
+       "c": "bolder"
+      },
+      {
+       "t": "3,6",
+       "x": 260.0,
+       "y": 72.0,
+       "a": "middle",
+       "c": "bolder"
+      },
+      {
+       "t": "4,2",
+       "x": 260.0,
+       "y": 158.0,
+       "a": "middle",
+       "c": "bolder"
+      },
+      {
+       "t": "5,0",
+       "x": 328.0,
+       "y": 124.0,
+       "a": "middle",
+       "c": "bolder"
+      },
+      {
+       "t": "5,0",
+       "x": 33.0,
+       "y": 154.0,
+       "a": "middle",
+       "c": "bolder"
+      },
+      {
+       "t": "3,6",
+       "x": 84.0,
+       "y": 189.0,
+       "a": "middle",
+       "c": "bolder"
+      },
+      {
+       "t": "5,1",
+       "x": 120.0,
+       "y": 234.0,
+       "a": "middle",
+       "c": "bolder"
+      },
+      {
+       "t": "3,7",
+       "x": 176.0,
+       "y": 207.0,
+       "a": "middle",
+       "c": "bolder"
+      },
+      {
+       "t": "4,5",
+       "x": 261.0,
+       "y": 239.0,
+       "a": "middle",
+       "c": "bolder"
+      },
+      {
+       "o": [45, 75, 4.5],
+       "c": "dot"
+      },
+      {
+       "t": "Alby",
+       "x": 43,
+       "y": 63,
+       "a": "middle",
+       "c": "place"
+      },
+      {
+       "o": [135, 45, 4.5],
+       "c": "dot"
+      },
+      {
+       "t": "Broby",
+       "x": 135,
+       "y": 35,
+       "a": "middle",
+       "c": "place"
+      },
+      {
+       "o": [135, 165, 4.5],
+       "c": "dot"
+      },
+      {
+       "t": "Dalen",
+       "x": 123,
+       "y": 169,
+       "a": "end",
+       "c": "place"
+      },
+      {
+       "o": [225, 105, 4.5],
+       "c": "dot"
+      },
+      {
+       "t": "Edet",
+       "x": 236,
+       "y": 109,
+       "a": "start",
+       "c": "place"
+      },
+      {
+       "o": [315, 45, 4.5],
+       "c": "dot"
+      },
+      {
+       "t": "Fors",
+       "x": 315,
+       "y": 35,
+       "a": "middle",
+       "c": "place"
+      },
+      {
+       "o": [315, 195, 4.5],
+       "c": "dot"
+      },
+      {
+       "t": "Gruvan",
+       "x": 313,
+       "y": 215,
+       "a": "start",
+       "c": "place"
+      },
+      {
+       "o": [45, 225, 4.5],
+       "c": "dot"
+      },
+      {
+       "t": "Holm",
+       "x": 41,
+       "y": 244,
+       "a": "middle",
+       "c": "place"
+      },
+      {
+       "o": [195, 255, 4.5],
+       "c": "dot"
+      },
+      {
+       "t": "Kroken",
+       "x": 195,
+       "y": 274,
+       "a": "middle",
+       "c": "place"
+      },
+      {
+       "d": "M22 298 L50 298",
+       "c": "rail"
+      },
+      {
+       "t": "cykelväg som finns",
+       "x": 56,
+       "y": 302,
+       "a": "start",
+       "c": "small"
+      },
+      {
+       "d": "M195 298 L223 298",
+       "c": "path"
+      },
+      {
+       "t": "planerad cykelväg",
+       "x": 229,
+       "y": 302,
+       "a": "start",
+       "c": "small"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pyramid",
+   "title": "Befolkningspyramid",
+   "note": "Sveriges befolkning 2025 efter ålder och kön. Antal personer.",
+   "figures": [
+    {
+     "kind": "pyramid",
+     "labels": ["0–4", "5–9", "10–14", "15–19", "20–24", "25–29", "30–34", "35–39", "40–44", "45–49", "50–54", "55–59", "60–64", "65–69", "70–74", "75–79", "80–84", "85–89", "90–94", "95–99", "100–"],
+     "series": [
+      {
+       "name": "Kvinnor",
+       "values": [254300, 291037, 302881, 307233, 292992, 295331, 365142, 370261, 325722, 314440, 330114, 328256, 312999, 276697, 258943, 259399, 203242, 113894, 53185, 16442, 2439]
+      },
+      {
+       "name": "Män",
+       "values": [267980, 307604, 321618, 327102, 309831, 322689, 380555, 386391, 341441, 324535, 337356, 334908, 317266, 273462, 246349, 236725, 176531, 83021, 28875, 5785, 551]
+      }
+     ],
+     "step": 100000,
+     "top": 400000,
+     "label": "Befolkningen efter ålder, kvinnor till vänster och män till höger",
+     "minor": 50000,
+     "axis": "Ålder"
+    }
+   ],
+   "credit": "Källa: SCB, Befolkningspyramid för Sverige."
+  },
+  {
+   "id": "alder",
+   "title": "Boende i olika åldrar",
+   "note": "Så bodde befolkningen i olika åldersgrupper i Sverige 2025. Procent av personerna i varje åldersgrupp. Övrigt boende och okänt boende är inte med i tabellen.",
+   "figures": [
+    {
+     "kind": "table",
+     "head": ["Ålder", "Småhus, ägande-rätt", "Småhus, bostads-rätt", "Småhus, hyres-rätt", "Flerbost.hus, bostadsrätt", "Flerbost.hus, hyresrätt", "Special-bostad"],
+     "rows": [
+      ["0–5", "47,7", "3,9", "1,5", "17,2", "25,5", "0,4"],
+      ["6–12", "56,4", "3,3", "1,8", "11,0", "23,8", "0,2"],
+      ["13–19", "58,3", "2,6", "1,8", "10,4", "23,5", "0,6"],
+      ["20–24", "30,6", "1,3", "1,5", "17,5", "35,3", "10,2"],
+      ["25–29", "20,9", "1,4", "1,3", "26,0", "40,7", "5,7"],
+      ["30–39", "36,5", "2,8", "1,5", "22,6", "30,9", "1,6"],
+      ["40–49", "49,6", "2,8", "1,6", "15,9", "25,6", "0,7"],
+      ["50–59", "55,5", "2,2", "1,5", "15,5", "21,8", "0,5"],
+      ["60–69", "53,5", "2,1", "1,5", "17,7", "21,6", "0,8"],
+      ["70–79", "51,0", "2,2", "1,6", "20,4", "20,4", "1,9"],
+      ["80–", "41,0", "2,0", "1,7", "22,8", "20,8", "8,3"]
+     ]
+    }
+   ],
+   "credit": "Källa: SCB, Boende i Sverige."
+  },
+  {
+   "id": "lonalder",
+   "title": "Lön och ålder",
+   "note": "Genomsnittlig månadslön för kvinnor och män i Sverige 2025 efter ålder. Kronor.",
+   "figures": [
+    {
+     "kind": "bars",
+     "labels": ["18–24", "25–34", "35–44", "45–54", "55–64", "65–68"],
+     "series": [
+      {
+       "name": "Kvinnor",
+       "values": [29800, 37200, 41900, 44700, 43200, 41100]
+      },
+      {
+       "name": "Män",
+       "values": [31700, 39900, 46500, 50900, 49500, 44800]
+      }
+     ],
+     "step": 5000,
+     "top": 55000,
+     "label": "Medellön efter ålder, kvinnor och män",
+     "axis": "Ålder"
+    }
+   ],
+   "credit": "Källa: SCB, Medellöner i Sverige."
+  },
+  {
+   "id": "reservat",
+   "title": "Naturreservatet Storkärr",
+   "note": "Kartan är påhittad. Den visar vad marken i ett naturreservat består av. Reservatet är hela rektangeln. En ruta är 100 m bred och 100 m hög.",
+   "figures": [
+    {
+     "kind": "draw",
+     "size": [345, 310],
+     "label": "Karta över ett rektangulärt naturreservat, 900 m långt och 700 m högt, med kärr i nordväst, gammal skog i nordost, äng i sydväst, en tjärn i sydost och betesmark i resten. Tre platser: Entrén, Tornet och Grillplatsen.",
+     "shapes": [
+      {
+       "d": "M45 45 L315 45 L315 255 L45 255Z",
+       "c": "paper"
+      },
+      {
+       "d": "M45 45 L165 45 L165 135 L45 135Z",
+       "c": "zone2"
+      },
+      {
+       "d": "M165 45 L315 45 L315 165 L225 165 L225 135 L165 135Z",
+       "c": "zone1"
+      },
+      {
+       "d": "M45 135 L135 135 L45 255Z",
+       "c": "zone3"
+      },
+      {
+       "d": "M255 195 L285 195 L285 225 L255 225Z",
+       "c": "water"
+      },
+      {
+       "d": "M15 15 L15 285",
+       "c": "grid"
+      },
+      {
+       "d": "M45 15 L45 285",
+       "c": "grid"
+      },
+      {
+       "d": "M75 15 L75 285",
+       "c": "grid"
+      },
+      {
+       "d": "M105 15 L105 285",
+       "c": "grid"
+      },
+      {
+       "d": "M135 15 L135 285",
+       "c": "grid"
+      },
+      {
+       "d": "M165 15 L165 285",
+       "c": "grid"
+      },
+      {
+       "d": "M195 15 L195 285",
+       "c": "grid"
+      },
+      {
+       "d": "M225 15 L225 285",
+       "c": "grid"
+      },
+      {
+       "d": "M255 15 L255 285",
+       "c": "grid"
+      },
+      {
+       "d": "M285 15 L285 285",
+       "c": "grid"
+      },
+      {
+       "d": "M315 15 L315 285",
+       "c": "grid"
+      },
+      {
+       "d": "M345 15 L345 285",
+       "c": "grid"
+      },
+      {
+       "d": "M15 15 L345 15",
+       "c": "grid"
+      },
+      {
+       "d": "M15 45 L345 45",
+       "c": "grid"
+      },
+      {
+       "d": "M15 75 L345 75",
+       "c": "grid"
+      },
+      {
+       "d": "M15 105 L345 105",
+       "c": "grid"
+      },
+      {
+       "d": "M15 135 L345 135",
+       "c": "grid"
+      },
+      {
+       "d": "M15 165 L345 165",
+       "c": "grid"
+      },
+      {
+       "d": "M15 195 L345 195",
+       "c": "grid"
+      },
+      {
+       "d": "M15 225 L345 225",
+       "c": "grid"
+      },
+      {
+       "d": "M15 255 L345 255",
+       "c": "grid"
+      },
+      {
+       "d": "M15 285 L345 285",
+       "c": "grid"
+      },
+      {
+       "d": "M45 45 L315 45 L315 255 L45 255 L45 45",
+       "c": "bold"
+      },
+      {
+       "t": "kärr",
+       "x": 105,
+       "y": 93.6,
+       "a": "middle",
+       "c": "place"
+      },
+      {
+       "t": "gammal skog",
+       "x": 240.0,
+       "y": 93.6,
+       "a": "middle",
+       "c": "place"
+      },
+      {
+       "t": "äng",
+       "x": 73.5,
+       "y": 168.0,
+       "a": "middle",
+       "c": "place"
+      },
+      {
+       "t": "tjärn",
+       "x": 270.0,
+       "y": 213.6,
+       "a": "middle",
+       "c": "small"
+      },
+      {
+       "t": "betesmark",
+       "x": 183.0,
+       "y": 213.6,
+       "a": "middle",
+       "c": "place"
+      },
+      {
+       "o": [135, 255, 4],
+       "c": "dot"
+      },
+      {
+       "t": "Entrén",
+       "x": 135,
+       "y": 273,
+       "a": "middle",
+       "c": "place"
+      },
+      {
+       "o": [285, 135, 4],
+       "c": "dot"
+      },
+      {
+       "t": "Tornet",
+       "x": 281,
+       "y": 127,
+       "a": "middle",
+       "c": "place"
+      },
+      {
+       "o": [195, 165, 4],
+       "c": "dot"
+      },
+      {
+       "t": "Grillplatsen",
+       "x": 195,
+       "y": 182,
+       "a": "middle",
+       "c": "place"
+      },
+      {
+       "d": "M333 59 L333 35"
+      },
+      {
+       "d": "M328 42L333 32L338 42Z",
+       "c": "dot"
+      },
+      {
+       "t": "N",
+       "x": 333.0,
+       "y": 28,
+       "a": "middle",
+       "c": "small"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "flytt",
+   "title": "Flyttar inom Sverige",
+   "note": "Antalet flyttar inom Sverige 2025 efter ålder (diagrammet) och efter typ av flytt (tabellen).",
+   "figures": [
+    {
+     "kind": "bars",
+     "labels": ["0–4", "5–9", "10–14", "15–19", "20–24", "25–29", "30–34", "35–39", "40–44", "45–49", "50–54", "55–59", "60–64", "65–69", "70–74", "75–79", "80–84", "85–89", "90–94", "95–99", "100–"],
+     "series": [
+      {
+       "name": "Flyttar",
+       "values": [94441, 71646, 62079, 89342, 243838, 208374, 176232, 125967, 83941, 64337, 57830, 49488, 39569, 30237, 23337, 22280, 17980, 12333, 7410, 2442, 336]
+      }
+     ],
+     "step": 50000,
+     "top": 250000,
+     "label": "Flyttar efter ålder 2025",
+     "axis": "Ålder"
+    },
+    {
+     "kind": "table",
+     "head": ["Typ av flytt", "Antal"],
+     "rows": [
+      ["Inom fastigheten", "58 567"],
+      ["Mellan fastigheter i samma distrikt", "452 056"],
+      ["Mellan distrikt i samma kommun", "443 821"],
+      ["Mellan kommuner i samma län", "297 228"],
+      ["Till ett annat län", "231 762"],
+      ["Totalt", "1 483 434"]
+     ],
+     "total": true
+    }
+   ],
+   "credit": "Källa: SCB, Flyttar inom Sverige."
+  }
+ ],
+ "tasks": [
+  {
+   "id": "xyz1-01",
+   "part": "xyz",
+   "set": 1,
+   "level": 1,
+   "topic": "Algebra",
+   "answer": 0,
+   "ask": "Vilket svarsalternativ motsvarar uttrycket $4(2x-3)-3(x-5)$?",
+   "options": ["$5x+3$", "$5x+2$", "$5x-27$", "$11x+3$"],
+   "why": ["Multiplicera in i båda parenteserna: $4(2x-3)=8x-12$ och $-3(x-5)=-3x+15$.", "Lägg ihop: $8x-3x-12+15=5x+3$."],
+   "tip": "Testa med $x=0$: uttrycket blir $4·(-3)-3·(-5)=-12+15=3$. Då faller två av förslagen direkt.",
+   "wrong": {
+    "2": "Så blir det om $-3·(-5)$ räknas som $-15$. Minus gånger minus är plus.",
+    "1": "Här har 4 och 3 bara multiplicerats med det första i varje parentes.",
+    "3": "Här har $3x$ lagts till i stället för att dras ifrån."
+   }
+  },
+  {
+   "id": "xyz1-02",
+   "part": "xyz",
+   "set": 1,
+   "level": 1,
+   "topic": "Geometri",
+   "answer": 1,
+   "ask": "Hur stor är vinkeln B i triangeln ABC?",
+   "options": ["65°", "67°", "73°", "83°"],
+   "why": ["Vinkeln C inuti triangeln och 115° ligger på en rät linje, så C är $180°-115°=65°$.", "Vinkelsumman i en triangel är 180°, så B är $180°-48°-65°=67°$."],
+   "tip": "En yttervinkel är lika stor som summan av de två vinklar i triangeln som den inte ligger intill. Alltså är B $=115°-48°=67°$.",
+   "figure": {
+    "kind": "draw",
+    "size": [270, 150],
+    "label": "Triangeln ABC med vinkeln A 48°. Sidan AC är förlängd förbi C, och vinkeln utanför triangeln vid C är 115°.",
+    "shapes": [
+     {
+      "d": "M20 120 L250 120"
+     },
+     {
+      "d": "M20 120 L134 20 L181 120"
+     },
+     {
+      "d": "M48.0 120.0A28 28 0 0 0 41.1 101.6"
+     },
+     {
+      "d": "M199.0 120.0A18 18 0 0 0 173.4 103.7"
+     },
+     {
+      "t": "48°",
+      "x": 52,
+      "y": 112
+     },
+     {
+      "t": "115°",
+      "x": 202,
+      "y": 106
+     },
+     {
+      "t": "A",
+      "x": 10,
+      "y": 137
+     },
+     {
+      "t": "B",
+      "x": 130,
+      "y": 14
+     },
+     {
+      "t": "C",
+      "x": 174,
+      "y": 137
+     }
+    ]
+   },
+   "wrong": {
+    "0": "Det är vinkeln C inuti triangeln."
+   }
+  },
+  {
+   "id": "xyz1-03",
+   "part": "xyz",
+   "set": 1,
+   "level": 1,
+   "topic": "Procent",
+   "answer": 1,
+   "text": "En jacka kostar 600 kr efter att priset har sänkts med 25 procent.",
+   "ask": "Vad kostade jackan före prissänkningen?",
+   "options": ["750 kr", "800 kr", "900 kr", "1 000 kr"],
+   "why": ["Efter sänkningen är 75 procent av priset kvar, alltså tre fjärdedelar.", "Tre fjärdedelar är 600 kr. En fjärdedel är då 200 kr, och hela priset 800 kr."],
+   "tip": "Pröva förslagen baklänges: 25 procent av 800 är 200, och $800-200=600$.",
+   "wrong": {
+    "0": "Det är 600 kr plus 25 procent. Men sänkningen räknades på det gamla priset, inte på det nya."
+   }
+  },
+  {
+   "id": "xyz1-04",
+   "part": "xyz",
+   "set": 1,
+   "level": 1,
+   "topic": "Sannolikhet",
+   "answer": 3,
+   "text": "En låda innehåller endast fyra röda, sex blå och fem gröna kulor. En kula väljs slumpmässigt.",
+   "ask": "Hur stor är sannolikheten att kulan inte är blå?",
+   "options": ["$\\frac{4}{15}$", "$\\frac{1}{3}$", "$\\frac{2}{5}$", "$\\frac{3}{5}$"],
+   "why": ["Det finns $4+6+5=15$ kulor. Nio av dem är inte blå.", "Sannolikheten är $\\frac{9}{15}=\\frac{3}{5}$."],
+   "wrong": {
+    "0": "Det är sannolikheten att kulan är röd.",
+    "2": "Det är sannolikheten att kulan är blå, alltså motsatsen."
+   }
+  },
+  {
+   "id": "xyz1-05",
+   "part": "xyz",
+   "set": 1,
+   "level": 1,
+   "topic": "Ekvationer",
+   "answer": 3,
+   "text": "$2(x+7)=5(x-2)$",
+   "ask": "Vad är $x$?",
+   "options": ["$\\frac{4}{3}$", "$3$", "$6$", "$8$"],
+   "why": ["Multiplicera in: $2x+14=5x-10$.", "Samla $x$ på ena sidan och talen på den andra: $24=3x$.", "Alltså är $x=8$."],
+   "tip": "Sätt in förslagen. Med $x=8$ blir vänster sida $2·15=30$ och höger sida $5·6=30$.",
+   "wrong": {
+    "0": "Så blir det om talet 10 byter sida utan att byta tecken.",
+    "1": "Så blir det om 2 och 5 bara multipliceras med $x$ och inte med talen i parenteserna."
+   }
+  },
+  {
+   "id": "xyz1-06",
+   "part": "xyz",
+   "set": 1,
+   "level": 2,
+   "topic": "Potenser",
+   "answer": 0,
+   "ask": "Vad är $3,4·10^4-6·10^3$?",
+   "options": ["$2,8·10^4$", "$3,34·10^4$", "$4,0·10^4$", "$2,8·10^7$"],
+   "why": ["Skriv båda talen med samma tiopotens: $6·10^3=0,6·10^4$.", "$3,4·10^4-0,6·10^4=2,8·10^4$."],
+   "tip": "Skriv ut talen: $34 000-6 000=28 000$.",
+   "wrong": {
+    "1": "Då har $6·10^3$ räknats som 600, men det är 6 000."
+   }
+  },
+  {
+   "id": "xyz1-07",
+   "part": "xyz",
+   "set": 1,
+   "level": 2,
+   "topic": "Funktioner",
+   "answer": 1,
+   "ask": "Vilket svarsalternativ är en ekvation för den räta linjen i figuren?",
+   "options": ["$y=-2x+3$", "$y=-\\frac{x}{2}+3$", "$y=\\frac{x}{2}+3$", "$y=3x-\\frac{1}{2}$"],
+   "why": ["Linjen skär y-axeln i 3, så $m=3$.", "Går man fyra steg åt höger sjunker linjen två steg.", "Lutningen är $k=\\frac{-2}{4}=-\\frac{1}{2}$. Ekvationen är $y=-\\frac{x}{2}+3$."],
+   "tip": "Linjen lutar nedåt, så $k$ är negativt. Då återstår bara de två första förslagen.",
+   "figure": {
+    "kind": "draw",
+    "size": [234, 202],
+    "label": "Ett koordinatsystem med en rät linje genom punkterna (0, 3) och (4, 1).",
+    "shapes": [
+     {
+      "d": "M10 192 L10 10",
+      "c": "grid"
+     },
+     {
+      "d": "M36 192 L36 10",
+      "c": "grid"
+     },
+     {
+      "d": "M62 192 L62 10",
+      "c": "grid"
+     },
+     {
+      "d": "M88 192 L88 10",
+      "c": "grid"
+     },
+     {
+      "d": "M114 192 L114 10",
+      "c": "grid"
+     },
+     {
+      "d": "M140 192 L140 10",
+      "c": "grid"
+     },
+     {
+      "d": "M166 192 L166 10",
+      "c": "grid"
+     },
+     {
+      "d": "M192 192 L192 10",
+      "c": "grid"
+     },
+     {
+      "d": "M218 192 L218 10",
+      "c": "grid"
+     },
+     {
+      "d": "M10 192 L218 192",
+      "c": "grid"
+     },
+     {
+      "d": "M10 166 L218 166",
+      "c": "grid"
+     },
+     {
+      "d": "M10 140 L218 140",
+      "c": "grid"
+     },
+     {
+      "d": "M10 114 L218 114",
+      "c": "grid"
+     },
+     {
+      "d": "M10 88 L218 88",
+      "c": "grid"
+     },
+     {
+      "d": "M10 62 L218 62",
+      "c": "grid"
+     },
+     {
+      "d": "M10 36 L218 36",
+      "c": "grid"
+     },
+     {
+      "d": "M10 10 L218 10",
+      "c": "grid"
+     },
+     {
+      "d": "M10 140 L224 140"
+     },
+     {
+      "d": "M62 192 L62 4"
+     },
+     {
+      "t": "x",
+      "x": 220,
+      "y": 133,
+      "c": "it"
+     },
+     {
+      "t": "y",
+      "x": 73,
+      "y": 14,
+      "a": "middle",
+      "c": "it"
+     },
+     {
+      "t": "1",
+      "x": 88,
+      "y": 156,
+      "a": "middle"
+     },
+     {
+      "t": "1",
+      "x": 53,
+      "y": 119,
+      "a": "middle"
+     },
+     {
+      "d": "M10 36 L218 140",
+      "c": "bold"
+     }
+    ]
+   },
+   "wrong": {
+    "0": "Då skulle linjen sjunka två steg för varje steg åt höger.",
+    "2": "Den linjen lutar uppåt.",
+    "3": "Här har $k$ och $m$ bytt plats."
+   }
+  },
+  {
+   "id": "xyz1-08",
+   "part": "xyz",
+   "set": 1,
+   "level": 3,
+   "topic": "Geometri",
+   "answer": 3,
+   "text": "Kvadraten ABCD har sidan 6 cm. Punkten E ligger mitt på sidan BC och punkten F mitt på sidan CD.",
+   "ask": "Hur stor är arean av triangeln AEF?",
+   "options": ["9 cm²", "10,5 cm²", "12 cm²", "13,5 cm²"],
+   "why": ["Räkna ut kvadraten och dra bort de tre trianglarna i hörnen.", "ABE och ADF har arean $\\frac{6·3}{2}=9$ cm² var. CEF har arean $\\frac{3·3}{2}=4,5$ cm².", "$36-9-9-4,5=13,5$, alltså 13,5 cm²."],
+   "tip": "När en triangel ligger snett är det ofta lättare att räkna ut det som finns runt omkring.",
+   "figure": {
+    "kind": "draw",
+    "size": [180, 180],
+    "label": "Kvadraten ABCD. E är mitt på sidan BC och F mitt på sidan CD. Triangeln AEF är skuggad.",
+    "shapes": [
+     {
+      "d": "M25 155 L155 90 L90 25Z",
+      "c": "fill"
+     },
+     {
+      "d": "M25 25 L155 25 L155 155 L25 155 L25 25"
+     },
+     {
+      "d": "M25 155 L155 90 L90 25 L25 155"
+     },
+     {
+      "t": "A",
+      "x": 10,
+      "y": 168
+     },
+     {
+      "t": "B",
+      "x": 160,
+      "y": 168
+     },
+     {
+      "t": "E",
+      "x": 162,
+      "y": 95
+     },
+     {
+      "t": "C",
+      "x": 160,
+      "y": 20
+     },
+     {
+      "t": "F",
+      "x": 86,
+      "y": 17
+     },
+     {
+      "t": "D",
+      "x": 10,
+      "y": 20
+     }
+    ]
+   },
+   "wrong": {
+    "0": "Det är arean av triangeln ABE."
+   }
+  },
+  {
+   "id": "xyz1-09",
+   "part": "xyz",
+   "set": 1,
+   "level": 2,
+   "topic": "Ekvationer",
+   "answer": 2,
+   "text": "$\\frac{2}{x}+\\frac{1}{3}=1$",
+   "ask": "Vad är $x$?",
+   "options": ["$\\frac{2}{3}$", "$\\frac{3}{2}$", "$3$", "$6$"],
+   "why": ["Dra bort $\\frac{1}{3}$ från båda sidor: $\\frac{2}{x}=\\frac{2}{3}$.", "Täljarna är lika, så nämnarna är också lika: $x=3$."],
+   "wrong": {
+    "0": "Det är värdet av $\\frac{2}{x}$, inte av $x$."
+   }
+  },
+  {
+   "id": "xyz1-10",
+   "part": "xyz",
+   "set": 1,
+   "level": 2,
+   "topic": "Funktioner",
+   "answer": 3,
+   "text": "$f(x)=x^2-3x$",
+   "ask": "Vilket värde har $f(-4)$?",
+   "options": ["$-28$", "$-4$", "$4$", "$28$"],
+   "why": ["Sätt in $-4$ överallt där det står $x$: $f(-4)=(-4)^2-3·(-4)$.", "$(-4)^2=16$ och $-3·(-4)=12$. Summan är 28."],
+   "tip": "Sätt alltid negativa tal inom parentes när du sätter in dem.",
+   "wrong": {
+    "0": "Kvadraten av ett negativt tal är positiv: $(-4)^2=16$.",
+    "1": "Här har båda leden fått fel tecken.",
+    "2": "$-3·(-4)$ är $+12$, inte $-12$."
+   }
+  },
+  {
+   "id": "xyz1-11",
+   "part": "xyz",
+   "set": 1,
+   "level": 2,
+   "topic": "Bråk",
+   "answer": 2,
+   "ask": "Vad är $\\frac{\\frac{1}{2}+\\frac{1}{3}}{\\frac{1}{2}-\\frac{1}{3}}$?",
+   "options": ["$\\frac{1}{5}$", "$\\frac{5}{6}$", "$5$", "$6$"],
+   "why": ["Täljaren är $\\frac{3}{6}+\\frac{2}{6}=\\frac{5}{6}$ och nämnaren $\\frac{3}{6}-\\frac{2}{6}=\\frac{1}{6}$.", "Hur många gånger får $\\frac{1}{6}$ plats i $\\frac{5}{6}$? Fem gånger."],
+   "tip": "Förläng med 6 både uppe och nere, så försvinner alla småbråk: $\\frac{3+2}{3-2}=5$.",
+   "wrong": {
+    "0": "Då har täljare och nämnare bytt plats.",
+    "1": "Det är bara täljaren."
+   }
+  },
+  {
+   "id": "xyz1-12",
+   "part": "xyz",
+   "set": 1,
+   "level": 3,
+   "topic": "Rötter",
+   "answer": 1,
+   "ask": "Vad är $(\\sqrt{6}+\\sqrt{6})^2$?",
+   "options": ["$12$", "$24$", "$36$", "$144$"],
+   "why": ["$\\sqrt{6}+\\sqrt{6}=2\\sqrt{6}$.", "$(2\\sqrt{6})^2=2^2·6=24$."],
+   "wrong": {
+    "0": "Så blir det om man kvadrerar varje rot för sig: $6+6$. Men $(a+b)^2$ är inte $a^2+b^2$."
+   }
+  },
+  {
+   "id": "kva1-01",
+   "part": "kva",
+   "set": 1,
+   "level": 1,
+   "topic": "Räkning",
+   "answer": 0,
+   "one": "$-3-(-8)$",
+   "two": "$-8-(-3)$",
+   "why": ["Minus ett negativt tal blir plus.", "Kvantitet I är $-3+8=5$ och Kvantitet II är $-8+3=-5$."]
+  },
+  {
+   "id": "kva1-02",
+   "part": "kva",
+   "set": 1,
+   "level": 1,
+   "topic": "Tal",
+   "answer": 1,
+   "text": "$0<x<1$",
+   "one": "$x^3$",
+   "two": "$x^2$",
+   "why": ["När ett tal mellan 0 och 1 multipliceras med ett tal mellan 0 och 1 blir det mindre.", "$x^3=x^2·x$, så $x^3$ är mindre än $x^2$."],
+   "tip": "Pröva $x=\\frac{1}{2}$: $\\frac{1}{8}$ mot $\\frac{1}{4}$.",
+   "wrong": {
+    "0": "Det gäller för tal större än 1. Mellan 0 och 1 är det tvärtom."
+   }
+  },
+  {
+   "id": "kva1-03",
+   "part": "kva",
+   "set": 1,
+   "level": 1,
+   "topic": "Statistik",
+   "answer": 2,
+   "text": "Sju tal är på varandra följande heltal.",
+   "one": "Medelvärdet av talen",
+   "two": "Medianen av talen",
+   "why": ["Talen ligger jämnt fördelade runt det mittersta talet.", "Då är både medianen och medelvärdet det mittersta talet."],
+   "tip": "Pröva 1, 2, 3, 4, 5, 6, 7: medianen är 4 och medelvärdet $28/7=4$. Vilka sju heltal i rad det än är blir det likadant.",
+   "wrong": {
+    "3": "Vi vet inte vilka talen är, men det behövs inte. Svaret blir detsamma varje gång."
+   }
+  },
+  {
+   "id": "kva1-04",
+   "part": "kva",
+   "set": 1,
+   "level": 1,
+   "topic": "Ekvationer",
+   "answer": 3,
+   "text": "$x^2=49$",
+   "one": "$x$",
+   "two": "$7$",
+   "why": ["Ekvationen har två lösningar: $x=7$ och $x=-7$.", "I det första fallet är kvantiteterna lika, i det andra är II större. Det går alltså inte att avgöra."],
+   "wrong": {
+    "2": "Glöm inte den negativa lösningen: $(-7)^2$ är också 49."
+   }
+  },
+  {
+   "id": "kva1-05",
+   "part": "kva",
+   "set": 1,
+   "level": 2,
+   "topic": "Geometri",
+   "answer": 0,
+   "one": "Arean av en kvadrat med omkretsen 20 cm",
+   "two": "Arean av en rektangel där omkretsen är 20 cm och en sida är 4 cm",
+   "why": ["Kvadraten har sidan $20/4=5$ cm och arean 25 cm².", "Rektangeln har sidorna 4 cm och $10-4=6$ cm, så arean är 24 cm²."],
+   "tip": "Av alla rektanglar med samma omkrets har kvadraten störst area.",
+   "wrong": {
+    "2": "Lika omkrets betyder inte lika area."
+   }
+  },
+  {
+   "id": "kva1-06",
+   "part": "kva",
+   "set": 1,
+   "level": 2,
+   "topic": "Hastighet",
+   "answer": 1,
+   "text": "En bil kör 90 km på 1 timme och 20 minuter.",
+   "one": "Bilens medelhastighet",
+   "two": "70 km/h",
+   "why": ["1 timme och 20 minuter är $\\frac{4}{3}$ timme.", "$90/\\frac{4}{3}=90·\\frac{3}{4}=67,5$ km/h, som är mindre än 70 km/h."],
+   "tip": "På 20 minuter kommer bilen en fjärdedel så långt, 22,5 km. På en timme blir det tre gånger så mycket."
+  },
+  {
+   "id": "kva1-07",
+   "part": "kva",
+   "set": 1,
+   "level": 2,
+   "topic": "Geometri",
+   "answer": 0,
+   "text": "Triangeln ABC är rätvinklig.",
+   "one": "Längden av sidan BC",
+   "two": "7 cm",
+   "why": ["Pythagoras sats: $BC^2=4^2+6^2=16+36=52$.", "$7^2=49$ är mindre än 52. Alltså är BC längre än 7 cm."],
+   "tip": "Du behöver inte dra roten ur 52. Jämför kvadraterna i stället.",
+   "figure": {
+    "kind": "draw",
+    "size": [230, 140],
+    "label": "En rätvinklig triangel där sidorna vid den räta vinkeln är 4 cm och 6 cm.",
+    "shapes": [
+     {
+      "d": "M30 110 L180 110 L30 10 L30 110"
+     },
+     {
+      "d": "M30 98 L42 98 L42 110"
+     },
+     {
+      "t": "4",
+      "x": 22,
+      "y": 64,
+      "a": "end"
+     },
+     {
+      "t": "6",
+      "x": 105,
+      "y": 128,
+      "a": "middle"
+     },
+     {
+      "t": "(cm)",
+      "x": 190,
+      "y": 20
+     },
+     {
+      "t": "A",
+      "x": 18,
+      "y": 122,
+      "a": "end"
+     },
+     {
+      "t": "B",
+      "x": 186,
+      "y": 122
+     },
+     {
+      "t": "C",
+      "x": 14,
+      "y": 12
+     }
+    ]
+   }
+  },
+  {
+   "id": "kva1-08",
+   "part": "kva",
+   "set": 1,
+   "level": 2,
+   "topic": "Algebra",
+   "answer": 3,
+   "text": "$x+y=10$",
+   "one": "$xy$",
+   "two": "$24$",
+   "why": ["Pröva olika tal. $x=5$ och $y=5$ ger $xy=25$, som är mer än 24.", "$x=1$ och $y=9$ ger $xy=9$, som är mindre än 24. Det går inte att avgöra."],
+   "tip": "Så fort två försök ger olika svar är du klar.",
+   "wrong": {
+    "0": "Det stämmer för $x=y=5$, men inte till exempel för $x=1$.",
+    "2": "Det stämmer för 4 och 6, men inget säger att talen är just de."
+   }
+  },
+  {
+   "id": "kva1-09",
+   "part": "kva",
+   "set": 1,
+   "level": 3,
+   "topic": "Potenser",
+   "answer": 1,
+   "one": "$2^{30}$",
+   "two": "$3^{20}$",
+   "why": ["Skriv båda med exponenten 10: $2^{30}=(2^3)^{10}=8^{10}$ och $3^{20}=(3^2)^{10}=9^{10}$.", "$9^{10}$ är större än $8^{10}$."],
+   "tip": "Leta efter en gemensam exponent, eller en gemensam bas, när potenserna är för stora för att räkna ut."
+  },
+  {
+   "id": "kva1-10",
+   "part": "kva",
+   "set": 1,
+   "level": 3,
+   "topic": "Olikheter",
+   "answer": 0,
+   "text": "$a<b<0$",
+   "one": "$\\frac{a}{b}$",
+   "two": "$1$",
+   "why": ["Båda talen är negativa, så kvoten är positiv.", "$a$ ligger längre från 0 än $b$. Täljaren är alltså störst om man bortser från tecknet, och kvoten är större än 1."],
+   "tip": "Pröva $a=-3$ och $b=-2$: $\\frac{-3}{-2}=1,5$.",
+   "wrong": {
+    "1": "$a$ är mindre än $b$, men båda är negativa. Då blir kvoten större än 1, inte mindre."
+   }
+  },
+  {
+   "id": "nog1-01",
+   "part": "nog",
+   "set": 1,
+   "level": 1,
+   "topic": "Tal",
+   "answer": 2,
+   "ask": "Hur många elever går i klassen?",
+   "one": "Antalet elever är större än 20 och mindre än 30, och klassen kan delas in i grupper om fyra utan att någon blir över.",
+   "two": "Klassen kan delas in i grupper om sex utan att någon blir över.",
+   "why": ["(1) Mellan 20 och 30 är 24 och 28 delbara med 4. Två möjligheter räcker inte.", "(2) Antalet kan vara 6, 12, 18 och så vidare. Räcker inte.", "Tillsammans: av 24 och 28 är bara 24 delbart med 6. Det räcker."]
+  },
+  {
+   "id": "nog1-02",
+   "part": "nog",
+   "set": 1,
+   "level": 2,
+   "topic": "Ekvationer",
+   "answer": 4,
+   "ask": "Vad kostar en banan?",
+   "one": "Tre bananer och två äpplen kostar tillsammans 23 kr.",
+   "two": "Sex bananer och fyra äpplen kostar tillsammans 46 kr.",
+   "why": ["(1) Ett samband med två okända priser. Bananen kan kosta 5 kr och äpplet 4 kr, men också 3 kr och 7 kr.", "(2) Detta är (1) gånger två. Det säger exakt samma sak.", "Tillsammans vet vi alltså inte mer än med bara (1)."],
+   "tip": "Se efter om det ena påståendet bara är det andra i ny förklädnad. Det är en vanlig fälla.",
+   "wrong": {
+    "2": "Två ekvationer räcker för två okända, men bara om de säger olika saker."
+   }
+  },
+  {
+   "id": "nog1-03",
+   "part": "nog",
+   "set": 1,
+   "level": 1,
+   "topic": "Ekvationer",
+   "answer": 0,
+   "ask": "Vilket värde har $x$?",
+   "one": "$3x-4=11$",
+   "two": "$x^2=25$",
+   "why": ["(1) $3x=15$ ger $x=5$. Räcker.", "(2) $x$ kan vara 5 eller $-5$. Räcker inte."],
+   "wrong": {
+    "3": "(2) har två lösningar, även en negativ."
+   }
+  },
+  {
+   "id": "nog1-04",
+   "part": "nog",
+   "set": 1,
+   "level": 3,
+   "topic": "Geometri",
+   "answer": 2,
+   "ask": "Hur stor area har rektangeln ABCD?",
+   "one": "Rektangelns omkrets är 28 cm.",
+   "two": "Rektangelns diagonal är 10 cm.",
+   "why": ["(1) Längden och bredden är tillsammans 14 cm, men 7 och 7 ger en annan area än 8 och 6. Räcker inte.", "(2) Diagonalen 10 cm finns i många olika rektanglar. Räcker inte.", "Tillsammans: $a+b=14$ och $a^2+b^2=100$. Eftersom $(a+b)^2=a^2+2ab+b^2$ är $196=100+2ab$, så arean $ab$ är 48 cm². Det räcker."],
+   "tip": "Sidorna är 6 och 8 cm, den välkända triangeln 6, 8, 10.",
+   "wrong": {
+    "4": "Det ser ut att saknas något, men två olika samband räcker för två okända sidor."
+   }
+  },
+  {
+   "id": "nog1-05",
+   "part": "nog",
+   "set": 1,
+   "level": 2,
+   "topic": "Bråk",
+   "answer": 3,
+   "ask": "Hur stor andel av kulorna i lådan är röda?",
+   "one": "Det finns dubbelt så många röda kulor som övriga kulor i lådan.",
+   "two": "Om en kula väljs slumpmässigt är sannolikheten en tredjedel att den inte är röd.",
+   "why": ["(1) Två delar är röda och en del är övriga. Andelen röda är två tredjedelar. Räcker.", "(2) Om en tredjedel inte är röda är två tredjedelar röda. Räcker."],
+   "tip": "Frågan gäller andelen, inte antalet. Då behöver du inte veta hur många kulor det finns."
+  },
+  {
+   "id": "nog1-06",
+   "part": "nog",
+   "set": 1,
+   "level": 3,
+   "topic": "Tal",
+   "answer": 1,
+   "ask": "$x$ och $y$ är heltal. Är $x+y$ ett jämnt tal?",
+   "one": "$xy$ är ett jämnt tal.",
+   "two": "$3x+y$ är ett jämnt tal.",
+   "why": ["(1) $x=2$ och $y=4$ ger en jämn summa, men $x=2$ och $y=3$ ger en udda. Räcker inte.", "(2) $3x+y=(x+y)+2x$. Eftersom $2x$ alltid är jämnt måste även $x+y$ vara jämnt. Räcker."],
+   "tip": "Skriv om uttrycket så att frågan syns i det."
+  },
+  {
+   "id": "dtk1-01",
+   "part": "dtk",
+   "set": 1,
+   "level": 1,
+   "topic": "Tabell",
+   "answer": 0,
+   "ask": "Hur många gånger så stor landareal har Norrbottens län som Skåne län?",
+   "options": ["Nio gånger", "Elva gånger", "Tretton gånger", "Femton gånger"],
+   "why": ["Norrbottens landareal är 97 973 km² och Skånes 11 007 km².", "Avrunda: $98/11$ är nästan 9."],
+   "tip": "Avrunda innan du räknar. Förslagen ligger så långt från varandra att det räcker.",
+   "source": "lan"
+  },
+  {
+   "id": "dtk1-02",
+   "part": "dtk",
+   "set": 1,
+   "level": 1,
+   "topic": "Tabell",
+   "answer": 1,
+   "ask": "I vilket av länen är folkmängden ungefär hälften så stor som i Uppsala län?",
+   "options": ["Blekinge län", "Kronobergs län", "Västernorrlands län", "Örebro län"],
+   "why": ["Uppsala län har 410 575 invånare. Hälften är ungefär 205 000.", "Kronobergs län har 203 121 invånare och ligger närmast."],
+   "source": "lan",
+   "wrong": {
+    "2": "240 640 är nästan 60 procent av folkmängden i Uppsala län."
+   }
+  },
+  {
+   "id": "dtk1-03",
+   "part": "dtk",
+   "set": 1,
+   "level": 2,
+   "topic": "Tabell",
+   "answer": 3,
+   "ask": "Studera de tre län som har störst folkmängd. Hur stor andel av dessa läns sammanlagda folkmängd finns i Stockholms län?",
+   "options": ["29 procent", "34 procent", "39 procent", "44 procent"],
+   "why": ["De tre största är Stockholm (2,49 miljoner), Västra Götaland (1,78) och Skåne (1,43).", "Summan är 5,70 miljoner.", "$\\frac{2,49}{5,70}$ är knappt 0,44, alltså 44 procent."],
+   "tip": "10 procent av 5,7 är 0,57. Fyra sådana är 2,28 och då återstår 0,21, som är knappt 4 procent till.",
+   "source": "lan"
+  },
+  {
+   "id": "dtk1-04",
+   "part": "dtk",
+   "set": 1,
+   "level": 2,
+   "topic": "Stapeldiagram",
+   "answer": 2,
+   "ask": "Hur stor andel av årets giftermål ägde rum under perioden maj–augusti?",
+   "options": ["35 procent", "45 procent", "55 procent", "65 procent"],
+   "why": ["Läs av de fyra staplarna i det nedre diagrammet: ungefär 5 800, 6 400, 5 700 och 7 400.", "Summan är ungefär 25 300.", "$\\frac{25 300}{46 400}$ är lite mer än hälften, ungefär 55 procent."],
+   "source": "ar",
+   "wrong": {
+    "1": "Hälften av 46 431 är drygt 23 000. De fyra månaderna ger mer än så."
+   }
+  },
+  {
+   "id": "dtk1-05",
+   "part": "dtk",
+   "set": 1,
+   "level": 1,
+   "topic": "Stapeldiagram",
+   "answer": 0,
+   "ask": "Hur många giftermål ägde rum under den månad då flest barn föddes?",
+   "options": ["5 700", "6 400", "7 400", "9 000"],
+   "why": ["Det övre diagrammet har sin högsta stapel i juli.", "I det nedre diagrammet är stapeln för juli ungefär 5 700."],
+   "source": "ar",
+   "wrong": {
+    "2": "Det är augusti, månaden med flest giftermål. Frågan gäller månaden med flest födda barn."
+   }
+  },
+  {
+   "id": "dtk1-06",
+   "part": "dtk",
+   "set": 1,
+   "level": 2,
+   "topic": "Stapeldiagram",
+   "answer": 3,
+   "ask": "Hur många fler barn föddes i juli än i november?",
+   "options": ["500", "1 000", "1 500", "2 000"],
+   "why": ["I juli föddes ungefär 9 050 barn och i november ungefär 7 050.", "Skillnaden är ungefär 2 000."],
+   "tip": "Räkna rutorna mellan staplarnas toppar. Varje linje är 1 000 barn.",
+   "source": "ar"
+  },
+  {
+   "id": "dtk1-07",
+   "part": "dtk",
+   "set": 1,
+   "level": 1,
+   "topic": "Karta",
+   "answer": 0,
+   "ask": "Du startar i Norrvik och följer vägen 3 km söderut, 2 km österut och därefter 4 km söderut. Sedan svänger du västerut och följer vägen tills den tar slut. Var är du?",
+   "options": ["Sandby", "Hamnen", "Kyrkby", "Fyren"],
+   "why": ["Efter 3 km söderut och 2 km österut är du i Kyrkby.", "4 km längre söderut finns en korsning. Västerut, åt vänster på kartan, slutar vägen i Sandby."],
+   "source": "varno",
+   "wrong": {
+    "1": "Dit kommer du om du svänger österut i korsningen.",
+    "2": "Genom Kyrkby passerar du på vägen."
+   }
+  },
+  {
+   "id": "dtk1-08",
+   "part": "dtk",
+   "set": 1,
+   "level": 2,
+   "topic": "Karta",
+   "answer": 1,
+   "ask": "Hur långt är det fågelvägen mellan Kyrkby och Sandby?",
+   "options": ["4 km", "5 km", "6 km", "7 km"],
+   "why": ["Sandby ligger 3 rutor västerut och 4 rutor söderut från Kyrkby.", "Fågelvägen är hypotenusan i en rätvinklig triangel: $\\sqrt{3^2+4^2}=\\sqrt{25}=5$ km."],
+   "tip": "3, 4 och 5 är den vanligaste rätvinkliga triangeln på provet.",
+   "source": "varno",
+   "wrong": {
+    "3": "Det är vägen man kör, inte fågelvägen."
+   }
+  },
+  {
+   "id": "dtk1-09",
+   "part": "dtk",
+   "set": 1,
+   "level": 2,
+   "topic": "Karta",
+   "answer": 2,
+   "ask": "Hur stor area har Lillsjön?",
+   "options": ["2 km²", "2,5 km²", "3 km²", "4 km²"],
+   "why": ["Sjön är en fyrhörning där den norra sidan är 1 km, den södra 2 km och höjden 2 km.", "Dela upp den: en rektangel på $1·2=2$ km² och en triangel på $\\frac{1·2}{2}=1$ km². Tillsammans 3 km²."],
+   "source": "varno",
+   "wrong": {
+    "3": "Det är hela rektangeln runt sjön. En bit i nordväst hör inte till sjön."
+   }
+  },
+  {
+   "id": "dtk1-10",
+   "part": "dtk",
+   "set": 1,
+   "level": 1,
+   "topic": "Linjediagram",
+   "answer": 3,
+   "ask": "Med hur många procentenheter ökade arbetslösheten bland män från 2008 till 2009?",
+   "options": ["1,2", "1,7", "2,2", "2,7"],
+   "why": ["2008 var arbetslösheten bland män 6 procent och 2009 knappt 9 procent.", "Skillnaden är ungefär 2,7 procentenheter."],
+   "tip": "Procentenheter är skillnaden mellan två procenttal. I procent räknat var ökningen 45 procent.",
+   "source": "arbetslos"
+  },
+  {
+   "id": "dtk1-11",
+   "part": "dtk",
+   "set": 1,
+   "level": 2,
+   "topic": "Linjediagram",
+   "answer": 1,
+   "ask": "Under vilken av perioderna var arbetslösheten högre bland kvinnor än bland män alla år?",
+   "options": ["2002–2004", "2006–2008", "2012–2014", "2015–2017"],
+   "why": ["Följ de två linjerna. 2006–2008 ligger linjen för kvinnor över linjen för män alla tre åren.", "Under de andra perioderna ligger männens linje överst."],
+   "source": "arbetslos"
+  },
+  {
+   "id": "dtk1-12",
+   "part": "dtk",
+   "set": 1,
+   "level": 2,
+   "topic": "Linjediagram",
+   "answer": 2,
+   "ask": "Anta att 2,6 miljoner kvinnor ingick i arbetskraften år 2021. Hur många kvinnor var då arbetslösa?",
+   "options": ["180 000", "210 000", "240 000", "270 000"],
+   "why": ["Arbetslösheten bland kvinnor 2021 var drygt 9 procent.", "9 procent av 2,6 miljoner är 234 000. Med 9,2 procent blir det 239 000."],
+   "tip": "10 procent är 260 000. Svaret ska vara lite mindre.",
+   "source": "arbetslos"
+  },
+  {
+   "id": "xyz2-01",
+   "part": "xyz",
+   "set": 2,
+   "level": 1,
+   "topic": "Räkning",
+   "answer": 3,
+   "ask": "Vad är $\\frac{3,6}{0,09}$?",
+   "options": ["$0,04$", "$0,4$", "$4$", "$40$"],
+   "why": ["Multiplicera täljare och nämnare med 100: $\\frac{360}{9}$.", "$360/9=40$."],
+   "tip": "Nämnaren är mycket mindre än 1, så svaret måste bli mycket större än 3,6."
+  },
+  {
+   "id": "xyz2-02",
+   "part": "xyz",
+   "set": 2,
+   "level": 1,
+   "topic": "Statistik",
+   "answer": 3,
+   "text": "Medelvärdet av fyra tal är 9. När ett femte tal läggs till blir medelvärdet av alla fem talen 10.",
+   "ask": "Vilket är det femte talet?",
+   "options": ["10", "11", "12", "14"],
+   "why": ["Räkna med summor. De fyra talen har summan $4·9=36$.", "De fem talen har summan $5·10=50$.", "Det femte talet är $50-36=14$."],
+   "tip": "Det nya talet ska vara 10 och dessutom lyfta de fyra andra med 1 var: $10+4=14$.",
+   "wrong": {
+    "0": "Ett tal som är 10 höjer medelvärdet lite, men inte ända till 10.",
+    "1": "Då blir summan 47 och medelvärdet 9,4."
+   }
+  },
+  {
+   "id": "xyz2-03",
+   "part": "xyz",
+   "set": 2,
+   "level": 1,
+   "topic": "Algebra",
+   "answer": 0,
+   "ask": "Vilket svarsalternativ motsvarar uttrycket $(x-4)(x+6)$?",
+   "options": ["$x^2+2x-24$", "$x^2-2x-24$", "$x^2+10x-24$", "$x^2-24$"],
+   "why": ["Multiplicera varje del i den första parentesen med varje del i den andra.", "$x^2+6x-4x-24=x^2+2x-24$."],
+   "wrong": {
+    "3": "Här saknas $6x$ och $-4x$.",
+    "1": "Tecknen har blandats ihop: $6x-4x$ är $+2x$.",
+    "2": "Här har $4x$ lagts till i stället för dragits ifrån."
+   }
+  },
+  {
+   "id": "xyz2-04",
+   "part": "xyz",
+   "set": 2,
+   "level": 2,
+   "topic": "Proportionalitet",
+   "answer": 1,
+   "text": "Fem likadana maskiner packar tillsammans fem pallar på sex timmar.",
+   "ask": "Hur lång tid tar det för tre sådana maskiner att packa nio pallar?",
+   "options": ["6 timmar", "18 timmar", "27 timmar", "30 timmar"],
+   "why": ["Varje maskin packar en pall på sex timmar.", "Tre maskiner som delar på nio pallar packar tre pallar var.", "Tre pallar tar $3·6=18$ timmar."],
+   "tip": "Räkna alltid först ut vad en enda maskin hinner.",
+   "wrong": {
+    "0": "Det är tiden för en pall per maskin, men här blir det tre pallar per maskin."
+   }
+  },
+  {
+   "id": "xyz2-05",
+   "part": "xyz",
+   "set": 2,
+   "level": 2,
+   "topic": "Ekvationer",
+   "answer": 2,
+   "text": "$\\frac{x}{3}-\\frac{x}{5}=4$",
+   "ask": "Vad är $x$?",
+   "options": ["$8$", "$15$", "$30$", "$60$"],
+   "why": ["Multiplicera alla led med 15: $5x-3x=60$.", "$2x=60$ ger $x=30$."],
+   "tip": "Sätt in 30: $10-6=4$.",
+   "wrong": {
+    "3": "Det är $2x$, inte $x$."
+   }
+  },
+  {
+   "id": "xyz2-06",
+   "part": "xyz",
+   "set": 2,
+   "level": 2,
+   "topic": "Geometri",
+   "answer": 1,
+   "text": "Linjerna L₁ och L₂ är parallella.",
+   "ask": "Hur stor är vinkeln $v$?",
+   "options": ["75°", "105°", "115°", "125°"],
+   "why": ["Dra en hjälplinje genom spetsen på $v$, parallell med L₁ och L₂.", "Hjälplinjen delar $v$ i två delar. Den övre är lika stor som 40° och den undre som 65°, eftersom de är alternatvinklar.", "$v=40°+65°=105°$."],
+   "tip": "Zickzack mellan två parallella linjer: lägg ihop vinklarna. En parallell hjälplinje löser nästan alla sådana uppgifter.",
+   "figure": {
+    "kind": "draw",
+    "size": [250, 170],
+    "label": "Två parallella linjer L1 och L2. Från L1 går en sträcka snett nedåt och bildar vinkeln 40° med L1. Från L2 går en sträcka snett uppåt och bildar vinkeln 65° med L2. De möts i vinkeln v.",
+    "shapes": [
+     {
+      "d": "M15 25 L235 25"
+     },
+     {
+      "d": "M15 150 L235 150"
+     },
+     {
+      "d": "M40 25 L118.7 91 L91.2 150"
+     },
+     {
+      "d": "M63.0 44.3A30 30 0 0 0 70.0 25.0"
+     },
+     {
+      "d": "M113.2 150.0A22 22 0 0 0 100.5 130.1"
+     },
+     {
+      "d": "M103.4 78.2A20 20 0 0 0 110.2 109.1"
+     },
+     {
+      "t": "40°",
+      "x": 76,
+      "y": 42
+     },
+     {
+      "t": "65°",
+      "x": 118,
+      "y": 140
+     },
+     {
+      "t": "v",
+      "x": 80,
+      "y": 99,
+      "c": "it"
+     },
+     {
+      "t": "L₁",
+      "x": 238,
+      "y": 21
+     },
+     {
+      "t": "L₂",
+      "x": 238,
+      "y": 146
+     }
+    ]
+   },
+   "wrong": {
+    "0": "Det är vinkeln på andra hållet, $180°-105°$."
+   }
+  },
+  {
+   "id": "xyz2-07",
+   "part": "xyz",
+   "set": 2,
+   "level": 2,
+   "topic": "Potenser",
+   "answer": 0,
+   "text": "$9^x·3^2=3^{10}$",
+   "ask": "Vad är $x$?",
+   "options": ["$4$", "$5$", "$6$", "$8$"],
+   "why": ["Skriv allt med basen 3: $9^x=(3^2)^x=3^{2x}$.", "Då är $3^{2x+2}=3^{10}$, så $2x+2=10$.", "$x=4$."],
+   "wrong": {
+    "3": "Det stämmer om basen är 3, men $9^x$ är $3^{2x}$, så 8 ska delas med 2."
+   }
+  },
+  {
+   "id": "xyz2-08",
+   "part": "xyz",
+   "set": 2,
+   "level": 2,
+   "topic": "Geometri",
+   "answer": 2,
+   "text": "En cirkel har omkretsen $12π$ cm.",
+   "ask": "Hur stor area har cirkeln?",
+   "options": ["$12π$ cm²", "$24π$ cm²", "$36π$ cm²", "$144π$ cm²"],
+   "why": ["Omkretsen är $2πr=12π$, så radien är 6 cm.", "Arean är $πr^2=36π$, alltså $36π$ cm²."],
+   "wrong": {
+    "3": "Så blir det om man räknar med diametern 12 cm i stället för radien."
+   }
+  },
+  {
+   "id": "xyz2-09",
+   "part": "xyz",
+   "set": 2,
+   "level": 2,
+   "topic": "Funktioner",
+   "answer": 1,
+   "text": "Linjen $y=ax+4$ går genom punkten $(3, -2)$.",
+   "ask": "Vilket värde har $a$?",
+   "options": ["$-6$", "$-2$", "$\\frac{2}{3}$", "$2$"],
+   "why": ["Sätt in punkten, $x=3$ och $y=-2$: $-2=3a+4$.", "$3a=-6$, så $a=-2$."],
+   "wrong": {
+    "0": "Det är $3a$, inte $a$.",
+    "3": "Tecknet har blivit fel: $-2-4$ är $-6$."
+   }
+  },
+  {
+   "id": "xyz2-10",
+   "part": "xyz",
+   "set": 2,
+   "level": 2,
+   "topic": "Sannolikhet",
+   "answer": 3,
+   "text": "Två vanliga sexsidiga tärningar kastas.",
+   "ask": "Hur stor är sannolikheten att summan blir minst 10?",
+   "options": ["$\\frac{1}{18}$", "$\\frac{1}{12}$", "$\\frac{5}{36}$", "$\\frac{1}{6}$"],
+   "why": ["Det finns $6·6=36$ lika sannolika utfall.", "Summan 10 får man på tre sätt (4+6, 5+5, 6+4), 11 på två sätt (5+6, 6+5) och 12 på ett sätt.", "$\\frac{3+2+1}{36}=\\frac{6}{36}=\\frac{1}{6}$."],
+   "tip": "Tänk dig en röd och en blå tärning. Då är 4+6 och 6+4 två olika utfall.",
+   "wrong": {
+    "1": "Det är sannolikheten för exakt 10. Även 11 och 12 är minst 10."
+   }
+  },
+  {
+   "id": "xyz2-11",
+   "part": "xyz",
+   "set": 2,
+   "level": 3,
+   "topic": "Rötter",
+   "answer": 1,
+   "ask": "Vad är $\\sqrt{50}+\\sqrt{18}$?",
+   "options": ["$\\sqrt{68}$", "$8\\sqrt{2}$", "$15\\sqrt{2}$", "$34$"],
+   "why": ["Bryt ut kvadrattal: $\\sqrt{50}=\\sqrt{25·2}=5\\sqrt{2}$ och $\\sqrt{18}=\\sqrt{9·2}=3\\sqrt{2}$.", "$5\\sqrt{2}+3\\sqrt{2}=8\\sqrt{2}$."],
+   "tip": "Uppskatta: $\\sqrt{50}$ är drygt 7 och $\\sqrt{18}$ drygt 4, så summan är drygt 11. $\\sqrt{68}$ är bara drygt 8.",
+   "wrong": {
+    "0": "Rötter får inte läggas ihop under samma rottecken.",
+    "2": "Här har 5 och 3 multiplicerats i stället för lagts ihop."
+   }
+  },
+  {
+   "id": "xyz2-12",
+   "part": "xyz",
+   "set": 2,
+   "level": 3,
+   "topic": "Algebra",
+   "answer": 2,
+   "text": "$\\frac{a}{b}=\\frac{2}{3}$ och $\\frac{b}{c}=\\frac{3}{5}$",
+   "ask": "Vad är $\\frac{a+b}{c}$?",
+   "options": ["$\\frac{2}{5}$", "$\\frac{5}{8}$", "$1$", "$\\frac{19}{15}$"],
+   "why": ["$b$ är 3 delar i båda bråken. Då är $a$ 2 delar och $c$ 5 delar.", "$\\frac{a+b}{c}=\\frac{2+3}{5}=1$."],
+   "tip": "Välj enkla tal som passar, här $a=2$, $b=3$ och $c=5$.",
+   "wrong": {
+    "0": "Det är $\\frac{a}{c}$.",
+    "3": "Det är summan av de två bråken, men de har olika nämnare i frågan."
+   }
+  },
+  {
+   "id": "kva2-01",
+   "part": "kva",
+   "set": 2,
+   "level": 1,
+   "topic": "Bråk",
+   "answer": 1,
+   "one": "$\\frac{1}{3}+\\frac{1}{4}$",
+   "two": "$\\frac{3}{5}$",
+   "why": ["$\\frac{1}{3}+\\frac{1}{4}=\\frac{4}{12}+\\frac{3}{12}=\\frac{7}{12}$.", "Jämför med nämnaren 60: $\\frac{7}{12}=\\frac{35}{60}$ och $\\frac{3}{5}=\\frac{36}{60}$. Kvantitet II är större."]
+  },
+  {
+   "id": "kva2-02",
+   "part": "kva",
+   "set": 2,
+   "level": 1,
+   "topic": "Funktioner",
+   "answer": 2,
+   "text": "En rät linje har ekvationen $y=2x-6$.",
+   "one": "Linjens lutning",
+   "two": "$y$-koordinaten för den punkt på linjen där $x=4$",
+   "why": ["Lutningen är talet framför $x$, alltså 2.", "När $x=4$ är $y=2·4-6=2$.", "Båda är 2."],
+   "wrong": {
+    "3": "Linjens ekvation säger allt om linjen, så båda går att räkna ut."
+   }
+  },
+  {
+   "id": "kva2-03",
+   "part": "kva",
+   "set": 2,
+   "level": 2,
+   "topic": "Algebra",
+   "answer": 3,
+   "text": "$x>0$",
+   "one": "$x+\\frac{1}{x}$",
+   "two": "$2$",
+   "why": ["Pröva $x=1$: $1+1=2$. Då är kvantiteterna lika.", "Pröva $x=2$: $2+0,5=2,5$. Då är I större. Det går inte att avgöra."],
+   "tip": "Pröva alltid talet 1 i uppgifter med bråk. Där händer ofta något särskilt.",
+   "wrong": {
+    "0": "Det gäller för alla positiva tal utom ett: $x=1$."
+   }
+  },
+  {
+   "id": "kva2-04",
+   "part": "kva",
+   "set": 2,
+   "level": 1,
+   "topic": "Geometri",
+   "answer": 1,
+   "text": "En triangel har sidorna 5 cm, 7 cm och $x$ cm.",
+   "one": "$x$",
+   "two": "$12$",
+   "why": ["En sida i en triangel är alltid kortare än de två andra tillsammans. Annars når de inte ihop.", "Alltså är $x$ mindre än $5+7=12$."],
+   "wrong": {
+    "3": "Vi vet inte exakt vad $x$ är, men vi vet att det måste vara mindre än 12, och det räcker."
+   }
+  },
+  {
+   "id": "kva2-05",
+   "part": "kva",
+   "set": 2,
+   "level": 2,
+   "topic": "Tal",
+   "answer": 2,
+   "one": "Antalet primtal mellan 10 och 20",
+   "two": "Antalet primtal mellan 20 och 40",
+   "why": ["Mellan 10 och 20 finns 11, 13, 17 och 19, alltså fyra primtal.", "Mellan 20 och 40 finns 23, 29, 31 och 37, också fyra."],
+   "tip": "Glöm inte att pröva med 3 och 7: 21, 27, 33 och 39 är delbara med 3, och 35 med 5.",
+   "wrong": {
+    "1": "Intervallet är dubbelt så långt, men primtalen blir glesare. Räkna dem."
+   }
+  },
+  {
+   "id": "kva2-06",
+   "part": "kva",
+   "set": 2,
+   "level": 2,
+   "topic": "Geometri",
+   "answer": 2,
+   "text": "Linjerna L₁ och L₂ är parallella.",
+   "one": "Arean av triangeln ABC",
+   "two": "Arean av triangeln ABD",
+   "why": ["Båda trianglarna har samma bas, AB.", "Höjden är avståndet mellan linjerna, och det är lika stort överallt. Alltså är areorna lika stora."],
+   "figure": {
+    "kind": "draw",
+    "size": [260, 150],
+    "label": "Två parallella linjer L1 och L2. A och B ligger på L1, C och D på L2. Triangeln ABC och triangeln ABD är ritade.",
+    "shapes": [
+     {
+      "d": "M10 120 L240 120"
+     },
+     {
+      "d": "M10 25 L240 25"
+     },
+     {
+      "d": "M60 120 L95 25 L150 120"
+     },
+     {
+      "d": "M60 120 L210 25 L150 120"
+     },
+     {
+      "t": "A",
+      "x": 56,
+      "y": 137
+     },
+     {
+      "t": "B",
+      "x": 146,
+      "y": 137
+     },
+     {
+      "t": "C",
+      "x": 90,
+      "y": 18
+     },
+     {
+      "t": "D",
+      "x": 206,
+      "y": 18
+     },
+     {
+      "t": "L₁",
+      "x": 243,
+      "y": 124,
+      "a": "start",
+      "c": "small"
+     },
+     {
+      "t": "L₂",
+      "x": 243,
+      "y": 29,
+      "a": "start",
+      "c": "small"
+     }
+    ]
+   },
+   "wrong": {
+    "1": "Triangeln ABD är utdragen, men basen och höjden är desamma."
+   }
+  },
+  {
+   "id": "kva2-07",
+   "part": "kva",
+   "set": 2,
+   "level": 2,
+   "topic": "Procent",
+   "answer": 0,
+   "text": "Priset på en vara sänks först med 10 procent. Därefter höjs det nya priset med 10 procent.",
+   "one": "Varans ursprungliga pris",
+   "two": "Varans pris efter båda ändringarna",
+   "why": ["Räkna med 100 kr. Efter sänkningen kostar varan 90 kr.", "Höjningen är 10 procent av 90, alltså 9 kr. Priset blir 99 kr, som är mindre än 100 kr."],
+   "tip": "Procenten räknas på olika belopp. Höjningen räknas på ett lägre pris, så den räcker inte hela vägen tillbaka.",
+   "wrong": {
+    "2": "10 procent ner och 10 procent upp tar inte ut varandra, eftersom de räknas på olika priser.",
+    "3": "Priset är okänt, men slutpriset är alltid 99 procent av det."
+   }
+  },
+  {
+   "id": "kva2-08",
+   "part": "kva",
+   "set": 2,
+   "level": 3,
+   "topic": "Olikheter",
+   "answer": 0,
+   "text": "$x<y<0$",
+   "one": "$x^2$",
+   "two": "$xy$",
+   "why": ["Båda är positiva, eftersom minus gånger minus är plus.", "Bortser man från tecknet är $x$ större än $y$. Därför är $x·x$ större än $x·y$."],
+   "tip": "Pröva $x=-3$ och $y=-2$: 9 mot 6.",
+   "wrong": {
+    "1": "$x$ är mindre än $y$, men att multiplicera med ett negativt tal vänder på ordningen."
+   }
+  },
+  {
+   "id": "kva2-09",
+   "part": "kva",
+   "set": 2,
+   "level": 2,
+   "topic": "Sannolikhet",
+   "answer": 1,
+   "text": "Ett vanligt mynt kastas tre gånger.",
+   "one": "Sannolikheten att det blir krona minst en gång",
+   "two": "$0,9$",
+   "why": ["Räkna på motsatsen: det blir klave alla tre gångerna.", "Den sannolikheten är $\\frac{1}{2}·\\frac{1}{2}·\\frac{1}{2}=\\frac{1}{8}$.", "Minst en krona har sannolikheten $1-\\frac{1}{8}=\\frac{7}{8}=0,875$."],
+   "tip": "Står det \"minst en\" är motsatsen \"ingen\" nästan alltid lättare att räkna på."
+  },
+  {
+   "id": "kva2-10",
+   "part": "kva",
+   "set": 2,
+   "level": 2,
+   "topic": "Tal",
+   "answer": 3,
+   "text": "$a$ och $b$ är heltal och $ab=12$.",
+   "one": "$a+b$",
+   "two": "$7$",
+   "why": ["3 och 4 ger summan 7, och då är kvantiteterna lika.", "2 och 6 ger summan 8, och $-3$ och $-4$ ger summan $-7$. Det går inte att avgöra."],
+   "tip": "Heltal kan vara negativa.",
+   "wrong": {
+    "2": "Det stämmer för 3 och 4, men det finns fler par.",
+    "0": "3 och 4 ger precis 7, och talen kan dessutom vara negativa."
+   }
+  },
+  {
+   "id": "nog2-01",
+   "part": "nog",
+   "set": 2,
+   "level": 2,
+   "topic": "Logik",
+   "answer": 2,
+   "ask": "Ali, Berit, Cem och Disa står i kö. Vem står först?",
+   "one": "Ali står direkt framför Berit, och Cem står sist.",
+   "two": "Disa står varken först eller sist.",
+   "why": ["(1) Kön kan vara Ali, Berit, Disa, Cem eller Disa, Ali, Berit, Cem. Räcker inte.", "(2) Vem som helst av de tre andra kan stå först. Räcker inte.", "Tillsammans: Disa står inte först, så det är Ali. Räcker."],
+   "tip": "Skriv upp alla möjligheter för (1). De är få, och då syns det direkt vad (2) tillför."
+  },
+  {
+   "id": "nog2-02",
+   "part": "nog",
+   "set": 2,
+   "level": 2,
+   "topic": "Procent",
+   "answer": 3,
+   "ask": "Hur många böcker har Elin?",
+   "one": "Om Elin köper sex böcker till får hon 15 procent fler böcker.",
+   "two": "Femton av Elins böcker är deckare, och det är tre åttondelar av alla hennes böcker.",
+   "why": ["(1) 6 är 15 procent av antalet. Då är 1 procent 0,4 och antalet 40. Räcker.", "(2) En åttondel är 5 böcker, så antalet är 40. Räcker."],
+   "tip": "Du behöver inte räkna ut 40. Det räcker att se att en känd andel motsvarar ett känt antal."
+  },
+  {
+   "id": "nog2-03",
+   "part": "nog",
+   "set": 2,
+   "level": 2,
+   "topic": "Hastighet",
+   "answer": 1,
+   "ask": "En buss kör från A till B utan att stanna. Vilken medelhastighet har bussen?",
+   "one": "Sträckan mellan A och B är 90 km.",
+   "two": "Om sträckan hade varit 30 km längre skulle resan, med samma medelhastighet, ha tagit 20 minuter längre.",
+   "why": ["(1) Vi vet sträckan men inte tiden. Räcker inte.", "(2) Bussen kör 30 km på 20 minuter, alltså 90 km på en timme. Räcker."],
+   "wrong": {
+    "2": "Det ser ut som om sträckan behövs, men (2) ger hastigheten på egen hand."
+   }
+  },
+  {
+   "id": "nog2-04",
+   "part": "nog",
+   "set": 2,
+   "level": 2,
+   "topic": "Geometri",
+   "answer": 0,
+   "ask": "Är triangeln ABC rätvinklig?",
+   "one": "Vinkeln A är lika stor som summan av vinklarna B och C.",
+   "two": "Sidorna AB och AC är lika långa.",
+   "why": ["(1) Tillsammans är vinklarna 180°. Om A är lika stor som de två andra tillsammans är A hälften, 90°. Räcker.", "(2) Triangeln är likbent, men den kan vara både rätvinklig och inte. Räcker inte."]
+  },
+  {
+   "id": "nog2-05",
+   "part": "nog",
+   "set": 2,
+   "level": 2,
+   "topic": "Algebra",
+   "answer": 2,
+   "ask": "Vad är $x-y$?",
+   "one": "$x^2-y^2=24$",
+   "two": "$x+y=8$",
+   "why": ["(1) Många par passar, till exempel 5 och 1 eller 7 och 5. Räcker inte.", "(2) Räcker inte, eftersom bara summan är känd.", "Tillsammans: $x^2-y^2=(x+y)(x-y)$. Alltså är $24=8(x-y)$, och $x-y=3$. Räcker."],
+   "tip": "Konjugatregeln, $x^2-y^2=(x+y)(x-y)$, är värd att leta efter i NOG."
+  },
+  {
+   "id": "nog2-06",
+   "part": "nog",
+   "set": 2,
+   "level": 3,
+   "topic": "Olikheter",
+   "answer": 4,
+   "ask": "Är $x>y$?",
+   "one": "$\\frac{x}{y}>1$",
+   "two": "$x^2>y^2$",
+   "why": ["(1) $x=3$ och $y=2$ passar, men också $x=-3$ och $y=-2$. I det andra fallet är $x$ mindre än $y$. Räcker inte.", "(2) Samma två exempel passar här. Räcker inte.", "Tillsammans: båda exemplen passar fortfarande. Det räcker inte."],
+   "tip": "Pröva alltid negativa tal när inget sägs om tecknet.",
+   "wrong": {
+    "0": "Det stämmer bara om $y$ är positivt."
+   }
+  },
+  {
+   "id": "dtk2-01",
+   "part": "dtk",
+   "set": 2,
+   "level": 1,
+   "topic": "Tabell",
+   "answer": 1,
+   "ask": "Hur många gånger så stor som jordbruksmarken var skogsmarken i hela landet?",
+   "options": ["Sju gånger", "Nio gånger", "Elva gånger", "Tretton gånger"],
+   "why": ["I hela landet fanns 27,9 miljoner hektar skogsmark och 3,0 miljoner hektar jordbruksmark.", "$27,9/3,0$ är drygt 9."],
+   "source": "mark"
+  },
+  {
+   "id": "dtk2-02",
+   "part": "dtk",
+   "set": 2,
+   "level": 2,
+   "topic": "Tabell",
+   "answer": 3,
+   "ask": "Hur stor landareal hade Jämtlands län?",
+   "options": ["2,4 miljoner hektar", "3,4 miljoner hektar", "4,2 miljoner hektar", "4,9 miljoner hektar"],
+   "why": ["Skogsmarken var 3 444 000 hektar och utgjorde 70 procent av landarealen.", "10 procent är då ungefär 492 000 hektar, och hela landarealen 4,9 miljoner hektar."],
+   "source": "mark",
+   "wrong": {
+    "0": "Det är 70 procent av skogsmarken. Men skogsmarken är redan 70 procent av något större.",
+    "1": "Det är bara skogsmarken."
+   }
+  },
+  {
+   "id": "dtk2-03",
+   "part": "dtk",
+   "set": 2,
+   "level": 2,
+   "topic": "Tabell",
+   "answer": 2,
+   "ask": "Vilket av länen hade ungefär sju gånger så mycket skogsmark som Blekinge län?",
+   "options": ["Gävleborgs län", "Västernorrlands län", "Värmlands län", "Jönköpings län"],
+   "why": ["Blekinge län hade 210 000 hektar skogsmark. Sju gånger så mycket är 1 470 000 hektar.", "Värmlands län hade 1 460 000 hektar."],
+   "source": "mark"
+  },
+  {
+   "id": "dtk2-04",
+   "part": "dtk",
+   "set": 2,
+   "level": 2,
+   "topic": "Linjediagram",
+   "answer": 3,
+   "ask": "Hur stor var den procentuella ökningen av exporten från 2015 till 2025?",
+   "options": ["45 procent", "60 procent", "75 procent", "90 procent"],
+   "why": ["Exporten var ungefär 1 900 miljarder kronor 2015 och 3 600 miljarder kronor 2025.", "Ökningen är 1 700. $\\frac{1 700}{1 900}$ är ungefär 0,9, alltså 90 procent."],
+   "tip": "En ökning med 100 procent hade gett 3 800. Det är nästan så mycket.",
+   "source": "handel"
+  },
+  {
+   "id": "dtk2-05",
+   "part": "dtk",
+   "set": 2,
+   "level": 1,
+   "topic": "Linjediagram",
+   "answer": 2,
+   "ask": "Mellan vilka två år ökade exporten mest, räknat i kronor?",
+   "options": ["2018–2019", "2020–2021", "2021–2022", "2022–2023"],
+   "why": ["Leta efter den brantaste delen av linjen för export.", "Mellan 2021 och 2022 steg den från ungefär 2 600 till 3 200, alltså med 600 miljarder kronor."],
+   "source": "handel"
+  },
+  {
+   "id": "dtk2-06",
+   "part": "dtk",
+   "set": 2,
+   "level": 3,
+   "topic": "Linjediagram",
+   "answer": 0,
+   "ask": "Hur stor var importen i förhållande till exporten år 2020?",
+   "options": ["90 procent", "95 procent", "105 procent", "110 procent"],
+   "why": ["År 2020 var importen drygt 2 000 miljarder kronor och exporten 2 250 miljarder kronor.", "$\\frac{2 040}{2 250}$ är ungefär 0,91. Av förslagen är 90 procent närmast."],
+   "source": "handel",
+   "wrong": {
+    "3": "Då har exporten jämförts med importen. Här är importen mindre, så svaret måste vara under 100 procent."
+   }
+  },
+  {
+   "id": "dtk2-07",
+   "part": "dtk",
+   "set": 2,
+   "level": 2,
+   "topic": "Karta",
+   "answer": 0,
+   "ask": "Hur lång är den kortaste vägen längs lederna från Björkkojan till Fjällgården?",
+   "options": ["13 km", "14 km", "15 km", "16 km"],
+   "why": ["Över Sjöstugan är det $5+8=13$ km.", "De andra vägarna är längre: över Sjöstugan och Passet $5+4+7=16$ km och över Toppstugan och Passet $7+5+7=19$ km."],
+   "source": "leder"
+  },
+  {
+   "id": "dtk2-08",
+   "part": "dtk",
+   "set": 2,
+   "level": 3,
+   "topic": "Karta",
+   "answer": 2,
+   "ask": "Vilken av lederna har störst genomsnittlig stigning per kilometer?",
+   "options": ["Dalstugan–Björkkojan", "Björkkojan–Toppstugan", "Sjöstugan–Toppstugan", "Sjöstugan–Passet"],
+   "why": ["Dela höjdskillnaden med ledens längd.", "Dalstugan–Björkkojan: $190/6$, drygt 30 m per km. Björkkojan–Toppstugan: $370/7$, drygt 50.", "Sjöstugan–Toppstugan: $440/6$, drygt 70. Sjöstugan–Passet: $220/4=55$."],
+   "tip": "Den sista leden är kortast och den tredje har störst höjdskillnad. Båda sakerna spelar roll, så räkna ut kvoten.",
+   "source": "leder"
+  },
+  {
+   "id": "dtk2-09",
+   "part": "dtk",
+   "set": 2,
+   "level": 1,
+   "topic": "Karta",
+   "answer": 1,
+   "ask": "Elsa går från Dalstugan direkt till Sjöstugan och sedan vidare över Passet till Toppstugan. Hon går i genomsnitt 4 km i timmen. Hur lång tid tar vandringen?",
+   "options": ["4 timmar", "4 timmar och 30 minuter", "5 timmar", "5 timmar och 30 minuter"],
+   "why": ["Vägen är $9+4+5=18$ km.", "$18/4=4,5$ timmar, alltså 4 timmar och 30 minuter."],
+   "source": "leder"
+  },
+  {
+   "id": "dtk2-10",
+   "part": "dtk",
+   "set": 2,
+   "level": 1,
+   "topic": "Cirkeldiagram",
+   "answer": 0,
+   "ask": "Hur många hushåll bodde i flerbostadshus?",
+   "options": ["2,5 miljoner", "3,0 miljoner", "4,6 miljoner", "5,4 miljoner"],
+   "why": ["Enligt det vänstra diagrammet bodde 50,5 procent av hushållen i flerbostadshus.", "Hälften av 5,0 miljoner är 2,5 miljoner."],
+   "source": "boende",
+   "wrong": {
+    "2": "Det är antalet personer i flerbostadshus, inte antalet hushåll."
+   }
+  },
+  {
+   "id": "dtk2-11",
+   "part": "dtk",
+   "set": 2,
+   "level": 2,
+   "topic": "Cirkeldiagram",
+   "answer": 3,
+   "ask": "Hur många fler personer bodde i småhus än i flerbostadshus?",
+   "options": ["200 000", "400 000", "600 000", "800 000"],
+   "why": ["I det högra diagrammet är skillnaden $51,0-43,5=7,5$ procentenheter.", "7,5 procent av 10,6 miljoner är ungefär 800 000."],
+   "tip": "10 procent är 1,06 miljoner. Tre fjärdedelar av det är knappt 800 000.",
+   "source": "boende"
+  },
+  {
+   "id": "dtk2-12",
+   "part": "dtk",
+   "set": 2,
+   "level": 3,
+   "topic": "Cirkeldiagram",
+   "answer": 1,
+   "ask": "Hur många personer bodde det i genomsnitt i de hushåll som bodde i småhus?",
+   "options": ["2,2", "2,6", "3,0", "3,4"],
+   "why": ["I småhus bodde 51 procent av 10,6 miljoner personer, alltså 5,4 miljoner.", "Det var 41,9 procent av 5,0 miljoner hushåll, alltså 2,1 miljoner.", "$\\frac{5,4}{2,1}$ är ungefär 2,6."],
+   "tip": "I hela landet är det ungefär 2,1 personer per hushåll. I småhus måste det vara fler, eftersom andelen personer är större än andelen hushåll.",
+   "source": "boende"
+  },
+  {
+   "id": "xyz3-01",
+   "part": "xyz",
+   "set": 3,
+   "level": 1,
+   "topic": "Ekvationer",
+   "answer": 3,
+   "text": "$5-2(3-x)=9$",
+   "ask": "Vad är $x$?",
+   "options": ["$-5$", "$0$", "$2$", "$5$"],
+   "why": ["Multiplicera in $-2$: $5-6+2x=9$.", "$2x-1=9$ ger $2x=10$ och $x=5$."],
+   "wrong": {
+    "0": "Minustecknet framför 2 gäller även $x$: $-2·(-x)=+2x$.",
+    "1": "Då har $5-2$ räknats först. Multiplikationen med parentesen går före."
+   }
+  },
+  {
+   "id": "xyz3-02",
+   "part": "xyz",
+   "set": 3,
+   "level": 1,
+   "topic": "Bråk",
+   "answer": 1,
+   "text": "Två tredjedelar av ett tal är 18.",
+   "ask": "Vad är fyra niondelar av samma tal?",
+   "options": ["9", "12", "16", "27"],
+   "why": ["En tredjedel av talet är 9, så talet är 27.", "En niondel av 27 är 3, och fyra niondelar är 12."],
+   "tip": "$\\frac{4}{9}$ är $\\frac{2}{3}$ av $\\frac{2}{3}$. Alltså är svaret $\\frac{2}{3}$ av 18.",
+   "wrong": {
+    "0": "Det är en tredjedel av talet."
+   }
+  },
+  {
+   "id": "xyz3-03",
+   "part": "xyz",
+   "set": 3,
+   "level": 2,
+   "topic": "Geometri",
+   "answer": 3,
+   "text": "En rektangulär gräsmatta är 12 m lång och 8 m bred. Runt hela gräsmattan går en gång som är 1 m bred.",
+   "ask": "Hur stor area har gången?",
+   "options": ["20 m²", "40 m²", "42 m²", "44 m²"],
+   "why": ["Gräsmattan och gången är tillsammans $12+2=14$ m långa och $8+2=10$ m breda, alltså 140 m².", "Gräsmattan är $12·8=96$ m².", "$140-96=44$, alltså 44 m²."],
+   "figure": {
+    "kind": "draw",
+    "size": [260, 190],
+    "label": "En rektangulär gräsmatta, 12 m lång och 8 m bred, med en 1 m bred gång runt om.",
+    "shapes": [
+     {
+      "d": "M25 20 L235 20 L235 170 L25 170Z",
+      "c": "fill"
+     },
+     {
+      "d": "M40 35 L220 35 L220 155 L40 155Z",
+      "c": "paper"
+     },
+     {
+      "t": "12 m",
+      "x": 130,
+      "y": 150,
+      "a": "middle"
+     },
+     {
+      "t": "8 m",
+      "x": 47,
+      "y": 99
+     },
+     {
+      "d": "M160 35 L160 20"
+     },
+     {
+      "t": "1 m",
+      "x": 166,
+      "y": 32,
+      "c": "small"
+     }
+    ]
+   },
+   "wrong": {
+    "0": "Gången finns på båda sidorna, så måtten ökar med 2 m, inte med 1 m.",
+    "1": "Det är gräsmattans omkrets gånger 1 m. Då saknas de fyra hörnen."
+   }
+  },
+  {
+   "id": "xyz3-04",
+   "part": "xyz",
+   "set": 3,
+   "level": 2,
+   "topic": "Statistik",
+   "answer": 1,
+   "text": "De fem talen 3, 5, 9, 12 och $x$ har medianen 7.",
+   "ask": "Vad är medelvärdet av de fem talen?",
+   "options": ["7", "7,2", "7,25", "7,5"],
+   "why": ["Medianen av fem tal är det mittersta talet. Inget av de fyra kända talen är 7, så $x=7$.", "Summan är $3+5+7+9+12=36$.", "$36/5=7,2$."],
+   "wrong": {
+    "0": "Det är medianen.",
+    "2": "Det är medelvärdet av de fyra tal som är kända, utan $x$."
+   }
+  },
+  {
+   "id": "xyz3-05",
+   "part": "xyz",
+   "set": 3,
+   "level": 2,
+   "topic": "Tal",
+   "answer": 0,
+   "ask": "Vilket av talen är störst?",
+   "options": ["$\\frac{7}{11}$", "$\\frac{5}{8}$", "$0,63$", "$\\frac{3}{5}$"],
+   "why": ["Gör om till decimaltal: $\\frac{5}{8}=0,625$ och $\\frac{3}{5}=0,6$.", "$\\frac{7}{11}=0,636...$, som är lite mer än 0,63."],
+   "tip": "$0,63·11=6,93$. Det är mindre än 7, så $\\frac{7}{11}$ är större än 0,63."
+  },
+  {
+   "id": "xyz3-06",
+   "part": "xyz",
+   "set": 3,
+   "level": 2,
+   "topic": "Potenser",
+   "answer": 3,
+   "text": "$x≠0$",
+   "ask": "Vilket svarsalternativ motsvarar uttrycket $\\frac{(2x^3)^2}{x^4}$?",
+   "options": ["$2x^2$", "$4x$", "$4x^{10}$", "$4x^2$"],
+   "why": ["$(2x^3)^2=2^2·x^{3·2}=4x^6$.", "$\\frac{4x^6}{x^4}=4x^{6-4}=4x^2$."],
+   "wrong": {
+    "0": "Även tvåan ska kvadreras.",
+    "1": "$(x^3)^2$ är $x^6$. Exponenterna multipliceras, de läggs inte ihop.",
+    "2": "Vid division dras exponenterna ifrån varandra."
+   }
+  },
+  {
+   "id": "xyz3-07",
+   "part": "xyz",
+   "set": 3,
+   "level": 1,
+   "topic": "Funktioner",
+   "answer": 0,
+   "text": "En taxiresa kostar 45 kr i startavgift och därefter 18 kr per kilometer. Nils betalade 261 kr för sin resa.",
+   "ask": "Hur lång var resan?",
+   "options": ["12 km", "13 km", "14,5 km", "17 km"],
+   "why": ["Dra först bort startavgiften: $261-45=216$ kr.", "$216/18=12$, alltså 12 km."],
+   "wrong": {
+    "2": "Då har startavgiften räknats som kilometer."
+   }
+  },
+  {
+   "id": "xyz3-08",
+   "part": "xyz",
+   "set": 3,
+   "level": 2,
+   "topic": "Geometri",
+   "answer": 2,
+   "text": "En fem meter lång stege står lutad mot en lodrät vägg. Stegens fot är 1,4 m från väggen.",
+   "ask": "Hur högt upp på väggen når stegen?",
+   "options": ["3,6 m", "4,6 m", "4,8 m", "4,9 m"],
+   "why": ["Stegen, väggen och marken bildar en rätvinklig triangel där stegen är hypotenusa.", "Pythagoras sats: $h^2=5^2-1,4^2=25-1,96=23,04$.", "$4,8^2=23,04$, så stegen når 4,8 m."],
+   "tip": "Pröva förslagen: $4,8^2$ slutar på 4, precis som 23,04. Känner du igen 7, 24, 25? Här är sidorna en femtedel av det.",
+   "figure": {
+    "kind": "draw",
+    "size": [190, 175],
+    "label": "En stege lutar mot en vägg. Stegen är 5 m och står med foten 1,4 m från väggen.",
+    "shapes": [
+     {
+      "d": "M130 15 L130 155"
+     },
+     {
+      "d": "M40 155 L150 155"
+     },
+     {
+      "d": "M89 155 L130 18",
+      "c": "bold"
+     },
+     {
+      "d": "M120 155 L120 145 L130 145"
+     },
+     {
+      "t": "5 m",
+      "x": 98,
+      "y": 75,
+      "a": "end"
+     },
+     {
+      "t": "1,4 m",
+      "x": 110,
+      "y": 170,
+      "a": "middle"
+     },
+     {
+      "t": "h",
+      "x": 137,
+      "y": 90,
+      "c": "it"
+     }
+    ]
+   },
+   "wrong": {
+    "0": "Det är $5-1,4$. Sidorna i en rätvinklig triangel kan inte dras ifrån varandra utan att först kvadreras."
+   }
+  },
+  {
+   "id": "xyz3-09",
+   "part": "xyz",
+   "set": 3,
+   "level": 1,
+   "topic": "Kombinatorik",
+   "answer": 1,
+   "text": "Fyra olika böcker ska ställas i rad på en hylla. En av dem, ordboken, ska stå längst till vänster.",
+   "ask": "På hur många sätt kan böckerna ställas?",
+   "options": ["4", "6", "12", "24"],
+   "why": ["Ordbokens plats är bestämd. De tre andra böckerna kan stå i vilken ordning som helst.", "Det finns 3 val för nästa plats, sedan 2 och sedan 1: $3·2·1=6$."],
+   "wrong": {
+    "3": "Det är antalet sätt utan villkoret om ordboken."
+   }
+  },
+  {
+   "id": "xyz3-10",
+   "part": "xyz",
+   "set": 3,
+   "level": 3,
+   "topic": "Ekvationer",
+   "answer": 2,
+   "text": "$x^2-5x-14=0$",
+   "ask": "Vad är summan av ekvationens två lösningar?",
+   "options": ["$-14$", "$-5$", "$5$", "$9$"],
+   "why": ["Leta efter två tal med produkten $-14$ och summan $-5$: det är $-7$ och 2.", "$(x-7)(x+2)=0$ ger $x=7$ eller $x=-2$.", "Summan är $7-2=5$."],
+   "tip": "I $x^2+px+q=0$ är summan av lösningarna alltid $-p$. Här är $p=-5$, så summan är 5.",
+   "wrong": {
+    "1": "Tecknet är omvänt. Lösningarna är 7 och $-2$.",
+    "3": "Det är skillnaden mellan lösningarna."
+   }
+  },
+  {
+   "id": "xyz3-11",
+   "part": "xyz",
+   "set": 3,
+   "level": 3,
+   "topic": "Algebra",
+   "answer": 1,
+   "text": "$x≠-3$",
+   "ask": "Vilket svarsalternativ motsvarar uttrycket $\\frac{x^2-9}{x+3}-x$?",
+   "options": ["$-9$", "$-3$", "$3$", "$2x-3$"],
+   "why": ["Konjugatregeln: $x^2-9=(x+3)(x-3)$.", "Förkorta med $x+3$. Då är bråket $x-3$.", "$x-3-x=-3$."],
+   "tip": "Sätt in $x=0$: $\\frac{-9}{3}-0=-3$. Med $x=1$ blir det också $-3$, så det är svaret.",
+   "wrong": {
+    "3": "Då har $x$ lagts till i stället för dragits ifrån."
+   }
+  },
+  {
+   "id": "xyz3-12",
+   "part": "xyz",
+   "set": 3,
+   "level": 3,
+   "topic": "Potenser",
+   "answer": 2,
+   "ask": "Vilket svarsalternativ är lika med $2^{n+3}-2^n$?",
+   "options": ["$2^3$", "$6·2^n$", "$7·2^n$", "$2^{2n+3}$"],
+   "why": ["$2^{n+3}=2^n·2^3=8·2^n$.", "$8·2^n-1·2^n=7·2^n$."],
+   "tip": "Pröva med $n=0$: $8-1=7$. Bara ett av förslagen ger 7.",
+   "wrong": {
+    "0": "Exponenter dras ifrån varandra vid division, inte vid subtraktion."
+   }
+  },
+  {
+   "id": "kva3-01",
+   "part": "kva",
+   "set": 3,
+   "level": 1,
+   "topic": "Procent",
+   "answer": 2,
+   "one": "0,5 procent av 300",
+   "two": "$1,5$",
+   "why": ["1 procent av 300 är 3.", "0,5 procent är hälften så mycket: 1,5."],
+   "wrong": {
+    "0": "0,5 procent är en halv hundradel, inte hälften."
+   }
+  },
+  {
+   "id": "kva3-02",
+   "part": "kva",
+   "set": 3,
+   "level": 1,
+   "topic": "Algebra",
+   "answer": 0,
+   "text": "$x≠0$",
+   "one": "$(-x)^2$",
+   "two": "$-x^2$",
+   "why": ["$(-x)^2$ är positivt, eftersom ett tal i kvadrat aldrig är negativt.", "I $-x^2$ gäller kvadraten bara $x$, inte minustecknet. Det är alltså negativt."],
+   "wrong": {
+    "2": "Parentesen gör skillnad: $(-3)^2=9$ men $-3^2=-9$."
+   }
+  },
+  {
+   "id": "kva3-03",
+   "part": "kva",
+   "set": 3,
+   "level": 2,
+   "topic": "Geometri",
+   "answer": 1,
+   "one": "Arean av en cirkel med radien 3 cm",
+   "two": "Arean av en kvadrat där diagonalen är 8 cm",
+   "why": ["Cirkelns area är $9π$, alltså drygt 28 cm².", "Diagonalen delar kvadraten i två trianglar med basen 8 cm och höjden 4 cm. Arean är $2·\\frac{8·4}{2}=32$ cm²."],
+   "tip": "En kvadrat med diagonalen $d$ har arean $\\frac{d^2}{2}$."
+  },
+  {
+   "id": "kva3-04",
+   "part": "kva",
+   "set": 3,
+   "level": 1,
+   "topic": "Logik",
+   "answer": 3,
+   "text": "Anna är äldre än Bo. Cilla är yngre än Anna.",
+   "one": "Bos ålder",
+   "two": "Cillas ålder",
+   "why": ["Både Bo och Cilla är yngre än Anna.", "Men inget säger vem av de två som är äldst."]
+  },
+  {
+   "id": "kva3-05",
+   "part": "kva",
+   "set": 3,
+   "level": 2,
+   "topic": "Algebra",
+   "answer": 0,
+   "text": "$3a=4b$ och $a>0$",
+   "one": "$a$",
+   "two": "$b$",
+   "why": ["Dela med 3: $a=\\frac{4}{3}b$.", "Eftersom $a$ är positivt är $b$ också positivt, och då är $\\frac{4}{3}b$ större än $b$."],
+   "tip": "Pröva $a=4$ och $b=3$.",
+   "wrong": {
+    "1": "Det står 4 framför $b$, men det betyder att $b$ är minst: det behövs fler $b$ för att väga upp $a$.",
+    "3": "Utan villkoret $a>0$ hade det varit rätt, eftersom båda då kunde vara negativa."
+   }
+  },
+  {
+   "id": "kva3-06",
+   "part": "kva",
+   "set": 3,
+   "level": 2,
+   "topic": "Geometri",
+   "answer": 0,
+   "one": "Vinkelsumman i en femhörning",
+   "two": "500°",
+   "why": ["Från ett hörn i en femhörning kan man dra två diagonaler, och de delar den i tre trianglar.", "Vinkelsumman är $3·180°=540°$."],
+   "tip": "För en månghörning med $n$ hörn är vinkelsumman $(n-2)·180°$."
+  },
+  {
+   "id": "kva3-07",
+   "part": "kva",
+   "set": 3,
+   "level": 2,
+   "topic": "Potenser",
+   "answer": 2,
+   "text": "$n$ är ett positivt heltal.",
+   "one": "$(-1)^n+(-1)^{n+1}$",
+   "two": "$0$",
+   "why": ["Av $n$ och $n+1$ är det ena jämnt och det andra udda.", "Då är den ena termen 1 och den andra $-1$. Summan är alltid 0."],
+   "tip": "Pröva $n=1$: $-1+1=0$. Pröva $n=2$: $1-1=0$."
+  },
+  {
+   "id": "kva3-08",
+   "part": "kva",
+   "set": 3,
+   "level": 2,
+   "topic": "Statistik",
+   "answer": 3,
+   "text": "$x≤y≤z$\nMedelvärdet av $x$, $y$ och $z$ är 10.",
+   "one": "$z$",
+   "two": "$10$",
+   "why": ["Om alla tre talen är 10 är $z=10$ och kvantiteterna lika.", "Om talen är 5, 10 och 15 är $z$ större än 10. Det går inte att avgöra."],
+   "tip": "Lägg märke till ≤. Tecknet tillåter att talen är lika stora.",
+   "wrong": {
+    "0": "Det gäller om talen är olika, men de får vara lika."
+   }
+  },
+  {
+   "id": "kva3-09",
+   "part": "kva",
+   "set": 3,
+   "level": 3,
+   "topic": "Rötter",
+   "answer": 1,
+   "one": "$\\sqrt{10+6}$",
+   "two": "$\\sqrt{10}+\\sqrt{6}$",
+   "why": ["$\\sqrt{10+6}=\\sqrt{16}=4$.", "$\\sqrt{10}$ är mer än 3 och $\\sqrt{6}$ är mer än 2, så summan är mer än 5."],
+   "wrong": {
+    "2": "Roten ur en summa är inte summan av rötterna."
+   }
+  },
+  {
+   "id": "kva3-10",
+   "part": "kva",
+   "set": 3,
+   "level": 3,
+   "topic": "Sannolikhet",
+   "answer": 0,
+   "text": "Två vanliga sexsidiga tärningar kastas.",
+   "one": "Sannolikheten att summan av tärningarna är udda",
+   "two": "Sannolikheten att produkten av tärningarna är udda",
+   "why": ["Summan är udda när den ena är jämn och den andra udda. Det händer i hälften av fallen: $\\frac{1}{2}$.", "Produkten är udda bara när båda är udda: $\\frac{1}{2}·\\frac{1}{2}=\\frac{1}{4}$."],
+   "wrong": {
+    "2": "En produkt blir jämn så fort en av tärningarna är jämn, så det är ovanligare att den är udda."
+   }
+  },
+  {
+   "id": "nog3-01",
+   "part": "nog",
+   "set": 3,
+   "level": 1,
+   "topic": "Logik",
+   "answer": 0,
+   "ask": "Eva, Frank och Gun har varsin cykel. En är röd, en är blå och en är grön. Vilken färg har Evas cykel?",
+   "one": "Varken Frank eller Gun har den röda cykeln.",
+   "two": "Franks cykel är inte röd.",
+   "why": ["(1) Någon har den röda cykeln, och det är inte Frank eller Gun. Då är det Eva. Räcker.", "(2) Den röda cykeln kan vara Evas eller Guns. Räcker inte."]
+  },
+  {
+   "id": "nog3-02",
+   "part": "nog",
+   "set": 3,
+   "level": 1,
+   "topic": "Ekvationer",
+   "answer": 2,
+   "ask": "Hur många barnbiljetter såldes till föreställningen?",
+   "one": "Sammanlagt såldes 90 biljetter, alla till barn eller vuxna.",
+   "two": "Det såldes dubbelt så många vuxenbiljetter som barnbiljetter.",
+   "why": ["(1) Fördelningen är okänd. Räcker inte.", "(2) Förhållandet är känt, men inget antal. Räcker inte.", "Tillsammans: barnen är en del av tre, alltså 30 biljetter. Räcker."]
+  },
+  {
+   "id": "nog3-03",
+   "part": "nog",
+   "set": 3,
+   "level": 2,
+   "topic": "Geometri",
+   "answer": 3,
+   "ask": "Hur stor volym har kuben?",
+   "one": "Summan av längderna av kubens alla kanter är 60 cm.",
+   "two": "Kubens begränsningsarea är 150 cm².",
+   "why": ["(1) En kub har 12 lika långa kanter, så varje kant är 5 cm. Då är volymen känd. Räcker.", "(2) En kub har 6 lika stora sidor på 25 cm² var, så kanten är 5 cm. Räcker."],
+   "tip": "En kub bestäms helt av ett enda mått. Allt som ger kanten räcker."
+  },
+  {
+   "id": "nog3-04",
+   "part": "nog",
+   "set": 3,
+   "level": 2,
+   "topic": "Tal",
+   "answer": 2,
+   "ask": "$n$ är ett positivt heltal. Vilken blir resten när $n$ delas med 6?",
+   "one": "När $n$ delas med 3 blir resten 2.",
+   "two": "$n$ är ett udda tal.",
+   "why": ["(1) $n$ kan vara 2, 5, 8, 11 och så vidare. Delat med 6 blir resten 2 eller 5. Räcker inte.", "(2) Udda tal ger resten 1, 3 eller 5. Räcker inte.", "Tillsammans: bara resten 5 finns med i båda. Räcker."]
+  },
+  {
+   "id": "nog3-05",
+   "part": "nog",
+   "set": 3,
+   "level": 2,
+   "topic": "Funktioner",
+   "answer": 1,
+   "ask": "En rät linje har ekvationen $y=kx+m$. Vilket värde har $k$?",
+   "one": "Linjen går genom punkten $(2, 5)$.",
+   "two": "Linjen är parallell med linjen $2y=6x+1$.",
+   "why": ["(1) Genom en punkt går oändligt många linjer med olika lutning. Räcker inte.", "(2) Parallella linjer har samma lutning. $2y=6x+1$ är samma sak som $y=3x+0,5$, så $k=3$. Räcker."],
+   "wrong": {
+    "2": "Tillsammans ger de även $m$, men det frågas det inte efter."
+   }
+  },
+  {
+   "id": "nog3-06",
+   "part": "nog",
+   "set": 3,
+   "level": 3,
+   "topic": "Statistik",
+   "answer": 0,
+   "ask": "Fem olika positiva heltal är givna. Vilket är det största av talen?",
+   "one": "Summan av talen är 16.",
+   "two": "Medianen av talen är 3.",
+   "why": ["(1) De fem minsta talen, 1, 2, 3, 4 och 5, har summan 15. För att få 16 måste ett tal öka med 1, och bara 5 kan göra det utan att två tal blir lika. Talen är 1, 2, 3, 4 och 6. Räcker.", "(2) Då är två tal mindre än 3, men de två största är okända. Räcker inte."],
+   "tip": "När tal ska vara olika och summan är liten finns det få möjligheter. Börja med den minsta summan som går.",
+   "wrong": {
+    "2": "(2) ger inget nytt, eftersom (1) redan bestämmer alla fem talen."
+   }
+  },
+  {
+   "id": "dtk3-01",
+   "part": "dtk",
+   "set": 3,
+   "level": 1,
+   "topic": "Tabell",
+   "answer": 3,
+   "ask": "Hur stor är skillnaden mellan den högsta och den lägsta medelåldern för mödrar?",
+   "options": ["1,4 år", "1,9 år", "2,4 år", "2,9 år"],
+   "why": ["Den högsta är 32,09 år, i Stockholms län. Den lägsta är 29,20 år, i Blekinge län.", "$32,09-29,20=2,89$, alltså ungefär 2,9 år."],
+   "source": "foraldrar"
+  },
+  {
+   "id": "dtk3-02",
+   "part": "dtk",
+   "set": 3,
+   "level": 2,
+   "topic": "Tabell",
+   "answer": 1,
+   "ask": "I vilket av länen är åldersskillnaden mellan fäder och mödrar minst?",
+   "options": ["Blekinge län", "Jämtlands län", "Stockholms län", "Västmanlands län"],
+   "why": ["Räkna ut fäder minus mödrar för de fyra länen.", "Blekinge $1,76$, Jämtland $1,41$, Stockholm $1,97$ och Västmanland $2,20$."],
+   "source": "foraldrar"
+  },
+  {
+   "id": "dtk3-03",
+   "part": "dtk",
+   "set": 3,
+   "level": 2,
+   "topic": "Tabell",
+   "answer": 0,
+   "ask": "I hur många av länen är fädernas medelålder lägre än 31,5 år?",
+   "options": ["4", "5", "6", "7"],
+   "why": ["Gå igenom kolumnen för fäder och leta efter tal under 31,50.", "Det är Blekinge (30,96), Kalmar (31,33), Norrbotten (31,36) och Örebro (31,25)."],
+   "tip": "Håll fingret i kolumnen och räkna. Sådana uppgifter ger säkra poäng om man inte stressar.",
+   "source": "foraldrar"
+  },
+  {
+   "id": "dtk3-04",
+   "part": "dtk",
+   "set": 3,
+   "level": 2,
+   "topic": "Stapeldiagram",
+   "answer": 2,
+   "ask": "På vilken av utbildningsnivåerna är löneskillnaden mellan kvinnor och män störst, räknat i kronor?",
+   "options": ["Grundskola, 9–10 år", "Gymnasium, 3 år", "Eftergymnasial, 3 år eller mer", "Forskarutbildning"],
+   "why": ["Jämför hur långt staplarna skiljer sig åt.", "På nivån eftergymnasial utbildning, 3 år eller mer, är skillnaden nästan 9 000 kronor (ungefär 47 600 och 56 400). På de andra nivåerna är den omkring 5 000."],
+   "source": "lon"
+  },
+  {
+   "id": "dtk3-05",
+   "part": "dtk",
+   "set": 3,
+   "level": 3,
+   "topic": "Stapeldiagram",
+   "answer": 3,
+   "ask": "Hur stor är kvinnornas medellön i förhållande till männens bland dem som har forskarutbildning?",
+   "options": ["77 procent", "82 procent", "87 procent", "92 procent"],
+   "why": ["Kvinnornas medellön är ungefär 62 500 kronor och männens ungefär 68 000.", "Skillnaden är 5 500 kronor. $\\frac{5 500}{68 000}$ är ungefär 8 procent.", "Kvinnorna har alltså ungefär 92 procent av männens lön."],
+   "tip": "Räkna på skillnaden. Den är liten och lättare att jämföra än hela lönen.",
+   "source": "lon"
+  },
+  {
+   "id": "dtk3-06",
+   "part": "dtk",
+   "set": 3,
+   "level": 1,
+   "topic": "Stapeldiagram",
+   "answer": 2,
+   "ask": "På vilken utbildningsnivå har kvinnor ungefär samma medellön som män med en treårig gymnasieutbildning?",
+   "options": ["Gymnasium, högst 2 år", "Gymnasium, 3 år", "Eftergymnasial, under 3 år", "Eftergymnasial, 3 år eller mer"],
+   "why": ["Män med treårig gymnasieutbildning tjänar ungefär 40 000 kronor.", "Kvinnornas stapel når ungefär lika långt på nivån eftergymnasial utbildning, under 3 år."],
+   "source": "lon"
+  },
+  {
+   "id": "dtk3-07",
+   "part": "dtk",
+   "set": 3,
+   "level": 1,
+   "topic": "Karta",
+   "answer": 0,
+   "ask": "Hur lång är linje 1, från Slottet till Sjukhuset?",
+   "options": ["2,4 km", "2,8 km", "3,2 km", "3,6 km"],
+   "why": ["Från Slottet går linjen 2 rutor österut, 4 rutor söderut och 6 rutor österut, alltså 12 rutor.", "$12·200=2 400$ m, som är 2,4 km."],
+   "source": "sparvagn"
+  },
+  {
+   "id": "dtk3-08",
+   "part": "dtk",
+   "set": 3,
+   "level": 3,
+   "topic": "Karta",
+   "answer": 1,
+   "ask": "Vad är det minsta antalet hållplatser du måste passera mellan Hamnen och Arenan, om hållplatser där du byter vagn räknas men inte Hamnen och Arenan?",
+   "options": ["5", "6", "7", "8"],
+   "why": ["Ta linje 3 från Hamnen till Bron och byt till linje 2.", "Då passerar du Bron, Kyrkan, Skolan, Stationen, Biblioteket och Museet, alltså sex hållplatser.", "Vägen över Torget och Badhuset ger Bron, Torget, Badhuset, Stationen, Biblioteket och Museet, som också är sex. Kortare än så går inte."],
+   "source": "sparvagn",
+   "wrong": {
+    "2": "Då har Arenan räknats med."
+   }
+  },
+  {
+   "id": "dtk3-09",
+   "part": "dtk",
+   "set": 3,
+   "level": 2,
+   "topic": "Karta",
+   "answer": 1,
+   "ask": "Vilken av hållplatserna ligger längst från Teatern, räknat fågelvägen?",
+   "options": ["Slottet", "Stationen", "Kvarnen", "Badhuset"],
+   "why": ["Slottet, Kvarnen och Badhuset ligger alla 2 rutor i sidled och 2 rutor i höjdled från Teatern.", "Stationen ligger 4 rutor österut och 2 rutor söderut, alltså längre bort."],
+   "tip": "Du behöver inte räkna ut avstånden. Jämför bara hur många rutor det är åt varje håll.",
+   "source": "sparvagn"
+  },
+  {
+   "id": "dtk3-10",
+   "part": "dtk",
+   "set": 3,
+   "level": 1,
+   "topic": "Stapeldiagram",
+   "answer": 2,
+   "ask": "Vilken är den yngsta åldersgruppen där fler personer skilde sig än gifte sig?",
+   "options": ["35–39 år", "40–44 år", "45–49 år", "50–54 år"],
+   "why": ["Gå från vänster och jämför staplarna i varje grupp.", "I gruppen 40–44 år är det fortfarande fler som gifte sig. I gruppen 45–49 år är stapeln för skilda högst för första gången."],
+   "source": "gifta"
+  },
+  {
+   "id": "dtk3-11",
+   "part": "dtk",
+   "set": 3,
+   "level": 2,
+   "topic": "Stapeldiagram",
+   "answer": 0,
+   "ask": "Hur stor andel av dem som gifte sig var 25–34 år?",
+   "options": ["44 procent", "54 procent", "64 procent", "74 procent"],
+   "why": ["Två grupper ingår: 25–29 år med ungefär 15 000 och 30–34 år med ungefär 23 000 personer.", "Tillsammans är det 38 000 av 87 000, alltså ungefär 44 procent."],
+   "tip": "Hälften av 86 720 är drygt 43 000. Svaret måste vara lite mindre än 50 procent.",
+   "source": "gifta"
+  },
+  {
+   "id": "dtk3-12",
+   "part": "dtk",
+   "set": 3,
+   "level": 2,
+   "topic": "Stapeldiagram",
+   "answer": 3,
+   "ask": "Hur många fler gifte sig än skilde sig i åldersgruppen 35–39 år?",
+   "options": ["3 000", "5 000", "7 000", "9 000"],
+   "why": ["I gruppen 35–39 år gifte sig drygt 15 500 personer och drygt 6 000 skilde sig.", "Skillnaden är ungefär 9 000."],
+   "source": "gifta"
+  },
+  {
+   "id": "xyz4-01",
+   "part": "xyz",
+   "set": 4,
+   "level": 1,
+   "topic": "Bråk",
+   "answer": 3,
+   "ask": "Vad är $\\frac{3}{4}-\\frac{2}{3}·\\frac{1}{2}$?",
+   "options": ["$\\frac{1}{24}$", "$\\frac{1}{4}$", "$\\frac{1}{3}$", "$\\frac{5}{12}$"],
+   "why": ["Multiplikation går före subtraktion: $\\frac{2}{3}·\\frac{1}{2}=\\frac{1}{3}$.", "$\\frac{3}{4}-\\frac{1}{3}=\\frac{9}{12}-\\frac{4}{12}=\\frac{5}{12}$."],
+   "wrong": {
+    "0": "Då har subtraktionen gjorts först."
+   }
+  },
+  {
+   "id": "xyz4-02",
+   "part": "xyz",
+   "set": 4,
+   "level": 1,
+   "topic": "Enheter",
+   "answer": 1,
+   "text": "Ett tåg kör med hastigheten 72 km/h.",
+   "ask": "Hur stor är hastigheten i meter per sekund?",
+   "options": ["12 m/s", "20 m/s", "26 m/s", "30 m/s"],
+   "why": ["72 km är 72 000 m, och en timme är 3 600 sekunder.", "$72 000/3 600=20$, alltså 20 m/s."],
+   "tip": "Dela km/h med 3,6 för att få m/s. Det är värt att kunna utantill."
+  },
+  {
+   "id": "xyz4-03",
+   "part": "xyz",
+   "set": 4,
+   "level": 1,
+   "topic": "Algebra",
+   "answer": 3,
+   "text": "$a=-2$ och $b=3$",
+   "ask": "Vad är $a^2-ab$?",
+   "options": ["$-10$", "$-2$", "$2$", "$10$"],
+   "why": ["$a^2=(-2)^2=4$ och $ab=-2·3=-6$.", "$4-(-6)=4+6=10$."],
+   "tip": "$a^2-ab=a(a-b)=-2·(-5)=10$.",
+   "wrong": {
+    "0": "Både $a^2$ och $-ab$ har fått minustecken, men båda är positiva här.",
+    "1": "$ab$ är $-6$, så $-ab$ är $+6$.",
+    "2": "Kvadraten av $-2$ är $+4$, inte $-4$."
+   }
+  },
+  {
+   "id": "xyz4-04",
+   "part": "xyz",
+   "set": 4,
+   "level": 1,
+   "topic": "Proportionalitet",
+   "answer": 3,
+   "text": "I en simklubb förhåller sig antalet flickor till antalet pojkar som 3 till 5. Det är 14 fler pojkar än flickor.",
+   "ask": "Hur många barn är det i klubben?",
+   "options": ["21", "35", "42", "56"],
+   "why": ["Skillnaden är $5-3=2$ delar, och de är 14 barn. En del är alltså 7 barn.", "Hela klubben är $3+5=8$ delar, alltså $8·7=56$ barn."],
+   "wrong": {
+    "0": "Det är antalet flickor.",
+    "1": "Det är antalet pojkar."
+   }
+  },
+  {
+   "id": "xyz4-05",
+   "part": "xyz",
+   "set": 4,
+   "level": 2,
+   "topic": "Olikheter",
+   "answer": 0,
+   "ask": "För vilka värden på $x$ gäller att $7-3x>1$?",
+   "options": ["$x<2$", "$x>2$", "$x<-2$", "$x>-2$"],
+   "why": ["Dra bort 7 från båda sidor: $-3x>-6$.", "Dela med $-3$. När man delar med ett negativt tal vänds olikhetstecknet: $x<2$."],
+   "tip": "Sätt in $x=0$: $7>1$ stämmer, så 0 måste vara med. Sätt in $x=3$: $-2>1$ stämmer inte.",
+   "wrong": {
+    "1": "Olikhetstecknet ska vändas när man delar med ett negativt tal.",
+    "3": "Kontrollera med $x=3$, som skulle vara med här: $7-9=-2$ är inte större än 1."
+   }
+  },
+  {
+   "id": "xyz4-06",
+   "part": "xyz",
+   "set": 4,
+   "level": 2,
+   "topic": "Geometri",
+   "answer": 1,
+   "text": "I triangeln ABC är sträckan DE parallell med sidan BC.",
+   "ask": "Hur lång är sidan BC?",
+   "options": ["8 cm", "9 cm", "10 cm", "12 cm"],
+   "why": ["Trianglarna ADE och ABC har samma vinklar, så de är likformiga.", "AB är $4+2=6$ cm och AD är 4 cm. Den stora triangeln är $\\frac{6}{4}=1,5$ gånger så stor.", "BC är $1,5·6=9$ cm."],
+   "figure": {
+    "kind": "draw",
+    "size": [230, 185],
+    "label": "Triangeln ABC. D ligger på AB och E på AC så att DE är parallell med BC. AD är 4 cm, DB är 2 cm och DE är 6 cm.",
+    "shapes": [
+     {
+      "d": "M95 15 L20 165 L215 165 L95 15"
+     },
+     {
+      "d": "M45 115 L175 115"
+     },
+     {
+      "t": "A",
+      "x": 91,
+      "y": 10
+     },
+     {
+      "t": "B",
+      "x": 6,
+      "y": 178
+     },
+     {
+      "t": "C",
+      "x": 217,
+      "y": 178
+     },
+     {
+      "t": "D",
+      "x": 30,
+      "y": 113
+     },
+     {
+      "t": "E",
+      "x": 181,
+      "y": 113
+     },
+     {
+      "t": "4",
+      "x": 62,
+      "y": 64,
+      "a": "end"
+     },
+     {
+      "t": "2",
+      "x": 24,
+      "y": 144,
+      "a": "end"
+     },
+     {
+      "t": "6",
+      "x": 110,
+      "y": 109,
+      "a": "middle"
+     },
+     {
+      "t": "(cm)",
+      "x": 195,
+      "y": 20
+     }
+    ]
+   },
+   "wrong": {
+    "0": "Sidorna växer med samma faktor, inte med lika många centimeter.",
+    "3": "Då har $\\frac{4}{2}$ använts. Jämför hela sidan AB med AD."
+   }
+  },
+  {
+   "id": "xyz4-07",
+   "part": "xyz",
+   "set": 4,
+   "level": 2,
+   "topic": "Potenser",
+   "answer": 0,
+   "ask": "Vilket svarsalternativ är lika med $5^{20}+5^{20}+5^{20}+5^{20}+5^{20}$?",
+   "options": ["$5^{21}$", "$5^{25}$", "$5^{100}$", "$25^{20}$"],
+   "why": ["Fem likadana termer är fem gånger termen: $5·5^{20}$.", "$5=5^1$, så $5^1·5^{20}=5^{21}$."],
+   "wrong": {
+    "1": "Exponenten ökar bara med 1, eftersom hela summan är fem gånger så stor.",
+    "2": "Det är $5^{20}$ multiplicerat med sig självt fem gånger, inte adderat.",
+    "3": "Baserna får inte läggas ihop."
+   }
+  },
+  {
+   "id": "xyz4-08",
+   "part": "xyz",
+   "set": 4,
+   "level": 2,
+   "topic": "Proportionalitet",
+   "answer": 1,
+   "text": "En tom tank kan fyllas från två kranar. Med bara kran A tar det tre timmar och med bara kran B sex timmar.",
+   "ask": "Hur lång tid tar det att fylla tanken om båda kranarna är öppna?",
+   "options": ["1,5 timmar", "2 timmar", "4,5 timmar", "9 timmar"],
+   "why": ["På en timme fyller A $\\frac{1}{3}$ av tanken och B $\\frac{1}{6}$.", "Tillsammans fyller de $\\frac{1}{3}+\\frac{1}{6}=\\frac{1}{2}$ tank per timme.", "Hela tanken tar två timmar."],
+   "tip": "Tillsammans måste det gå fortare än med bara den snabbaste kranen, alltså under tre timmar.",
+   "wrong": {
+    "2": "Det är medelvärdet av tiderna, men två kranar kan inte vara långsammare än en.",
+    "3": "Tiderna ska inte läggas ihop. Kranarna är öppna samtidigt."
+   }
+  },
+  {
+   "id": "xyz4-09",
+   "part": "xyz",
+   "set": 4,
+   "level": 3,
+   "topic": "Algebra",
+   "answer": 2,
+   "text": "$a>0$ och $b>0$",
+   "ask": "Vilket svarsalternativ motsvarar uttrycket $\\frac{1}{\\frac{1}{a}+\\frac{1}{b}}$?",
+   "options": ["$a+b$", "$\\frac{1}{a+b}$", "$\\frac{ab}{a+b}$", "$\\frac{a+b}{ab}$"],
+   "why": ["Gör nämnaren till ett bråk: $\\frac{1}{a}+\\frac{1}{b}=\\frac{b+a}{ab}$.", "Ett delat med ett bråk är bråket upp och ned: $\\frac{ab}{a+b}$."],
+   "tip": "Pröva med $a=1$ och $b=2$: uttrycket blir $\\frac{1}{1,5}=\\frac{2}{3}$. Bara ett av förslagen ger $\\frac{2}{3}$.",
+   "wrong": {
+    "0": "Man kan inte vända på varje bråk för sig när de står i en summa.",
+    "3": "Det är nämnaren. Den ska vändas."
+   }
+  },
+  {
+   "id": "xyz4-10",
+   "part": "xyz",
+   "set": 4,
+   "level": 2,
+   "topic": "Geometri",
+   "answer": 2,
+   "text": "En cylinder ändras så att radien fördubblas och höjden halveras.",
+   "ask": "Vad händer med cylinderns volym?",
+   "options": ["Den halveras.", "Den är oförändrad.", "Den fördubblas.", "Den fyrdubblas."],
+   "why": ["Volymen är $πr^2h$. Radien är i kvadrat, så dubbel radie ger fyra gånger så stor volym.", "Halva höjden halverar volymen: $4·\\frac{1}{2}=2$.", "Volymen fördubblas."],
+   "wrong": {
+    "1": "Fördubbling och halvering tar inte ut varandra här, eftersom radien är i kvadrat.",
+    "3": "Glöm inte att höjden halveras."
+   }
+  },
+  {
+   "id": "xyz4-11",
+   "part": "xyz",
+   "set": 4,
+   "level": 3,
+   "topic": "Funktioner",
+   "answer": 0,
+   "text": "$f(x)=2x+1$",
+   "ask": "För vilket värde på $x$ gäller att $f(f(x))=15$?",
+   "options": ["$3$", "$5$", "$7$", "$31$"],
+   "why": ["Börja utifrån: vad ska stå i $f$ för att det ska bli 15? $2·7+1=15$, så $f(x)=7$.", "$2x+1=7$ ger $x=3$."],
+   "wrong": {
+    "2": "Det är värdet av $f(x)$. Ett steg återstår.",
+    "3": "Det är $f(15)$."
+   }
+  },
+  {
+   "id": "xyz4-12",
+   "part": "xyz",
+   "set": 4,
+   "level": 3,
+   "topic": "Funktioner",
+   "answer": 2,
+   "text": "Grafen till $y=(x-2)^2-9$ skär x-axeln i två punkter.",
+   "ask": "Hur långt är det mellan de två punkterna?",
+   "options": ["3", "4", "6", "9"],
+   "why": ["På x-axeln är $y=0$, så $(x-2)^2=9$.", "$x-2=3$ eller $x-2=-3$, alltså $x=5$ eller $x=-1$.", "Avståndet är $5-(-1)=6$."],
+   "wrong": {
+    "0": "Det är avståndet från mitten till den ena punkten.",
+    "1": "Då har 5 och $-1$ lagts ihop."
+   }
+  },
+  {
+   "id": "kva4-01",
+   "part": "kva",
+   "set": 4,
+   "level": 1,
+   "topic": "Bråk",
+   "answer": 1,
+   "one": "$\\frac{2}{7}$",
+   "two": "$0,3$",
+   "why": ["$0,3=\\frac{3}{10}$. Jämför $\\frac{2}{7}$ och $\\frac{3}{10}$ genom att multiplicera korsvis: $2·10=20$ och $3·7=21$.", "21 är störst, så $\\frac{3}{10}$ är störst."],
+   "tip": "$0,3·7=2,1$, som är mer än 2."
+  },
+  {
+   "id": "kva4-02",
+   "part": "kva",
+   "set": 4,
+   "level": 1,
+   "topic": "Potenser",
+   "answer": 0,
+   "text": "$x=-3$",
+   "one": "$-x^2$",
+   "two": "$x^3$",
+   "why": ["$-x^2=-(-3)^2=-9$.", "$x^3=(-3)·(-3)·(-3)=-27$.", "$-9$ är större än $-27$, eftersom det ligger närmare 0."],
+   "wrong": {
+    "1": "27 är större än 9, men med minustecken är det tvärtom."
+   }
+  },
+  {
+   "id": "kva4-03",
+   "part": "kva",
+   "set": 4,
+   "level": 1,
+   "topic": "Geometri",
+   "answer": 0,
+   "text": "I triangeln ABC är sidorna AB och AC lika långa.",
+   "one": "Vinkeln B",
+   "two": "60°",
+   "why": ["När två sidor är lika långa är vinklarna mitt emot dem lika stora, alltså är vinkeln B lika stor som vinkeln C.", "De delar på $180°-50°=130°$ och är 65° var."],
+   "figure": {
+    "kind": "draw",
+    "size": [210, 170],
+    "label": "En triangel ABC där sidorna AB och AC är lika långa. Vinkeln A är 50°.",
+    "shapes": [
+     {
+      "d": "M100 15 L38 148 L162 148 L100 15"
+     },
+     {
+      "d": "M89.0 38.6A26 26 0 0 0 111.0 38.6"
+     },
+     {
+      "d": "M64 78 L74 83"
+     },
+     {
+      "d": "M136 78 L126 83"
+     },
+     {
+      "t": "50°",
+      "x": 100,
+      "y": 60,
+      "a": "middle"
+     },
+     {
+      "t": "A",
+      "x": 96,
+      "y": 11
+     },
+     {
+      "t": "B",
+      "x": 24,
+      "y": 160
+     },
+     {
+      "t": "C",
+      "x": 167,
+      "y": 160
+     }
+    ]
+   }
+  },
+  {
+   "id": "kva4-04",
+   "part": "kva",
+   "set": 4,
+   "level": 2,
+   "topic": "Geometri",
+   "answer": 3,
+   "text": "Ett rätblock har volymen 24 cm³.",
+   "one": "Rätblockets begränsningsarea",
+   "two": "52 cm²",
+   "why": ["Sidorna 2, 3 och 4 cm ger volymen 24 cm³ och begränsningsarean $2·(6+8+12)=52$ cm².", "Sidorna 1, 1 och 24 cm ger också volymen 24 cm³, men begränsningsarean $2·(1+24+24)=98$ cm². Det går inte att avgöra."],
+   "tip": "Volymen säger inget om formen. Ett platt eller avlångt rätblock har mycket större yta.",
+   "wrong": {
+    "2": "Det stämmer för 2, 3 och 4 cm, men det finns andra mått."
+   }
+  },
+  {
+   "id": "kva4-05",
+   "part": "kva",
+   "set": 4,
+   "level": 3,
+   "topic": "Olikheter",
+   "answer": 0,
+   "text": "$a>b>0$",
+   "one": "$\\frac{a}{b}$",
+   "two": "$\\frac{a+1}{b+1}$",
+   "why": ["Pröva $a=2$ och $b=1$: $\\frac{2}{1}=2$ mot $\\frac{3}{2}=1,5$. Kvantitet I är störst.", "Det gäller alltid: när samma tal läggs till uppe och nere betyder det mest för nämnaren, som är minst. Kvoten kommer då närmare 1.", "Bevis: korsvis blir det $a(b+1)=ab+a$ mot $b(a+1)=ab+b$, och $a>b$."],
+   "wrong": {
+    "2": "Man får inte lägga till samma tal uppe och nere. Bara multiplikation och division med samma tal ändrar inte kvoten."
+   }
+  },
+  {
+   "id": "kva4-06",
+   "part": "kva",
+   "set": 4,
+   "level": 1,
+   "topic": "Enheter",
+   "answer": 2,
+   "one": "Antalet sekunder i 2,4 minuter",
+   "two": "Antalet minuter i 2,4 timmar",
+   "why": ["En minut är 60 sekunder och en timme är 60 minuter.", "Båda är $2,4·60=144$."],
+   "wrong": {
+    "1": "En timme är längre än en minut, men här räknas antalet, och det är 60 i båda fallen."
+   }
+  },
+  {
+   "id": "kva4-07",
+   "part": "kva",
+   "set": 4,
+   "level": 2,
+   "topic": "Olikheter",
+   "answer": 1,
+   "text": "$x+y>0$ och $x-y>0$",
+   "one": "$y$",
+   "two": "$x$",
+   "why": ["$x-y>0$ betyder att $x>y$. Det räcker.", "Villkoret $x+y>0$ behövs inte."],
+   "tip": "Alla uppgifter du får behövs inte alltid. Börja med den som liknar frågan.",
+   "wrong": {
+    "3": "$y$ kan vara både positivt och negativt, men är alltid mindre än $x$."
+   }
+  },
+  {
+   "id": "kva4-08",
+   "part": "kva",
+   "set": 4,
+   "level": 2,
+   "topic": "Tal",
+   "answer": 0,
+   "text": "$m$ och $n$ är udda positiva heltal.",
+   "one": "Resten när $mn$ delas med 2",
+   "two": "Resten när $m+n$ delas med 2",
+   "why": ["Udda gånger udda är udda, så resten i Kvantitet I är 1.", "Udda plus udda är jämnt, så resten i Kvantitet II är 0."],
+   "tip": "Pröva 1 och 3: $1·3=3$ och $1+3=4$."
+  },
+  {
+   "id": "kva4-09",
+   "part": "kva",
+   "set": 4,
+   "level": 3,
+   "topic": "Procent",
+   "answer": 1,
+   "text": "En summa pengar på ett konto växer med 10 procent per år. Inga pengar sätts in eller tas ut.",
+   "one": "Antalet hela år tills summan har minst fördubblats",
+   "two": "10",
+   "why": ["Med bara 10 procent av startbeloppet varje år skulle det ta precis 10 år. Men varje år räknas ökningen på ett större belopp.", "100 blir 110, 121, 133, 146, 161, 177, 195 och efter åtta år 214. Det tar åtta år."],
+   "wrong": {
+    "2": "Det skulle stämma om ökningen vore lika många kronor varje år."
+   }
+  },
+  {
+   "id": "kva4-10",
+   "part": "kva",
+   "set": 4,
+   "level": 2,
+   "topic": "Ekvationer",
+   "answer": 3,
+   "text": "$x^2=xy$",
+   "one": "$x$",
+   "two": "$y$",
+   "why": ["Om $x$ inte är 0 kan man dela med $x$ och får $x=y$.", "Men $x=0$ passar också, och då kan $y$ vara vilket tal som helst. Det går inte att avgöra."],
+   "tip": "Dela aldrig med en variabel utan att först fråga: kan den vara 0?",
+   "wrong": {
+    "2": "Då har man delat med $x$ utan att tänka på att $x$ kan vara 0."
+   }
+  },
+  {
+   "id": "nog4-01",
+   "part": "nog",
+   "set": 4,
+   "level": 1,
+   "topic": "Logik",
+   "answer": 2,
+   "ask": "Nora, Omar och Petra är olika långa. Vem är längst?",
+   "one": "Nora är längre än Omar, och Petra är inte kortast.",
+   "two": "Petra är kortare än Nora.",
+   "why": ["(1) Omar är kortast, men Nora eller Petra kan vara längst. Räcker inte.", "(2) Omar kan vara längst eller inte. Räcker inte.", "Tillsammans: Nora är längre än både Omar och Petra. Räcker."]
+  },
+  {
+   "id": "nog4-02",
+   "part": "nog",
+   "set": 4,
+   "level": 1,
+   "topic": "Procent",
+   "answer": 0,
+   "ask": "Ett par skor såldes med rabatt. Hur mycket kostade skorna efter rabatten?",
+   "one": "Rabatten var 30 procent, vilket motsvarade 240 kr.",
+   "two": "Före rabatten kostade skorna 800 kr.",
+   "why": ["(1) 10 procent är 80 kr, så skorna kostade 800 kr före och $800-240=560$ kr efter. Räcker.", "(2) Rabattens storlek är okänd. Räcker inte."]
+  },
+  {
+   "id": "nog4-03",
+   "part": "nog",
+   "set": 4,
+   "level": 2,
+   "topic": "Geometri",
+   "answer": 3,
+   "ask": "Hur många hörn har den regelbundna månghörningen?",
+   "one": "Varje vinkel inuti månghörningen är 144°.",
+   "two": "Varje yttervinkel i månghörningen är 36°.",
+   "why": ["(2) Yttervinklarna är tillsammans 360° i alla månghörningar. $360/36=10$ hörn. Räcker.", "(1) Yttervinkeln är $180°-144°=36°$, alltså samma upplysning som i (2). Räcker."],
+   "tip": "Går man ett varv runt en månghörning svänger man sammanlagt 360°."
+  },
+  {
+   "id": "nog4-04",
+   "part": "nog",
+   "set": 4,
+   "level": 3,
+   "topic": "Mängder",
+   "answer": 4,
+   "ask": "Var och en av de 60 medlemmarna i en förening spelar tennis eller badminton, eller båda. Hur många spelar båda?",
+   "one": "45 av medlemmarna spelar tennis.",
+   "two": "15 av medlemmarna spelar bara badminton.",
+   "why": ["(1) 45 spelar tennis, så övriga 15 spelar bara badminton. Men hur många av de 45 som även spelar badminton vet vi inte. Räcker inte.", "(2) 15 spelar bara badminton, så övriga 45 spelar tennis. Det är samma upplysning som i (1). Räcker inte.", "Tillsammans vet vi alltså inget mer. Räcker inte."],
+   "tip": "Rita två cirklar som går in i varandra och fyll i det du vet. Då syns det att samma ruta fattas i båda fallen.",
+   "wrong": {
+    "2": "Talen är olika, men påståendena säger samma sak, eftersom $45+15=60$."
+   }
+  },
+  {
+   "id": "nog4-05",
+   "part": "nog",
+   "set": 4,
+   "level": 2,
+   "topic": "Ekvationer",
+   "answer": 2,
+   "ask": "Vilket värde har $x$?",
+   "one": "$x^2-x=6$",
+   "two": "$x^2+x=12$",
+   "why": ["(1) $x=3$ och $x=-2$ passar båda. Räcker inte.", "(2) $x=3$ och $x=-4$ passar båda. Räcker inte.", "Tillsammans: bara $x=3$ passar i båda. Räcker."],
+   "tip": "Dra (1) från (2): $2x=6$. Då syns det att de tillsammans ger ett enda värde."
+  },
+  {
+   "id": "nog4-06",
+   "part": "nog",
+   "set": 4,
+   "level": 3,
+   "topic": "Olikheter",
+   "answer": 1,
+   "ask": "Är $x^2>x$?",
+   "one": "$x^2>0$",
+   "two": "$\\frac{1}{x}<0$",
+   "why": ["(1) $x=2$ ger $4>2$, men $x=\\frac{1}{2}$ ger $\\frac{1}{4}$, som är mindre än $\\frac{1}{2}$. Räcker inte.", "(2) Om $\\frac{1}{x}$ är negativt är $x$ negativt. Då är $x^2$ positivt och därmed större än $x$. Räcker."],
+   "tip": "Pröva alltid också bråk mellan 0 och 1. Där är kvadraten mindre än talet."
+  },
+  {
+   "id": "dtk4-01",
+   "part": "dtk",
+   "set": 4,
+   "level": 1,
+   "topic": "Tabell",
+   "answer": 2,
+   "ask": "Hur många kvinnor arbetade som butikssäljare inom dagligvaror?",
+   "options": ["37 400", "59 200", "66 200", "71 700"],
+   "why": ["Totalt arbetade 103 600 personer i yrket, och 37 400 av dem var män.", "$103 600-37 400=66 200$."],
+   "source": "yrken",
+   "wrong": {
+    "0": "Det är antalet män.",
+    "3": "Det är antalet kvinnor inom fackhandeln."
+   }
+  },
+  {
+   "id": "dtk4-02",
+   "part": "dtk",
+   "set": 4,
+   "level": 2,
+   "topic": "Tabell",
+   "answer": 1,
+   "ask": "I vilket av yrkena var antalet kvinnor minst?",
+   "options": ["Lastbilsförare m.fl.", "Träarbetare, snickare m.fl.", "Maskinoperatörer, metallarbete", "Installations- och serviceelektriker"],
+   "why": ["Dra antalet män från det totala antalet.", "Lastbilsförare 6 500, träarbetare 1 000, maskinoperatörer 8 700 och elektriker 1 600."],
+   "tip": "Både andelen och antalet spelar roll. Träarbetare och elektriker har störst andel män, så börja med dem.",
+   "source": "yrken"
+  },
+  {
+   "id": "dtk4-03",
+   "part": "dtk",
+   "set": 4,
+   "level": 3,
+   "topic": "Tabell",
+   "answer": 3,
+   "ask": "Hur många män gick det på varje kvinna bland mjukvaru- och systemutvecklare m.fl.?",
+   "options": ["0,8", "2,2", "3,0", "3,8"],
+   "why": ["Antalet kvinnor var $110 700-87 600=23 100$.", "$\\frac{87 600}{23 100}$ är ungefär 3,8."],
+   "tip": "Snabbare: 79 procent män och 21 procent kvinnor. $79/21$ är lite mindre än 4.",
+   "source": "yrken",
+   "wrong": {
+    "0": "Det är andelen män av alla. Frågan gäller förhållandet mellan män och kvinnor."
+   }
+  },
+  {
+   "id": "dtk4-04",
+   "part": "dtk",
+   "set": 4,
+   "level": 1,
+   "topic": "Linjediagram",
+   "answer": 0,
+   "ask": "Vilket år var antalet personer med minst tre års eftergymnasial utbildning för första gången större än antalet utan gymnasial utbildning?",
+   "options": ["2003", "2007", "2011", "2015"],
+   "why": ["Leta efter platsen där de två linjerna korsar varandra.", "Det sker nära diagrammets vänstra kant, strax efter 2002."],
+   "source": "utbildning"
+  },
+  {
+   "id": "dtk4-05",
+   "part": "dtk",
+   "set": 4,
+   "level": 2,
+   "topic": "Linjediagram",
+   "answer": 3,
+   "ask": "Med hur många procent ökade antalet personer med minst tre års eftergymnasial utbildning från 2000 till 2025?",
+   "options": ["55 procent", "80 procent", "105 procent", "130 procent"],
+   "why": ["Antalet ökade från ungefär 760 000 till ungefär 1 730 000.", "Ökningen är 970 000, som är mer än hela startvärdet, alltså mer än 100 procent.", "$\\frac{970}{760}$ är ungefär 1,3, alltså 130 procent."],
+   "source": "utbildning",
+   "wrong": {
+    "0": "$\\frac{970}{1 730}$ är 56 procent, men en ökning jämförs med det gamla värdet."
+   }
+  },
+  {
+   "id": "dtk4-06",
+   "part": "dtk",
+   "set": 4,
+   "level": 2,
+   "topic": "Linjediagram",
+   "answer": 3,
+   "ask": "Hur många fler hade minst tre års eftergymnasial utbildning än saknade gymnasial utbildning år 2025?",
+   "options": ["600 000", "800 000", "1 000 000", "1 200 000"],
+   "why": ["2025 hade ungefär 1,73 miljoner minst tre års eftergymnasial utbildning, och knappt 0,5 miljoner saknade gymnasial utbildning.", "Skillnaden är drygt 1,2 miljoner."],
+   "source": "utbildning"
+  },
+  {
+   "id": "dtk4-07",
+   "part": "dtk",
+   "set": 4,
+   "level": 1,
+   "topic": "Karta",
+   "answer": 0,
+   "ask": "Hur många kilometer cykelväg är sammanlagt planerade?",
+   "options": ["16,3 km", "17,3 km", "18,3 km", "19,3 km"],
+   "why": ["Fyra sträckor är streckade: Alby–Dalen 4,2, Broby–Edet 3,5, Fors–Gruvan 5,0 och Holm–Dalen 3,6 km.", "$4,2+3,5+5,0+3,6=16,3$ km."],
+   "source": "cykelvagar"
+  },
+  {
+   "id": "dtk4-08",
+   "part": "dtk",
+   "set": 4,
+   "level": 3,
+   "topic": "Karta",
+   "answer": 2,
+   "ask": "Hur mycket kortare blir den kortaste cykelvägen mellan Alby och Dalen när de planerade vägarna är byggda?",
+   "options": ["1,8 km", "2,3 km", "2,8 km", "3,3 km"],
+   "why": ["I dag går den kortaste vägen över Broby: $3,2+3,8=7,0$ km.", "När allt är byggt finns en direkt väg på 4,2 km.", "$7,0-4,2=2,8$ km."],
+   "tip": "Kontrollera alltid om det finns en annan omväg. Över Holm är den sista biten till Dalen inte byggd än, så där måste man ända till Kroken.",
+   "source": "cykelvagar"
+  },
+  {
+   "id": "dtk4-09",
+   "part": "dtk",
+   "set": 4,
+   "level": 2,
+   "topic": "Karta",
+   "answer": 1,
+   "ask": "Nadia cyklar från Holm över Kroken till Gruvan utan att stanna. Hennes medelhastighet är 16 km/h. Hur lång tid tar turen?",
+   "options": ["30 minuter", "36 minuter", "42 minuter", "60 minuter"],
+   "why": ["Sträckan är $5,1+4,5=9,6$ km.", "$\\frac{9,6}{16}=0,6$ timmar.", "0,6 timmar är $0,6·60=36$ minuter."],
+   "source": "cykelvagar",
+   "wrong": {
+    "3": "0,6 timmar är inte 60 minuter. Decimalerna är delar av en timme."
+   }
+  },
+  {
+   "id": "dtk4-10",
+   "part": "dtk",
+   "set": 4,
+   "level": 1,
+   "topic": "Stapeldiagram",
+   "answer": 2,
+   "ask": "Hur många män var 20–29 år?",
+   "options": ["430 000", "530 000", "630 000", "730 000"],
+   "why": ["Det är två åldersgrupper. Männen var ungefär 310 000 i gruppen 20–24 år och ungefär 320 000 i gruppen 25–29 år.", "Tillsammans ungefär 630 000."],
+   "source": "pyramid"
+  },
+  {
+   "id": "dtk4-11",
+   "part": "dtk",
+   "set": 4,
+   "level": 2,
+   "topic": "Stapeldiagram",
+   "answer": 0,
+   "ask": "Hur många personer, kvinnor och män tillsammans, var 80–84 år?",
+   "options": ["380 000", "440 000", "500 000", "560 000"],
+   "why": ["Kvinnorna var ungefär 200 000 och männen ungefär 180 000.", "Tillsammans ungefär 380 000."],
+   "source": "pyramid"
+  },
+  {
+   "id": "dtk4-12",
+   "part": "dtk",
+   "set": 4,
+   "level": 3,
+   "topic": "Stapeldiagram",
+   "answer": 2,
+   "ask": "Hur många fler personer, kvinnor och män tillsammans, var 35–39 år än 5–9 år?",
+   "options": ["60 000", "110 000", "160 000", "210 000"],
+   "why": ["Bland kvinnorna är skillnaden ungefär 80 000 (370 000 mot 290 000).", "Bland männen är den också ungefär 80 000 (385 000 mot 305 000).", "Tillsammans ungefär 160 000."],
+   "tip": "Räkna skillnaden för varje kön direkt i diagrammet i stället för att först lägga ihop alla fyra staplarna.",
+   "source": "pyramid"
+  },
+  {
+   "id": "xyz5-01",
+   "part": "xyz",
+   "set": 5,
+   "level": 1,
+   "topic": "Procent",
+   "answer": 3,
+   "text": "En bok kostar 240 kr. Priset höjs med 15 procent.",
+   "ask": "Vad kostar boken efter höjningen?",
+   "options": ["255 kr", "264 kr", "270 kr", "276 kr"],
+   "why": ["10 procent av 240 är 24, och 5 procent är hälften av det, 12.", "Höjningen är 36 kr, och boken kostar $240+36=276$ kr."],
+   "wrong": {
+    "0": "Då har priset höjts med 15 kr, inte 15 procent.",
+    "1": "Det är 10 procents höjning."
+   }
+  },
+  {
+   "id": "xyz5-02",
+   "part": "xyz",
+   "set": 5,
+   "level": 1,
+   "topic": "Algebra",
+   "answer": 0,
+   "ask": "Vilket svarsalternativ motsvarar uttrycket $(x+5)^2$?",
+   "options": ["$x^2+10x+25$", "$x^2+5x+25$", "$x^2+25$", "$x^2+10x+10$"],
+   "why": ["$(x+5)^2=(x+5)(x+5)=x^2+5x+5x+25$.", "Alltså $x^2+10x+25$."],
+   "tip": "Kvadreringsregeln: $(a+b)^2=a^2+2ab+b^2$. Kontrollera med $x=1$: $6^2=36=1+10+25$.",
+   "wrong": {
+    "2": "Här saknas den dubbla produkten $2·5·x$.",
+    "1": "Det är två sådana termer, $5x+5x$.",
+    "3": "$5^2$ är 25, inte 10."
+   }
+  },
+  {
+   "id": "xyz5-03",
+   "part": "xyz",
+   "set": 5,
+   "level": 1,
+   "topic": "Skala",
+   "answer": 1,
+   "text": "På en karta i skala 1:50 000 är det 7 cm mellan två sjöar.",
+   "ask": "Hur långt är det mellan sjöarna i verkligheten?",
+   "options": ["0,35 km", "3,5 km", "14 km", "35 km"],
+   "why": ["1 cm på kartan är 50 000 cm i verkligheten, alltså 500 m.", "7 cm är $7·500=3 500$ m, alltså 3,5 km."],
+   "wrong": {
+    "0": "Kontrollera enheterna: 100 cm är 1 m och 1 000 m är 1 km."
+   }
+  },
+  {
+   "id": "xyz5-04",
+   "part": "xyz",
+   "set": 5,
+   "level": 1,
+   "topic": "Geometri",
+   "answer": 1,
+   "text": "Figuren visar en fyrhörning med en rät vinkel.",
+   "ask": "Hur stor är vinkeln $v$?",
+   "options": ["61°", "71°", "81°", "89°"],
+   "why": ["Vinkelsumman i en fyrhörning är 360°.", "$78°+121°+90°=289°$.", "$v=360°-289°=71°$."],
+   "tip": "Räkna i huvudet: $78+121=199$ och $360-199-90=71$.",
+   "figure": {
+    "kind": "draw",
+    "size": [200, 175],
+    "label": "En fyrhörning med vinklarna 78°, 121°, 90° och v.",
+    "shapes": [
+     {
+      "d": "M20 150 L170 150 L132.5 41 L47 22.8 L20 150"
+     },
+     {
+      "d": "M58 25.2 L55.7 36 L44.8 33.7"
+     },
+     {
+      "t": "78°",
+      "x": 27,
+      "y": 143
+     },
+     {
+      "t": "121°",
+      "x": 103,
+      "y": 60
+     },
+     {
+      "t": "v",
+      "x": 146,
+      "y": 143,
+      "c": "it"
+     }
+    ]
+   }
+  },
+  {
+   "id": "xyz5-05",
+   "part": "xyz",
+   "set": 5,
+   "level": 2,
+   "topic": "Ekvationer",
+   "answer": 3,
+   "text": "$\\frac{5}{x-1}=\\frac{3}{x-3}$",
+   "ask": "Vad är $x$?",
+   "options": ["$2$", "$4$", "$5$", "$6$"],
+   "why": ["Multiplicera korsvis: $5(x-3)=3(x-1)$.", "$5x-15=3x-3$ ger $2x=12$.", "$x=6$."],
+   "tip": "Sätt in förslagen: med $x=6$ blir båda sidorna 1, eftersom $\\frac{5}{5}=\\frac{3}{3}$."
+  },
+  {
+   "id": "xyz5-06",
+   "part": "xyz",
+   "set": 5,
+   "level": 2,
+   "topic": "Sannolikhet",
+   "answer": 0,
+   "text": "I en påse ligger tre röda och två vita kulor. Två kulor tas slumpmässigt ur påsen, utan att den första läggs tillbaka.",
+   "ask": "Hur stor är sannolikheten att båda är röda?",
+   "options": ["$\\frac{3}{10}$", "$\\frac{9}{25}$", "$\\frac{2}{5}$", "$\\frac{3}{5}$"],
+   "why": ["Den första är röd med sannolikheten $\\frac{3}{5}$.", "Då finns två röda kvar bland fyra kulor: $\\frac{2}{4}$.", "$\\frac{3}{5}·\\frac{2}{4}=\\frac{6}{20}=\\frac{3}{10}$."],
+   "wrong": {
+    "1": "Det gäller om den första kulan läggs tillbaka.",
+    "3": "Det är sannolikheten att den första är röd."
+   }
+  },
+  {
+   "id": "xyz5-07",
+   "part": "xyz",
+   "set": 5,
+   "level": 2,
+   "topic": "Ekvationer",
+   "answer": 1,
+   "text": "$2x+y=11$\n$x-y=1$",
+   "ask": "Vad är $xy$?",
+   "options": ["$7$", "$12$", "$20$", "$30$"],
+   "why": ["Lägg ihop ekvationerna, så försvinner $y$: $3x=12$ och $x=4$.", "$4-y=1$ ger $y=3$.", "$xy=4·3=12$."],
+   "wrong": {
+    "0": "Det är summan $x+y$."
+   }
+  },
+  {
+   "id": "xyz5-08",
+   "part": "xyz",
+   "set": 5,
+   "level": 2,
+   "topic": "Geometri",
+   "answer": 2,
+   "text": "Två cirklar har samma medelpunkt. Den stora har radien 5 cm och den lilla radien 3 cm.",
+   "ask": "Hur stor area har det skuggade området mellan cirklarna?",
+   "options": ["$2π$ cm²", "$4π$ cm²", "$16π$ cm²", "$34π$ cm²"],
+   "why": ["Den stora cirkelns area är $π·5^2=25π$ och den lillas $π·3^2=9π$.", "Området mellan dem är $25π-9π=16π$, alltså $16π$ cm²."],
+   "figure": {
+    "kind": "draw",
+    "size": [180, 180],
+    "label": "Två cirklar med samma medelpunkt. Området mellan dem är skuggat.",
+    "shapes": [
+     {
+      "o": [90, 90, 75],
+      "c": "fill"
+     },
+     {
+      "o": [90, 90, 75],
+      "c": "line"
+     },
+     {
+      "o": [90, 90, 45],
+      "c": "paper"
+     },
+     {
+      "o": [90, 90, 45],
+      "c": "line"
+     },
+     {
+      "d": "M90 90 L135 90"
+     },
+     {
+      "d": "M90 90 L90 15"
+     },
+     {
+      "t": "3 cm",
+      "x": 111,
+      "y": 107,
+      "a": "middle"
+     },
+     {
+      "t": "5 cm",
+      "x": 111,
+      "y": 70,
+      "a": "middle"
+     },
+     {
+      "o": [90, 90, 2.5],
+      "c": "dot"
+     }
+    ]
+   },
+   "wrong": {
+    "1": "Då har radierna dragits ifrån varandra först: $(5-3)^2$. Räkna ut varje area för sig.",
+    "3": "Då har areorna lagts ihop."
+   }
+  },
+  {
+   "id": "xyz5-09",
+   "part": "xyz",
+   "set": 5,
+   "level": 2,
+   "topic": "Rötter",
+   "answer": 2,
+   "text": "$\\sqrt{x+7}=5$",
+   "ask": "Vad är $x$?",
+   "options": ["$-2$", "$3$", "$18$", "$32$"],
+   "why": ["Kvadrera båda sidor: $x+7=25$.", "$x=18$."],
+   "wrong": {
+    "0": "Då har rottecknet glömts bort: $x+7=5$.",
+    "3": "7 ska dras ifrån, inte läggas till."
+   }
+  },
+  {
+   "id": "xyz5-10",
+   "part": "xyz",
+   "set": 5,
+   "level": 2,
+   "topic": "Talföljder",
+   "answer": 2,
+   "text": "I talföljden 4, 7, 10, 13, ... ökar varje tal med 3.",
+   "ask": "Vilket är det femtionde talet i talföljden?",
+   "options": ["147", "150", "151", "154"],
+   "why": ["För att komma från det första talet till det femtionde tar man 49 steg.", "Varje steg är 3, så talet är $4+49·3=4+147=151$."],
+   "tip": "Det går alltid ett steg mindre än antalet tal.",
+   "wrong": {
+    "0": "Glöm inte att följden börjar på 4.",
+    "3": "Då har 50 steg räknats i stället för 49."
+   }
+  },
+  {
+   "id": "xyz5-11",
+   "part": "xyz",
+   "set": 5,
+   "level": 2,
+   "topic": "Potenser",
+   "answer": 2,
+   "ask": "Vad är $(\\frac{1}{3})^{-2}·3^{-1}$?",
+   "options": ["$\\frac{1}{27}$", "$\\frac{1}{3}$", "$3$", "$27$"],
+   "why": ["En negativ exponent vänder på talet: $(\\frac{1}{3})^{-2}=3^2=9$.", "$3^{-1}=\\frac{1}{3}$.", "$9·\\frac{1}{3}=3$."],
+   "wrong": {
+    "0": "Då har den första faktorn inte vänts.",
+    "3": "$3^{-1}$ är en tredjedel, inte 3."
+   }
+  },
+  {
+   "id": "xyz5-12",
+   "part": "xyz",
+   "set": 5,
+   "level": 3,
+   "topic": "Algebra",
+   "answer": 0,
+   "text": "$a^2+b^2=20$ och $ab=8$",
+   "ask": "Vad är $(a-b)^2$?",
+   "options": ["$4$", "$12$", "$28$", "$36$"],
+   "why": ["Kvadreringsregeln: $(a-b)^2=a^2-2ab+b^2$.", "Det är $20-2·8=4$."],
+   "tip": "Du behöver inte räkna ut $a$ och $b$. Leta efter uttrycken du redan har.",
+   "wrong": {
+    "1": "Den dubbla produkten är $2ab=16$, inte 8.",
+    "3": "Det är $(a+b)^2$."
+   }
+  },
+  {
+   "id": "kva5-01",
+   "part": "kva",
+   "set": 5,
+   "level": 1,
+   "topic": "Räkning",
+   "answer": 1,
+   "one": "$7-2·3$",
+   "two": "$(7-2)·3$",
+   "why": ["Multiplikation går före subtraktion: $7-6=1$.", "Parentesen räknas först: $5·3=15$."]
+  },
+  {
+   "id": "kva5-02",
+   "part": "kva",
+   "set": 5,
+   "level": 1,
+   "topic": "Räkning",
+   "answer": 0,
+   "text": "$x>0$",
+   "one": "$\\frac{x}{0,5}$",
+   "two": "$x$",
+   "why": ["Att dela med 0,5 är samma sak som att multiplicera med 2.", "$2x$ är större än $x$ när $x$ är positivt."],
+   "wrong": {
+    "1": "Man kan tro att division alltid gör ett tal mindre, men det gäller bara när man delar med något större än 1."
+   }
+  },
+  {
+   "id": "kva5-03",
+   "part": "kva",
+   "set": 5,
+   "level": 2,
+   "topic": "Funktioner",
+   "answer": 1,
+   "text": "Figuren visar en rät linje.",
+   "one": "Linjens lutning",
+   "two": "$-1$",
+   "why": ["Linjen går genom $(0, 4)$ och $(2, 0)$.", "Lutningen är $\\frac{0-4}{2-0}=-2$, som är mindre än $-1$."],
+   "figure": {
+    "kind": "draw",
+    "size": [208, 202],
+    "label": "Ett koordinatsystem med en rät linje genom punkterna (0, 4) och (2, 0).",
+    "shapes": [
+     {
+      "d": "M10 192 L10 10",
+      "c": "grid"
+     },
+     {
+      "d": "M36 192 L36 10",
+      "c": "grid"
+     },
+     {
+      "d": "M62 192 L62 10",
+      "c": "grid"
+     },
+     {
+      "d": "M88 192 L88 10",
+      "c": "grid"
+     },
+     {
+      "d": "M114 192 L114 10",
+      "c": "grid"
+     },
+     {
+      "d": "M140 192 L140 10",
+      "c": "grid"
+     },
+     {
+      "d": "M166 192 L166 10",
+      "c": "grid"
+     },
+     {
+      "d": "M192 192 L192 10",
+      "c": "grid"
+     },
+     {
+      "d": "M10 192 L192 192",
+      "c": "grid"
+     },
+     {
+      "d": "M10 166 L192 166",
+      "c": "grid"
+     },
+     {
+      "d": "M10 140 L192 140",
+      "c": "grid"
+     },
+     {
+      "d": "M10 114 L192 114",
+      "c": "grid"
+     },
+     {
+      "d": "M10 88 L192 88",
+      "c": "grid"
+     },
+     {
+      "d": "M10 62 L192 62",
+      "c": "grid"
+     },
+     {
+      "d": "M10 36 L192 36",
+      "c": "grid"
+     },
+     {
+      "d": "M10 10 L192 10",
+      "c": "grid"
+     },
+     {
+      "d": "M10 140 L198 140"
+     },
+     {
+      "d": "M62 192 L62 4"
+     },
+     {
+      "t": "x",
+      "x": 194,
+      "y": 133,
+      "c": "it"
+     },
+     {
+      "t": "y",
+      "x": 73,
+      "y": 14,
+      "a": "middle",
+      "c": "it"
+     },
+     {
+      "t": "1",
+      "x": 88,
+      "y": 156,
+      "a": "middle"
+     },
+     {
+      "t": "1",
+      "x": 53,
+      "y": 119,
+      "a": "middle"
+     },
+     {
+      "d": "M49 10 L140 192",
+      "c": "bold"
+     }
+    ]
+   },
+   "wrong": {
+    "0": "Linjen är brantare än en linje med lutningen $-1$, men eftersom den går nedåt är talet mindre."
+   }
+  },
+  {
+   "id": "kva5-04",
+   "part": "kva",
+   "set": 5,
+   "level": 1,
+   "topic": "Statistik",
+   "answer": 2,
+   "text": "Medelvärdet av fem tal är 6. När ett av talen tas bort är medelvärdet av de fyra andra också 6.",
+   "one": "Talet som togs bort",
+   "two": "$6$",
+   "why": ["Summan av de fem talen är $5·6=30$ och summan av de fyra $4·6=24$.", "Talet som togs bort är $30-24=6$."],
+   "wrong": {
+    "3": "Vi vet inte vilka de andra talen är, men summorna räcker."
+   }
+  },
+  {
+   "id": "kva5-05",
+   "part": "kva",
+   "set": 5,
+   "level": 2,
+   "topic": "Procent",
+   "answer": 1,
+   "text": "$x$ är 20 procent större än $y$, och $y>0$.",
+   "one": "Hur många procent mindre $y$ är än $x$",
+   "two": "$20$",
+   "why": ["Låt $y=100$. Då är $x=120$.", "$y$ är 20 mindre än 120, och $\\frac{20}{120}=\\frac{1}{6}$, alltså knappt 17 procent."],
+   "wrong": {
+    "2": "Skillnaden är lika stor åt båda håll, men jämförs med olika tal: 100 i det ena fallet och 120 i det andra."
+   }
+  },
+  {
+   "id": "kva5-06",
+   "part": "kva",
+   "set": 5,
+   "level": 2,
+   "topic": "Tal",
+   "answer": 3,
+   "text": "$0<x<1$ och $y>1$",
+   "one": "$xy$",
+   "two": "$1$",
+   "why": ["$x=\\frac{1}{2}$ och $y=2$ ger $xy=1$. Då är kvantiteterna lika.", "$x=\\frac{1}{2}$ och $y=10$ ger $xy=5$. Det går inte att avgöra."]
+  },
+  {
+   "id": "kva5-07",
+   "part": "kva",
+   "set": 5,
+   "level": 2,
+   "topic": "Geometri",
+   "answer": 0,
+   "text": "En kvadrat och en romb har lika långa sidor. En av rombens vinklar är 60°.",
+   "one": "Kvadratens area",
+   "two": "Rombens area",
+   "why": ["Lägg figurerna på samma bas. Arean är basen gånger höjden.", "I kvadraten är höjden lika lång som sidan. Romben lutar, så dess höjd är kortare än sidan."],
+   "tip": "Tänk dig en kvadrat som trycks ihop på snedden. Ju snedare den blir, desto mindre blir arean.",
+   "wrong": {
+    "2": "Omkretsen är lika stor, men inte arean."
+   }
+  },
+  {
+   "id": "kva5-08",
+   "part": "kva",
+   "set": 5,
+   "level": 1,
+   "topic": "Potenser",
+   "answer": 0,
+   "one": "$2^{-3}$",
+   "two": "$3^{-2}$",
+   "why": ["$2^{-3}=\\frac{1}{8}$ och $3^{-2}=\\frac{1}{9}$.", "En åttondel är större än en niondel."],
+   "wrong": {
+    "1": "9 är större än 8, men $\\frac{1}{9}$ är mindre än $\\frac{1}{8}$."
+   }
+  },
+  {
+   "id": "kva5-09",
+   "part": "kva",
+   "set": 5,
+   "level": 3,
+   "topic": "Hastighet",
+   "answer": 1,
+   "text": "Lisa kör första halvan av en sträcka med hastigheten 60 km/h och andra halvan med hastigheten 40 km/h.",
+   "one": "Lisas medelhastighet för hela sträckan",
+   "two": "50 km/h",
+   "why": ["Välj en sträcka som är lätt att räkna med: 240 km.", "Första halvan, 120 km, tar 2 timmar. Andra halvan tar 3 timmar.", "$240/5=48$ km/h, som är mindre än 50 km/h."],
+   "tip": "Hon kör längre tid i den låga hastigheten, så medelhastigheten hamnar närmare 40 än 60.",
+   "wrong": {
+    "2": "Medelvärdet av hastigheterna stämmer bara om hon kör lika lång tid i varje, inte lika lång sträcka.",
+    "3": "Sträckans längd är okänd, men den spelar ingen roll."
+   }
+  },
+  {
+   "id": "kva5-10",
+   "part": "kva",
+   "set": 5,
+   "level": 2,
+   "topic": "Tal",
+   "answer": 3,
+   "text": "$a$, $b$ och $c$ är heltal, där $a<b<c$ och $a+b+c=12$.",
+   "one": "$b$",
+   "two": "$4$",
+   "why": ["Talen 3, 4 och 5 ger $b=4$.", "Talen 1, 2 och 9 ger $b=2$. Det går inte att avgöra."],
+   "wrong": {
+    "2": "Medelvärdet är 4, men det mittersta talet behöver inte vara medelvärdet."
+   }
+  },
+  {
+   "id": "nog5-01",
+   "part": "nog",
+   "set": 5,
+   "level": 2,
+   "topic": "Logik",
+   "answer": 2,
+   "ask": "Saga, Theo, Ulla och Vera sprang ett lopp. Ingen kom i mål samtidigt som någon annan. Vem vann?",
+   "one": "Saga kom i mål före Theo men efter Ulla.",
+   "two": "Vera kom i mål direkt efter Theo.",
+   "why": ["(1) Ordningen är Ulla, Saga, Theo. Men Vera kan ha kommit var som helst, även först. Räcker inte.", "(2) Vera vann inte, men vem som gjorde det framgår inte. Räcker inte.", "Tillsammans: ordningen är Ulla, Saga, Theo, Vera. Räcker."]
+  },
+  {
+   "id": "nog5-02",
+   "part": "nog",
+   "set": 5,
+   "level": 2,
+   "topic": "Ekvationer",
+   "answer": 2,
+   "ask": "Hur mycket väger tunnan när den är tom?",
+   "one": "När tunnan är helt fylld med vatten väger den 62 kg med vattnet.",
+   "two": "När tunnan är fylld till hälften med vatten väger den 34 kg med vattnet.",
+   "why": ["(1) och (2) räcker inte var för sig, eftersom vi inte vet hur mycket av vikten som är vatten.", "Tillsammans: halva vattnet väger $62-34=28$ kg. Den tomma tunnan väger då $34-28=6$ kg. Räcker."]
+  },
+  {
+   "id": "nog5-03",
+   "part": "nog",
+   "set": 5,
+   "level": 1,
+   "topic": "Geometri",
+   "answer": 3,
+   "ask": "Hur stor area har cirkeln?",
+   "one": "Cirkelns diameter är lika lång som sidan i en kvadrat med arean 36 cm².",
+   "two": "Cirkelns omkrets är $6π$ cm.",
+   "why": ["(1) Kvadratens sida är 6 cm, så cirkelns radie är 3 cm. Räcker.", "(2) $2πr=6π$ ger radien 3 cm. Räcker."],
+   "tip": "En cirkel bestäms helt av radien. Allt som ger radien räcker."
+  },
+  {
+   "id": "nog5-04",
+   "part": "nog",
+   "set": 5,
+   "level": 2,
+   "topic": "Ekvationer",
+   "answer": 0,
+   "ask": "I Kims sparbössa finns endast tiokronor och femkronor. Hur många tiokronor finns det?",
+   "one": "Det finns 14 mynt i sparbössan, och de är tillsammans värda 110 kr.",
+   "two": "Det finns fler tiokronor än femkronor i sparbössan.",
+   "why": ["(1) Om alla 14 mynt vore femkronor vore de värda 70 kr. Det fattas 40 kr, och varje tiokrona ger 5 kr mer. Det är alltså 8 tiokronor. Räcker.", "(2) Säger inget om antalet. Räcker inte."],
+   "wrong": {
+    "2": "(1) innehåller redan två upplysningar, både antalet och värdet."
+   }
+  },
+  {
+   "id": "nog5-05",
+   "part": "nog",
+   "set": 5,
+   "level": 3,
+   "topic": "Olikheter",
+   "answer": 4,
+   "ask": "Är $abc>0$?",
+   "one": "$ab>0$",
+   "two": "$ac>0$",
+   "why": ["(1) $a$ och $b$ har samma tecken, men $c$ är okänt. Räcker inte.", "(2) $a$ och $c$ har samma tecken, men $b$ är okänt. Räcker inte.", "Tillsammans: alla tre har samma tecken. Är alla positiva blir produkten positiv, men är alla negativa blir den negativ. Räcker inte."],
+   "tip": "Tre minustecken ger minus. Med två tal hade samma tecken räckt, men inte med tre."
+  },
+  {
+   "id": "nog5-06",
+   "part": "nog",
+   "set": 5,
+   "level": 3,
+   "topic": "Algebra",
+   "answer": 1,
+   "ask": "Vilket värde har $x+y$?",
+   "one": "$(x+y)^2=49$",
+   "two": "$5x+2y=3x+14$",
+   "why": ["(1) $x+y$ kan vara 7 eller $-7$. Räcker inte.", "(2) Dra bort $3x$: $2x+2y=14$. Dela med 2: $x+y=7$. Räcker, trots att $x$ och $y$ var för sig är okända."],
+   "tip": "Frågan gäller summan. Skriv om ekvationerna och se om summan dyker upp.",
+   "wrong": {
+    "2": "(2) ser ut som en ekvation med två okända som inte går att lösa, men summan går att få fram."
+   }
+  },
+  {
+   "id": "dtk5-01",
+   "part": "dtk",
+   "set": 5,
+   "level": 1,
+   "topic": "Tabell",
+   "answer": 2,
+   "ask": "Hur stor andel av 20–24-åringarna bodde i flerbostadshus?",
+   "options": ["18 procent", "35 procent", "53 procent", "63 procent"],
+   "why": ["Flerbostadshus finns i två kolumner: bostadsrätt 17,5 procent och hyresrätt 35,3 procent.", "$17,5+35,3=52,8$ procent."],
+   "source": "alder",
+   "wrong": {
+    "0": "Det är bara bostadsrätterna.",
+    "1": "Det är bara hyresrätterna.",
+    "3": "Då har specialbostäderna räknats med."
+   }
+  },
+  {
+   "id": "dtk5-02",
+   "part": "dtk",
+   "set": 5,
+   "level": 2,
+   "topic": "Tabell",
+   "answer": 1,
+   "ask": "I vilken av åldersgrupperna är skillnaden störst mellan andelen som bor i småhus med äganderätt och andelen som bor i flerbostadshus med hyresrätt?",
+   "options": ["6–12 år", "13–19 år", "25–29 år", "70–79 år"],
+   "why": ["Räkna ut skillnaden i varje grupp.", "6–12 år: $56,4-23,8=32,6$. 13–19 år: $58,3-23,5=34,8$. 25–29 år: $40,7-20,9=19,8$. 70–79 år: $51,0-20,4=30,6$."],
+   "source": "alder"
+  },
+  {
+   "id": "dtk5-03",
+   "part": "dtk",
+   "set": 5,
+   "level": 2,
+   "topic": "Tabell",
+   "answer": 1,
+   "ask": "Anta att man väljer ut 1 000 personer ur varje åldersgrupp, så att de motsvarar hela gruppen. Hur många fler bor då i specialbostad bland dem som är 80 år eller äldre än bland dem som är 70–79 år?",
+   "options": ["6", "64", "83", "102"],
+   "why": ["8,3 procent av 1 000 är 83 personer, och 1,9 procent av 1 000 är 19 personer.", "$83-19=64$."],
+   "source": "alder",
+   "wrong": {
+    "0": "Det är skillnaden i procentenheter, 6,4. Av 1 000 personer blir det tio gånger så mycket.",
+    "2": "Det är alla i den äldsta gruppen, inte skillnaden."
+   }
+  },
+  {
+   "id": "dtk5-04",
+   "part": "dtk",
+   "set": 5,
+   "level": 2,
+   "topic": "Stapeldiagram",
+   "answer": 3,
+   "ask": "Med hur många procent var mäns medellön högre i åldersgruppen 45–54 år än i åldersgruppen 18–24 år?",
+   "options": ["30 procent", "40 procent", "50 procent", "60 procent"],
+   "why": ["Männens medellön var ungefär 51 000 kronor i gruppen 45–54 år och 32 000 kronor i gruppen 18–24 år.", "Skillnaden är 19 000 kronor, och $\\frac{19}{32}$ är ungefär 0,6, alltså 60 procent."],
+   "source": "lonalder",
+   "wrong": {
+    "1": "Då har skillnaden jämförts med den högre lönen. Jämför med den lägre, eftersom frågan är hur mycket högre lönen är än den."
+   }
+  },
+  {
+   "id": "dtk5-05",
+   "part": "dtk",
+   "set": 5,
+   "level": 1,
+   "topic": "Stapeldiagram",
+   "answer": 1,
+   "ask": "I hur många av åldersgrupperna var medellönen högre än 40 000 kronor för både kvinnor och män?",
+   "options": ["3", "4", "5", "6"],
+   "why": ["Följ linjen för 40 000 kronor och se vilka staplar som når över den.", "Båda staplarna når över i fyra grupper: 35–44, 45–54, 55–64 och 65–68 år."],
+   "source": "lonalder"
+  },
+  {
+   "id": "dtk5-06",
+   "part": "dtk",
+   "set": 5,
+   "level": 1,
+   "topic": "Stapeldiagram",
+   "answer": 3,
+   "ask": "Hur stor var skillnaden mellan mäns och kvinnors medellön i åldersgruppen 45–54 år?",
+   "options": ["1 500 kronor", "3 000 kronor", "4 500 kronor", "6 000 kronor"],
+   "why": ["Männens medellön var ungefär 51 000 kronor och kvinnornas knappt 45 000 kronor.", "Skillnaden är ungefär 6 000 kronor."],
+   "source": "lonalder"
+  },
+  {
+   "id": "dtk5-07",
+   "part": "dtk",
+   "set": 5,
+   "level": 2,
+   "topic": "Karta",
+   "answer": 0,
+   "ask": "Hur stor area har den gamla skogen? 1 hektar är 10 000 m².",
+   "options": ["18 hektar", "20 hektar", "22 hektar", "24 hektar"],
+   "why": ["En ruta är $100·100=10 000$ m², alltså 1 hektar.", "Skogen är en rektangel på $5·4=20$ rutor, men i det sydvästra hörnet saknas $2·1=2$ rutor.", "$20-2=18$ hektar."],
+   "source": "reservat",
+   "wrong": {
+    "1": "Glöm inte biten som saknas i det sydvästra hörnet."
+   }
+  },
+  {
+   "id": "dtk5-08",
+   "part": "dtk",
+   "set": 5,
+   "level": 2,
+   "topic": "Karta",
+   "answer": 2,
+   "ask": "Hur stor andel av reservatet är kärr?",
+   "options": ["13 procent", "16 procent", "19 procent", "22 procent"],
+   "why": ["Kärret är $4·3=12$ rutor.", "Hela reservatet är $9·7=63$ rutor.", "$\\frac{12}{63}$ är lite mindre än $\\frac{1}{5}$, alltså ungefär 19 procent."],
+   "source": "reservat"
+  },
+  {
+   "id": "dtk5-09",
+   "part": "dtk",
+   "set": 5,
+   "level": 1,
+   "topic": "Karta",
+   "answer": 1,
+   "ask": "I vilken riktning från Entrén ligger Tornet?",
+   "options": ["Nordväst", "Nordost", "Sydost", "Sydväst"],
+   "why": ["Norr är uppåt på kartan. Tornet ligger 5 rutor österut och 4 rutor norrut från Entrén.", "Riktningen är alltså nordost."],
+   "source": "reservat",
+   "wrong": {
+    "3": "Det är riktningen från Tornet till Entrén."
+   }
+  },
+  {
+   "id": "dtk5-10",
+   "part": "dtk",
+   "set": 5,
+   "level": 2,
+   "topic": "Stapeldiagram",
+   "answer": 0,
+   "ask": "Hur stor andel av flyttarna gjordes av personer som var 20–29 år?",
+   "options": ["30 procent", "40 procent", "50 procent", "60 procent"],
+   "why": ["Läs av två staplar: ungefär 245 000 för 20–24 år och 210 000 för 25–29 år. Summan är 455 000.", "Totalt var det 1 483 000 flyttar.", "$\\frac{455}{1 483}$ är lite mer än 0,3, alltså ungefär 30 procent."],
+   "source": "flytt"
+  },
+  {
+   "id": "dtk5-11",
+   "part": "dtk",
+   "set": 5,
+   "level": 2,
+   "topic": "Tabell",
+   "answer": 3,
+   "ask": "Hur stor andel av flyttarna gick från en kommun till en annan?",
+   "options": ["6 procent", "16 procent", "26 procent", "36 procent"],
+   "why": ["Två typer går till en annan kommun: till en kommun i samma län och till ett annat län.", "$297 000+232 000=529 000$.", "$\\frac{529}{1 483}$ är ungefär 0,36, alltså 36 procent."],
+   "tip": "En flytt till ett annat län går alltid också till en annan kommun.",
+   "source": "flytt"
+  },
+  {
+   "id": "dtk5-12",
+   "part": "dtk",
+   "set": 5,
+   "level": 2,
+   "topic": "Stapeldiagram",
+   "answer": 2,
+   "ask": "Studera åldersgrupperna från 20–24 år till 40–44 år. Mellan vilka två grupper intill varandra minskar antalet flyttar mest?",
+   "options": ["Från 20–24 år till 25–29 år", "Från 25–29 år till 30–34 år", "Från 30–34 år till 35–39 år", "Från 35–39 år till 40–44 år"],
+   "why": ["Jämför trappstegen mellan staplarna.", "Från 30–34 år till 35–39 år minskar antalet med ungefär 50 000, från 176 000 till 126 000.", "De andra stegen är ungefär 35 000, 32 000 och 42 000."],
+   "source": "flytt"
+  }
+ ]
+}
